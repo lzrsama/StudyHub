@@ -276,6 +276,39 @@ button, input { font-family: inherit; }
 .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FAF9F5; }
 .btn.primary:disabled, .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-full { width: 100%; padding: 10px 16px; font-size: 13.8px; }
+.auth-actions {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 14px;
+}
+.btn-guest {
+  width: 100%; padding: 9px 14px; font-size: 13px;
+  border: 1px dashed var(--border-strong); background: var(--bg); color: var(--text-body);
+  border-radius: 10px; font-weight: 500; cursor: pointer; transition: all .15s ease;
+}
+.btn-guest:hover {
+  border-style: solid; border-color: var(--border-strong); background: var(--surface-2); color: var(--text);
+}
+.auth-compare {
+  margin-top: 13px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.cmp-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 11px; border-radius: 9px;
+  font-size: 12px; line-height: 1.55;
+}
+.cmp-row.login {
+  background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+}
+.cmp-row.guest {
+  background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(174, 62, 48, 0.28);
+}
+[data-theme="dark"] .cmp-row.guest {
+  border-color: rgba(229, 122, 109, 0.34);
+}
+.cmp-icon {
+  font-weight: 800; flex-shrink: 0; line-height: 1.5;
+}
+.cmp-row strong { font-weight: 700; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn-row .btn { flex: 1 1 130px; text-align: center; }
 .profile-card {
@@ -858,11 +891,21 @@ footer {
             <p class="field-hint">提示：免邮箱注册无法通过邮件找回密码，请牢记用户名和密码。</p>
           </div>
 
-          <div class="modal-tip" id="auth-tip">
-            ✦ 登录后，你在手机、平板、电脑上所有学科的背诵进度、刷题打卡与错题本将自动云端同步；本机已有进度会自动智能合并，不会丢失。
+          <div class="auth-actions">
+            <button type="submit" class="btn primary btn-full" id="auth-submit-btn">登录并同步进度</button>
+            <button type="button" class="btn-guest" id="btn-continue-guest">暂不登录，直接进入复习</button>
           </div>
 
-          <button type="submit" class="btn primary btn-full" id="auth-submit-btn">登录并同步进度</button>
+          <div class="auth-compare" aria-label="登录与不登录的区别">
+            <div class="cmp-row login">
+              <span class="cmp-icon">✓</span>
+              <span><strong>登录账号：</strong>3 秒免邮箱注册，手机 / 电脑 / 平板<strong>自动云端同步</strong>全部学科进度与错题本，清缓存不丢档，本机已有记录自动合并。</span>
+            </div>
+            <div class="cmp-row guest">
+              <span class="cmp-icon">!</span>
+              <span><strong>不登录直接用：</strong>进度仅保存在当前浏览器本地，<strong>换设备、换浏览器或清理缓存后所有存档都会消失</strong>（可随时在上方「本地备份」手动导出）。</span>
+            </div>
+          </div>
         </form>
       </div>
 
@@ -1713,8 +1756,11 @@ function openAccountModal(defaultTab) {
   }
 }
 
+const GUEST_DISMISSED_KEY = 'studyhub_guest_dismissed_v1';
+
 function closeAccountModal() {
   document.getElementById('account-modal').classList.remove('open');
+  try { sessionStorage.setItem(GUEST_DISMISSED_KEY, '1'); } catch (_) {}
   if (location.hash === '#account') {
     history.replaceState(null, '', location.pathname + location.search);
   }
@@ -1755,6 +1801,7 @@ function initAccountCenter() {
 
   document.getElementById('account-btn').addEventListener('click', () => openAccountModal('cloud'));
   document.getElementById('modal-close-btn').addEventListener('click', closeAccountModal);
+  document.getElementById('btn-continue-guest').addEventListener('click', closeAccountModal);
   document.getElementById('account-modal').addEventListener('click', (e) => {
     if (e.target.id === 'account-modal') closeAccountModal();
   });
@@ -1909,9 +1956,13 @@ function initAccountCenter() {
     sync.syncNow();
   }
 
-  // Support #account deep link from subpage status chip
+  // Support #account deep link from subpage status chip, or auto-open on first visit when signed out
   if (location.hash === '#account') {
     openAccountModal('cloud');
+  } else if (!sync.getSession()) {
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(GUEST_DISMISSED_KEY) === '1'; } catch (_) {}
+    if (!dismissed) openAccountModal('cloud');
   }
 }
 
