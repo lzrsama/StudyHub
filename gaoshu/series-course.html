@@ -1,0 +1,2925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高数系统课 · 5.4 幂级数 · 5.5 幂级数展开 · 5.6 傅里叶级数</title>
+<style>
+/* ==========================================================================
+   Claude Editorial UI — Warm Parchment Design System (Zero-Dependency Offline)
+   ========================================================================== */
+:root {
+  --bg: #F4F2EC;
+  --bg-translucent: rgba(244, 242, 236, 0.88);
+  --surface: #FAF9F5;
+  --surface-2: #ECE9E0;
+  --surface-hover: #E5E1D6;
+  --text: #22201D;
+  --text-body: #33302B;
+  --muted: #736E65;
+  --border: #DFDBD0;
+  --border-strong: #CEC8BA;
+
+  --accent: #C96442;
+  --accent-hover: #B45333;
+  --accent-soft: #F3E5DE;
+  --accent-ring: rgba(201, 100, 66, 0.20);
+
+  --warn: #8E5B17;
+  --warn-bg: #FBF3E1;
+  --warn-border: #E8D5AE;
+  --danger: #AE3E30;
+  --danger-bg: #F8E5E2;
+  --ok: #2D6A4F;
+  --ok-bg: #E6F0EA;
+  --ok-border: #B9D4C4;
+
+  --code-bg: #23211E;
+  --code-text: #EAE5DC;
+
+  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
+  --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
+}
+
+[data-theme="eye"] {
+  --bg: #E6EDE3;
+  --bg-translucent: rgba(230, 237, 227, 0.90);
+  --surface: #F1F6EF;
+  --surface-2: #DCE6D8;
+  --surface-hover: #D2DFCD;
+  --text: #1F2B21;
+  --text-body: #2D3B30;
+  --muted: #5A6D5E;
+  --border: #C7D5C3;
+  --border-strong: #B3C5AE;
+  --accent: #316B4B;
+  --accent-hover: #25563B;
+  --accent-soft: #D7E8DC;
+  --accent-ring: rgba(49, 107, 75, 0.20);
+  --warn: #855814;
+  --warn-bg: #F3EBD1;
+  --warn-border: #DECFA3;
+  --danger: #A63B32;
+  --danger-bg: #F3DDDD;
+  --ok: #256442;
+  --ok-bg: #D5EAD9;
+  --ok-border: #A8CEB4;
+  --code-bg: #1B231D;
+  --code-text: #E2EBE2;
+}
+
+[data-theme="dark"] {
+  --bg: #1A1917;
+  --bg-translucent: rgba(26, 25, 23, 0.90);
+  --surface: #23221F;
+  --surface-2: #2C2A26;
+  --surface-hover: #35322D;
+  --text: #EDEAE3;
+  --text-body: #D6D1C7;
+  --muted: #989286;
+  --border: #35332E;
+  --border-strong: #47443D;
+  --accent: #D97757;
+  --accent-hover: #E58667;
+  --accent-soft: rgba(217, 119, 87, 0.15);
+  --accent-ring: rgba(217, 119, 87, 0.28);
+  --warn: #E0A952;
+  --warn-bg: rgba(224, 169, 82, 0.11);
+  --warn-border: rgba(224, 169, 82, 0.26);
+  --danger: #E57A6D;
+  --danger-bg: rgba(229, 122, 109, 0.14);
+  --ok: #6BC490;
+  --ok-bg: rgba(107, 196, 144, 0.13);
+  --ok-border: rgba(107, 196, 144, 0.30);
+  --code-bg: #141311;
+  --code-text: #E9E4DB;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font-family: inherit; }
+sub, sup {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.44em; }
+sub { bottom: -0.22em; }
+.ifrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-family: var(--font-math);
+  font-size: 0.88em;
+  line-height: 1.14;
+  text-align: center;
+}
+.ifrac-num {
+  padding: 0 0.22em 0.1em;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap;
+}
+.ifrac-den {
+  padding: 0.1em 0.22em 0;
+  white-space: nowrap;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: 58px;
+  background: var(--bg-translucent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.topbar-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-serif); font-weight: 700; font-size: 17px;
+  color: var(--text); white-space: nowrap;
+}
+.brand-mark { color: var(--accent); font-size: 18px; line-height: 1; }
+.brand-sub {
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
+  color: var(--muted); padding: 2px 8px; border-radius: 99px;
+  background: var(--surface-2);
+}
+.mode-tabs {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface-2); padding: 3px; border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.mode-tab {
+  border: none; background: transparent; color: var(--muted);
+  padding: 6px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease; white-space: nowrap;
+}
+.mode-tab:hover { color: var(--text); }
+.mode-tab.active {
+  background: var(--surface); color: var(--text); font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 99px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--muted); white-space: nowrap;
+}
+.progress-pill strong {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text);
+}
+.progress-bar-mini {
+  width: 44px; height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden;
+}
+.progress-bar-mini span {
+  display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s ease;
+}
+
+.theme-switcher {
+  display: inline-flex; gap: 2px; background: var(--surface-2);
+  padding: 3px; border-radius: 9px; border: 1px solid var(--border);
+}
+.theme-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
+}
+.theme-btn:hover { color: var(--text); }
+.theme-btn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+/* Shell */
+.app-shell { max-width: 1220px; margin: 0 auto; padding: 24px 24px 60px; }
+.course-layout {
+  display: grid; grid-template-columns: 266px minmax(0, 1fr);
+  gap: 28px; align-items: start;
+}
+
+/* Sidebar Syllabus */
+.sidebar {
+  position: sticky; top: 82px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto; padding-right: 6px;
+}
+.syllabus-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 13px; padding: 12px 14px; margin-bottom: 16px;
+  font-size: 12.5px; color: var(--text-body); line-height: 1.65;
+}
+.syllabus-card strong { color: var(--accent); }
+.unit-group { margin-bottom: 16px; }
+.unit-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 8px 5px; font-size: 11.5px; font-weight: 700;
+  color: var(--muted); letter-spacing: 0.4px;
+}
+.unit-badge {
+  font-size: 10.5px; padding: 1px 7px; border-radius: 99px;
+  background: var(--surface-2); color: var(--muted); font-weight: 600;
+}
+.lesson-nav-btn {
+  width: 100%; text-align: left; border: none; background: transparent;
+  padding: 8px 10px; border-radius: 9px; margin-bottom: 3px;
+  cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
+  color: var(--text-body); font-size: 13.2px; line-height: 1.45;
+  transition: background .14s ease, color .14s ease;
+}
+.lesson-nav-btn:hover { background: var(--surface-2); color: var(--text); }
+.lesson-nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.lesson-status-dot {
+  font-family: var(--font-mono); font-size: 12px; width: 16px; flex-shrink: 0;
+  text-align: center; margin-top: 1px; color: var(--muted);
+}
+.lesson-nav-btn.done .lesson-status-dot { color: var(--ok); font-weight: 700; }
+.lesson-nav-btn.active .lesson-status-dot { color: var(--accent); }
+
+/* Paper Lesson Sheet */
+.main-col { min-width: 0; max-width: 840px; }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px 36px; box-shadow: var(--shadow-card);
+}
+.lesson-meta-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; margin-bottom: 10px;
+}
+.breadcrumb {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--muted);
+}
+.tag-pill {
+  font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tag-pill.sage { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.paper-title {
+  margin: 0 0 10px; font-family: var(--font-serif);
+  font-size: 26px; font-weight: 700; line-height: 1.32; color: var(--text);
+}
+.lesson-subtitle { margin: 0 0 22px; font-size: 14.8px; color: var(--muted); }
+
+/* Pedagogical Blocks */
+.intuition-box {
+  background: var(--bg); border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0; padding: 16px 20px; margin-bottom: 24px;
+}
+.block-eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+}
+.intuition-box p { margin: 0; font-size: 14.5px; color: var(--text-body); line-height: 1.82; }
+
+.section-heading {
+  font-family: var(--font-serif); font-size: 18px; font-weight: 700;
+  color: var(--text); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px;
+}
+.section-heading .sec-mark { color: var(--accent); font-size: 14px; }
+
+.concept-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 13px; padding: 18px 20px; margin-bottom: 14px;
+}
+.concept-title {
+  font-family: var(--font-serif); font-size: 15.5px; font-weight: 700;
+  color: var(--text); margin: 0 0 10px; display: block;
+}
+.concept-desc { margin: 0 0 10px; font-size: 14px; color: var(--text-body); line-height: 1.78; }
+
+.math-stage {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 18px; margin: 10px 0;
+  overflow-x: auto; display: flex; flex-direction: column; gap: 10px;
+}
+.math-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 32px; }
+math {
+  font-family: var(--font-math); font-size: 18.5px; color: var(--text); line-height: 1.5;
+}
+math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-body); }
+.math-boxed {
+  border: 1.5px solid var(--accent); border-radius: 6px; padding: 2px 6px; background: var(--accent-soft);
+}
+
+/* Numbered Step Recipe */
+.step-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.step-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 11px; padding: 12px 15px; font-size: 14px; color: var(--text-body);
+}
+.step-num {
+  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+
+.callout-warn {
+  background: var(--warn-bg); border: 1px solid var(--warn-border);
+  border-radius: 11px; padding: 13px 16px; margin: 16px 0;
+  font-size: 13.8px; color: var(--text-body); line-height: 1.72;
+}
+.callout-warn strong { color: var(--warn); }
+
+/* Formula Comparison Table */
+.ref-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.ref-table th, .ref-table td {
+  padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle;
+}
+.ref-table th { background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600; }
+.ref-table tr:last-child td { border-bottom: none; }
+
+/* Inline Mini-Check inside Lesson */
+.mini-check {
+  margin-top: 24px; background: var(--bg); border: 1px solid var(--border-strong);
+  border-radius: 13px; padding: 18px 20px;
+}
+.mini-check-q { font-weight: 600; font-size: 14.5px; color: var(--text); margin: 0 0 12px; }
+.mini-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.mini-opt {
+  text-align: left; padding: 10px 13px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer; font-size: 13.5px;
+  display: flex; align-items: center; gap: 9px; transition: all .14s ease; overflow-x: auto;
+}
+.mini-opt:hover:not(:disabled) { border-color: var(--accent); }
+.mini-opt.ok { border-color: var(--ok); background: var(--ok-bg); }
+.mini-opt.bad { border-color: var(--danger); background: var(--danger-bg); }
+.mini-fb {
+  margin-top: 12px; padding: 10px 13px; border-radius: 9px;
+  font-size: 13.5px; line-height: 1.68; display: none;
+}
+.mini-fb.show { display: block; }
+.mini-fb.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); }
+.mini-fb.bad { background: var(--danger-bg); border: 1px solid var(--danger); }
+
+/* Collapsible Drawers */
+.drawers-section { margin-top: 22px; }
+.drawer {
+  border: 1px solid var(--border); border-radius: 11px; margin-bottom: 10px;
+  overflow: hidden; background: var(--surface); transition: border-color .15s ease;
+}
+.drawer:hover, .drawer[open] { border-color: var(--border-strong); }
+.drawer summary {
+  list-style: none; cursor: pointer; padding: 12px 16px;
+  font-size: 13.8px; font-weight: 600; background: var(--bg); color: var(--text);
+  display: flex; align-items: center; justify-content: space-between; user-select: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary:hover { background: var(--surface-2); }
+.drawer summary .chev { color: var(--muted); transition: transform .18s ease; font-size: 12px; }
+.drawer[open] summary .chev { transform: rotate(180deg); }
+.drawer-body { padding: 16px 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-body); }
+.example-step { margin-bottom: 10px; line-height: 1.75; }
+
+/* Buttons & Footer */
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+  padding: 8px 15px; border-radius: 9px; font-size: 13.2px; cursor: pointer;
+  font-weight: 500; box-shadow: var(--shadow-sm); transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+.btn.primary { background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.done-btn { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 600; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.lesson-footer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border);
+}
+
+/* Interactive Visual Labs Mode */
+.labs-wrap { max-width: 920px; margin: 0 auto; }
+.lab-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.lab-tab {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+  padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease;
+}
+.lab-tab:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.lab-tab.active {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600;
+}
+.lab-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px; margin: 16px 0;
+  padding: 14px 16px; border-radius: 11px; background: var(--bg); border: 1px solid var(--border);
+}
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+  padding: 5px 11px; border-radius: 8px; font-size: 12.8px; cursor: pointer;
+}
+.preset-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 600; }
+.slider-group { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-body); }
+.slider-group input[type="range"] { accent-color: var(--accent); width: 150px; cursor: pointer; }
+.slider-val {
+  font-family: var(--font-mono); font-weight: 700; color: var(--accent);
+  min-width: 44px; display: inline-block; text-align: right;
+}
+.canvas-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; overflow: hidden;
+}
+.canvas-box canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.lab-readout {
+  margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.readout-tile {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px;
+}
+.readout-label { font-size: 11.5px; color: var(--muted); }
+.readout-value {
+  font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 2px;
+}
+.lab-insight {
+  margin-top: 14px; font-size: 13.8px; color: var(--text-body); line-height: 1.75;
+  padding: 12px 15px; border-radius: 10px; background: var(--bg); border-left: 3px solid var(--ok);
+}
+
+/* Graded Quiz Mode */
+.quiz-wrap { max-width: 740px; margin: 0 auto; }
+.quiz-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 16px;
+}
+.select-clean {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
+}
+.quiz-progress-bar {
+  height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-bottom: 18px;
+}
+.quiz-progress-bar span { display: block; height: 100%; background: var(--accent); transition: width .22s ease; }
+.quiz-stem { font-family: var(--font-serif); font-size: 19px; font-weight: 700; margin: 0 0 14px; line-height: 1.5; }
+.quiz-stem-math {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+  padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: center; overflow-x: auto;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); border-radius: 11px; padding: 13px 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; transition: all .14s ease; overflow-x: auto;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
+.quiz-option:disabled { cursor: default; }
+.quiz-opt-key {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted);
+}
+.quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); }
+.quiz-option.correct .quiz-opt-key { background: var(--ok); border-color: var(--ok); color: #FAF9F5; }
+.quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.quiz-option.wrong .quiz-opt-key { background: var(--danger); border-color: var(--danger); color: #FAF9F5; }
+.quiz-feedback {
+  margin-top: 16px; padding: 14px 16px; border-radius: 11px;
+  font-size: 13.8px; line-height: 1.72; border: 1px solid var(--border);
+}
+.quiz-feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+.quiz-feedback.bad { background: var(--danger-bg); border-color: var(--danger); }
+
+.kbd-hint { text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
+kbd {
+  font-family: var(--font-mono); font-size: 11px; padding: 2px 6px;
+  border-radius: 5px; background: var(--surface); border: 1px solid var(--border-strong);
+}
+
+@media (max-width: 960px) {
+  .course-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .paper-card { padding: 22px 20px; }
+  .mini-opts { grid-template-columns: 1fr; }
+  .lab-readout { grid-template-columns: 1fr; }
+  .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+}
+</style>
+<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:all .15s ease;white-space:nowrap;}.home-back:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span>级数系统课</span>
+      <span class="brand-sub">5.4–5.6 零基础精讲</span>
+    </div>
+    <nav class="mode-tabs" aria-label="课程模块">
+      <button class="mode-tab active" data-mode="course">系统精讲</button>
+      <button class="mode-tab" data-mode="labs">互动实验室</button>
+      <button class="mode-tab" data-mode="quiz">过关自测</button>
+    </nav>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-pill" title="已学完的课时进度">
+      <span>课时</span>
+      <strong id="top-progress-text">0 / 9</strong>
+      <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
+    </div>
+    <div class="theme-switcher" role="group" aria-label="配色主题">
+      <button class="theme-btn active" data-theme-set="light">米白</button>
+      <button class="theme-btn" data-theme-set="eye">护眼</button>
+      <button class="theme-btn" data-theme-set="dark">深褐</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-shell">
+  <!-- Mode 1: Guided 9-Lesson Course -->
+  <section id="view-course" class="course-layout">
+    <aside class="sidebar">
+      <div class="syllabus-card">
+        <strong>学习路线（共 9 课）</strong><br />
+        按教材 5.4 → 5.5 → 5.6 循序渐进，每课约 6 分钟：先建直觉 → 再记套路 → 练真题例题 → 做随堂小测。
+      </div>
+      <div id="syllabus-nav"></div>
+    </aside>
+    <div class="main-col">
+      <article class="paper-card" id="lesson-sheet"></article>
+    </div>
+  </section>
+
+  <!-- Mode 2: Interactive Visual Labs -->
+  <section id="view-labs" class="labs-wrap" style="display:none;"></section>
+
+  <!-- Mode 3: Graded Mastery Quiz -->
+  <section id="view-quiz" class="quiz-wrap" style="display:none;"></section>
+</main>
+
+<script>
+/* ==========================================================================
+   1. 零依赖离线 LaTeX → 原生 MathML 引擎（已修复所有成对 \left...\right 对齐）
+   ========================================================================== */
+const MATH_NS = 'http://www.w3.org/1998/Math/MathML';
+const SYMBOLS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε',
+  theta: 'θ', xi: 'ξ', pi: 'π', rho: 'ρ', varphi: 'φ', phi: 'φ', psi: 'ψ', mu: 'μ',
+  Delta: 'Δ', infty: '∞', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥',
+  ne: '≠', neq: '≠', sim: '∼', approx: '≈', equiv: '≡',
+  to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒', implies: '⇒',
+  Longrightarrow: '⟹', Leftrightarrow: '⇔', iff: '⇔', Longleftrightarrow: '⟺',
+  forall: '∀', exists: '∃', in: '∈', cdot: '·', times: '×', cdots: '⋯', dots: '…', ldots: '…',
+  square: '□', '{': '{', '}': '}', '|': '|'
+};
+const FUNC_NAMES = new Set(['sin','cos','tan','cot','sec','csc','arcsin','arccos','arctan','ln','log','max','min','lim']);
+const BIG_OPS = { int: '∫', sum: '∑', lim: 'lim' };
+const SPACES = { ',': '0.18em', ';': '0.28em', '!': '-0.12em', ' ': '0.28em', quad: '0.9em', qquad: '1.6em' };
+
+function tokenizeLatex(src) {
+  const tokens = [];
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const ch = src[i];
+    if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') { i++; continue; }
+    if (ch === '\\') {
+      i++;
+      if (i >= n) break;
+      if (src[i] === '\\') { tokens.push({ type: 'nl' }); i++; continue; }
+      if (/[a-zA-Z]/.test(src[i])) {
+        let cmd = '';
+        while (i < n && /[a-zA-Z]/.test(src[i])) cmd += src[i++];
+        if (cmd === 'text' || cmd === 'operatorname' || cmd === 'mathrm') {
+          while (i < n && src[i] === ' ') i++;
+          let content = '';
+          if (src[i] === '{') {
+            i++;
+            let depth = 1;
+            while (i < n && depth > 0) {
+              if (src[i] === '{') depth++;
+              else if (src[i] === '}') { depth--; if (depth === 0) { i++; break; } }
+              content += src[i++];
+            }
+          }
+          tokens.push({ type: cmd, value: content });
+        } else {
+          tokens.push({ type: 'cmd', value: cmd });
+        }
+      } else {
+        tokens.push({ type: 'cmd', value: src[i++] });
+      }
+      continue;
+    }
+    if ('{}_^&[]'.includes(ch)) { tokens.push({ type: ch, value: ch }); i++; continue; }
+    if (/[0-9]/.test(ch)) {
+      let num = '';
+      while (i < n && /[0-9.]/.test(src[i])) num += src[i++];
+      tokens.push({ type: 'num', value: num });
+      continue;
+    }
+    if (/[a-zA-Z]/.test(ch)) { tokens.push({ type: 'id', value: ch }); i++; continue; }
+    tokens.push({ type: 'op', value: ch });
+    i++;
+  }
+  return tokens;
+}
+
+function mEl(tag, attrs, children) {
+  const el = document.createElementNS(MATH_NS, tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (children) {
+    for (const c of children) {
+      if (typeof c === 'string') el.appendChild(document.createTextNode(c));
+      else if (c) el.appendChild(c);
+    }
+  }
+  return el;
+}
+
+function parseMath(src) {
+  const tokens = tokenizeLatex(src);
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const next = () => tokens[pos++];
+
+  function isFuncNode(el) {
+    if (!el || !el.getAttribute) return false;
+    if (el.getAttribute('data-func') === '1') return true;
+    const tag = el.localName || el.tagName || el.tag;
+    const fc = el.firstChild || (el.children && el.children[0]);
+    return ['msup', 'msub', 'msubsup'].includes(tag) && fc && fc.getAttribute && fc.getAttribute('data-func') === '1';
+  }
+
+  function pushTokenNode(arr, node, nextTok) {
+    const prev = arr[arr.length - 1];
+    const prevTag = prev && (prev.localName || prev.tagName || prev.tag);
+    if (prev && isFuncNode(node) && ['mi', 'mn', 'mfrac'].includes(prevTag)) {
+      arr.push(mEl('mspace', { width: '0.16em' }));
+    }
+    arr.push(node);
+    if (
+      isFuncNode(node) && nextTok &&
+      !['op', '}', ']', '&', 'nl'].includes(nextTok.type) &&
+      !(nextTok.type === 'cmd' && (nextTok.value in SPACES || nextTok.value === 'right'))
+    ) {
+      arr.push(mEl('mspace', { width: '0.16em' }));
+    }
+  }
+
+  function parseGroup() {
+    const t = peek();
+    if (!t) return mEl('mrow');
+    if (t.type === '{') {
+      next();
+      const items = [];
+      while (pos < tokens.length && peek().type !== '}') {
+        const nd = parseAtomWithScripts();
+        pushTokenNode(items, nd, peek());
+      }
+      if (peek() && peek().type === '}') next();
+      return items.length === 1 ? items[0] : mEl('mrow', null, items);
+    }
+    return parseAtom();
+  }
+
+  function parseBracketOpt() {
+    if (!peek() || peek().type !== '[') return null;
+    next();
+    const items = [];
+    while (pos < tokens.length && peek().type !== ']') items.push(parseAtomWithScripts());
+    if (peek() && peek().type === ']') next();
+    return items.length === 1 ? items[0] : mEl('mrow', null, items);
+  }
+
+  function parseCases() {
+    const rows = [];
+    let currentCells = [[]];
+    while (pos < tokens.length) {
+      const t = peek();
+      if (t.type === 'cmd' && t.value === 'end') { next(); parseGroup(); break; }
+      if (t.type === '&') { next(); currentCells.push([]); continue; }
+      if (t.type === 'nl') { next(); rows.push(currentCells); currentCells = [[]]; continue; }
+      const nd = parseAtomWithScripts();
+      pushTokenNode(currentCells[currentCells.length - 1], nd, peek());
+    }
+    if (currentCells.some(c => c.length > 0)) rows.push(currentCells);
+    const mtable = mEl('mtable', { columnalign: 'left left', rowspacing: '0.35em', columnspacing: '0.9em' },
+      rows.map(cells => mEl('mtr', null, cells.map(cell => mEl('mtd', null, [mEl('mrow', null, cell)]))))
+    );
+    return mEl('mrow', null, [mEl('mo', { stretchy: 'true', fence: 'true' }, ['{']), mtable]);
+  }
+
+  function parseAtom() {
+    const t = next();
+    if (!t) return mEl('mrow');
+    if (t.type === '{') {
+      const items = [];
+      while (pos < tokens.length && peek().type !== '}') {
+        const nd = parseAtomWithScripts();
+        pushTokenNode(items, nd, peek());
+      }
+      if (peek() && peek().type === '}') next();
+      return items.length === 1 ? items[0] : mEl('mrow', null, items);
+    }
+    if (t.type === 'num') return mEl('mn', null, [t.value]);
+    if (t.type === 'id') return mEl('mi', null, [t.value]);
+    if (t.type === 'text') return mEl('mtext', null, [t.value]);
+    if (t.type === 'operatorname') {
+      return mEl('mrow', null, [mEl('mi', { mathvariant: 'normal' }, [t.value]), mEl('mspace', { width: '0.16em' })]);
+    }
+    if (t.type === 'mathrm') return mEl('mi', { mathvariant: 'normal' }, [t.value]);
+    if (t.type === 'op' || t.type === '[' || t.type === ']') {
+      const val = t.value === '-' ? '−' : t.value;
+      if (val === '|') return mEl('mo', { fence: 'true', stretchy: 'false', lspace: '0.06em', rspace: '0.06em' }, ['|']);
+      if ('()[]{}'.includes(val)) return mEl('mo', { fence: 'true', stretchy: 'false' }, [val]);
+      return mEl('mo', null, [val]);
+    }
+    if (t.type === 'cmd') {
+      const c = t.value;
+      if (c in SPACES) return mEl('mspace', { width: SPACES[c] });
+      if (c === 'frac' || c === 'dfrac' || c === 'tfrac') return mEl('mfrac', null, [parseGroup(), parseGroup()]);
+      if (c === 'sqrt') {
+        const idx = parseBracketOpt();
+        const body = parseGroup();
+        return idx ? mEl('mroot', null, [body, idx]) : mEl('msqrt', null, [body]);
+      }
+      if (c === 'boxed') return mEl('mrow', { class: 'math-boxed' }, [parseGroup()]);
+      if (c === 'xRightarrow' || c === 'xrightarrow') {
+        const arrow = c === 'xRightarrow' ? '⇒' : '→';
+        return mEl('mover', null, [mEl('mo', { stretchy: 'true' }, [arrow]), parseGroup()]);
+      }
+      if (c === 'mathbb') {
+        const g = parseGroup();
+        const map = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+        const ch = (g.textContent || '').trim();
+        return mEl('mi', { mathvariant: 'normal' }, [map[ch] || ch]);
+      }
+      if (c === 'left') {
+        const dOpen = next();
+        const chOpen = dOpen ? (dOpen.type === 'cmd' ? (SYMBOLS[dOpen.value] || dOpen.value) : dOpen.value) : '';
+        const children = [];
+        if (chOpen && chOpen !== '.') {
+          const oa = { stretchy: 'true', fence: 'true' };
+          if (chOpen === '|') { oa.lspace = '0.06em'; oa.rspace = '0.06em'; }
+          children.push(mEl('mo', oa, [chOpen]));
+        }
+        const inner = [];
+        while (pos < tokens.length) {
+          const nxt = peek();
+          if (nxt.type === 'cmd' && nxt.value === 'right') {
+            next();
+            const dClose = next();
+            const chClose = dClose ? (dClose.type === 'cmd' ? (SYMBOLS[dClose.value] || dClose.value) : dClose.value) : '';
+            children.push(...inner);
+            if (chClose && chClose !== '.') {
+              const ca = { stretchy: 'true', fence: 'true' };
+              if (chClose === '|') { ca.lspace = '0.06em'; ca.rspace = '0.06em'; }
+              children.push(mEl('mo', ca, [chClose]));
+            }
+            return mEl('mrow', null, children);
+          }
+          const nd = parseAtomWithScripts();
+          pushTokenNode(inner, nd, peek());
+        }
+        children.push(...inner);
+        return mEl('mrow', null, children);
+      }
+      if (c === 'big' || c === 'Big') {
+        const d = next();
+        const ch = d ? (d.type === 'cmd' ? (SYMBOLS[d.value] || d.value) : d.value) : '';
+        if (ch === '.') return mEl('mrow');
+        const sz = c === 'Big' ? '1.45em' : '1.2em';
+        return mEl('mo', { stretchy: 'true', fence: 'true', minsize: sz, maxsize: sz }, [ch]);
+      }
+      if (c === 'begin') {
+        const envTok = parseGroup();
+        if (envTok.textContent === 'cases') return parseCases();
+        return mEl('mrow');
+      }
+      if (c in BIG_OPS) {
+        return mEl('mo', { largeop: 'true', movablelimits: c === 'int' ? 'false' : 'true', 'data-bigop': c }, [BIG_OPS[c]]);
+      }
+      if (FUNC_NAMES.has(c)) return mEl('mi', { mathvariant: 'normal', 'data-func': '1' }, [c]);
+      if (c in SYMBOLS) {
+        const sym = SYMBOLS[c];
+        if ('{}|'.includes(sym)) return mEl('mo', { fence: 'true', stretchy: 'false' }, [sym]);
+        return mEl(/^[α-ωΔ∞]$/.test(sym) ? 'mi' : 'mo', null, [sym]);
+      }
+      return mEl('mi', null, [c]);
+    }
+    return mEl('mrow');
+  }
+
+  function parseAtomWithScripts() {
+    let base = parseAtom();
+    let sub = null, sup = null;
+    let primes = '';
+    while (peek() && peek().type === 'op' && peek().value === "'") { next(); primes += '′'; }
+    if (primes) sup = mEl('mo', null, [primes]);
+    while (peek() && (peek().type === '_' || peek().type === '^')) {
+      const kind = next().type;
+      const arg = parseGroup();
+      if (kind === '_') sub = arg;
+      else sup = sup ? mEl('mrow', null, [sup, arg]) : arg;
+    }
+    if (!sub && !sup) return base;
+    const bigKind = base.getAttribute && base.getAttribute('data-bigop');
+    if (bigKind === 'lim' || bigKind === 'sum') {
+      if (sub && sup) return mEl('munderover', null, [base, sub, sup]);
+      if (sub) return mEl('munder', null, [base, sub]);
+      return mEl('mover', null, [base, sup]);
+    }
+    if (sub && sup) return mEl('msubsup', null, [base, sub, sup]);
+    if (sub) return mEl('msub', null, [base, sub]);
+    return mEl('msup', null, [base, sup]);
+  }
+
+  const out = [];
+  while (pos < tokens.length) {
+    if (peek().type === '}') { next(); continue; }
+    const nd = parseAtomWithScripts();
+    pushTokenNode(out, nd, peek());
+  }
+  return mEl('math', { display: 'inline', displaystyle: 'true' }, [
+    out.length === 1 ? out[0] : mEl('mrow', null, out)
+  ]);
+}
+
+function renderLatex(container, latex) {
+  container.innerHTML = '';
+  container.appendChild(parseMath(latex));
+}
+
+function formatScriptsOnly(s) {
+  const uniSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n','ₖ':'k','ᵢ':'i','ₓ':'x' };
+  const uniSup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ˣ':'x','ᶻ':'z','⁺':'+','⁻':'−' };
+  let out = s;
+  out = out.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+  out = out.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+  out = out.replace(/(?<![A-Za-z])([A-Za-z\u2211\u222B])_([0-9]|[a-z]|[上下总])(?![A-Za-z0-9_])/g, '$1<sub>$2</sub>');
+  out = out.replace(/([A-Za-z0-9\)\]\u2211\u222B\u03C0>])\^([A-Za-z0-9\u221E\u03B1\u03B2\u03C0])(?![A-Za-z0-9])/g, '$1<sup>$2</sup>');
+  out = out.replace(/[₀₁₂₃₄₅₆₇₈₉ₙₖᵢₓ]+/g, m => '<sub>' + [...m].map(c => uniSub[c] || c).join('') + '</sub>');
+  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻]+/g, m => '<sup>' + [...m].map(c => uniSup[c] || c).join('') + '</sup>');
+  return out;
+}
+
+function stripOuterGroup(str) {
+  const t = str.trim();
+  if (t.length < 2) return t;
+  const open = t[0], close = t[t.length - 1];
+  if (!((open === '(' && close === ')') || (open === '[' && close === ']'))) return t;
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === open) depth++;
+    else if (t[i] === close) {
+      depth--;
+      if (depth === 0 && i < t.length - 1) return t;
+    }
+  }
+  return t.slice(1, -1);
+}
+
+function convertInlineFractions(text) {
+  const isMathCh = ch => /[A-Za-z0-9_^{}′'·×πρ∞αβξθμ□√!₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻]/.test(ch);
+  const isCN = ch => /[\u4e00-\u9fa5]/.test(ch);
+  const matchOpen = { ')': '(', ']': '[', '}': '{' };
+  const matchClose = { '(': ')', '[': ']', '{': '}' };
+
+  function insideBraceSup(str, idx) {
+    let d = 0;
+    for (let k = idx - 1; k >= 0; k--) {
+      if (str[k] === '}') d++;
+      else if (str[k] === '{') {
+        if (d === 0) return k > 0 && str[k - 1] === '^';
+        d--;
+      }
+    }
+    return false;
+  }
+
+  function scanBackGroup(str, endIdx) {
+    const closeCh = str[endIdx], openCh = matchOpen[closeCh];
+    let d = 0;
+    for (let k = endIdx; k >= 0; k--) {
+      if (str[k] === closeCh) d++;
+      else if (str[k] === openCh) {
+        d--;
+        if (d === 0) return k;
+      }
+    }
+    return -1;
+  }
+
+  function scanFwdGroup(str, startIdx) {
+    const openCh = str[startIdx], closeCh = matchClose[openCh];
+    let d = 0;
+    for (let k = startIdx; k < str.length; k++) {
+      if (str[k] === openCh) d++;
+      else if (str[k] === closeCh) {
+        d--;
+        if (d === 0) return k;
+      }
+    }
+    return -1;
+  }
+
+  function parseChunk(str) {
+    let i = 0;
+    while (i < str.length) {
+      if (str[i] !== '/') { i++; continue; }
+      const prev = str[i - 1] || '', next = str[i + 1] || '';
+      if (!prev || !next || prev === ' ' || next === ' ' || isCN(prev) || isCN(next) || insideBraceSup(str, i)) {
+        i++; continue;
+      }
+      // Scan left for numerator
+      let l = i - 1;
+      while (l >= 0 && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[l])) l--;
+      if (l >= 0 && str[l] === '}') {
+        const bStart = scanBackGroup(str, l);
+        if (bStart > 0 && (str[bStart - 1] === '^' || str[bStart - 1] === '_')) l = bStart - 2;
+      }
+      if (l >= 0 && (str[l] === ')' || str[l] === ']')) {
+        const gStart = scanBackGroup(str, l);
+        if (gStart >= 0) {
+          l = gStart - 1;
+          while (l >= 0 && isMathCh(str[l])) {
+            if (str[l] === '}') {
+              const bStart = scanBackGroup(str, l);
+              if (bStart >= 0) { l = bStart - 1; continue; }
+            }
+            l--;
+          }
+        }
+      } else {
+        while (l >= 0 && isMathCh(str[l])) {
+          if (str[l] === '}') {
+            const bStart = scanBackGroup(str, l);
+            if (bStart >= 0) { l = bStart - 1; continue; }
+          }
+          l--;
+        }
+      }
+      const numStart = l + 1;
+
+      // Scan right for denominator
+      let r = i + 1;
+      if (r < str.length && (str[r] === '(' || str[r] === '[')) {
+        const gEnd = scanFwdGroup(str, r);
+        if (gEnd >= 0) {
+          r = gEnd + 1;
+          while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′'^_]/.test(str[r])) {
+            if (str[r] === '^' || str[r] === '_') {
+              if (str[r + 1] === '{') {
+                const bEnd = scanFwdGroup(str, r + 1);
+                if (bEnd >= 0) { r = bEnd + 1; continue; }
+              }
+              r += 2; continue;
+            }
+            r++;
+          }
+        }
+      } else {
+        while (r < str.length && isMathCh(str[r])) {
+          if (str[r] === '{') {
+            const bEnd = scanFwdGroup(str, r);
+            if (bEnd >= 0) { r = bEnd + 1; continue; }
+          }
+          r++;
+        }
+        if (r < str.length && str[r] === '(') {
+          const gEnd = scanFwdGroup(str, r);
+          if (gEnd >= 0) {
+            r = gEnd + 1;
+            while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[r])) r++;
+          }
+        }
+      }
+      const denEnd = r;
+
+      const rawNum = str.slice(numStart, i);
+      const rawDen = str.slice(i + 1, denEnd);
+      if (!rawNum || !rawDen) { i++; continue; }
+
+      const numHtml = parseChunk(stripOuterGroup(rawNum));
+      const denHtml = parseChunk(stripOuterGroup(rawDen));
+      const fracHtml = `<span class="ifrac"><span class="ifrac-num">${numHtml}</span><span class="ifrac-den">${denHtml}</span></span>`;
+      return parseChunk(str.slice(0, numStart)) + fracHtml + parseChunk(str.slice(denEnd));
+    }
+    return formatScriptsOnly(str);
+  }
+  return parseChunk(text);
+}
+
+function formatProse(str) {
+  if (!str) return '';
+  return String(str).split(/(<[^>]+>)/g).map(part => {
+    if (part.startsWith('<')) return part;
+    return convertInlineFractions(part);
+  }).join('');
+}
+
+/* ==========================================================================
+   2. 9 节零基础系统课程内容（完全对齐东北大学教材 5.4 / 5.5 / 5.6 + 真题精解）
+   ========================================================================== */
+const UNITS = [
+  {
+    id: 'u54',
+    code: '5.4 节',
+    title: '幂级数',
+    badge: '必考大题',
+    lessons: [
+      {
+        id: 'L1',
+        num: '第 1 课',
+        sectionRef: '5.4.1 – 5.4.2（上）',
+        title: '从多项式到幂级数：收敛域与阿贝尔定理',
+        subtitle: '先搞懂一个核心问题：把自变量 x 放进无穷级数里，哪些 x 能让它收敛？',
+        labLink: 'lab-radius',
+        intuition: '以前学的常数项级数是“无数个数相加”，结果要么收敛、要么发散。现在我们把每一项都乘上 x 的幂，写成 a₀ + a₁x + a₂x² + …，它就变成了“无穷次多项式”，叫做幂级数。代入不同的 x，它会退化成不同的常数项级数：有的 x 代进去能加出一个有限数 S(x)（收敛），有的 x 代进去会炸到无穷大（发散）。所有让它收敛的 x 拼成的集合，就是收敛域！',
+        concepts: [
+          {
+            title: '标准幂级数与一般幂级数',
+            desc: '以 x = 0 为中心的叫标准幂级数；以 x = x₀ 为中心时，只要令 t = x - x₀ 就能立刻变回标准形式。',
+            formulas: [
+              '\\sum_{n=0}^{\\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + \\cdots + a_n x^n + \\cdots',
+              '\\sum_{n=0}^{\\infty} a_n (x - x_0)^n \\quad \\xRightarrow{t = x - x_0} \\quad \\sum_{n=0}^{\\infty} a_n t^n'
+            ]
+          },
+          {
+            title: '阿贝尔（Abel）定理：收敛域为什么永远对称？',
+            desc: '这条定理给收敛域定下了铁律——幂级数不会东一块收敛、西一块收敛，它永远围绕中心对称地铺开！',
+            formulas: [
+              '\\text{若在 } x_1 \\neq 0 \\text{ 处收敛} \\implies \\text{凡满足 } |x| < |x_1| \\text{ 的点必绝对收敛}',
+              '\\text{若在 } x_2 \\text{ 处发散} \\implies \\text{凡满足 } |x| > |x_2| \\text{ 的点必发散}'
+            ]
+          },
+          {
+            title: '收敛半径 R 与收敛域的三种命运',
+            desc: '由阿贝尔定理，一定存在一个对称半径 R ≥ 0，使得 (-R, R) 内全部绝对收敛，(-R, R) 外全部发散；只有边界两点 x = ±R 需要单独检查。',
+            formulas: [
+              'R = 0 \\implies \\text{仅在 } x = 0 \\text{ 收敛}; \\qquad R = +\\infty \\implies \\text{在 } (-\\infty, +\\infty) \\text{ 处处收敛}',
+              '0 < R < +\\infty \\implies \\text{收敛域必为 } (-R, R),\\ [-R, R),\\ (-R, R],\\ [-R, R] \\text{ 四者之一}'
+            ]
+          }
+        ],
+        stepsTitle: '用生活直觉记住阿贝尔定理',
+        steps: [
+          '把中心 x = 0 想象成信号塔，x 离 0 越近，xⁿ 衰减得越快，越容易收敛。',
+          '如果在距离 3 的地方（x = -3）信号还能收得到（收敛），那比 3 更近的地方（例如 x = 2 或 x = -2.9）一定收得更稳（绝对收敛）。',
+          '反过来，如果在距离 5 的地方已经完全收不到（发散），那比 5 更远的地方（如 x = -6）也一定发散。'
+        ],
+        warn: '新手最易混词：<strong>收敛半径 R</strong> 是一个数；<strong>收敛区间</strong>永远是开区间 (-R, R)；<strong>收敛域</strong>才是把左右端点 x = ±R 分别验证完之后的最终区间！考试问“求收敛域”绝不能漏掉端点验证！',
+        miniCheck: {
+          q: '【即时小测】已知幂级数 ∑ aₙ xⁿ 在 x = -3 处条件收敛，则在 x = 2 处该级数必：',
+          opts: [
+            { text: '绝对收敛', ok: true },
+            { text: '条件收敛' },
+            { text: '发散' },
+            { text: '无法判断' }
+          ],
+          explain: '因为 |2| < |-3|，由阿贝尔定理，凡是严格靠近中心（|x| < |x₁|）的点一律绝对收敛！哪怕 x = -3 本身只是条件收敛，也丝毫不影响内部绝对收敛。'
+        },
+        drawers: [
+          {
+            title: '◇ 经典对比：四个代表幂级数看懂 4 种收敛域（教材 5.4.2）',
+            items: [
+              { label: '1. 几何级数（两端都发散 → 开区间）', latex: '\\sum_{n=0}^{\\infty} x^n \\quad \\text{收敛域：}(-1, 1)', text: 'x = ±1 时通项不趋于 0，两端全发散。' },
+              { label: '2. 调和幂级数（左收右发 → 左闭右开）', latex: '\\sum_{n=1}^{\\infty} \\frac{x^n}{n} \\quad \\text{收敛域：}[-1, 1)', text: 'x = 1 是调和级数（发散）；x = -1 是交错调和级数 ∑(-1)ⁿ/n（收敛）。' },
+              { label: '3. 平方倒数级数（两端都收敛 → 闭区间）', latex: '\\sum_{n=1}^{\\infty} \\frac{x^n}{n^2} \\quad \\text{收敛域：}[-1, 1]', text: 'x = ±1 时绝对值都是 p-级数 ∑1/n² (p=2>1)，全收敛！' },
+              { label: '4. 阶乘压制（处处收敛）vs 阶乘放大（仅一点）', latex: '\\sum_{n=0}^{\\infty} \\frac{x^n}{n!} \\ (R=+\\infty),\\qquad \\sum_{n=0}^{\\infty} n!\\,x^n \\ (R=0)', text: '分母 n! 增长远超任何 xⁿ，所以全实轴收敛；分子 n! 则除了 x=0 以外全爆炸。' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L2',
+        num: '第 2 课',
+        sectionRef: '5.4.2（下）',
+        title: '求收敛半径与收敛域的“标准四步法”',
+        subtitle: '考试第一高频计算题！掌握比值/根值公式，再搞定“缺项幂级数”这个头号陷阱。',
+        labLink: 'lab-radius',
+        intuition: '求收敛半径其实没有任何新花样——它就是把第 5.2 节学过的比值审敛法、根值审敛法直接搬过来！当 |u_{n+1}/u_n| = |a_{n+1}/a_n| · |x| < 1 时收敛，把 |x| 单独解出来，右边那个数就是收敛半径 R。',
+        concepts: [
+          {
+            title: '标准幂级数求收敛半径公式（不缺项时直接套）',
+            desc: '对标准形式 ∑ aₙ xⁿ（每一项 x 的次幂依次递增 1），先算极限 ρ，再取倒数就是 R：',
+            formulas: [
+              '\\rho = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| \\quad \\text{或} \\quad \\rho = \\lim_{n\\to\\infty} \\sqrt[n]{|a_n|}',
+              'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}'
+            ]
+          },
+          {
+            title: '缺项幂级数防翻车铁律（如含 x^{2n} 或 x^{2n-1}）',
+            desc: '如果级数里只有偶次项 x^{2n} 或奇次项 x^{2n-1}，千万不要死套 R = 1/ρ！直接把整个含 x 的通项 uₙ(x) 放进比值法或根值法，解不等式 < 1 最稳！',
+            formulas: [
+              '\\lim_{n\\to\\infty} \\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\quad \\text{或} \\quad \\lim_{n\\to\\infty} \\sqrt[n]{|u_n(x)|} < 1'
+            ]
+          }
+        ],
+        stepsTitle: '考场求收敛域标准四步（照做拿满分）',
+        steps: [
+          '看是否缺项：不缺项直接算 ρ = lim |a_{n+1}/a_n|（或 ⁿ√|a_n|）得 R = 1/ρ；若缺项（如 x^{2n}）或中心为 (x-x₀)，直接算 lim |u_{n+1}(x)/u_n(x)| < 1 解出开区间。',
+          '写出收敛区间：(-R, R) 或 (x₀ - R, x₀ + R)。',
+          '单独代入左端点和右端点：此时 x 变成具体数字，退化为常数项级数！用 p-级数、交错级数莱布尼茨判别法（通项单调递减且趋于 0 收敛）或一般项不趋于 0 直接判散。',
+          '合体写结论：根据两个端点的敛散性决定括号用圆括号 ( ) 还是方括号 [ ]。'
+        ],
+        warn: '常见丢分点：① 求 R = 1/ρ 时忘记取倒数（比如算得 ρ = e，错写成 R = e，正确是 R = 1/e）；② 缺项级数 ∑ x^{2n}/4ⁿ 误用 1/ρ 得到 R = 4，正确是 |x²/4| < 1 ⇒ |x| < 2，所以 R = 2！',
+        miniCheck: {
+          q: '【即时小测】缺项幂级数 ∑_{n=1}^∞ (x^{2n} / 4^n) 的收敛半径 R 等于：',
+          opts: [
+            { latex: 'R = 2', ok: true },
+            { latex: 'R = 4' },
+            { latex: 'R = \\frac{1}{4}' },
+            { latex: 'R = \\frac{1}{2}' }
+          ],
+          explain: '用整项比值法：|u_{n+1}/u_n| = |x²/4| < 1 ⇒ x² < 4 ⇒ |x| < 2，因此收敛半径 R = 2！'
+        },
+        drawers: [
+          {
+            title: '◇ 东大真题实战 1（2023–2024 期末卷 一、4）：含 (-1)ⁿ 的收敛半径',
+            items: [
+              { label: '原题', latex: '\\text{求 } \\sum_{n=1}^{\\infty} \\frac{e^n - (-1)^n}{n^2} x^n \\text{ 的收敛半径 } R', text: '注意分子里 (-1)ⁿ 振荡，用比值法不好化简，改用根值法一招秒杀！' },
+              { label: '求解过程', latex: '\\rho = \\lim_{n\\to\\infty} \\sqrt[n]{\\frac{e^n - (-1)^n}{n^2}} = \\lim_{n\\to\\infty} \\frac{e \\cdot \\sqrt[n]{1 - \\left(-\\frac{1}{e}\\right)^n}}{(\\sqrt[n]{n})^2} = \\frac{e \\cdot 1}{1^2} = e', text: '于是收敛半径 R = 1/ρ = 1/e！（记牢常用极限 ⁿ√n → 1。）' }
+            ]
+          },
+          {
+            title: '◇ 东大真题实战 2（2024–2025 A 卷 六）：缺项幂级数收敛域',
+            items: [
+              { label: '原题', latex: '\\text{求级数 } \\sum_{n=1}^{\\infty} (-1)^n \\frac{x^{2n}}{n^2} \\text{ 的收敛域}', text: '这是缺项级数（只有 x^{2n}），直接对整体通项用比值法。' },
+              { label: '第 1 步：开区间', latex: '\\lim_{n\\to\\infty} \\left|\\frac{u_{n+1}}{u_n}\\right| = \\lim_{n\\to\\infty} \\frac{n^2}{(n+1)^2} x^2 = x^2 < 1 \\implies -1 < x < 1', text: '先确定收敛区间为 (-1, 1)。' },
+              { label: '第 2 步：查两端点', latex: 'x = \\pm 1 \\text{ 时，级数为 } \\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2} \\quad (\\text{绝对收敛，因 } p=2>1)', text: '两端点均收敛，所以最终收敛域为闭区间 [-1, 1]！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L3',
+        num: '第 3 课',
+        sectionRef: '5.4.3',
+        title: '幂级数运算与“求和函数”三大绝招',
+        subtitle: '期末 7–8 分核心大题！学会把复杂幂级数通过求导/积分变回 1/(1-x)，顺便秒杀常数项级数求和。',
+        labLink: 'lab-radius',
+        intuition: '在收敛区间 (-R, R) 内部，幂级数拥有跟普通有限多项式一样的好脾气：可以放心地一项一项求导、一项一项积分，而且收敛半径 R 不会变！我们靠这一条性质，就能把“带系数 n 的陌生幂级数”强行变回我们唯一认得的老朋友 ∑ xⁿ = 1/(1-x)。',
+        concepts: [
+          {
+            title: '分析性质：逐项求导与逐项积分（半径 R 不变！）',
+            desc: '设 S(x) = ∑ aₙ xⁿ 的收敛半径为 R > 0，则在 (-R, R) 内：',
+            formulas: [
+              'S\'(x) = \\left(\\sum_{n=0}^{\\infty} a_n x^n\\right)\' = \\sum_{n=1}^{\\infty} n a_n x^{n-1} \\quad (|x| < R)',
+              '\\int_0^x S(t)\\,dt = \\sum_{n=0}^{\\infty} \\frac{a_n}{n+1} x^{n+1} \\quad (|x| < R)'
+            ]
+          },
+          {
+            title: '求和函数的“唯一母体”底牌',
+            desc: '做 5.4 节求和函数题，90% 最终都是奔着下面这条等比级数去的：',
+            formulas: [
+              '\\boxed{\\sum_{n=0}^{\\infty} x^n = \\frac{1}{1 - x}} \\quad (-1 < x < 1)'
+            ]
+          }
+        ],
+        stepsTitle: '求和函数 & 数项级数求和的“看系数选招”口诀',
+        steps: [
+          '先定收敛域（如果题目要求求收敛域，按第 2 课四步法先算完）。',
+          '盯住通项里的 n 在分子还是分母：【n 在分子】（如 ∑ n x^{n-1}）→ 先逐项积分消掉分子 n，套 1/(1-x)，最后再求导还原！',
+          '【n 在分母】（如 ∑ x^{n+1}/(n+1)）→ 先逐项求导消掉分母 n+1，套 1/(1-x)，最后再从 0 积分 ∫₀ˣ 还原（注意核对 S(0) 常数项）！',
+          '如果题目接着问某个常数项级数的和（如 ∑ n/((n+1)·3ⁿ)），把对应的具体数值（如 x = 1/3）代进求好的和函数 S(x) 即可直接出答案！'
+        ],
+        warn: '极易踩坑细节：① 逐项求导可能“丢掉”原本收敛的端点，逐项积分可能“多出”原本发散的端点；② 求和函数最后若出现分母 x（如除过 x），记得单独补写一句“当 x = 0 时，直接代入原级数得 S(0) = …”！',
+        miniCheck: {
+          q: '【即时小测】用逐项求导法，幂级数 ∑_{n=1}^∞ n x^{n-1} 在 (-1, 1) 内的和函数等于：',
+          opts: [
+            { latex: '\\frac{1}{(1-x)^2}', ok: true },
+            { latex: '\\frac{x}{(1-x)^2}' },
+            { latex: '-\\ln(1-x)' },
+            { latex: '\\frac{1}{1-x^2}' }
+          ],
+          explain: '因为 ∑_{n=1}^∞ n x^{n-1} = (∑_{n=0}^∞ xⁿ)\' = (1/(1-x))\' = 1/(1-x)²！'
+        },
+        drawers: [
+          {
+            title: '◇ 东大真题实战 1（2022–2023 B 卷 七 · 8 分大题）：拆项 + 求导积分求和函数',
+            items: [
+              { label: '原题', latex: '\\text{求 } S(x) = \\sum_{n=1}^{\\infty} \\frac{n}{n+1} x^{n+1} \\text{ 的和函数，并求 } \\sum_{n=1}^{\\infty} \\frac{n}{(n+1)\\cdot 3^n}', text: '先求收敛域：易知 R = 1，x = ±1 时通项不趋于 0 全发散，故收敛域为 (-1, 1)。' },
+              { label: '妙招：拆分子消去复杂性', latex: '\\frac{n}{n+1} = 1 - \\frac{1}{n+1} \\implies S(x) = \\sum_{n=1}^{\\infty} x^{n+1} - \\sum_{n=1}^{\\infty} \\frac{x^{n+1}}{n+1}', text: '前项是等比级数 x²/(1-x)；后项分母有 (n+1)，设 g(x) = ∑ x^{n+1}/(n+1)，先求导！' },
+              { label: '求导再积回', latex: 'g\'(x) = \\sum_{n=1}^{\\infty} x^n = \\frac{x}{1-x} = -1 + \\frac{1}{1-x} \\implies g(x) = \\int_0^x \\left(-1 + \\frac{1}{1-t}\\right)dt = -x - \\ln(1-x)', text: '两项相减：S(x) = x²/(1-x) + x + ln(1-x) = x/(1-x) + ln(1-x)，x ∈ (-1, 1)。' },
+              { label: '第 2 问代值', latex: '\\sum_{n=1}^{\\infty} \\frac{n}{(n+1)3^n} = 3\\cdot S\\left(\\frac{1}{3}\\right) = 3\\left(\\frac{\\frac{1}{3}}{\\frac{2}{3}} + \\ln\\frac{2}{3}\\right) = \\frac{3}{2} + 3\\ln\\frac{2}{3}', text: '因为 S(x) 里幂次是 x^{n+1}，而数项级数是 (1/3)ⁿ，多了一个 1/3，所以乘以 3 即得最终答案！' }
+            ]
+          },
+          {
+            title: '◇ 东大真题实战 2（2024–2025 A 卷 六 · 第 2 问）：巧求 s\'(1/2)',
+            items: [
+              { label: '原题', latex: 's(x) = \\sum_{n=1}^{\\infty} (-1)^n \\frac{x^{2n}}{n^2},\\quad \\text{求 } s\'\\left(\\frac{1}{2}\\right)', text: '不需要求出 s(x) 本身！题目只问 s\'(1/2)，直接逐项求导一次就够了！' },
+              { label: '直接逐项求导', latex: 's\'(x) = \\sum_{n=1}^{\\infty} (-1)^n \\frac{2x^{2n-1}}{n} = \\frac{2}{x}\\sum_{n=1}^{\\infty} (-1)^n \\frac{(x^2)^n}{n} = -\\frac{2}{x}\\ln(1+x^2)', text: '利用第 5.5 节基准公式 ln(1+u) = ∑ (-1)^{n-1} uⁿ/n（差一个负号），代入 x = 1/2 立刻得 s\'(1/2) = -4 ln(5/4)！' }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'u55',
+    code: '5.5 节',
+    title: '函数展开成幂级数',
+    badge: '必考大题',
+    lessons: [
+      {
+        id: 'L4',
+        num: '第 4 课',
+        sectionRef: '5.5.1 – 5.5.2（上）',
+        title: '泰勒级数与 7 大必须刻进骨子里的展开式',
+        subtitle: '5.4 是“给你级数求和函数”，5.5 刚好倒过来：“给你函数，拆成幂级数”。',
+        labLink: 'lab-taylor',
+        intuition: '第 3 章我们学过用有限项泰勒多项式 Pₙ(x) 近似函数，误差是余项 Rₙ(x)。现在如果把项数无限加下去，只要在某区间内 lim Rₙ(x) = 0，误差彻底消失，函数 f(x) 就精确等于一个无穷幂级数！更重要的是：一个函数在同一点展开成的幂级数是唯一的——不管你用什么招数凑出来，只要是对的，它就一定是它的泰勒级数！',
+        concepts: [
+          {
+            title: '泰勒级数与麦克劳林级数（x₀ = 0）',
+            desc: '如果 f(x) 在 x₀ 附近可展成幂级数，系数必定等于各阶导数除以阶乘：',
+            formulas: [
+              'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n \\quad \\Longleftrightarrow \\quad \\lim_{n\\to\\infty} R_n(x) = 0',
+              '\\text{唯一性反推高阶导数公式：}\\quad a_n = \\frac{f^{(n)}(x_0)}{n!} \\implies \\boxed{f^{(n)}(x_0) = n!\\cdot a_n}'
+            ]
+          }
+        ],
+        tableTitle: '必须背到条件反射的 7 + 1 组基准麦克劳林展开式（含精准收敛域！）',
+        refTable: [
+          { name: '等比母体 (-)', latex: '\\frac{1}{1-x} = \\sum_{n=0}^{\\infty} x^n = 1 + x + x^2 + \\cdots', domain: '(-1, 1)' },
+          { name: '等比母体 (+)', latex: '\\frac{1}{1+x} = \\sum_{n=0}^{\\infty} (-1)^n x^n = 1 - x + x^2 - \\cdots', domain: '(-1, 1)' },
+          { name: '指数函数', latex: 'e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\cdots', domain: '(-\\infty, +\\infty)' },
+          { name: '正弦函数', latex: '\\sin x = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{(2n+1)!} = x - \\frac{x^3}{3!} + \\cdots', domain: '(-\\infty, +\\infty)' },
+          { name: '余弦函数', latex: '\\cos x = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n}}{(2n)!} = 1 - \\frac{x^2}{2!} + \\cdots', domain: '(-\\infty, +\\infty)' },
+          { name: '自然对数', latex: '\\ln(1+x) = \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{x^n}{n} = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots', domain: '(-1, 1]' },
+          { name: '二项式', latex: '(1+x)^\\alpha = 1 + \\sum_{n=1}^{\\infty} \\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!} x^n', domain: '(-1, 1)' },
+          { name: '高频附送', latex: '\\arctan x = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{2n+1} = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots', domain: '[-1, 1]' }
+        ],
+        stepsTitle: '记忆这 8 条不混的诀窍',
+        steps: [
+          '全实轴收敛三兄弟：eˣ、sin x、cos x（分母都有阶乘 n!，压制力极强，收敛域全是 (-∞, +∞)）。',
+          '[-1, 1] 周边收敛家族：1/(1±x) 两端全开；对数 ln(1+x) 在 x=1 变成交错调和收敛，故右闭 (-1, 1]；arctan x 两端都交错收敛，故全闭 [-1, 1]！',
+          '去「互动实验室 → 泰勒逼近」拖动滑块亲眼看一看：为什么 1/(1-x) 和 ln(1+x) 永远冲不破 |x| = 1 这堵墙！'
+        ],
+        warn: '考试里展开函数时，<strong>收敛域绝对不能漏写</strong>！没写收敛域（或者把 (-1, 1] 错写成 (-1, 1)）会直接扣 1–2 分。',
+        miniCheck: {
+          q: '【即时小测】下列关于基准展开式及其收敛域的配对，完全正确的是：',
+          opts: [
+            { latex: '\\ln(1+x) = \\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n},\\quad x \\in (-1, 1]', ok: true },
+            { latex: '\\ln(1+x) = \\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n!},\\quad x \\in (-1, 1]' },
+            { latex: '\\frac{1}{1+x} = \\sum_{n=0}^{\\infty} (-1)^n x^n,\\quad x \\in [-1, 1]' },
+            { latex: '\\arctan x = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{(2n+1)!},\\quad x \\in [-1, 1]' }
+          ],
+          explain: '牢记：ln(1+x) 和 arctan x 分母都没有阶乘！而且 1/(1+x) 两端点 x=±1 都发散，只能是开区间 (-1, 1)。'
+        },
+        drawers: [
+          {
+            title: '◇ 一眼看懂：ln(1+x) 与 arctan x 怎么用 1/(1+x) 推出来？',
+            items: [
+              { label: '推导 ln(1+x)', latex: '\\ln(1+x) = \\int_0^x \\frac{1}{1+t}\\,dt = \\int_0^x \\sum_{n=0}^{\\infty} (-1)^n t^n\\,dt = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{n+1}}{n+1}', text: '把下标平移 n+1→n 就是 ∑_{n=1}^∞ (-1)^{n-1} xⁿ/n，再单独查 x=1 收敛得 (-1, 1]。' },
+              { label: '推导 arctan x', latex: '\\arctan x = \\int_0^x \\frac{1}{1+t^2}\\,dt = \\int_0^x \\sum_{n=0}^{\\infty} (-1)^n t^{2n}\\,dt = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{2n+1}', text: '两端点 x = ±1 代入都是交错级数且通项 1/(2n+1) 单减趋于 0，故闭区间 [-1, 1] 全收敛！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L5',
+        num: '第 5 课',
+        sectionRef: '5.5.2（下）',
+        title: '间接展开四大招 & 在非零点 x₀ 处展开',
+        subtitle: '考试 95% 都靠间接展开！再掌握东大压轴高频套路：展开后直接秒读 f^{(100)}(x₀)。',
+        labLink: 'lab-taylor',
+        intuition: '如果考题让你把 f(x) = 1/(x²-3x+2) 或 ln(x/(1+x)) 展开成 (x-1) 的幂级数，傻傻去求一阶、二阶、三阶导数会算到怀疑人生。聪明做法叫“间接展开法”：像搭乐高一样，把原函数改写成第 4 课那 7 块已知积木的加减、替换、求导或积分！',
+        concepts: [
+          {
+            title: '在非零点 x₀ 处展开的万能换元口诀',
+            desc: '题目要求“展开成 (x - x₀) 的幂级数”时，目标只有一个：让表达式里只剩下 (x - x₀) 这一个整体！',
+            formulas: [
+              '\\text{令 } t = x - x_0 \\implies x = t + x_0,\\quad \\text{凑出 } \\frac{1}{1 \\pm u(t)} \\text{ 或 } \\ln(1 \\pm u(t))'
+            ]
+          }
+        ],
+        stepsTitle: '间接展开四大实用招式',
+        steps: [
+          '招式 1 · 整体代换：如 e^{-x²} 直接把 eˣ 中的 x 换成 -x²；如 1/(1+3x) 把 x 换成 3x，同时更新收敛域 |3x| < 1 ⇒ (-1/3, 1/3)。',
+          '招式 2 · 裂项/拆对数：有理分式先拆部分分式（如 1/((x-1)(x-2)) = 1/(x-2) - 1/(x-1)）；对数先用 ln(A/B) = ln A - ln B 拆开！',
+          '招式 3 · 凑 1 提常数（非零点展开核心）：遇到 1/(x+1) 要展成 (x-1) 的幂级数？先写 x+1 = 2 + (x-1) = 2[1 + (x-1)/2]，提出 1/2 就完美套进 1/(1+u)！',
+          '招式 4 · 反推高阶导数：展完得到 ∑ aₙ(x-x₀)ⁿ 后，题目若问 f^{(100)}(x₀)，只需找到 (x-x₀)^{100} 前面的系数 a_{100}，乘上 100! 就是答案！'
+        ],
+        warn: '多个展开式相加减时，最终收敛域要取<strong>各个展开式收敛域的交集</strong>（公共部分）！比如一个在 (0, 2] 收敛，另一个在 (-1, 3] 收敛，合并后的收敛域是 (0, 2]。',
+        miniCheck: {
+          q: '【即时小测】将 1/x 展开成 (x - 2) 的幂级数时，正确的第一步凑形是：',
+          opts: [
+            { latex: '\\frac{1}{2+(x-2)} = \\frac{1}{2}\\cdot\\frac{1}{1+\\frac{x-2}{2}},\\quad x\\in(0,4)', ok: true },
+            { latex: '\\frac{1}{1+(x-1)},\\quad x\\in(0,2)' },
+            { latex: '\\frac{1}{2-(x-2)} = \\frac{1}{2}\\cdot\\frac{1}{1-\\frac{x-2}{2}},\\quad x\\in(0,4)' },
+            { latex: '\\frac{1}{1+(x-2)},\\quad x\\in(1,3)' }
+          ],
+          explain: '把 x 改写成 2 + (x - 2)，再提取常数 2 得 (1/2) · 1/(1 + (x-2)/2)，要求 |(x-2)/2| < 1 即 0 < x < 4。'
+        },
+        drawers: [
+          {
+            title: '◇ 东大真题实战 1（2023–2024 B 卷 六 · 7 分大题）：非零点展开 + 求 f^{(100)}(1)',
+            items: [
+              { label: '原题', latex: '\\text{将 } f(x) = \\ln\\frac{x}{1+x} \\text{ 展开成 } (x-1) \\text{ 的幂级数，并求 } f^{(100)}(1)', text: '先用对数法则拆成两项，再统一凑成 ln(1 + u(x-1))！' },
+              { label: '第 1 步：拆对数 + 凑 (x-1)', latex: 'f(x) = \\ln x - \\ln(1+x) = \\ln[1+(x-1)] - \\ln\\left[2\\left(1+\\frac{x-1}{2}\\right)\\right]', text: '第二项拆出常数 -ln 2，得到：f(x) = -ln 2 + ln[1+(x-1)] - ln[1+(x-1)/2]。' },
+              { label: '第 2 步：套 ln(1+u) 合并', latex: 'f(x) = -\\ln 2 + \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}\\left(1 - \\frac{1}{2^n}\\right)(x-1)^n,\\quad x \\in (0, 2]', text: '交集收敛域：前项 (0, 2]，后项 (-1, 3]，交集为 (0, 2]。' },
+              { label: '第 3 步：秒读 f^{(100)}(1)', latex: 'a_{100} = \\frac{(-1)^{99}}{100}\\left(1 - \\frac{1}{2^{100}}\\right) \\implies f^{(100)}(1) = 100!\\cdot a_{100} = -99!\\left(1 - \\frac{1}{2^{100}}\\right)', text: '100!/100 = 99!，负号来自 (-1)^{99} = -1，7 分大题稳稳到手！' }
+            ]
+          },
+          {
+            title: '◇ 东大真题实战 2（2024–2025 B 卷 六 · 7 分大题）：展开双曲正弦并求数项和',
+            items: [
+              { label: '原题', latex: '\\text{展开 } f(x) = \\frac{e^x - e^{-x}}{2} \\text{，并求 } \\sum_{n=1}^{\\infty} \\frac{2^n}{(2n-1)!}', text: '把 eˣ 和 e^{-x} 展开相减，偶次项正好全部抵消！' },
+              { label: '展开与代值', latex: 'f(x) = \\sum_{n=1}^{\\infty} \\frac{x^{2n-1}}{(2n-1)!} \\ (x\\in\\mathbb{R}) \\implies \\text{令 } x=\\sqrt{2}:\\ \\sum_{n=1}^{\\infty} \\frac{2^n}{(2n-1)!} = \\sqrt{2}\\,f(\\sqrt{2}) = \\frac{\\sqrt{2}(e^{\\sqrt{2}}-e^{-\\sqrt{2}})}{2}', text: '观察 2ⁿ = √2 · (√2)^{2n-1}，把 √2 提出来，剩下的刚好是 f(√2)！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L6',
+        num: '第 6 课',
+        sectionRef: '5.5.3 – 5.5.4',
+        title: '欧拉公式与幂级数近似计算',
+        subtitle: '数学界最美的公式如何从幂级数中诞生？以及工程/考试里怎么控制近似计算的误差。',
+        labLink: 'lab-taylor',
+        intuition: '前面把 eˣ、sin x、cos x 都展开成了幂级数，你可能早就隐约觉得它们长得太像了：eˣ 像把 cos x（偶次）和 sin x（奇次）拼在了一起，只差正负号交替！而虚数单位 i（满足 i² = -1）恰好能造出正负交替，于是欧拉把 ix 塞进 eˣ，打通了指数函数与三角函数的世纪桥梁！',
+        concepts: [
+          {
+            title: '欧拉公式（Euler\'s Formula）',
+            desc: '将 z = ix 代入 eᶻ 的展开式，按实部、虚部分组即得：',
+            formulas: [
+              'e^{ix} = \\left(1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots\\right) + i\\left(x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots\\right) = \\boxed{\\cos x + i\\sin x}',
+              '\\text{特例 }(x=\\pi):\\quad e^{i\\pi} + 1 = 0;\\qquad e^{a+bi} = e^a(\\cos b + i\\sin b)'
+            ]
+          },
+          {
+            title: '用欧拉公式反表三角函数（信号与工科极常用）',
+            desc: '把 e^{ix} 与 e^{-ix} 相加、相减，立刻得到 cos x 与 sin x 的复指数写法：',
+            formulas: [
+              '\\cos x = \\frac{e^{ix} + e^{-ix}}{2},\\qquad \\sin x = \\frac{e^{ix} - e^{-ix}}{2i}'
+            ]
+          },
+          {
+            title: '幂级数近似计算与误差估计',
+            desc: '计算诸如 sin(0.2)、∫₀^{0.5} e^{-x²}dx 的近似值时，核心是确定“展到第几项就够精确”：',
+            formulas: [
+              '\\text{交错级数截断误差：}\\quad |R_n| \\le |u_{n+1}| \\quad (\\text{误差不超过第一个被舍去项的绝对值!})'
+            ]
+          }
+        ],
+        stepsTitle: '近似计算两步保准',
+        steps: [
+          '把目标函数或定积分的被积函数展开成交错幂级数（如果是定积分如 ∫₀^{0.5} e^{-x²}dx，先展开被积函数再逐项定积分）。',
+          '依次算每一项的数值，找到第一项满足 |u_{n+1}| < 误差限 ε 的项，把这一项及后面全砍掉，前面几项加起来就达标！'
+        ],
+        warn: '注意：|Rₙ| ≤ |u_{n+1}| 只对满足莱布尼茨条件的<strong>交错级数</strong>直接生效！若遇到正项级数（如算 e^{0.1}），需要用等比级数放大后面的尾巴来估误差。',
+        miniCheck: {
+          q: '【即时小测】用欧拉公式计算复指数 e^{i·π/2} 的值是：',
+          opts: [
+            { latex: 'i', ok: true },
+            { latex: '-1' },
+            { latex: '1' },
+            { latex: '-i' }
+          ],
+          explain: '代入 e^{ix} = cos x + i sin x：cos(π/2) + i sin(π/2) = 0 + i · 1 = i！'
+        },
+        drawers: [
+          {
+            title: '◇ 典型例题：用幂级数算不可积定积分 ∫₀^{0.5} e^{-x²} dx（精确到 0.001）',
+            items: [
+              { label: '第 1 步：展开再逐项积分', latex: '\\int_0^{0.5} e^{-x^2}\\,dx = \\int_0^{0.5} \\left(1 - x^2 + \\frac{x^4}{2!} - \\frac{x^6}{3!} + \\cdots\\right)dx = \\left[x - \\frac{x^3}{3} + \\frac{x^5}{10} - \\frac{x^7}{42} + \\cdots\\right]_0^{0.5}', text: '原函数不是初等函数，但展成幂级数后逐项积分轻而易举！' },
+              { label: '第 2 步：比误差限 0.001', latex: '|u_4| = \\frac{(0.5)^7}{42} \\approx 0.000186 < 0.001 \\implies \\approx 0.5 - \\frac{0.125}{3} + \\frac{0.03125}{10} \\approx 0.461', text: '第 4 项已经小于 0.001，取前三项即可保证误差小于 0.001！' }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'u56',
+    code: '5.6 节',
+    title: '傅里叶级数',
+    badge: '波形分解',
+    lessons: [
+      {
+        id: 'L7',
+        num: '第 7 课',
+        sectionRef: '5.6.1 – 5.6.2',
+        title: '三角函数系正交性与傅里叶系数',
+        subtitle: '多项式救不了方波和锯齿波，傅里叶级数用不同频率的正余弦波叠加一切周期信号！',
+        labLink: 'lab-fourier',
+        intuition: '泰勒级数需要函数在一点无限次可导，遇到电子电路里的方波、锯齿波（有尖角甚至跳跃间断点）直接失效。傅里叶提出一个惊人的想法：任何以 2π 为周期的信号，都可以像音乐和弦一样，拆解成“直流基准值 + 基频 (cos x, sin x) + 二倍频 (cos 2x, sin 2x) + 三倍频 …”的叠加！而“正交性”就是帮我们把每个频率的音量（系数 aₙ, bₙ）精准筛出来的筛子！',
+        concepts: [
+          {
+            title: '三角函数系的正交性（为什么能把系数“筛”出来？）',
+            desc: '把函数家族 {1, cos x, sin x, cos 2x, sin 2x, …} 中任意两个<strong>不同</strong>成员相乘，在 [-π, π] 上积分统统等于 0；只有<strong>相同</strong>成员自己乘自己积分不为 0：',
+            formulas: [
+              '\\int_{-\\pi}^{\\pi} \\cos mx\\cos nx\\,dx = \\int_{-\\pi}^{\\pi} \\sin mx\\sin nx\\,dx = 0 \\quad (m \\neq n)',
+              '\\int_{-\\pi}^{\\pi} \\cos mx\\sin nx\\,dx = 0 \\quad (\\text{任意 } m, n)',
+              '\\int_{-\\pi}^{\\pi} 1^2\\,dx = 2\\pi,\\qquad \\int_{-\\pi}^{\\pi} \\cos^2 nx\\,dx = \\int_{-\\pi}^{\\pi} \\sin^2 nx\\,dx = \\pi \\quad (n \\ge 1)'
+            ]
+          },
+          {
+            title: '周期为 2π 的傅里叶级数与系数公式（核心必背！）',
+            desc: '将展开式两边同乘 cos nx（或 sin nx）在 [-π, π] 上积分，靠正交性消去其他无穷项，立刻筛出欧拉-傅里叶系数：',
+            formulas: [
+              'f(x) \\sim \\boxed{\\frac{a_0}{2} + \\sum_{n=1}^{\\infty} (a_n\\cos nx + b_n\\sin nx)}',
+              'a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx \\ (n=0,1,2,\\dots),\\qquad b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx \\ (n=1,2,\\dots)'
+            ]
+          }
+        ],
+        stepsTitle: '3 秒记住常数项为什么非要写 a₀/2',
+        steps: [
+          '当 n = 0 时，cos(0·x) = 1，但 ∫_{-π}^π 1² dx = 2π，比其他 ∫cos²nx dx = π 刚好大了一倍！',
+          '为了让你少背一个公式（让 a₀ 和 aₙ 统一都用系数 1/π），索性把展开式里的第一项除以 2 写成 a₀/2。',
+          '直观意义极美：a₀/2 = (1/(2π))∫_{-π}^π f(x)dx，正好就是波形在一个周期里的平均值（物理上的“直流分量”）！'
+        ],
+        warn: '展开式开头的符号先写波浪号 ~（表示“对应于它的傅里叶级数”），只有确认满足下一课的狄利克雷条件且在连续点处，才能放心地写成等号 =！',
+        miniCheck: {
+          q: '【即时小测】由三角函数系的正交性，定积分 ∫_{-π}^{π} sin(3x)cos(5x)dx 与 ∫_{-π}^{π} sin²(3x)dx 的值分别是：',
+          opts: [
+            { latex: '0 \\text{ 与 } \\pi', ok: true },
+            { latex: '0 \\text{ 与 } 2\\pi' },
+            { latex: '\\pi \\text{ 与 } \\pi' },
+            { latex: '0 \\text{ 与 } 0' }
+          ],
+          explain: '不同三角基函数相乘在 [-π, π] 上积分恒为 0；同频率 sin²(nx) 自己乘自己积分恒为 π！'
+        },
+        drawers: [
+          {
+            title: '◇ 积化和差验证正交性（为什么真的积出 0？）',
+            items: [
+              { label: '以 cos mx · cos nx 为例 (m ≠ n)', latex: '\\int_{-\\pi}^{\\pi} \\cos mx\\cos nx\\,dx = \\frac{1}{2}\\int_{-\\pi}^{\\pi} [\\cos(m+n)x + \\cos(m-n)x]\\,dx = 0', text: '因为 cos(kx) 在 [-π, π] 上刚好走过整数个完整周期，正负面积彻底抵消为 0！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L8',
+        num: '第 8 课',
+        sectionRef: '5.6.3 – 5.6.5',
+        title: '狄利克雷收敛定理与奇/偶函数延拓展开',
+        subtitle: '傅里叶级数最爱考的两大考点：① 间断点/端点收敛于谁？② 奇正弦、偶余弦省掉一半积分！',
+        labLink: 'lab-fourier',
+        intuition: '展开完傅里叶级数后，最神奇的事发生在跳跃间断点：左边极限是 -1，右边极限是 +1，光滑的正弦波叠加起来会站在哪边？答案是“绝对公平的中间人”——左右极限的算术平均值 0！而如果函数本身是奇函数或偶函数，套上第 4 章的“奇 0 偶倍”，直接省掉一半系数！',
+        concepts: [
+          {
+            title: '狄利克雷（Dirichlet）收敛定理（考场必考！）',
+            desc: '若 2π 周期函数在一个周期内连续或只有有限个第一类间断点，且至多有有限个极值点，则其傅里叶级数处处收敛于 S(x)：',
+            formulas: [
+              'S(x) = \\begin{cases} f(x), & x \\text{ 为连续点} \\\\ \\frac{f(x^-) + f(x^+)}{2}, & x \\text{ 为间断点} \\\\ \\frac{f(-\\pi^+) + f(\\pi^-)}{2}, & x = \\pm\\pi \\text{（周期拼接端点!）} \\end{cases}'
+            ]
+          },
+          {
+            title: '奇偶函数半工倍效公式（省一半计算！）',
+            desc: '由于 [-π, π] 是对称区间，且 cos nx 是偶函数、sin nx 是奇函数：',
+            formulas: [
+              'f(x) \\text{ 为奇函数} \\implies a_n = 0,\\quad b_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\sin nx\\,dx \\quad (\\text{正弦级数})',
+              'f(x) \\text{ 为偶函数} \\implies b_n = 0,\\quad a_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\cos nx\\,dx \\quad (\\text{余弦级数})'
+            ]
+          },
+          {
+            title: '半区间 [0, π] 的奇延拓与偶延拓',
+            desc: '如果题目只把函数定义在 [0, π] 上，我们可以人工把它对称镜像补全到 [-π, 0)：',
+            formulas: [
+              '\\text{展成正弦级数} \\to \\text{做奇延拓，直接算 } b_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\sin nx\\,dx',
+              '\\text{展成余弦级数} \\to \\text{做偶延拓，直接算 } a_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\cos nx\\,dx'
+            ]
+          }
+        ],
+        stepsTitle: '算傅里叶级数不踩坑四步法',
+        steps: [
+          '先判奇偶性（或看题目要求展成正弦还是余弦）：奇函数直接写 aₙ = 0，偶函数直接写 bₙ = 0，白省一半积分！',
+          '算积分常用分部积分法 + 牢记两个超级常用值：cos(nπ) = (-1)ⁿ，sin(nπ) = 0！',
+          '算完 aₙ 别忘检查 n = 0 是否能直接代进去（如果分母含 n 不能代 0，就单独算一次 a₀）。',
+          '写收敛结果时，把连续点、跳跃间断点、以及左右端点 x = ±π 的收敛值全部按狄利克雷定理核对一遍！'
+        ],
+        warn: '头号易错坑：求端点 x = π 处的收敛值，<strong>绝不是</strong>看 f(π) 自己的定义值！因为周期延拓把 -π 的右侧和 +π 的左侧拼到了一起，所以一定是 <strong>[f(-π⁺)+f(π⁻)]/2</strong>！去「互动实验室 → 傅里叶合成」一眼就能看明白。',
+        miniCheck: {
+          q: '【即时小测】设 2π 周期函数在 (-π, π] 上定义为 f(x) = x + 1，则其傅里叶级数在 x = π 处收敛于：',
+          opts: [
+            { latex: '1', ok: true },
+            { latex: '\\pi + 1' },
+            { latex: '0' },
+            { latex: '-\\pi + 1' }
+          ],
+          explain: '周期拼接端点取均值：f(-π⁺) = -π + 1，f(π⁻) = π + 1，平均值 = [(-π+1)+(π+1)]/2 = 1！'
+        },
+        drawers: [
+          {
+            title: '◇ 经典必会例题 1：锯齿波 f(x) = x (-π < x < π) 展成正弦级数',
+            items: [
+              { label: '奇函数直接算 bₙ', latex: 'a_n = 0,\\quad b_n = \\frac{2}{\\pi}\\int_0^{\\pi} x\\sin nx\\,dx = \\frac{2}{\\pi}\\left[-\\frac{x\\cos nx}{n}\\Big|_0^{\\pi} + \\frac{1}{n}\\int_0^{\\pi}\\cos nx\\,dx\\right] = \\frac{2(-1)^{n-1}}{n}', text: '用到了 cos(nπ) = (-1)ⁿ 与 ∫₀^π cos nx dx = 0！' },
+              { label: '最终展开式', latex: 'x = 2\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}\\sin nx = 2\\left(\\sin x - \\frac{\\sin 2x}{2} + \\frac{\\sin 3x}{3} - \\cdots\\right),\\quad x\\in(-\\pi, \\pi)', text: '而在端点 x = ±π 处，右边每项 sin(±nπ) 全为 0，刚好等于平均值 (-π+π)/2 = 0！' }
+            ]
+          },
+          {
+            title: '◇ 经典必会例题 2：f(x) = x² (-π ≤ x ≤ π) 顺手秒推 ∑ 1/n² = π²/6',
+            items: [
+              { label: '偶函数直接算 a₀ 与 aₙ', latex: 'a_0 = \\frac{2}{\\pi}\\int_0^{\\pi} x^2\\,dx = \\frac{2\\pi^2}{3},\\qquad a_n = \\frac{2}{\\pi}\\int_0^{\\pi} x^2\\cos nx\\,dx = \\frac{4(-1)^n}{n^2}', text: '分部积分两次即可算出 aₙ = 4(-1)ⁿ / n²。' },
+              { label: '令 x = π 诞生名式', latex: 'x^2 = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2}\\cos nx \\xRightarrow{x=\\pi} \\pi^2 = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{\\infty} \\frac{1}{n^2} \\implies \\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}', text: '因为 (-1)ⁿ · cos(nπ) = (-1)²ⁿ = 1，直接就推导出高等数学里最著名的级数和 π²/6！' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L9',
+        num: '第 9 课',
+        sectionRef: '5.6.6',
+        title: '一般周期 2l 的傅里叶级数（一条替换全打通）',
+        subtitle: '现实里的周期信号很少刚好是 2π，怎么处理任意周期 2l？完全不用重背公式！',
+        labLink: 'lab-fourier',
+        intuition: '如果一个信号周期是 2l（比如周期 2 秒、4 秒，定义在 [-l, l] 上），我们只需把横轴均匀拉伸/压缩一下：令 t = (π/l) x。当 x 从 -l 走到 l，新变量 t 刚好从 -π 走到 π！把第 7、8 课的所有公式里的 t 换回 (π/l) x，整套 2l 周期理论一秒全通！',
+        concepts: [
+          {
+            title: '以 2l 为周期的傅里叶级数与系数（一句话口诀：π → l，nx → nπx/l）',
+            desc: '对照 2π 周期公式，只需要把所有区间端点和分母上的 π 换成 l，把三角函数里的 nx 换成 (nπx)/l：',
+            formulas: [
+              'f(x) \\sim \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left(a_n\\cos\\frac{n\\pi x}{l} + b_n\\sin\\frac{n\\pi x}{l}\\right)',
+              'a_n = \\frac{1}{l}\\int_{-l}^{l} f(x)\\cos\\frac{n\\pi x}{l}\\,dx,\\qquad b_n = \\frac{1}{l}\\int_{-l}^{l} f(x)\\sin\\frac{n\\pi x}{l}\\,dx'
+            ]
+          },
+          {
+            title: '半区间 [0, l] 的正弦级数（奇延拓）与余弦级数（偶延拓）',
+            desc: '同样只需把 2/π 换成 2/l，积分区间换成 [0, l]：',
+            formulas: [
+              '\\text{奇延拓（正弦）：}\\quad b_n = \\frac{2}{l}\\int_0^{l} f(x)\\sin\\frac{n\\pi x}{l}\\,dx',
+              '\\text{偶延拓（余弦）：}\\quad a_n = \\frac{2}{l}\\int_0^{l} f(x)\\cos\\frac{n\\pi x}{l}\\,dx'
+            ]
+          }
+        ],
+        tableTitle: '2π 周期 vs 2l 周期 一眼对照表（彻底告别记混）',
+        refTable: [
+          { name: '周期与半周期', latex: 'T = 2\\pi \\ (\\text{半周期 }\\pi)', domain: 'T = 2l \\ (\\text{半周期 }l)' },
+          { name: '基函数频率', latex: '\\cos nx,\\quad \\sin nx', domain: '\\cos\\frac{n\\pi x}{l},\\quad \\sin\\frac{n\\pi x}{l}' },
+          { name: '全周期积分系数', latex: '\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} (\\cdots)\\,dx', domain: '\\frac{1}{l}\\int_{-l}^{l} (\\cdots)\\,dx' },
+          { name: '奇/偶半周期系数', latex: '\\frac{2}{\\pi}\\int_{0}^{\\pi} (\\cdots)\\,dx', domain: '\\frac{2}{l}\\int_{0}^{l} (\\cdots)\\,dx' }
+        ],
+        stepsTitle: '做 2l 周期题的 3 秒防错检查',
+        steps: [
+          '先标出半周期 l！如果题目说“以 4 为周期”或“定义在 [-2, 2]”，则 l = 2（不是 4！）；如果说“在 [0, 1] 上展成正弦级数”，则半周期 l = 1（延拓后周期是 2）。',
+          '算分部积分时，记住 d(sin(nπx/l)) 会吐出系数 l/(nπ)（倒数！），而且代入 x = l 后，sin(nπ) 依旧是 0，cos(nπ) 依旧是 (-1)ⁿ！',
+          '学完这 9 课后，推荐马上进入顶部「过关自测」完整刷一遍 18 道综合题，检验自己是否真正吃透 5.4–5.6！'
+        ],
+        warn: '最大粗心点：题目给区间 [0, 2] 要展成周期为 4 的余弦级数，此时半周期 <strong>l = 2</strong>；但若题目给区间 [0, 2] 要展成<strong>周期为 2</strong> 的一般傅里叶级数，此时半周期 <strong>l = 1</strong>，积分区间直接取 [0, 2] 即可（一个完整周期）！',
+        miniCheck: {
+          q: '【即时小测】将定义在 [-2, 2] 上、周期为 4 的函数展开成傅里叶级数，其中的余弦项和系数因子分别是：',
+          opts: [
+            { latex: '\\cos\\frac{n\\pi x}{2} \\text{ 与 } \\frac{1}{2}\\int_{-2}^{2}', ok: true },
+            { latex: '\\cos\\frac{n\\pi x}{4} \\text{ 与 } \\frac{1}{4}\\int_{-2}^{2}' },
+            { latex: '\\cos(2n\\pi x) \\text{ 与 } \\frac{1}{2}\\int_{-2}^{2}' },
+            { latex: '\\cos\\frac{n\\pi x}{2} \\text{ 与 } \\frac{1}{\\pi}\\int_{-2}^{2}' }
+          ],
+          explain: '周期 2l = 4 ⇒ 半周期 l = 2，代入替换口诀（π→l, nx→nπx/l）即得 cos(nπx/2) 与 (1/2)∫_{-2}^2！'
+        },
+        drawers: [
+          {
+            title: '◇ 完整例题：将 f(x) = x (0 ≤ x ≤ 1) 展开成周期为 2 的余弦级数',
+            items: [
+              { label: '确定参数', latex: 'l = 1,\\quad \\text{做偶延拓（变成 } [-1,1] \\text{ 上的 } |x|\\text{），} b_n = 0', text: '延拓后在 x = 0 和 x = ±1 处处连续，所以整个 [0, 1] 上展开式处处精确相等！' },
+              { label: '算 a₀ 与 aₙ', latex: 'a_0 = 2\\int_0^1 x\\,dx = 1,\\qquad a_n = 2\\int_0^1 x\\cos(n\\pi x)\\,dx = \\frac{2[(-1)^n - 1]}{n^2\\pi^2}', text: 'n 为偶数时 (-1)ⁿ - 1 = 0；只有奇数 n = 2k - 1 留下系数 -4/[(2k-1)²π²]！' },
+              { label: '最终展开式', latex: 'x = \\frac{1}{2} - \\frac{4}{\\pi^2}\\sum_{k=1}^{\\infty} \\frac{\\cos[(2k-1)\\pi x]}{(2k-1)^2},\\quad x \\in [0, 1]', text: '顺手令 x = 0，还能白嫖一条名式：1 + 1/3² + 1/5² + … = π²/8！' }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   3. 过关自测题库（18 道系统考查题：5.4 / 5.5 / 5.6 各 6 题，opts[0] 为正解）
+   ========================================================================== */
+const QUIZ_BANK = [
+  // 5.4 (6 Qs)
+  {
+    id: 'q54-1', unitId: 'u54',
+    stem: '【阿贝尔定理】若幂级数 ∑ aₙ xⁿ 在 x = -3 处收敛，则在 x = 2 处该级数必：',
+    stemLatex: 'x = -3 \\text{ 收敛} \\implies x = 2 \\text{ 处？}',
+    opts: [
+      { text: '绝对收敛' },
+      { text: '条件收敛' },
+      { text: '发散' },
+      { text: '敛散性不确定' }
+    ],
+    explain: '因为 |2| < |-3|，由阿贝尔定理，在比收敛点更靠近中心 0 的任意位置均绝对收敛。'
+  },
+  {
+    id: 'q54-2', unitId: 'u54',
+    stem: '【2023 东大真题】求下方幂级数的收敛半径 R：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{e^n - (-1)^n}{n^2} x^n',
+    opts: [
+      { latex: 'R = \\frac{1}{e}' },
+      { latex: 'R = e' },
+      { latex: 'R = 1' },
+      { latex: 'R = +\\infty' }
+    ],
+    explain: '用根值法：ρ = lim ⁿ√|aₙ| = e / (ⁿ√n)² = e，故收敛半径 R = 1/ρ = 1/e！'
+  },
+  {
+    id: 'q54-3', unitId: 'u54',
+    stem: '幂级数 ∑_{n=1}^∞ (xⁿ / n) 的完整收敛域是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{x^n}{n}',
+    opts: [
+      { latex: '[-1, 1)' },
+      { latex: '(-1, 1)' },
+      { latex: '(-1, 1]' },
+      { latex: '[-1, 1]' }
+    ],
+    explain: 'R = 1；右端点 x = 1 是发散的调和级数，左端点 x = -1 是收敛的交错调和级数，故 [-1, 1)。'
+  },
+  {
+    id: 'q54-4', unitId: 'u54',
+    stem: '【缺项防坑】幂级数 ∑_{n=1}^∞ (x^{2n} / 9ⁿ) 的收敛半径 R 等于：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{x^{2n}}{9^n}',
+    opts: [
+      { latex: 'R = 3' },
+      { latex: 'R = 9' },
+      { latex: 'R = \\frac{1}{9}' },
+      { latex: 'R = \\frac{1}{3}' }
+    ],
+    explain: '缺项不能套 a_{n+1}/a_n！整体比值法得 |x²/9| < 1 ⇒ |x| < 3，所以 R = 3。'
+  },
+  {
+    id: 'q54-5', unitId: 'u54',
+    stem: '关于幂级数在收敛区间 (-R, R) 内逐项求导后的变化，说法正确的是：',
+    stemLatex: 'S(x) = \\sum_{n=0}^{\\infty} a_n x^n \\implies S\'(x)',
+    opts: [
+      { text: '收敛半径 R 保持不变，但原收敛域的端点可能不再收敛' },
+      { text: '收敛半径 R 会减半' },
+      { text: '收敛域（含端点）必定与原级数完全一模一样' },
+      { text: '逐项求导后可能不再是幂级数' }
+    ],
+    explain: '逐项求导和逐项积分都不改变收敛半径 R；区别只在端点：求导可能“丢端点”，积分可能“增端点”。'
+  },
+  {
+    id: 'q54-6', unitId: 'u54',
+    stem: '幂级数 ∑_{n=1}^∞ n x^{n-1} 在 (-1, 1) 内的和函数是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} n x^{n-1} =\\ ?',
+    opts: [
+      { latex: '\\frac{1}{(1-x)^2}' },
+      { latex: '\\frac{x}{(1-x)^2}' },
+      { latex: '\\frac{1}{1-x}' },
+      { latex: '-\\ln(1-x)' }
+    ],
+    explain: '它是等比级数 ∑_{n=0}^∞ xⁿ = 1/(1-x) 逐项求导的结果，故等于 (1/(1-x))\' = 1/(1-x)²。'
+  },
+
+  // 5.5 (6 Qs)
+  {
+    id: 'q55-1', unitId: 'u55',
+    stem: '函数 ln(1 + x) 的麦克劳林级数展开式及其精确收敛域为：',
+    stemLatex: '\\ln(1+x) =\\ ?',
+    opts: [
+      { latex: '\\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n},\\quad x\\in(-1, 1]' },
+      { latex: '\\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n!},\\quad x\\in(-1, 1]' },
+      { latex: '\\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n},\\quad x\\in[-1, 1)' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n\\frac{x^n}{n+1},\\quad x\\in(-\\infty, +\\infty)' }
+    ],
+    explain: '分母无阶乘！x = 1 时交错调和收敛，x = -1 时负调和发散，收敛域右闭左开 (-1, 1]。'
+  },
+  {
+    id: 'q55-2', unitId: 'u55',
+    stem: '用变量代换法将 1/(1+2x) 展开成 x 的幂级数，其通项与收敛域为：',
+    stemLatex: '\\frac{1}{1 + 2x} =\\ ?',
+    opts: [
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n 2^n x^n,\\quad x\\in\\left(-\\frac{1}{2}, \\frac{1}{2}\\right)' },
+      { latex: '\\sum_{n=0}^{\\infty} 2^n x^n,\\quad x\\in\\left(-\\frac{1}{2}, \\frac{1}{2}\\right)' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n 2^n x^n,\\quad x\\in(-1, 1)' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^n}{2^n},\\quad x\\in(-2, 2)' }
+    ],
+    explain: '把 1/(1+u) 中的 u 换成 2x，收敛条件同步更新为 |2x| < 1 ⇒ (-1/2, 1/2)。'
+  },
+  {
+    id: 'q55-3', unitId: 'u55',
+    stem: '由 1/(1+x²) 逐项积分得到的 arctan x 麦克劳林级数是：',
+    stemLatex: '\\arctan x =\\ ?',
+    opts: [
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{2n+1},\\quad x\\in[-1, 1]' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{(2n+1)!},\\quad x\\in(-\\infty,+\\infty)' },
+      { latex: '\\sum_{n=0}^{\\infty} \\frac{x^{2n+1}}{2n+1},\\quad x\\in(-1, 1)' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n}}{2n},\\quad x\\in[-1, 1]' }
+    ],
+    explain: 'arctan x 奇次正负交替、分母无阶乘（区别于 sin x！），且在两端点 x = ±1 均交错收敛。'
+  },
+  {
+    id: 'q55-4', unitId: 'u55',
+    stem: '【东大高频压轴技】已知 f(x) = ∑_{n=0}^∞ (x^{2n} / n!)，则 6 阶导数 f^{(6)}(0) = ？',
+    stemLatex: 'f(x) = e^{x^2} = \\sum_{n=0}^{\\infty} \\frac{x^{2n}}{n!} \\implies f^{(6)}(0) =\\ ?',
+    opts: [
+      { latex: '120' },
+      { latex: '\\frac{1}{6}' },
+      { latex: '720' },
+      { latex: '6' }
+    ],
+    explain: '令 2n = 6 得 n = 3，于是 x⁶ 项系数 a₆ = 1/3! = 1/6；由 f^{(6)}(0) = 6! · a₆ = 720 / 6 = 120！'
+  },
+  {
+    id: 'q55-5', unitId: 'u55',
+    stem: '将 f(x) = 1/x 展开成 (x - 2) 的幂级数，最终结果与收敛域为：',
+    stemLatex: '\\frac{1}{x} = \\frac{1}{2 + (x-2)} =\\ ?',
+    opts: [
+      { latex: '\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2^{n+1}}(x-2)^n,\\quad x\\in(0, 4)' },
+      { latex: '\\sum_{n=0}^{\\infty} \\frac{1}{2^{n+1}}(x-2)^n,\\quad x\\in(0, 4)' },
+      { latex: '\\sum_{n=0}^{\\infty} (-1)^n (x-2)^n,\\quad x\\in(1, 3)' },
+      { latex: '\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2^n}(x-2)^n,\\quad x\\in(-2, 2)' }
+    ],
+    explain: '提取 1/2 得 (1/2)·1/(1+(x-2)/2)，套 1/(1+u) 展开即得通项 (-1)ⁿ (x-2)ⁿ / 2^{n+1}，要求 |(x-2)/2| < 1 ⇒ (0, 4)。'
+  },
+  {
+    id: 'q55-6', unitId: 'u55',
+    stem: '由欧拉公式 e^{ix} = cos x + i sin x，余弦函数 cos x 可表示为：',
+    stemLatex: '\\cos x =\\ ?',
+    opts: [
+      { latex: '\\frac{e^{ix} + e^{-ix}}{2}' },
+      { latex: '\\frac{e^{ix} - e^{-ix}}{2}' },
+      { latex: '\\frac{e^{ix} - e^{-ix}}{2i}' },
+      { latex: '\\frac{e^{ix} + e^{-ix}}{2i}' }
+    ],
+    explain: '把 e^{ix} = cos x + i sin x 与 e^{-ix} = cos x - i sin x 相加消去虚部，除以 2 即得 cos x！'
+  },
+
+  // 5.6 (6 Qs)
+  {
+    id: 'q56-1', unitId: 'u56',
+    stem: '由三角函数系在 [-π, π] 上的正交性，下面两个积分的值分别为：',
+    stemLatex: '\\int_{-\\pi}^{\\pi} \\cos 2x\\cos 3x\\,dx \\quad \\text{与} \\quad \\int_{-\\pi}^{\\pi} \\cos^2 2x\\,dx',
+    opts: [
+      { latex: '0 \\text{ 与 } \\pi' },
+      { latex: '0 \\text{ 与 } 2\\pi' },
+      { latex: '\\pi \\text{ 与 } \\pi' },
+      { latex: '1 \\text{ 与 } \\pi' }
+    ],
+    explain: '不同频率相乘积分为 0；同频率 cos²(nx) 自己乘自己积分为 π（只有常数 1² 积分是 2π）。'
+  },
+  {
+    id: 'q56-2', unitId: 'u56',
+    stem: '在标准傅里叶级数 a₀/2 + ∑(aₙ cos nx + bₙ sin nx) 中，常数项 a₀/2 的直观含义是：',
+    stemLatex: '\\frac{a_0}{2} = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\,dx',
+    opts: [
+      { text: '函数 f(x) 在一个周期 [-π, π] 上的平均值（并使 a₀ 与 aₙ 共用 1/π 公式）' },
+      { text: '函数在 x = 0 处的导数值' },
+      { text: '为了防止分母出现 0 而随便加的修正数' },
+      { text: '函数在 [-π, π] 上的最大值' }
+    ],
+    explain: 'a₀/2 正好等于区间平均值，同时让 a₀ 的积分系数与所有 aₙ (n≥1) 一致都是 1/π。'
+  },
+  {
+    id: 'q56-3', unitId: 'u56',
+    stem: '【狄利克雷端点高频坑】2π 周期函数 f(x) = x + 3 (-π < x ≤ π) 的傅里叶级数在 x = π 处收敛于：',
+    stemLatex: 'f(x) = x + 3 \\ (-\\pi < x \\le \\pi) \\implies S(\\pi) =\\ ?',
+    opts: [
+      { latex: '3' },
+      { latex: '\\pi + 3' },
+      { latex: '-\\pi + 3' },
+      { latex: '0' }
+    ],
+    explain: '端点收敛值看周期拼接后的左右极限均值：[f(-π⁺) + f(π⁻)]/2 = [(-π+3) + (π+3)]/2 = 3！'
+  },
+  {
+    id: 'q56-4', unitId: 'u56',
+    stem: '若以 2π 为周期的 f(x) 是偶函数，则其傅里叶系数必满足：',
+    stemLatex: 'f(-x) = f(x) \\implies a_n,\\ b_n\\text{ 满足？}',
+    opts: [
+      { latex: 'b_n = 0,\\quad a_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\cos nx\\,dx' },
+      { latex: 'a_n = 0,\\quad b_n = \\frac{2}{\\pi}\\int_0^{\\pi} f(x)\\sin nx\\,dx' },
+      { latex: 'a_0 = 0,\\quad b_n = 0' },
+      { latex: 'a_n \\text{ 和 } b_n \\text{ 全都不为 } 0' }
+    ],
+    explain: '偶 × 奇 = 奇，所以 bₙ 全为 0；偶 × 偶 = 偶，对称区间积分为 2 倍半区间积分，纯余弦级数！'
+  },
+  {
+    id: 'q56-5', unitId: 'u56',
+    stem: '将定义在 [0, π] 上的 f(x) = x 展开成正弦级数，应做什么延拓？且在 x = π 处该级数收敛于？',
+    stemLatex: 'f(x) = x \\ (0 \\le x \\le \\pi) \\xrightarrow{\\text{正弦级数}} S(\\pi) =\\ ?',
+    opts: [
+      { text: '做奇延拓；在 x = π 处收敛于 0' },
+      { text: '做奇延拓；在 x = π 处收敛于 π' },
+      { text: '做偶延拓；在 x = π 处收敛于 π' },
+      { text: '做偶延拓；在 x = π 处收敛于 0' }
+    ],
+    explain: '正弦级数是奇函数，所以必须做奇延拓；奇延拓后每项 sin(nπ) = 0，且左右极限为 π 与 -π，均值恰为 0！'
+  },
+  {
+    id: 'q56-6', unitId: 'u56',
+    stem: '将定义在 [0, 3] 上的函数延拓为周期 6 的余弦级数，半周期 l 与系数公式应为：',
+    stemLatex: 'x \\in [0, 3],\\quad T = 6 \\implies a_n =\\ ?',
+    opts: [
+      { latex: 'l = 3,\\quad a_n = \\frac{2}{3}\\int_0^3 f(x)\\cos\\frac{n\\pi x}{3}\\,dx' },
+      { latex: 'l = 6,\\quad a_n = \\frac{2}{6}\\int_0^3 f(x)\\cos\\frac{n\\pi x}{6}\\,dx' },
+      { latex: 'l = 3,\\quad a_n = \\frac{1}{3}\\int_0^3 f(x)\\cos\\frac{n\\pi x}{3}\\,dx' },
+      { latex: 'l = 3,\\quad a_n = \\frac{2}{3}\\int_0^3 f(x)\\sin\\frac{n\\pi x}{3}\\,dx' }
+    ],
+    explain: '半周期 l = 3，偶延拓求余弦级数系数翻倍为 2/l = 2/3，基函数为 cos(nπx/3)！'
+  }
+];
+
+/* ==========================================================================
+   4. 状态与持久化
+   ========================================================================== */
+const STORE = {
+  theme: 'series_course_theme_v1',
+  doneLessons: 'series_course_done_v1',
+  wrongQuiz: 'series_course_wrong_v1'
+};
+
+const state = {
+  mode: 'course',           // 'course' | 'labs' | 'quiz'
+  activeLessonId: 'L1',
+  doneLessons: new Set(),
+  wrongQuizIds: new Set(),
+  // Lab state
+  activeLab: 'lab-radius',  // 'lab-radius' | 'lab-taylor' | 'lab-fourier'
+  labRadiusPreset: 'harm',
+  labRadiusX: 0.75,
+  labRadiusN: 16,
+  labTaylorPreset: 'sin',
+  labTaylorN: 5,
+  labFourierPreset: 'square',
+  labFourierN: 5,
+  labFourierShowComp: true,
+  animTimer: null,
+  // Quiz state
+  quizScope: 'all',
+  quizQueue: [],
+  quizIndex: 0,
+  quizAnswered: null,
+  quizHistory: []
+};
+
+function allLessons() {
+  const res = [];
+  for (const u of UNITS) for (const l of u.lessons) res.push({ unit: u, lesson: l });
+  return res;
+}
+
+function loadState() {
+  applyTheme(localStorage.getItem('studyhub_theme_v1') || localStorage.getItem(STORE.theme) || 'light', false);
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE.doneLessons) || '[]');
+    if (Array.isArray(d)) state.doneLessons = new Set(d);
+  } catch (_) {}
+  try {
+    const w = JSON.parse(localStorage.getItem(STORE.wrongQuiz) || '[]');
+    if (Array.isArray(w)) state.wrongQuizIds = new Set(w);
+  } catch (_) {}
+}
+
+function saveDone() { localStorage.setItem(STORE.doneLessons, JSON.stringify([...state.doneLessons])); }
+function saveWrong() { localStorage.setItem(STORE.wrongQuiz, JSON.stringify([...state.wrongQuizIds])); }
+
+function applyTheme(t, persist = true) {
+  if (t === 'light') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.themeSet === t));
+  if (persist) {
+    localStorage.setItem(STORE.theme, t);
+    localStorage.setItem('studyhub_theme_v1', t);
+  }
+  if (state.mode === 'labs') drawActiveLab();
+}
+
+function updateTopProgress() {
+  const total = allLessons().length;
+  const done = state.doneLessons.size;
+  document.getElementById('top-progress-text').textContent = `${done} / ${total}`;
+  document.getElementById('top-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+/* ==========================================================================
+   5. 模式一：系统精讲渲染
+   ========================================================================== */
+function renderSyllabus() {
+  const nav = document.getElementById('syllabus-nav');
+  nav.innerHTML = '';
+  for (const unit of UNITS) {
+    const g = document.createElement('div');
+    g.className = 'unit-group';
+    g.innerHTML = `<div class="unit-title"><span>${unit.code} · ${unit.title}</span><span class="unit-badge">${unit.badge}</span></div>`;
+    for (const les of unit.lessons) {
+      const done = state.doneLessons.has(les.id);
+      const active = les.id === state.activeLessonId;
+      const btn = document.createElement('button');
+      btn.className = 'lesson-nav-btn' + (active ? ' active' : '') + (done ? ' done' : '');
+      btn.innerHTML = `<span class="lesson-status-dot">${done ? '✓' : (active ? '✦' : '○')}</span><span>${les.num} · ${formatProse(les.title)}</span>`;
+      btn.addEventListener('click', () => {
+        state.activeLessonId = les.id;
+        renderCourse();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      g.appendChild(btn);
+    }
+    nav.appendChild(g);
+  }
+}
+
+function renderLessonSheet() {
+  const flat = allLessons();
+  const idx = Math.max(0, flat.findIndex(x => x.lesson.id === state.activeLessonId));
+  const { unit, lesson } = flat[idx];
+  const isDone = state.doneLessons.has(lesson.id);
+
+  const sheet = document.getElementById('lesson-sheet');
+  sheet.innerHTML = '';
+
+  // Meta & Header
+  const meta = document.createElement('div');
+  meta.className = 'lesson-meta-row';
+  meta.innerHTML = `
+    <div class="breadcrumb">
+      <span>${unit.code} · ${unit.title}</span>
+      <span>·</span>
+      <span>教材 ${lesson.sectionRef}</span>
+      ${isDone ? '<span class="tag-pill sage">✓ 已学完</span>' : `<span class="tag-pill">${lesson.num}</span>`}
+    </div>
+  `;
+  const labBtn = document.createElement('button');
+  labBtn.className = 'btn';
+  labBtn.textContent = '◇ 打开配套可视化实验';
+  labBtn.addEventListener('click', () => {
+    state.activeLab = lesson.labLink;
+    switchMode('labs');
+  });
+  meta.appendChild(labBtn);
+  sheet.appendChild(meta);
+
+  const h1 = document.createElement('h1');
+  h1.className = 'paper-title';
+  h1.innerHTML = formatProse(lesson.title);
+  const sub = document.createElement('p');
+  sub.className = 'lesson-subtitle';
+  sub.innerHTML = formatProse(lesson.subtitle);
+  sheet.append(h1, sub);
+
+  // Intuition Box
+  const intu = document.createElement('div');
+  intu.className = 'intuition-box';
+  intu.innerHTML = `<div class="block-eyebrow">✦ 零基础直觉：它在干什么？</div><p>${formatProse(lesson.intuition)}</p>`;
+  sheet.appendChild(intu);
+
+  // Core Concepts
+  if (lesson.concepts && lesson.concepts.length) {
+    const sh = document.createElement('h2');
+    sh.className = 'section-heading';
+    sh.innerHTML = '<span class="sec-mark">§</span>核心概念与必背公式';
+    sheet.appendChild(sh);
+
+    for (const c of lesson.concepts) {
+      const card = document.createElement('div');
+      card.className = 'concept-card';
+      card.innerHTML = `<div class="concept-title">${formatProse(c.title)}</div><p class="concept-desc">${formatProse(c.desc)}</p>`;
+      const stage = document.createElement('div');
+      stage.className = 'math-stage';
+      for (const f of c.formulas) {
+        const ln = document.createElement('div');
+        ln.className = 'math-line';
+        renderLatex(ln, f);
+        stage.appendChild(ln);
+      }
+      card.appendChild(stage);
+      sheet.appendChild(card);
+    }
+  }
+
+  // Optional Reference Table (L4 7+1 expansions, L9 2pi vs 2l)
+  if (lesson.refTable) {
+    const sh = document.createElement('h2');
+    sh.className = 'section-heading';
+    sh.innerHTML = `<span class="sec-mark">§</span>${lesson.tableTitle}`;
+    sheet.appendChild(sh);
+
+    const tbl = document.createElement('table');
+    tbl.className = 'ref-table';
+    const isL9 = lesson.id === 'L9';
+    tbl.innerHTML = `<thead><tr><th style="width:18%">项目</th><th>${isL9 ? '周期 2π（第 7–8 课）' : '展开式'}</th><th style="width:28%">${isL9 ? '周期 2l（本课替换）' : '精确收敛域'}</th></tr></thead>`;
+    const tb = document.createElement('tbody');
+    for (const row of lesson.refTable) {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td');
+      td1.innerHTML = `<strong>${row.name}</strong>`;
+      const td2 = document.createElement('td');
+      renderLatex(td2, row.latex);
+      const td3 = document.createElement('td');
+      renderLatex(td3, row.domain);
+      tr.append(td1, td2, td3);
+      tb.appendChild(tr);
+    }
+    tbl.appendChild(tb);
+    sheet.appendChild(tbl);
+  }
+
+  // Step-by-step recipe
+  if (lesson.steps && lesson.steps.length) {
+    const sh = document.createElement('h2');
+    sh.className = 'section-heading';
+    sh.innerHTML = `<span class="sec-mark">§</span>${lesson.stepsTitle}`;
+    sheet.appendChild(sh);
+
+    const ol = document.createElement('ol');
+    ol.className = 'step-list';
+    lesson.steps.forEach((st, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="step-num">${i + 1}</span><span>${formatProse(st)}</span>`;
+      ol.appendChild(li);
+    });
+    sheet.appendChild(ol);
+  }
+
+  // Warning callout
+  if (lesson.warn) {
+    const w = document.createElement('div');
+    w.className = 'callout-warn';
+    w.innerHTML = `<strong>◇ 易错避坑提醒：</strong>${formatProse(lesson.warn)}`;
+    sheet.appendChild(w);
+  }
+
+  // Collapsible Worked Examples / NEU Real Exam Drawers (collapsed by default!)
+  if (lesson.drawers && lesson.drawers.length) {
+    const dwWrap = document.createElement('div');
+    dwWrap.className = 'drawers-section';
+    for (const dr of lesson.drawers) {
+      const d = document.createElement('details');
+      d.className = 'drawer';
+      d.innerHTML = `<summary><span>${formatProse(dr.title)}</span><span class="chev">▾</span></summary>`;
+      const body = document.createElement('div');
+      body.className = 'drawer-body';
+      for (const it of dr.items) {
+        const blk = document.createElement('div');
+        blk.className = 'example-step';
+        const lbl = document.createElement('div');
+        lbl.style.fontWeight = '600';
+        lbl.style.color = 'var(--text)';
+        lbl.innerHTML = '✦ ' + formatProse(it.label);
+        const mBox = document.createElement('div');
+        mBox.className = 'math-stage';
+        renderLatex(mBox, it.latex);
+        const txt = document.createElement('div');
+        txt.style.fontSize = '13.5px';
+        txt.style.color = 'var(--muted)';
+        txt.innerHTML = formatProse(it.text);
+        blk.append(lbl, mBox, txt);
+        body.appendChild(blk);
+      }
+      d.appendChild(body);
+      dwWrap.appendChild(d);
+    }
+    sheet.appendChild(dwWrap);
+  }
+
+  // Inline 1-question comprehension check
+  if (lesson.miniCheck) {
+    const mc = lesson.miniCheck;
+    const box = document.createElement('div');
+    box.className = 'mini-check';
+    box.innerHTML = `<div class="block-eyebrow">◇ 随堂 1 题即时检验</div><p class="mini-check-q">${formatProse(mc.q)}</p>`;
+    const grid = document.createElement('div');
+    grid.className = 'mini-opts';
+    const fb = document.createElement('div');
+    fb.className = 'mini-fb';
+
+    const mixed = shuffleArr(mc.opts.map(o => ({ ...o })));
+    const keys = ['A', 'B', 'C', 'D'];
+    mixed.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'mini-opt';
+      const k = document.createElement('span');
+      k.className = 'quiz-opt-key';
+      k.textContent = keys[i];
+      const c = document.createElement('span');
+      if (opt.latex) renderLatex(c, opt.latex);
+      else c.innerHTML = formatProse(opt.text);
+      b.append(k, c);
+      b.addEventListener('click', () => {
+        grid.querySelectorAll('.mini-opt').forEach((btn, j) => {
+          btn.disabled = true;
+          if (mixed[j].ok) btn.classList.add('ok');
+          else if (j === i) btn.classList.add('bad');
+        });
+        fb.className = 'mini-fb show ' + (opt.ok ? 'ok' : 'bad');
+        fb.innerHTML = `<strong>${opt.ok ? '✓ 理解到位！' : '◇ 差一点，再看解析：'}</strong> ${formatProse(mc.explain)}`;
+      });
+      grid.appendChild(b);
+    });
+    box.append(grid, fb);
+    sheet.appendChild(box);
+  }
+
+  // Lesson Footer Pagination & Complete Button
+  const footer = document.createElement('div');
+  footer.className = 'lesson-footer';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'btn';
+  prevBtn.disabled = idx === 0;
+  prevBtn.textContent = idx > 0 ? `← ${flat[idx - 1].lesson.num}` : '← 已是第一课';
+  prevBtn.addEventListener('click', () => {
+    if (idx > 0) { state.activeLessonId = flat[idx - 1].lesson.id; renderCourse(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  const doneBtn = document.createElement('button');
+  doneBtn.className = 'btn ' + (isDone ? 'done-btn' : 'primary');
+  doneBtn.textContent = isDone ? '✓ 本课已学完（点击取消）' : '✓ 标记本课学完';
+  doneBtn.addEventListener('click', () => {
+    if (state.doneLessons.has(lesson.id)) state.doneLessons.delete(lesson.id);
+    else state.doneLessons.add(lesson.id);
+    saveDone();
+    renderCourse();
+  });
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn';
+  if (idx < flat.length - 1) {
+    nextBtn.textContent = `${flat[idx + 1].lesson.num}：${flat[idx + 1].lesson.title.slice(0, 10)}… →`;
+    nextBtn.addEventListener('click', () => {
+      state.doneLessons.add(lesson.id);
+      saveDone();
+      state.activeLessonId = flat[idx + 1].lesson.id;
+      renderCourse();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  } else {
+    nextBtn.className = 'btn primary';
+    nextBtn.textContent = '进入 18 题过关自测 →';
+    nextBtn.addEventListener('click', () => {
+      state.doneLessons.add(lesson.id);
+      saveDone();
+      switchMode('quiz');
+    });
+  }
+
+  footer.append(prevBtn, doneBtn, nextBtn);
+  sheet.appendChild(footer);
+}
+
+function renderCourse() {
+  renderSyllabus();
+  renderLessonSheet();
+  updateTopProgress();
+}
+
+/* ==========================================================================
+   6. 模式二：三大互动 Canvas 可视化实验室（动态读取当前 Claude 配色！）
+   ========================================================================== */
+function getThemeColors() {
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    bg: cs.getPropertyValue('--bg').trim(),
+    surface: cs.getPropertyValue('--surface').trim(),
+    border: cs.getPropertyValue('--border-strong').trim(),
+    text: cs.getPropertyValue('--text').trim(),
+    muted: cs.getPropertyValue('--muted').trim(),
+    accent: cs.getPropertyValue('--accent').trim(),
+    accentSoft: cs.getPropertyValue('--accent-soft').trim(),
+    ok: cs.getPropertyValue('--ok').trim(),
+    danger: cs.getPropertyValue('--danger').trim()
+  };
+}
+
+function stopAnim() {
+  if (state.animTimer) { clearInterval(state.animTimer); state.animTimer = null; }
+}
+
+const RADIUS_PRESETS = {
+  geom: { name: '∑ xⁿ', R: 1, leftClosed: false, rightClosed: false, domain: '(-1, 1)',
+    term: (n, x) => Math.pow(x, n), start: 0, exact: x => Math.abs(x) < 1 ? 1 / (1 - x) : null,
+    insight: '几何级数 ∑xⁿ 在 (-1, 1) 内迅速贴近 1/(1-x)；拖到 x = 1 或 x = -1 时部分和永不停止（发散）；超过 |x| > 1 立刻指数爆炸！' },
+  harm: { name: '∑ xⁿ/n', R: 1, leftClosed: true, rightClosed: false, domain: '[-1, 1)',
+    term: (n, x) => Math.pow(x, n) / n, start: 1, exact: x => (x >= -1 && x < 1) ? -Math.log(1 - x) : null,
+    insight: '仔细试着把 x 拖到 -1 和 +1！在 x = -1 时正负交替收敛到 -ln 2 ≈ -0.693；在 x = +1 时调和级数缓慢爬向无穷大（左闭右开 [-1, 1)）！' },
+  sq: { name: '∑ xⁿ/n²', R: 1, leftClosed: true, rightClosed: true, domain: '[-1, 1]',
+    term: (n, x) => Math.pow(x, n) / (n * n), start: 1, exact: x => (x === 1 ? Math.PI * Math.PI / 6 : x === -1 ? -Math.PI * Math.PI / 12 : null),
+    insight: '分母 n² 压制力强，左右两个端点 x = ±1 都稳稳收敛（x=1 收敛到 π²/6 ≈ 1.645），但一旦超过 |x| > 1，xⁿ 的指数增长还是会碾压 n² 导致爆炸！' },
+  exp: { name: '∑ xⁿ/n!', R: Infinity, leftClosed: false, rightClosed: false, domain: '(-∞, +∞)',
+    term: (n, x) => { let f = 1; for (let k = 2; k <= n; k++) f *= k; return Math.pow(x, n) / f; },
+    start: 0, exact: x => Math.exp(x),
+    insight: '分母 n! 比任何指数 xⁿ 都涨得快！无论把 x 拖到多大，几项之后部分和就死死锁在 eˣ 上，收敛半径 R = +∞！' }
+};
+
+const TAYLOR_PRESETS = {
+  sin: { name: 'sin x', R: Infinity, fn: x => Math.sin(x),
+    poly: (x, N) => { let s = 0, term = x; for (let k = 0; k < N; k++) { if (k > 0) term *= -x * x / ((2 * k) * (2 * k + 1)); s += term; } return s; },
+    xMin: -6.5, xMax: 6.5, yMin: -2.2, yMax: 2.2,
+    insight: 'sin x 的收敛半径 R = +∞：每次增加一项，红褐色多项式曲线就把真实正弦波包裹得更远！' },
+  cos: { name: 'cos x', R: Infinity, fn: x => Math.cos(x),
+    poly: (x, N) => { let s = 0, term = 1; for (let k = 0; k < N; k++) { if (k > 0) term *= -x * x / ((2 * k - 1) * (2 * k)); s += term; } return s; },
+    xMin: -6.5, xMax: 6.5, yMin: -2.2, yMax: 2.2,
+    insight: 'cos x 只含偶次项，永远左右对称。N 越大，贴合的范围越广，没有边界墙。' },
+  exp: { name: 'eˣ', R: Infinity, fn: x => Math.exp(x),
+    poly: (x, N) => { let s = 1, term = 1; for (let k = 1; k <= N; k++) { term *= x / k; s += term; } return s; },
+    xMin: -3.5, xMax: 3.0, yMin: -1.5, yMax: 8.5,
+    insight: 'eˣ 在负半轴呈现正负交替摆动，但随着项数 N 增大，很快在整条实轴上紧密贴合。' },
+  geo: { name: '1/(1-x)', R: 1, fn: x => Math.abs(1 - x) < 0.03 ? NaN : 1 / (1 - x),
+    poly: (x, N) => { let s = 0, p = 1; for (let k = 0; k <= N; k++) { s += p; p *= x; } return s; },
+    xMin: -2.0, xMax: 2.0, yMin: -2.5, yMax: 5.0,
+    insight: '震撼观察：虚线标出的 x = ±1 是不可逾越的收敛墙！不管把 N 调多高，(-1, 1) 内部越贴越紧，但墙外永远剧烈甩飞——因为 x = 1 是原函数的垂直渐近线！' },
+  ln: { name: 'ln(1+x)', R: 1, fn: x => x <= -0.99 ? NaN : Math.log(1 + x),
+    poly: (x, N) => { let s = 0; for (let k = 1; k <= N; k++) s += ((k % 2 === 1 ? 1 : -1) * Math.pow(x, k)) / k; return s; },
+    xMin: -1.6, xMax: 2.2, yMin: -2.5, yMax: 1.8,
+    insight: '看右边界 x = +1！即使在 x = 1 墙上，曲线依然稳稳收敛到 ln 2 ≈ 0.693；可是一跨过 x > 1，立刻向上或向下飞走！这就是 (-1, 1] 的几何真相！' }
+};
+
+const FOURIER_PRESETS = {
+  square: { name: '方波（奇函数）',
+    fn: x => { const t = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return (t < Math.PI) ? 1 : -1; },
+    term: (k, x) => { const m = 2 * k - 1; return (4 / (Math.PI * m)) * Math.sin(m * x); },
+    jumps: [-Math.PI, 0, Math.PI], jumpVal: 0,
+    insight: '方波只用奇数倍正弦波 sin x, sin 3x, sin 5x… 就能拼出陡峭的直角！注意观察跳跃点 x = 0, ±π 上的红褐色圆点：级数永远精准穿过左右极限中点 0（同时可见边角微凸的“吉布斯现象”）。' },
+  saw: { name: '锯齿波 f(x)=x',
+    fn: x => { let t = ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return t; },
+    term: (k, x) => (2 * (k % 2 === 1 ? 1 : -1) / k) * Math.sin(k * x),
+    jumps: [-Math.PI, Math.PI], jumpVal: 0,
+    insight: '这就是第 8 课例题 f(x) = x (-π < x < π) 的周期延拓！在拼接端点 x = ±π 处从 +π 骤降到 -π，傅里叶级数稳稳收敛到平均值 0。' },
+  tri: { name: '三角波 f(x)=|x|（偶函数）',
+    fn: x => { let t = ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return Math.abs(t); },
+    term: (k, x) => { const m = 2 * k - 1; return -(4 / (Math.PI * m * m)) * Math.cos(m * x); },
+    dc: Math.PI / 2, jumps: [], jumpVal: 0,
+    insight: '三角波是偶函数，只有直流项 π/2 和余弦项（bₙ = 0）。因为处处连续无跳跃，系数按 1/n² 飞速衰减，只叠 3–5 项就几乎与原图重合！' }
+};
+
+function renderLabs() {
+  stopAnim();
+  const wrap = document.getElementById('view-labs');
+  wrap.innerHTML = '';
+
+  const tabs = document.createElement('div');
+  tabs.className = 'lab-tabs';
+  const defs = [
+    { id: 'lab-radius', label: '01 · 幂级数收敛域与爆炸边界' },
+    { id: 'lab-taylor', label: '02 · 泰勒多项式逐阶逼近' },
+    { id: 'lab-fourier', label: '03 · 傅里叶谐波合成与间断点' }
+  ];
+  for (const d of defs) {
+    const b = document.createElement('button');
+    b.className = 'lab-tab' + (state.activeLab === d.id ? ' active' : '');
+    b.textContent = d.label;
+    b.addEventListener('click', () => { state.activeLab = d.id; renderLabs(); });
+    tabs.appendChild(b);
+  }
+  wrap.appendChild(tabs);
+
+  const card = document.createElement('section');
+  card.className = 'paper-card';
+  wrap.appendChild(card);
+
+  if (state.activeLab === 'lab-radius') buildRadiusLab(card);
+  else if (state.activeLab === 'lab-taylor') buildTaylorLab(card);
+  else buildFourierLab(card);
+}
+
+function buildRadiusLab(card) {
+  const p = RADIUS_PRESETS[state.labRadiusPreset];
+  card.innerHTML = `
+    <h2 class="paper-title" style="font-size:22px;">幂级数收敛域数轴 & 部分和演变</h2>
+    <p class="lesson-subtitle" style="margin-bottom:14px;">拖动测试点 x 跨过收敛半径 ±R，肉眼观察部分和 S<sub>n</sub>(x) 如何从“迅速锁定”变成“剧烈爆炸”。</p>
+  `;
+  const ctrl = document.createElement('div');
+  ctrl.className = 'lab-controls';
+  const preRow = document.createElement('div');
+  preRow.className = 'preset-row';
+  for (const [k, v] of Object.entries(RADIUS_PRESETS)) {
+    const b = document.createElement('button');
+    b.className = 'preset-btn' + (k === state.labRadiusPreset ? ' active' : '');
+    b.innerHTML = formatProse(v.name);
+    b.addEventListener('click', () => { state.labRadiusPreset = k; renderLabs(); });
+    preRow.appendChild(b);
+  }
+  const slWrap = document.createElement('div');
+  slWrap.style.display = 'flex'; slWrap.style.gap = '16px'; slWrap.style.flexWrap = 'wrap';
+  slWrap.innerHTML = `
+    <label class="slider-group">测试点 x <input id="lr-x" type="range" min="-1.6" max="1.6" step="0.05" value="${state.labRadiusX}" /><span class="slider-val" id="lr-x-val">${state.labRadiusX.toFixed(2)}</span></label>
+    <label class="slider-group">项数 N <input id="lr-n" type="range" min="4" max="30" step="1" value="${state.labRadiusN}" /><span class="slider-val" id="lr-n-val">${state.labRadiusN}</span></label>
+  `;
+  ctrl.append(preRow, slWrap);
+  card.appendChild(ctrl);
+
+  const cbox = document.createElement('div');
+  cbox.className = 'canvas-box';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="330"></canvas>';
+  card.appendChild(cbox);
+
+  const ro = document.createElement('div');
+  ro.className = 'lab-readout';
+  ro.id = 'lr-readout';
+  card.appendChild(ro);
+
+  const ins = document.createElement('div');
+  ins.className = 'lab-insight';
+  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  card.appendChild(ins);
+
+  document.getElementById('lr-x').addEventListener('input', e => {
+    state.labRadiusX = parseFloat(e.target.value);
+    document.getElementById('lr-x-val').textContent = state.labRadiusX.toFixed(2);
+    drawRadiusCanvas();
+  });
+  document.getElementById('lr-n').addEventListener('input', e => {
+    state.labRadiusN = parseInt(e.target.value, 10);
+    document.getElementById('lr-n-val').textContent = state.labRadiusN;
+    drawRadiusCanvas();
+  });
+  drawRadiusCanvas();
+}
+
+function drawRadiusCanvas() {
+  const cv = document.getElementById('lab-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const C = getThemeColors();
+  const W = cv.width, H = cv.height;
+  const p = RADIUS_PRESETS[state.labRadiusPreset];
+  const x = state.labRadiusX, N = state.labRadiusN;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.surface;
+  ctx.fillRect(0, 0, W, H);
+
+  // Top section: Number line showing convergence interval
+  const lineY = 54, padL = 64, padR = 40;
+  const xToPx = v => padL + ((v + 1.8) / 3.6) * (W - padL - padR);
+
+  ctx.strokeStyle = C.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(padL, lineY); ctx.lineTo(W - padR, lineY); ctx.stroke();
+
+  // Convergent highlight band
+  const lx = p.R === Infinity ? padL : xToPx(-p.R);
+  const rx = p.R === Infinity ? W - padR : xToPx(p.R);
+  ctx.strokeStyle = C.ok;
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(lx, lineY); ctx.lineTo(rx, lineY); ctx.stroke();
+
+  // Endpoints
+  if (p.R !== Infinity) {
+    for (const [val, closed] of [[-p.R, p.leftClosed], [p.R, p.rightClosed]]) {
+      const px = xToPx(val);
+      ctx.beginPath(); ctx.arc(px, lineY, 6, 0, Math.PI * 2);
+      ctx.fillStyle = closed ? C.ok : C.surface;
+      ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = C.ok; ctx.stroke();
+    }
+  }
+
+  // Ticks
+  ctx.fillStyle = C.muted; ctx.font = '12px Consolas, monospace'; ctx.textAlign = 'center';
+  for (const t of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) {
+    const px = xToPx(t);
+    ctx.beginPath(); ctx.moveTo(px, lineY - 5); ctx.lineTo(px, lineY + 5);
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillText(String(t), px, lineY + 22);
+  }
+
+  // Active test point pin
+  const curPx = xToPx(x);
+  ctx.beginPath(); ctx.arc(curPx, lineY, 7, 0, Math.PI * 2);
+  ctx.fillStyle = C.accent; ctx.fill();
+  ctx.fillStyle = C.accent; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(`x = ${x.toFixed(2)}`, curPx, lineY - 14);
+
+  // Bottom section: Partial sums S_k(x)
+  const pts = [];
+  let sum = 0;
+  for (let n = p.start; n < p.start + N; n++) {
+    sum += p.term(n, x);
+    pts.push({ k: n, y: sum });
+  }
+  const ys = pts.map(pt => pt.y).filter(v => Number.isFinite(v));
+  const exact = p.exact(x);
+  if (exact !== null && Number.isFinite(exact)) ys.push(exact);
+  let yMin = Math.min(...ys, -0.5), yMax = Math.max(...ys, 0.5);
+  if (yMax - yMin < 0.8) { yMin -= 0.5; yMax += 0.5; }
+  const margin = (yMax - yMin) * 0.14;
+  yMin -= margin; yMax += margin;
+
+  const plotTop = 108, plotBot = H - 34;
+  const kToPx = i => padL + (i / Math.max(1, pts.length - 1)) * (W - padL - padR);
+  const yToPx = v => {
+    const cl = Math.max(yMin, Math.min(yMax, v));
+    return plotBot - ((cl - yMin) / (yMax - yMin)) * (plotBot - plotTop);
+  };
+
+  // Plot axes
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(padL, plotTop); ctx.lineTo(padL, plotBot); ctx.lineTo(W - padR, plotBot); ctx.stroke();
+
+  // Exact limit dashed line
+  if (exact !== null && Number.isFinite(exact)) {
+    const ey = yToPx(exact);
+    ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = C.ok; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(padL, ey); ctx.lineTo(W - padR, ey); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = C.ok; ctx.textAlign = 'right'; ctx.font = '12px Consolas, monospace';
+    ctx.fillText(`真实极限 S(x) ≈ ${exact.toFixed(3)}`, W - padR, ey - 6);
+  }
+
+  // Partial sum polyline + dots
+  ctx.strokeStyle = C.accent; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  pts.forEach((pt, i) => {
+    const px = kToPx(i), py = yToPx(pt.y);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+  ctx.fillStyle = C.accent;
+  pts.forEach((pt, i) => {
+    ctx.beginPath(); ctx.arc(kToPx(i), yToPx(pt.y), 3.4, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.font = '12px sans-serif';
+  ctx.fillText('部分和 S_N(x) 随项数 N 的演变轨迹', padL + 8, plotTop + 14);
+
+  // Readout
+  const inside = p.R === Infinity || Math.abs(x) < p.R - 1e-9 || (Math.abs(x + p.R) < 1e-6 && p.leftClosed) || (Math.abs(x - p.R) < 1e-6 && p.rightClosed);
+  const lastVal = pts[pts.length - 1].y;
+  const ro = document.getElementById('lr-readout');
+  if (ro) {
+    ro.innerHTML = `
+      <div class="readout-tile"><div class="readout-label">理论收敛域</div><div class="readout-value">${p.domain}</div></div>
+      <div class="readout-tile"><div class="readout-label">当前点 x = ${x.toFixed(2)} 状态</div><div class="readout-value" style="color:${inside ? 'var(--ok)' : 'var(--danger)'}">${inside ? '✓ 收敛区内' : '× 发散区（爆炸/振荡）'}</div></div>
+      <div class="readout-tile"><div class="readout-label">第 ${N} 项部分和 S<sub>${N}</sub>(x)</div><div class="readout-value">${Math.abs(lastVal) > 1e5 ? lastVal.toExponential(2) : lastVal.toFixed(4)}</div></div>
+    `;
+  }
+}
+
+function buildTaylorLab(card) {
+  const p = TAYLOR_PRESETS[state.labTaylorPreset];
+  card.innerHTML = `
+    <h2 class="paper-title" style="font-size:22px;">麦克劳林多项式逐阶逼近实验室</h2>
+    <p class="lesson-subtitle" style="margin-bottom:14px;">拖动项数 N，对比真实曲线（深绿）与多项式逼近 P<sub>n</sub>(x)（陶土红），亲眼看懂“收敛墙”的几何含义。</p>
+  `;
+  const ctrl = document.createElement('div');
+  ctrl.className = 'lab-controls';
+  const preRow = document.createElement('div');
+  preRow.className = 'preset-row';
+  for (const [k, v] of Object.entries(TAYLOR_PRESETS)) {
+    const b = document.createElement('button');
+    b.className = 'preset-btn' + (k === state.labTaylorPreset ? ' active' : '');
+    b.innerHTML = formatProse(v.name);
+    b.addEventListener('click', () => { state.labTaylorPreset = k; renderLabs(); });
+    preRow.appendChild(b);
+  }
+  const right = document.createElement('div');
+  right.style.display = 'flex'; right.style.gap = '10px'; right.style.alignItems = 'center';
+  right.innerHTML = `<label class="slider-group">展开项数 N <input id="lt-n" type="range" min="1" max="14" step="1" value="${state.labTaylorN}" /><span class="slider-val" id="lt-n-val">${state.labTaylorN}</span></label>`;
+  const playBtn = document.createElement('button');
+  playBtn.className = 'btn';
+  playBtn.textContent = '▶ 逐阶演变';
+  playBtn.addEventListener('click', () => {
+    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶演变'; return; }
+    state.labTaylorN = 1;
+    playBtn.textContent = '■ 暂停';
+    state.animTimer = setInterval(() => {
+      document.getElementById('lt-n').value = state.labTaylorN;
+      document.getElementById('lt-n-val').textContent = state.labTaylorN;
+      drawTaylorCanvas();
+      state.labTaylorN++;
+      if (state.labTaylorN > 14) { state.labTaylorN = 14; stopAnim(); playBtn.textContent = '▶ 逐阶演变'; }
+    }, 450);
+  });
+  right.appendChild(playBtn);
+  ctrl.append(preRow, right);
+  card.appendChild(ctrl);
+
+  const cbox = document.createElement('div');
+  cbox.className = 'canvas-box';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360"></canvas>';
+  card.appendChild(cbox);
+
+  const ins = document.createElement('div');
+  ins.className = 'lab-insight';
+  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  card.appendChild(ins);
+
+  document.getElementById('lt-n').addEventListener('input', e => {
+    stopAnim();
+    state.labTaylorN = parseInt(e.target.value, 10);
+    document.getElementById('lt-n-val').textContent = state.labTaylorN;
+    drawTaylorCanvas();
+  });
+  drawTaylorCanvas();
+}
+
+function drawTaylorCanvas() {
+  const cv = document.getElementById('lab-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const C = getThemeColors();
+  const W = cv.width, H = cv.height;
+  const p = TAYLOR_PRESETS[state.labTaylorPreset];
+  const N = state.labTaylorN;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.surface;
+  ctx.fillRect(0, 0, W, H);
+
+  const xToPx = x => ((x - p.xMin) / (p.xMax - p.xMin)) * W;
+  const yToPx = y => H - ((y - p.yMin) / (p.yMax - p.yMin)) * H;
+
+  // Convergence boundary walls if finite R
+  if (p.R < Infinity) {
+    ctx.fillStyle = C.accentSoft;
+    ctx.fillRect(xToPx(-p.R), 0, xToPx(p.R) - xToPx(-p.R), H);
+    ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = C.border; ctx.lineWidth = 1.5;
+    for (const bx of [-p.R, p.R]) {
+      ctx.beginPath(); ctx.moveTo(xToPx(bx), 0); ctx.lineTo(xToPx(bx), H); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = C.muted; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`收敛区 (-${p.R}, ${p.R})`, xToPx(0), 22);
+  }
+
+  // Axes
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(0, yToPx(0)); ctx.lineTo(W, yToPx(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xToPx(0), 0); ctx.lineTo(xToPx(0), H); ctx.stroke();
+
+  // True function
+  ctx.strokeStyle = C.ok; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  let started = false;
+  for (let px = 0; px <= W; px += 2) {
+    const x = p.xMin + (px / W) * (p.xMax - p.xMin);
+    const y = p.fn(x);
+    if (!Number.isFinite(y) || y < p.yMin - 3 || y > p.yMax + 3) { started = false; continue; }
+    if (!started) { ctx.moveTo(px, yToPx(y)); started = true; } else ctx.lineTo(px, yToPx(y));
+  }
+  ctx.stroke();
+
+  // Taylor polynomial
+  ctx.strokeStyle = C.accent; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  started = false;
+  for (let px = 0; px <= W; px += 2) {
+    const x = p.xMin + (px / W) * (p.xMax - p.xMin);
+    const y = p.poly(x, N);
+    if (!Number.isFinite(y) || y < p.yMin - 4 || y > p.yMax + 4) { started = false; continue; }
+    if (!started) { ctx.moveTo(px, yToPx(y)); started = true; } else ctx.lineTo(px, yToPx(y));
+  }
+  ctx.stroke();
+
+  // Legend
+  ctx.font = '12.5px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = C.ok; ctx.fillText(`━━ 原函数 f(x) = ${p.name}`, 18, 24);
+  ctx.fillStyle = C.accent; ctx.fillText(`━━ 前 ${N} 项麦克劳林逼近 P_${N}(x)`, 18, 44);
+}
+
+function buildFourierLab(card) {
+  const p = FOURIER_PRESETS[state.labFourierPreset];
+  card.innerHTML = `
+    <h2 class="paper-title" style="font-size:22px;">傅里叶谐波合成 & 狄利克雷间断点演示</h2>
+    <p class="lesson-subtitle" style="margin-bottom:14px;">拖动谐波数 N，亲眼看见光滑的正弦/余弦波如何拼出带直角的周期方波与锯齿波！</p>
+  `;
+  const ctrl = document.createElement('div');
+  ctrl.className = 'lab-controls';
+  const preRow = document.createElement('div');
+  preRow.className = 'preset-row';
+  for (const [k, v] of Object.entries(FOURIER_PRESETS)) {
+    const b = document.createElement('button');
+    b.className = 'preset-btn' + (k === state.labFourierPreset ? ' active' : '');
+    b.innerHTML = formatProse(v.name);
+    b.addEventListener('click', () => { state.labFourierPreset = k; renderLabs(); });
+    preRow.appendChild(b);
+  }
+  const right = document.createElement('div');
+  right.style.display = 'flex'; right.style.gap = '10px'; right.style.alignItems = 'center'; right.style.flexWrap = 'wrap';
+  right.innerHTML = `<label class="slider-group">谐波数 N <input id="lf-n" type="range" min="1" max="25" step="1" value="${state.labFourierN}" /><span class="slider-val" id="lf-n-val">${state.labFourierN}</span></label>`;
+  const playBtn = document.createElement('button');
+  playBtn.className = 'btn';
+  playBtn.textContent = '▶ 逐阶叠加';
+  playBtn.addEventListener('click', () => {
+    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; return; }
+    state.labFourierN = 1;
+    playBtn.textContent = '■ 暂停';
+    state.animTimer = setInterval(() => {
+      document.getElementById('lf-n').value = state.labFourierN;
+      document.getElementById('lf-n-val').textContent = state.labFourierN;
+      drawFourierCanvas();
+      state.labFourierN++;
+      if (state.labFourierN > 25) { state.labFourierN = 25; stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; }
+    }, 260);
+  });
+  right.appendChild(playBtn);
+  ctrl.append(preRow, right);
+  card.appendChild(ctrl);
+
+  const cbox = document.createElement('div');
+  cbox.className = 'canvas-box';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360"></canvas>';
+  card.appendChild(cbox);
+
+  const ins = document.createElement('div');
+  ins.className = 'lab-insight';
+  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  card.appendChild(ins);
+
+  document.getElementById('lf-n').addEventListener('input', e => {
+    stopAnim();
+    state.labFourierN = parseInt(e.target.value, 10);
+    document.getElementById('lf-n-val').textContent = state.labFourierN;
+    drawFourierCanvas();
+  });
+  drawFourierCanvas();
+}
+
+function drawFourierCanvas() {
+  const cv = document.getElementById('lab-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const C = getThemeColors();
+  const W = cv.width, H = cv.height;
+  const p = FOURIER_PRESETS[state.labFourierPreset];
+  const N = state.labFourierN;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.surface;
+  ctx.fillRect(0, 0, W, H);
+
+  const xMin = -2 * Math.PI, xMax = 2 * Math.PI;
+  const yMin = state.labFourierPreset === 'saw' ? -4.2 : state.labFourierPreset === 'tri' ? -0.6 : -1.7;
+  const yMax = state.labFourierPreset === 'saw' ? 4.2 : state.labFourierPreset === 'tri' ? 3.8 : 1.7;
+
+  const xToPx = x => ((x - xMin) / (xMax - xMin)) * W;
+  const yToPx = y => H - ((y - yMin) / (yMax - yMin)) * H;
+
+  // Axes & pi markers
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(0, yToPx(0)); ctx.lineTo(W, yToPx(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xToPx(0), 0); ctx.lineTo(xToPx(0), H); ctx.stroke();
+  ctx.fillStyle = C.muted; ctx.font = '12px Consolas, monospace'; ctx.textAlign = 'center';
+  for (const [val, lbl] of [[-Math.PI, '-π'], [Math.PI, 'π'], [-2*Math.PI + 0.15, '-2π'], [2*Math.PI - 0.15, '2π']]) {
+    ctx.fillText(lbl, xToPx(val), yToPx(0) + 22);
+  }
+
+  // Target periodic wave (dashed)
+  ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = C.ok; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  let prevY = null;
+  for (let px = 0; px <= W; px += 2) {
+    const x = xMin + (px / W) * (xMax - xMin);
+    const y = p.fn(x);
+    if (prevY !== null && Math.abs(y - prevY) > 1.2) ctx.moveTo(px, yToPx(y));
+    else if (prevY === null) ctx.moveTo(px, yToPx(y));
+    else ctx.lineTo(px, yToPx(y));
+    prevY = y;
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Fourier partial sum S_N(x)
+  ctx.strokeStyle = C.accent; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let px = 0; px <= W; px += 1.5) {
+    const x = xMin + (px / W) * (xMax - xMin);
+    let y = p.dc || 0;
+    for (let k = 1; k <= N; k++) y += p.term(k, x);
+    if (px === 0) ctx.moveTo(px, yToPx(y)); else ctx.lineTo(px, yToPx(y));
+  }
+  ctx.stroke();
+
+  // Dirichlet midpoint dots at jumps
+  for (const jx of p.jumps) {
+    const px = xToPx(jx), py = yToPx(p.jumpVal);
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = C.surface; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = C.accent; ctx.stroke();
+  }
+
+  ctx.font = '12.5px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = C.ok; ctx.fillText(`--- 目标周期波形：${p.name}`, 18, 24);
+  ctx.fillStyle = C.accent; ctx.fillText(`━━ 前 ${N} 阶谐波合成 S_${N}(x)` + (p.jumps.length ? '（空心圆为狄利克雷间断点均值）' : ''), 18, 44);
+}
+
+function drawActiveLab() {
+  if (state.activeLab === 'lab-radius') drawRadiusCanvas();
+  else if (state.activeLab === 'lab-taylor') drawTaylorCanvas();
+  else drawFourierCanvas();
+}
+
+/* ==========================================================================
+   7. 模式三：18 题过关自测 + 错题本
+   ========================================================================== */
+function shuffleArr(arr) {
+  const c = [...arr];
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [c[i], c[j]] = [c[j], c[i]];
+  }
+  return c;
+}
+
+function startQuiz() {
+  let pool = [...QUIZ_BANK];
+  if (state.quizScope === 'wrong') pool = pool.filter(q => state.wrongQuizIds.has(q.id));
+  else if (state.quizScope !== 'all') pool = pool.filter(q => q.unitId === state.quizScope);
+  state.quizQueue = shuffleArr(pool).map(q => {
+    const mixed = shuffleArr(q.opts.map((o, idx) => ({ ...o, isCorrect: idx === 0 })));
+    return { ...q, shuffledOpts: mixed, correctIdx: mixed.findIndex(o => o.isCorrect) };
+  });
+  state.quizIndex = 0;
+  state.quizAnswered = null;
+  state.quizHistory = [];
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById('view-quiz');
+  wrap.innerHTML = '';
+
+  const bar = document.createElement('div');
+  bar.className = 'quiz-toolbar';
+  const sel = document.createElement('select');
+  sel.className = 'select-clean';
+  sel.innerHTML = `
+    <option value="all">✦ 三节综合过关测试（18题）</option>
+    <option value="u54">5.4 幂级数专项（6题）</option>
+    <option value="u55">5.5 函数展开成幂级数专项（6题）</option>
+    <option value="u56">5.6 傅里叶级数专项（6题）</option>
+    <option value="wrong">◇ 错题本专刷（${state.wrongQuizIds.size}题）</option>
+  `;
+  sel.value = state.quizScope;
+  sel.addEventListener('change', () => { state.quizScope = sel.value; startQuiz(); renderQuiz(); });
+
+  const restartBtn = document.createElement('button');
+  restartBtn.className = 'btn';
+  restartBtn.textContent = '◇ 重新洗牌出题';
+  restartBtn.addEventListener('click', () => { startQuiz(); renderQuiz(); });
+  bar.append(sel, restartBtn);
+  wrap.appendChild(bar);
+
+  const card = document.createElement('section');
+  card.className = 'paper-card';
+  wrap.appendChild(card);
+
+  if (state.quizQueue.length === 0) {
+    card.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);">当前错题本已清空！切换回「三节综合过关测试」再来检验一遍吧。</div>';
+    return;
+  }
+
+  if (state.quizIndex >= state.quizQueue.length) {
+    const total = state.quizHistory.length;
+    const right = state.quizHistory.filter(h => h.isRight).length;
+    const pct = Math.round((right / total) * 100);
+    card.innerHTML = `
+      <div style="text-align:center;">
+        <span class="tag-pill">✦ 过关自测成绩单</span>
+        <div style="margin:14px 0 8px;"><strong style="font-family:var(--font-serif);font-size:44px;color:var(--accent);">${pct}%</strong> <span style="color:var(--muted);">（答对 ${right} / ${total} 题）</span></div>
+        <p style="color:var(--text-body);margin-bottom:18px;">${pct === 100 ? '满分通关！这三节的核心概念与计算套路你已经彻底拿下。' : pct >= 80 ? '掌握得非常扎实！点下方专刷错题把最后几个小盲点清零。' : '错题已自动收进错题本，建议回看对应课时后再点「专刷错题」巩固！'}</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="q-retry">◇ 再测一轮</button>
+          ${state.wrongQuizIds.size ? `<button class="btn" id="q-wrong">✦ 专刷错题 (${state.wrongQuizIds.size})</button>` : ''}
+        </div>
+      </div>
+    `;
+    document.getElementById('q-retry').addEventListener('click', () => { startQuiz(); renderQuiz(); });
+    const wb = document.getElementById('q-wrong');
+    if (wb) wb.addEventListener('click', () => { state.quizScope = 'wrong'; startQuiz(); renderQuiz(); });
+    return;
+  }
+
+  const q = state.quizQueue[state.quizIndex];
+  const keys = ['A', 'B', 'C', 'D'];
+  const unitLabel = q.unitId === 'u54' ? '5.4 幂级数' : q.unitId === 'u55' ? '5.5 函数展开' : '5.6 傅里叶级数';
+
+  card.innerHTML = `
+    <div class="quiz-progress-bar"><span style="width:${Math.round((state.quizIndex / state.quizQueue.length) * 100)}%"></span></div>
+    <div class="lesson-meta-row">
+      <span class="breadcrumb">${unitLabel}${state.wrongQuizIds.has(q.id) ? ' · <span style="color:var(--danger)">错题重练</span>' : ''}</span>
+      <span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">第 ${state.quizIndex + 1} / ${state.quizQueue.length} 题</span>
+    </div>
+    <h3 class="quiz-stem">${formatProse(q.stem)}</h3>
+  `;
+
+  if (q.stemLatex) {
+    const sm = document.createElement('div');
+    sm.className = 'quiz-stem-math';
+    renderLatex(sm, q.stemLatex);
+    card.appendChild(sm);
+  }
+
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'quiz-options';
+  q.shuffledOpts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-option';
+    if (state.quizAnswered !== null) {
+      b.disabled = true;
+      if (i === q.correctIdx) b.classList.add('correct');
+      else if (i === state.quizAnswered) b.classList.add('wrong');
+    }
+    const k = document.createElement('span');
+    k.className = 'quiz-opt-key';
+    k.textContent = keys[i];
+    const c = document.createElement('span');
+    if (opt.latex) renderLatex(c, opt.latex);
+    else c.innerHTML = formatProse(opt.text);
+    b.append(k, c);
+    b.addEventListener('click', () => {
+      if (state.quizAnswered !== null) return;
+      state.quizAnswered = i;
+      const isRight = i === q.correctIdx;
+      state.quizHistory.push({ q, isRight });
+      if (isRight) state.wrongQuizIds.delete(q.id);
+      else state.wrongQuizIds.add(q.id);
+      saveWrong();
+      renderQuiz();
+    });
+    optsWrap.appendChild(b);
+  });
+  card.appendChild(optsWrap);
+
+  if (state.quizAnswered !== null) {
+    const isRight = state.quizAnswered === q.correctIdx;
+    const fb = document.createElement('div');
+    fb.className = 'quiz-feedback ' + (isRight ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>${isRight ? '✓ 回答正确！' : `◇ 答错了，正确答案是 ${keys[q.correctIdx]}（已记入错题本）`}</strong><br>${formatProse(q.explain)}`;
+    card.appendChild(fb);
+
+    const row = document.createElement('div');
+    row.style.textAlign = 'center'; row.style.marginTop = '18px';
+    const nextB = document.createElement('button');
+    nextB.className = 'btn primary';
+    nextB.textContent = state.quizIndex + 1 < state.quizQueue.length ? '下一题 (Enter / Space) →' : '查看成绩单 →';
+    nextB.addEventListener('click', () => { state.quizIndex++; state.quizAnswered = null; renderQuiz(); });
+    row.appendChild(nextB);
+    card.appendChild(row);
+  }
+
+  const hint = document.createElement('div');
+  hint.className = 'kbd-hint';
+  hint.innerHTML = '快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选择选项 · <kbd>Enter</kbd> / <kbd>Space</kbd> 下一题';
+  wrap.appendChild(hint);
+}
+
+/* ==========================================================================
+   8. 模式切换与初始化
+   ========================================================================== */
+function switchMode(m) {
+  stopAnim();
+  state.mode = m;
+  document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('view-course').style.display = m === 'course' ? '' : 'none';
+  document.getElementById('view-labs').style.display = m === 'labs' ? '' : 'none';
+  document.getElementById('view-quiz').style.display = m === 'quiz' ? '' : 'none';
+  if (m === 'course') renderCourse();
+  else if (m === 'labs') renderLabs();
+  else { startQuiz(); renderQuiz(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function init() {
+  loadState();
+  updateTopProgress();
+
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+  document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet, true)));
+
+  document.addEventListener('keydown', e => {
+    if (state.mode !== 'quiz') return;
+    if (state.quizAnswered === null && ['1', '2', '3', '4'].includes(e.key)) {
+      const btn = document.querySelectorAll('.quiz-option')[Number(e.key) - 1];
+      if (btn) btn.click();
+    } else if (state.quizAnswered !== null && (e.code === 'Space' || e.code === 'Enter')) {
+      e.preventDefault();
+      state.quizIndex++;
+      state.quizAnswered = null;
+      renderQuiz();
+    }
+  });
+
+  // Optional hash deep-links (#labs, #fourier, #taylor, #quiz, #L8, #dark)
+  const h = (location.hash || '').toLowerCase();
+  if (h.includes('dark')) applyTheme('dark', false);
+  else if (h.includes('eye')) applyTheme('eye', false);
+  const lm = h.match(/l([1-9])/);
+  if (lm) state.activeLessonId = 'L' + lm[1];
+  if (h.includes('fourier')) { state.activeLab = 'lab-fourier'; switchMode('labs'); }
+  else if (h.includes('taylor')) { state.activeLab = 'lab-taylor'; switchMode('labs'); }
+  else if (h.includes('labs')) { switchMode('labs'); }
+  else if (h.includes('quiz')) { switchMode('quiz'); }
+  else { renderCourse(); }
+}
+
+init();
+</script>
+</body>
+</html>

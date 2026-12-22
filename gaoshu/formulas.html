@@ -1,0 +1,4389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高数公式手账 · 第1–5章精要速记</title>
+<style>
+/* ==========================================================================
+   Claude Editorial UI — Warm Parchment Design Tokens (Zero-Dependency Offline)
+   ========================================================================== */
+:root {
+  /* Default: 米白 (Claude Warm Oat Parchment) */
+  --bg: #F4F2EC;
+  --bg-translucent: rgba(244, 242, 236, 0.88);
+  --surface: #FAF9F5;
+  --surface-2: #ECE9E0;
+  --surface-hover: #E5E1D6;
+  --text: #22201D;
+  --text-body: #33302B;
+  --muted: #736E65;
+  --border: #DFDBD0;
+  --border-strong: #CEC8BA;
+
+  /* Signature Terracotta Clay Accent */
+  --accent: #C96442;
+  --accent-hover: #B45333;
+  --accent-soft: #F3E5DE;
+  --accent-ring: rgba(201, 100, 66, 0.20);
+
+  /* Editorial Semantic States */
+  --warn: #8E5B17;
+  --warn-bg: #FBF3E1;
+  --warn-border: #E8D5AE;
+  --danger: #AE3E30;
+  --danger-bg: #F8E5E2;
+  --ok: #2D6A4F;
+  --ok-bg: #E6F0EA;
+  --ok-border: #B9D4C4;
+
+  /* Warm Charcoal Code Block */
+  --code-bg: #23211E;
+  --code-text: #EAE5DC;
+
+  /* Elevation & Typography */
+  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
+  --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
+}
+
+[data-theme="eye"] {
+  /* 护眼: Warm Botanical Sage */
+  --bg: #E6EDE3;
+  --bg-translucent: rgba(230, 237, 227, 0.90);
+  --surface: #F1F6EF;
+  --surface-2: #DCE6D8;
+  --surface-hover: #D2DFCD;
+  --text: #1F2B21;
+  --text-body: #2D3B30;
+  --muted: #5A6D5E;
+  --border: #C7D5C3;
+  --border-strong: #B3C5AE;
+  --accent: #316B4B;
+  --accent-hover: #25563B;
+  --accent-soft: #D7E8DC;
+  --accent-ring: rgba(49, 107, 75, 0.20);
+  --warn: #855814;
+  --warn-bg: #F3EBD1;
+  --warn-border: #DECFA3;
+  --danger: #A63B32;
+  --danger-bg: #F3DDDD;
+  --ok: #256442;
+  --ok-bg: #D5EAD9;
+  --ok-border: #A8CEB4;
+  --code-bg: #1B231D;
+  --code-text: #E2EBE2;
+}
+
+[data-theme="dark"] {
+  /* 深褐: Claude Warm Obsidian Dark */
+  --bg: #1A1917;
+  --bg-translucent: rgba(26, 25, 23, 0.90);
+  --surface: #23221F;
+  --surface-2: #2C2A26;
+  --surface-hover: #35322D;
+  --text: #EDEAE3;
+  --text-body: #D6D1C7;
+  --muted: #989286;
+  --border: #35332E;
+  --border-strong: #47443D;
+  --accent: #D97757;
+  --accent-hover: #E58667;
+  --accent-soft: rgba(217, 119, 87, 0.15);
+  --accent-ring: rgba(217, 119, 87, 0.28);
+  --warn: #E0A952;
+  --warn-bg: rgba(224, 169, 82, 0.11);
+  --warn-border: rgba(224, 169, 82, 0.26);
+  --danger: #E57A6D;
+  --danger-bg: rgba(229, 122, 109, 0.14);
+  --ok: #6BC490;
+  --ok-bg: rgba(107, 196, 144, 0.13);
+  --ok-border: rgba(107, 196, 144, 0.30);
+  --code-bg: #141311;
+  --code-text: #E9E4DB;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Base & Warm Scrollbar */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; }
+sub, sup {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.44em; }
+sub { bottom: -0.22em; }
+.ifrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-family: var(--font-math);
+  font-size: 0.88em;
+  line-height: 1.14;
+  text-align: center;
+}
+.ifrac-num {
+  padding: 0 0.22em 0.1em;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap;
+}
+.ifrac-den {
+  padding: 0.1em 0.22em 0;
+  white-space: nowrap;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Translucent Sticky Editorial Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: 58px;
+  background: var(--bg-translucent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.topbar-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-serif);
+  font-weight: 700; font-size: 17px; letter-spacing: 0.3px;
+  color: var(--text); white-space: nowrap;
+}
+.brand-mark { color: var(--accent); font-size: 18px; line-height: 1; }
+.brand-sub {
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
+  color: var(--muted); padding: 2px 8px; border-radius: 99px;
+  background: var(--surface-2); letter-spacing: 0.2px;
+}
+
+/* Mode Navigation Tabs */
+.mode-tabs {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface-2); padding: 3px; border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.mode-tab {
+  border: none; background: transparent; color: var(--muted);
+  padding: 6px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: all .16s ease; white-space: nowrap;
+}
+.mode-tab:hover { color: var(--text); }
+.mode-tab.active {
+  background: var(--surface); color: var(--text); font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Right Topbar Controls */
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 99px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--muted); white-space: nowrap;
+}
+.progress-pill strong {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  color: var(--text); font-weight: 600;
+}
+.progress-bar-mini {
+  width: 44px; height: 5px; border-radius: 99px;
+  background: var(--surface-2); overflow: hidden;
+}
+.progress-bar-mini span {
+  display: block; height: 100%; background: var(--accent);
+  border-radius: 99px; transition: width .25s ease;
+}
+
+.theme-switcher {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); padding: 3px; border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.theme-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease;
+}
+.theme-btn:hover { color: var(--text); }
+.theme-btn.active {
+  background: var(--surface); color: var(--text); font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Layout Shells */
+.app-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+.study-layout {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Sticky Left Index Sidebar */
+.sidebar {
+  position: sticky; top: 82px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.sidebar-quick {
+  display: flex; gap: 6px; margin-bottom: 12px;
+}
+.scope-chip {
+  flex: 1;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-body); padding: 7px 10px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  transition: all .15s ease; text-align: center;
+}
+.scope-chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.scope-chip.active {
+  background: var(--accent-soft); border-color: var(--accent);
+  color: var(--accent); font-weight: 600;
+}
+
+.search-box {
+  position: relative; margin-bottom: 10px;
+}
+.search-box input {
+  width: 100%; padding: 8px 12px 8px 30px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 9px; font-size: 13px; color: var(--text);
+  outline: none; transition: border-color .16s ease, box-shadow .16s ease;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-box input:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 13px; pointer-events: none;
+}
+
+.filter-pills {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px;
+}
+.pill {
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  padding: 3px 10px; border-radius: 99px; font-size: 12px; cursor: pointer;
+  transition: all .15s ease;
+}
+.pill:hover { border-color: var(--border-strong); color: var(--text); }
+.pill.active {
+  background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 600;
+}
+
+.chapter-group { margin-bottom: 16px; }
+.chapter-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 8px 5px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--muted); text-transform: uppercase;
+}
+.chapter-tag {
+  font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.chapter-tag.subtle {
+  background: var(--surface-2); color: var(--muted);
+}
+
+.nav-item {
+  width: 100%; text-align: left; border: none; background: transparent;
+  padding: 8px 10px; border-radius: 9px; margin-bottom: 2px;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  color: var(--text-body); font-size: 13.5px; line-height: 1.4;
+  transition: background .14s ease, color .14s ease;
+}
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item.active {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.nav-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item-count {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
+}
+.nav-item.active .nav-item-count { color: var(--accent); }
+
+/* Centered Single-Focus Editorial Paper Sheet */
+.main-column {
+  min-width: 0;
+  max-width: 840px;
+}
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 34px;
+  box-shadow: var(--shadow-card);
+}
+.sheet-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--muted); margin-bottom: 8px;
+}
+.exam-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 600;
+  padding: 2px 9px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.paper-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 25px; font-weight: 700; line-height: 1.32;
+  color: var(--text);
+}
+.sheet-summary {
+  margin: 0;
+  font-size: 14.5px; color: var(--text-body); line-height: 1.75;
+}
+
+.sheet-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  margin-top: 16px;
+}
+.toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+  padding: 7px 14px; border-radius: 9px; font-size: 13px; cursor: pointer;
+  font-weight: 500; box-shadow: var(--shadow-sm); transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+.btn.primary {
+  background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600;
+}
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FAF9F5; }
+.btn.active-soft {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600;
+}
+.btn.quiet {
+  box-shadow: none; background: transparent;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Formula Cards inside the Paper Sheet */
+.formula-list { display: flex; flex-direction: column; gap: 14px; }
+.formula-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 18px 20px;
+  transition: border-color .16s ease, background .16s ease;
+}
+.formula-card:hover { border-color: var(--border-strong); }
+.formula-card.mastered {
+  border-color: var(--ok-border);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+}
+.formula-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.formula-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.formula-name {
+  font-family: var(--font-serif);
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+
+.tier-badge {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+  letter-spacing: 0.3px; flex-shrink: 0;
+}
+.tier-must { background: var(--accent-soft); color: var(--accent); }
+.tier-apply { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.tier-skim { background: var(--surface-2); color: var(--muted); }
+
+.source-tag {
+  font-size: 11.5px; color: var(--muted);
+  padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mastery-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease; flex-shrink: 0;
+}
+.mastery-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.mastery-btn.done {
+  background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 600;
+}
+
+/* Mathematical Display Box */
+.math-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin-bottom: 11px;
+  overflow-x: auto;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.math-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  min-height: 36px;
+}
+.math-side {
+  display: inline-flex; align-items: center;
+}
+.math-sep {
+  font-family: var(--font-math);
+  font-size: 18px; color: var(--muted); padding: 0 2px;
+}
+.math-answer-wrap {
+  position: relative; display: inline-flex; align-items: center;
+  border-radius: 8px; transition: all .18s ease;
+}
+.math-answer-wrap.masked {
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  padding: 4px 14px;
+}
+.math-answer-wrap.masked:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.math-answer-wrap.masked .math-answer-content {
+  filter: blur(7px);
+  opacity: 0.16;
+  user-select: none;
+  pointer-events: none;
+}
+.math-answer-wrap.masked::after {
+  content: "◇ 点击揭晓公式";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+  color: var(--accent); letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.math-answer-wrap.revealed {
+  cursor: pointer;
+  background: var(--accent-soft);
+  padding: 2px 8px;
+}
+
+/* Native MathML Editorial Styling */
+math {
+  font-family: var(--font-math);
+  font-size: 18.5px;
+  color: var(--text);
+  line-height: 1.5;
+}
+math mtext {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-body);
+}
+.inline-math math { font-size: 15.5px; }
+.math-boxed {
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--accent-soft);
+}
+
+.formula-tip {
+  font-size: 13.5px; color: var(--text-body); line-height: 1.68;
+  display: flex; align-items: baseline; gap: 7px;
+}
+.tip-lead {
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  flex-shrink: 0; letter-spacing: 0.2px;
+}
+.formula-note {
+  margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6;
+}
+
+/* Quiet Collapsible Drawers */
+.drawers-section { margin-top: 24px; }
+.drawer {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color .16s ease;
+}
+.drawer:hover, .drawer[open] { border-color: var(--border-strong); }
+.drawer summary {
+  list-style: none; cursor: pointer;
+  padding: 12px 16px; font-size: 13.5px; font-weight: 600;
+  background: var(--bg); color: var(--text);
+  display: flex; align-items: center; justify-content: space-between;
+  user-select: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary:hover { background: var(--surface-2); }
+.drawer summary .chev { color: var(--muted); transition: transform .18s ease; font-size: 12px; }
+.drawer[open] summary .chev { transform: rotate(180deg); }
+.drawer-body {
+  padding: 16px 20px; border-top: 1px solid var(--border);
+  font-size: 14px; color: var(--text-body); line-height: 1.78;
+}
+.drawer-body ul { margin: 6px 0; padding-left: 20px; }
+.drawer-body li { margin-bottom: 6px; }
+
+/* Sheet Pagination */
+.sheet-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+
+/* Flashcard Drill Mode */
+.drill-wrap { max-width: 720px; margin: 0 auto; }
+.drill-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+}
+.select-clean {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 7px 12px; border-radius: 9px;
+  font-size: 13px; cursor: pointer; outline: none;
+}
+.select-clean:focus { border-color: var(--accent); }
+.flashcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 34px;
+  box-shadow: var(--shadow-card);
+  min-height: 360px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.flashcard-top {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; color: var(--muted); margin-bottom: 18px;
+}
+.flashcard-prompt {
+  text-align: center; padding: 20px 10px;
+}
+.flashcard-prompt h2 {
+  margin: 0 0 18px; font-family: var(--font-serif);
+  font-size: 22px; color: var(--text);
+}
+.flashcard-math-box {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 18px 26px; border-radius: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  max-width: 100%; overflow-x: auto;
+}
+.flashcard-answer {
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px dashed var(--border-strong);
+  text-align: center;
+}
+.flashcard-answer.hidden { display: none; }
+.flashcard-answer-tip {
+  margin-top: 14px; font-size: 13.5px; color: var(--text-body);
+  background: var(--bg); padding: 10px 14px; border-radius: 9px;
+  text-align: left; border: 1px solid var(--border);
+}
+.flashcard-actions {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 24px; flex-wrap: wrap;
+}
+.kbd-hint {
+  text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted);
+}
+kbd {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 2px 6px; border-radius: 5px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--text-body);
+}
+
+/* Drill & Quiz Sub-tabs + Exam Quiz Components */
+.submode-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+}
+.submode-switch {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface-2); padding: 3px; border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.submode-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+}
+.submode-btn:hover { color: var(--text); }
+.submode-btn.active {
+  background: var(--surface); color: var(--text); font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.wrong-pill {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  padding: 1px 6px; border-radius: 99px;
+  background: var(--danger-bg); color: var(--danger);
+}
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px 34px;
+  box-shadow: var(--shadow-card);
+}
+.quiz-progress-bar {
+  height: 4px; border-radius: 99px; background: var(--surface-2);
+  overflow: hidden; margin-bottom: 20px;
+}
+.quiz-progress-bar span {
+  display: block; height: 100%; background: var(--accent);
+  transition: width .22s ease;
+}
+.quiz-question-stem {
+  font-family: var(--font-serif);
+  font-size: 19px; font-weight: 700; color: var(--text);
+  line-height: 1.55; margin: 0 0 14px;
+}
+.quiz-stem-math {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 11px; padding: 14px 18px; margin-bottom: 18px;
+  overflow-x: auto; display: flex; justify-content: center;
+}
+.quiz-options {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.quiz-option {
+  width: 100%; text-align: left;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); border-radius: 11px;
+  padding: 13px 16px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: all .15s ease; overflow-x: auto;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent); background: var(--surface);
+}
+.quiz-option:disabled { cursor: default; }
+.quiz-opt-key {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted);
+}
+.quiz-option.correct {
+  border-color: var(--ok); background: var(--ok-bg);
+}
+.quiz-option.correct .quiz-opt-key {
+  background: var(--ok); border-color: var(--ok); color: #FAF9F5;
+}
+.quiz-option.wrong {
+  border-color: var(--danger); background: var(--danger-bg);
+}
+.quiz-option.wrong .quiz-opt-key {
+  background: var(--danger); border-color: var(--danger); color: #FAF9F5;
+}
+.quiz-feedback {
+  margin-top: 16px; padding: 14px 16px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--bg);
+  font-size: 13.8px; line-height: 1.7;
+}
+.quiz-feedback.ok { border-color: var(--ok-border); background: var(--ok-bg); }
+.quiz-feedback.bad { border-color: var(--danger); background: var(--danger-bg); }
+.quiz-summary-score {
+  display: flex; align-items: baseline; justify-content: center; gap: 10px;
+  margin: 14px 0 8px;
+}
+.quiz-summary-score strong {
+  font-family: var(--font-serif); font-size: 44px; color: var(--accent); line-height: 1;
+}
+.quiz-review-list {
+  margin-top: 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.quiz-review-item {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 15px; font-size: 13.5px;
+}
+
+/* Guide & Sprint Mode */
+.guide-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.sprint-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  margin: 16px 0;
+}
+.sprint-step {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px;
+}
+.sprint-step-num {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  color: var(--accent); margin-bottom: 4px;
+}
+.sprint-step h4 {
+  margin: 0 0 6px; font-family: var(--font-serif); font-size: 15.5px;
+}
+.sprint-step p { margin: 0; font-size: 13px; color: var(--text-body); line-height: 1.65; }
+
+.curation-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px;
+}
+.curation-table th, .curation-table td {
+  text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.curation-table th {
+  font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
+}
+
+/* Code Block & Form */
+.code-pre {
+  margin: 10px 0 0; padding: 15px 18px; border-radius: 10px;
+  background: var(--code-bg); color: var(--code-text);
+  overflow-x: auto; font-family: var(--font-mono);
+  font-size: 12.8px; line-height: 1.62;
+}
+.tok-cm { color: #8F897E; font-style: italic; }
+.tok-kw { color: #E08764; font-weight: 600; }
+.tok-st { color: #9CC294; }
+.tok-nm { color: #E3BD74; }
+
+.form-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 12.5px; font-weight: 600; color: var(--text-body); }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 8px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 13.5px; outline: none;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.empty-state {
+  text-align: center; padding: 44px 20px; color: var(--muted);
+  background: var(--bg); border-radius: 12px; border: 1px dashed var(--border-strong);
+}
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 60;
+  background: var(--text); color: var(--surface);
+  padding: 10px 16px; border-radius: 10px; font-size: 13px;
+  box-shadow: var(--shadow-card); opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: all .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .study-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; padding-right: 0; }
+  .sprint-grid { grid-template-columns: 1fr; }
+  .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+  .paper-card { padding: 22px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .topbar, .sidebar, .sheet-toolbar, .sheet-footer, .mastery-btn { display: none !important; }
+  .study-layout { display: block; }
+  .paper-card { box-shadow: none; border: none; padding: 0; }
+}
+</style>
+<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:all .15s ease;white-space:nowrap;}.home-back:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span>高数公式手账</span>
+      <span class="brand-sub">第1–5章 · 可扩充</span>
+    </div>
+    <nav class="mode-tabs" aria-label="视图切换">
+      <button class="mode-tab active" data-mode="study">精读记背</button>
+      <button class="mode-tab" data-mode="drill">记背与考查</button>
+      <button class="mode-tab" data-mode="guide">考纲与更新</button>
+    </nav>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-pill" title="已掌握的公式数量">
+      <span>已背</span>
+      <strong id="top-progress-text">0 / 0</strong>
+      <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
+    </div>
+    <div class="theme-switcher" role="group" aria-label="配色主题">
+      <button class="theme-btn active" data-theme-set="light">米白</button>
+      <button class="theme-btn" data-theme-set="eye">护眼</button>
+      <button class="theme-btn" data-theme-set="dark">深褐</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-shell">
+  <!-- Mode 1: Study & Recall -->
+  <section id="view-study" class="study-layout">
+    <aside class="sidebar">
+      <div class="sidebar-quick">
+        <button class="scope-chip" id="scope-all">全部 1–5 章</button>
+        <button class="scope-chip active" id="scope-ch4">✦ 周六考 · 第4章</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">◇</span>
+        <input type="text" id="search-input" placeholder="搜索公式、题型或关键词…" autocomplete="off" />
+      </div>
+      <div class="filter-pills" id="tier-filters">
+        <button class="pill active" data-tier="all">全部</button>
+        <button class="pill" data-tier="must">必背</button>
+        <button class="pill" data-tier="apply">活用</button>
+        <button class="pill" data-tier="skim">了解</button>
+      </div>
+      <div id="sidebar-nav"></div>
+    </aside>
+
+    <div class="main-column">
+      <article class="paper-card" id="study-sheet"></article>
+    </div>
+  </section>
+
+  <!-- Mode 2: Flashcard Active Recall -->
+  <section id="view-drill" class="drill-wrap" style="display:none;"></section>
+
+  <!-- Mode 3: Exam Sprint, Curation Map & Extensible Update Panel -->
+  <section id="view-guide" class="guide-wrap" style="display:none;"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. 可持续扩充的数据源 (CHAPTERS)
+      ----------------------------------------------------------------------
+      说明：后续复习第 5 章（5.3–5.6 交错级数、幂级数、傅里叶级数）或补充新公式时，
+      只需按下方相同结构在对应章节的 modules / items 中追加对象即可：
+        - id: 唯一标识（用于记住“已背”进度）
+        - name: 公式名称
+        - tier: 'must' (必背) | 'apply' (活用套路) | 'skim' (了解/速查)
+        - source: 来源标记（如 '原笔记红笔' / '原笔记 ★' / '教材补充'）
+        - lines: [{ lhs: '左侧LaTeX', sep: '=', rhs: '右侧LaTeX' }]
+                 注：遮盖默背模式会自动隐藏 rhs；若只展示整条式子可不填 rhs
+        - tip: 一句话实战用法 / 考场避坑点
+        - note: (可选) 补充条件或记忆口诀
+   ========================================================================== */
+const BASE_CHAPTERS = [
+  {
+    id: 'ch1',
+    num: '第 1 章',
+    title: '极限与连续',
+    badge: '',
+    modules: [
+      {
+        id: 'ch1-equivalents',
+        title: '等价无穷小与两个重要极限',
+        summary: '求极限最核心的提速武器。把这 10 条等价替换与 1^∞ 秒杀式背熟，第 1 章计算题可覆盖七成以上。',
+        curation: [
+          '原笔记里的 ε-N / ε-δ 证明过程、e 的二项展开单调有界证明、邻域形式定义均已主动精简，考前只记结论与适用条件即可。',
+          '等价替换铁律（原笔记蓝笔重点）：仅在乘除因子中直接替换，加减项不可盲目替换（除非消去后不为 0 且阶数匹配）。',
+          '高阶无穷小运算只需记住一句话：加法看低阶 o(x^n)+o(x^m)=o(x^{min(m,n)})，乘法阶数相加。'
+        ],
+        examples: [
+          {
+            label: '广义化替换思路',
+            latex: '\\square \\to 0 \\implies \\sin\\square \\sim \\square,\\quad 1-\\cos\\square \\sim \\frac{1}{2}\\square^2,\\quad (1+\\square)^{\\frac{1}{\\square}} \\to e',
+            explain: '把 x 换成任何趋于 0 的整体（如 x²、sin x、1/n），所有等价公式和重要极限全部照常生效。'
+          },
+          {
+            label: '高阶无穷小运算法则（原笔记 IMG_4250）',
+            latex: 'x^n o(x^m)=o(x^{m+n}),\\quad o(x^n)\\cdot o(x^m)=o(x^{m+n}),\\quad o(x^n)+o(x^m)=o(x^{\\min(m,n)})',
+            explain: '做泰勒展开合并余项时直接用，不需要单背证明。'
+          }
+        ],
+        items: [
+          {
+            id: 'f1-eq-basic',
+            name: '基础等价无穷小 6 式（全等价于 x）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'x \\to 0:\\quad \\sin x,\\ \\tan x,\\ \\arcsin x,\\ \\arctan x', sep: '\\sim', rhs: 'x' },
+              { lhs: '\\ln(1+x),\\quad e^x - 1', sep: '\\sim', rhs: 'x' }
+            ],
+            tip: '遇到 0/0 型乘除因子立刻替换；括号里是整体 □→0 时照样成立。'
+          },
+          {
+            id: 'f1-eq-adv',
+            name: '进阶等价无穷小 4 式（易丢系数）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '1 - \\cos x', sep: '\\sim', rhs: '\\frac{1}{2}x^2' },
+              { lhs: '(1+x)^\\alpha - 1', sep: '\\sim', rhs: '\\alpha x \\quad \\left(\\text{特例 } \\sqrt[n]{1+x}-1 \\sim \\frac{1}{n}x\\right)' },
+              { lhs: 'a^x - 1', sep: '\\sim', rhs: 'x\\ln a \\quad \\left(\\log_a(1+x) \\sim \\frac{x}{\\ln a}\\right)' }
+            ],
+            tip: '1-cos x 最容易漏掉 1/2；带根号减 1 直接套 (1+x)^α - 1 ~ αx，比有理化快十倍。'
+          },
+          {
+            id: 'f1-imp-limits',
+            name: '两个重要极限（广义形式）',
+            tier: 'must',
+            source: '原笔记重点',
+            lines: [
+              { lhs: '\\lim_{\\square \\to 0} \\frac{\\sin\\square}{\\square}', sep: '=', rhs: '1' },
+              { lhs: '\\lim_{\\square \\to 0} (1+\\square)^{\\frac{1}{\\square}} = \\lim_{\\square \\to \\infty} \\left(1+\\frac{1}{\\square}\\right)^{\\square}', sep: '=', rhs: 'e' }
+            ],
+            tip: '凑第二重要极限只需盯住“1 + 无穷小”与其倒数次幂；更推荐直接用下一条 1^∞ 通式。'
+          },
+          {
+            id: 'f1-one-inf',
+            name: '1^∞ 型未定式秒杀公式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\lim \\alpha^{\\beta} \\quad (\\alpha \\to 1,\\ \\beta \\to \\infty)', sep: '=', rhs: 'e^{\\lim \\beta(\\alpha - 1)}' }
+            ],
+            tip: '考场别再去硬凑 (1+1/□)^□ 了！只要确认底数→1、指数→∞，直接算指数部分 lim β(α-1) 再放回 e 的右上角。'
+          },
+          {
+            id: 'f1-e-ineq',
+            name: '关于 e 与 ln(1+1/n) 的常用不等式',
+            tier: 'apply',
+            source: '原笔记 ☆',
+            lines: [
+              { lhs: '\\left(1+\\frac{1}{n}\\right)^n < e < \\left(1+\\frac{1}{n}\\right)^{n+1}', sep: '\\iff', rhs: '\\frac{1}{n+1} < \\ln\\left(1+\\frac{1}{n}\\right) < \\frac{1}{n}' }
+            ],
+            tip: '数列夹逼放缩、拉格朗日中值定理证明题和级数放缩都常直接借用这条双边不等式。'
+          }
+        ]
+      },
+      {
+        id: 'ch1-limits-tools',
+        title: '抓大头、常用数列极限与夹逼放缩',
+        summary: '处理 n→∞ 数列极限和多项式/和式极限的常用工具包，已为你校正原笔记中 3 处手写小笔误。',
+        curation: [
+          '四则运算法则与唯一性属于常识性直觉，不必逐条背诵；重点记“∞/∞ 抓最高次”和“0×有界=0”两个高频动作。',
+          '原笔记中 a^{1/n}=0（应为 q^n=0, |q|<1）、x-1<[x]<x（右侧应为 ≤）、递减数列“只找上界”（应为下界）均已在此自动校正。'
+        ],
+        examples: [
+          {
+            label: '三角不等式（原笔记方框，已校正左侧 ≤）',
+            latex: '\\big||a| - |b|\\big| \\le |a \\pm b| \\le |a| + |b|',
+            explain: '仅在做证明题或放缩时偶尔用到，了解方向即可。'
+          },
+          {
+            label: '极限存在性两大陷阱（原笔记 1.4）',
+            latex: '\\lim x_n = A \\neq 0,\\ \\lim y_n \\text{ 不存在} \\implies \\lim x_n y_n \\text{ 不存在}',
+            explain: '注意反过来：若 lim(x_n ± y_n) 存在，不能推出 lim x_n、lim y_n 各自存在。'
+          }
+        ],
+        items: [
+          {
+            id: 'f1-poly-ratio',
+            name: '有理分式 x→∞ 三分法（抓大头）',
+            tier: 'must',
+            source: '原笔记 ☆ 推',
+            lines: [
+              { lhs: '\\lim_{x \\to \\infty} \\frac{a_n x^n + \\cdots + a_0}{b_m x^m + \\cdots + b_0}', sep: '=', rhs: '\\begin{cases} 0, & m > n \\\\ \\frac{a_n}{b_m}, & m = n \\\\ \\infty, & m < n \\end{cases}' }
+            ],
+            tip: '分母次数高直接写 0，同次取首项系数比，分子次数高直接趋于 ∞（a_n, b_m ≠ 0）。'
+          },
+          {
+            id: 'f1-seq-common',
+            name: '4 个高频常用数列极限',
+            tier: 'must',
+            source: '原笔记框栏',
+            lines: [
+              { lhs: '\\lim_{n \\to \\infty} q^n \\ (|q|<1)', sep: '=', rhs: '0 \\qquad \\lim_{n \\to \\infty} \\sqrt[n]{n} = 1 \\qquad \\lim_{n \\to \\infty} a^{\\frac{1}{n}} = 1 \\ (a>0)' },
+              { lhs: '\\lim_{n \\to \\infty} \\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n}', sep: '=', rhs: '\\max\\{a_1, a_2, \\dots, a_m\\} \\quad (a_i > 0)' }
+            ],
+            tip: '遇到 n 次根号下多项指数之和，直接提最大底数，极限就是最大那个底数！'
+          },
+          {
+            id: 'f1-zero-bounded',
+            name: '无穷小 × 有界函数 = 0',
+            tier: 'must',
+            source: '原笔记重点',
+            lines: [
+              { lhs: '\\lim x_n = 0,\\ y_n \\text{ 有界}', sep: '\\implies', rhs: '\\lim (x_n y_n) = 0' }
+            ],
+            tip: '看到 sin(1/x)、cos(1/x) 在 x→0，或 sin x、cos x 在 x→∞ 时，别拆极限，先看外面有没有乘一个无穷小！'
+          },
+          {
+            id: 'f1-squeeze-kit',
+            name: '夹逼放缩常用 3 件套（取整 & 求和）',
+            tier: 'apply',
+            source: '原笔记 ☆',
+            lines: [
+              { lhs: '\\text{取整函数不等式：}', sep: '', rhs: 'x - 1 < [x] \\le x' },
+              { lhs: '1^2 + 2^2 + \\cdots + n^2', sep: '=', rhs: '\\frac{1}{6}n(n+1)(2n+1)' },
+              { lhs: '1\\cdot 2 + 2\\cdot 3 + \\cdots + n(n+1)', sep: '=', rhs: '\\frac{1}{3}n(n+1)(n+2)' }
+            ],
+            tip: '求含 [1/x] 的极限必用 x-1 < [x] ≤ x 夹逼；见到 n 项分式求和先想定积分定义或夹逼放缩。'
+          },
+          {
+            id: 'f1-order-mono',
+            name: '保序性易错点 & 单调有界方向',
+            tier: 'apply',
+            source: '原笔记 ☆ 圈注',
+            lines: [
+              { lhs: 'n > N \\text{ 时 } x_n > y_n', sep: '\\implies', rhs: '\\lim_{n\\to\\infty} x_n \\ge \\lim_{n\\to\\infty} y_n \\quad (\\text{严格变非严格!})' },
+              { lhs: '\\text{单调有界准则：}', sep: '', rhs: '\\{x_n\\}\\uparrow \\text{ 找上界};\\quad \\{x_n\\}\\downarrow \\text{ 找下界}' }
+            ],
+            tip: '选择题高频坑：数列严格大于 x_n > y_n，取极限后可能取等号（如 1/n > 0，极限为 0）。'
+          }
+        ]
+      },
+      {
+        id: 'ch1-continuity-trig',
+        title: '间断点分类、闭区间性质与三角速查',
+        summary: '间断点是必考送分题，记住判定树即可；三角平方关系和反三角极限直接服务于第 4 章积分与极限计算。',
+        curation: [
+          '和差化积 / 积化和差共 8 条公式记在原笔记里，但考试使用频次较低——已归入“了解”和下方速查抽屉，做三角积分遇到时翻看即可，考前不必强背。',
+          '函数非负/非正分解、奇偶分解知道思想即可，真正做第 4 章对称积分用的是“奇 0 偶倍”。'
+        ],
+        examples: [
+          {
+            label: '和差化积 4 式（原笔记蓝笔 · 用时速查）',
+            latex: '\\sin\\alpha \\pm \\sin\\beta = 2\\sin\\frac{\\alpha\\pm\\beta}{2}\\cos\\frac{\\alpha\\mp\\beta}{2},\\quad \\cos\\alpha + \\cos\\beta = 2\\cos\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}',
+            explain: '余弦相减别忘负号：cos α - cos β = -2 sin((α+β)/2) sin((α-β)/2)。'
+          },
+          {
+            label: '积化和差 4 式（原笔记蓝笔 · 三角乘积积分速查）',
+            latex: '\\sin\\alpha\\cos\\beta = \\frac{1}{2}[\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)],\\quad \\cos\\alpha\\cos\\beta = \\frac{1}{2}[\\cos(\\alpha+\\beta)+\\cos(\\alpha-\\beta)]',
+            explain: '以及 sin α sin β = -1/2 [cos(α+β) - cos(α-β)]。做 ∫sin(mx)cos(nx)dx 时直接套。'
+          }
+        ],
+        items: [
+          {
+            id: 'f1-discont',
+            name: '间断点查找与四类判定流程',
+            tier: 'must',
+            source: '原笔记整理',
+            lines: [
+              { lhs: '\\text{第一步：在哪找？}', sep: '\\to', rhs: '\\text{无定义点（分母为 0 等）} + \\text{分段点}' },
+              { lhs: '\\text{第一类（左右极限都存在）}', sep: '\\to', rhs: '\\begin{cases} f(x_0+0)=f(x_0-0) & \\text{可去间断点} \\\\ f(x_0+0)\\neq f(x_0-0) & \\text{跳跃间断点} \\end{cases}' },
+              { lhs: '\\text{第二类（至少一侧不存在）}', sep: '\\to', rhs: '\\begin{cases} \\text{至少一侧为 }\\infty & \\text{无穷间断点} \\\\ \\text{其他（如 }\\sin\\frac{1}{x}\\text{）} & \\text{振荡间断点} \\end{cases}' }
+            ],
+            tip: '别漏掉分段点！判断类型永远只看左极限 f(x_0-0) 和右极限 f(x_0+0)，跟该点函数值本身无关。'
+          },
+          {
+            id: 'f1-ivt',
+            name: '闭区间连续函数核心：零点定理与介值定理',
+            tier: 'must',
+            source: '原笔记 1.8',
+            lines: [
+              { lhs: 'f \\in C[a,b],\\quad f(a)\\cdot f(b) < 0', sep: '\\implies', rhs: '\\exists \\xi \\in (a,b),\\quad f(\\xi)=0' }
+            ],
+            tip: '题目要求证“方程在 (a,b) 内至少有一根”且不含导数，第一步就是移项构 f(x) 用零点定理（闭区间连续还自动有界、有最值）。'
+          },
+          {
+            id: 'f1-trig-sq',
+            name: '三角函数三大平方与倒数关系（积分地基）',
+            tier: 'must',
+            source: '原笔记六边形',
+            lines: [
+              { lhs: '\\sin^2 x + \\cos^2 x = 1,\\quad 1 + \\tan^2 x', sep: '=', rhs: '\\sec^2 x,\\quad 1 + \\cot^2 x = \\csc^2 x' },
+              { lhs: '\\sec x = \\frac{1}{\\cos x},\\quad \\csc x', sep: '=', rhs: '\\frac{1}{\\sin x},\\quad \\cot x = \\frac{1}{\\tan x}' }
+            ],
+            tip: '第 4 章做 tan²x、sec³x、根式三角代换全靠 1+tan²x = sec²x 互相转换，必须条件反射！'
+          },
+          {
+            id: 'f1-inv-trig',
+            name: '反三角主值区间与无穷远极限（高频坑！）',
+            tier: 'must',
+            source: '原笔记图像',
+            lines: [
+              { lhs: '\\lim_{x \\to +\\infty} \\arctan x = \\frac{\\pi}{2},\\quad \\lim_{x \\to -\\infty} \\arctan x', sep: '=', rhs: '-\\frac{\\pi}{2} \\quad (x\\to\\infty \\text{ 极限不存在!})' },
+              { lhs: '\\lim_{x \\to +\\infty} \\operatorname{arccot} x = 0,\\quad \\lim_{x \\to -\\infty} \\operatorname{arccot} x', sep: '=', rhs: '\\pi' },
+              { lhs: '\\arcsin x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right],\\quad \\arccos x', sep: '\\in', rhs: '[0, \\pi]' }
+            ],
+            tip: '只要题目里出现 x→∞ 的 arctan x、e^x 或 e^{1/x}（x→0），必须立刻分左右极限（+∞ 与 -∞）讨论！'
+          },
+          {
+            id: 'f1-polar-decomp',
+            name: '极坐标互化与函数奇偶分解',
+            tier: 'skim',
+            source: '原笔记 1.1',
+            lines: [
+              { lhs: 'x = \\rho\\cos\\theta,\\quad y = \\rho\\sin\\theta', sep: ',', rhs: '\\rho^2 = x^2 + y^2' },
+              { lhs: 'f(x) = \\underbrace{\\frac{f(x)+f(-x)}{2}}_{\\text{偶}} + \\underbrace{\\frac{f(x)-f(-x)}{2}}_{\\text{奇}}', sep: '', rhs: '' }
+            ],
+            tip: '知道形式即可，第 4 章对称区间积分的 ∫_{-a}^{a} f(x)dx = ∫_0^a [f(x)+f(-x)]dx 本质就是偶部翻倍、奇部归零。'
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'ch2',
+    num: '第 2 章',
+    title: '导数与微分',
+    badge: '',
+    modules: [
+      {
+        id: 'ch2-derivatives',
+        title: '必背导数表（三角 / 反三角易错核心）',
+        summary: '求导是第 4 章凑微分与分部积分的逆向底座。幂、指、对默认已熟，这里重点死磕最易记混的 8 条三角与反三角导数。',
+        curation: [
+          '基本四则求导和复合求导链式法则默认熟练，不再占版面；重点只列出笔记蓝笔专门圈出的三角 4 式与反三角 4 式。',
+          '已自动校正原笔记两处小笔误：(cot x)\' = -csc²x（补齐平方）与 (arcsin x)\' = 1/√(1-x²)（推导末尾的加号修正为减号）。'
+        ],
+        examples: [
+          {
+            label: '防记混口诀：所有 co- 开头全带负号！',
+            latex: '(\\cos x)\' = -\\sin x,\\quad (\\cot x)\' = -\\csc^2 x,\\quad (\\csc x)\' = -\\csc x\\cot x',
+            explain: '同样适用于 arccos x 和 arccot x！只要英文名以 co 开头，导数前面一定多一个负号。'
+          }
+        ],
+        items: [
+          {
+            id: 'f2-trig-deriv',
+            name: '易忘三角函数导数 4 式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '(\\tan x)\' = \\sec^2 x,\\qquad (\\cot x)\'', sep: '=', rhs: '-\\csc^2 x' },
+              { lhs: '(\\sec x)\' = \\sec x\\tan x,\\qquad (\\csc x)\'', sep: '=', rhs: '-\\csc x\\cot x' }
+            ],
+            tip: '第 4 章积分表的 (10)–(13) 就是这 4 条倒过来写！记牢这 4 条，积分表瞬间少背 4 条。'
+          },
+          {
+            id: 'f2-invtrig-deriv',
+            name: '反三角函数导数 4 式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '(\\arcsin x)\' = \\frac{1}{\\sqrt{1-x^2}},\\qquad (\\arccos x)\'', sep: '=', rhs: '-\\frac{1}{\\sqrt{1-x^2}}' },
+              { lhs: '(\\arctan x)\' = \\frac{1}{1+x^2},\\qquad (\\operatorname{arccot} x)\'', sep: '=', rhs: '-\\frac{1}{1+x^2}}' }
+            ],
+            tip: 'arcsin 分母带根号且是减号 √(1-x²)；arctan 分母无根号且是加号 1+x²。正反双向必须秒认！'
+          },
+          {
+            id: 'f2-elem-deriv',
+            name: '幂、指、对基础求导速览（温习即可）',
+            tier: 'skim',
+            source: '基础温习',
+            lines: [
+              { lhs: '(x^\\mu)\' = \\mu x^{\\mu-1},\\qquad (a^x)\'', sep: '=', rhs: 'a^x\\ln a \\quad (\\text{特例 } (e^x)\'=e^x)' },
+              { lhs: '(\\ln|x|)\' = \\frac{1}{x},\\qquad (\\log_a x)\'', sep: '=', rhs: '\\frac{1}{x\\ln a}' }
+            ],
+            tip: '特别注意 (ln|x|)\'=1/x 对正负 x 都成立，所以 ∫(1/x)dx 必须写绝对值 ln|x|+C。'
+          }
+        ]
+      },
+      {
+        id: 'ch2-rules-param',
+        title: '反函数、参数方程求导与微分关系链',
+        summary: '参数方程二阶导数是高频易错重灾区；一元函数的可微/可导/连续/极限关系链是概念选择题常客。',
+        curation: [
+          '原笔记里的“微分四则运算”和导数四则运算完全同形，只需记住“一阶微分形式不变性 dy = f\'(x)dx”即可，无需单背。'
+        ],
+        examples: [
+          {
+            label: '线性近似原笔记例题（IMG_4252）',
+            latex: '\\sqrt{2} = f(1.96 + 0.04) \\approx \\sqrt{1.96} + \\frac{1}{2\\sqrt{1.96}}\\cdot 0.04 = 1.4 + \\frac{0.04}{2.8}',
+            explain: '选一个离目标最近、且开方/三角值好算的基准点 x_0，直接代入 f(x_0)+f\'(x_0)Δx。'
+          }
+        ],
+        items: [
+          {
+            id: 'f2-inv-rule',
+            name: '反函数求导法则',
+            tier: 'must',
+            source: '原笔记 2.3',
+            lines: [
+              { lhs: 'y=f(x) \\text{ 的反函数 } x=\\varphi(y) \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)}' }
+            ],
+            tip: '求反函数一阶导只需倒数；若题目要求反函数二阶导 x\'\'(y)，别忘对 x 求导后还要再乘一次 dx/dy = 1/f\'(x)！'
+          },
+          {
+            id: 'f2-param-1',
+            name: '参数方程一阶导数',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\begin{cases} x=\\varphi(t) \\\\ y=\\psi(t) \\end{cases} \\implies \\frac{dy}{dx}', sep: '=', rhs: '\\frac{\\psi\'(t)}{\\varphi\'(t)} \\quad (\\varphi\'(t)\\neq 0)' }
+            ],
+            tip: '分子是 y 对 t 求导，分母是 x 对 t 求导，千万别写反。'
+          },
+          {
+            id: 'f2-param-2',
+            name: '参数方程二阶导数（极高频易错！）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{\\psi\'(t)}{\\varphi\'(t)}\\right)}{\\varphi\'(t)}', sep: '=', rhs: '\\frac{\\psi\'\'(t)\\varphi\'(t) - \\varphi\'\'(t)\\psi\'(t)}{[\\varphi\'(t)]^3}' }
+            ],
+            tip: '牢记分母是三次方 [φ\'(t)]³！实战时与其背展开式，不如记住“把一阶导结果对 t 求导后，务必再除以一次 x\'(t)”。'
+          },
+          {
+            id: 'f2-rel-chain',
+            name: '一元函数：可微 · 可导 · 连续 · 极限关系链',
+            tier: 'apply',
+            source: '原笔记蓝笔框图',
+            lines: [
+              { lhs: '\\text{可微} \\Longleftrightarrow \\text{可导}', sep: '\\Longrightarrow', rhs: '\\text{连续} \\Longrightarrow \\text{极限存在}' }
+            ],
+            tip: '仅可微与可导等价！连续不一定可导（如 |x| 在 0 点尖角）；极限存在不一定连续（可去间断点）。'
+          },
+          {
+            id: 'f2-linear-approx',
+            name: '微分定义与一阶线性近似',
+            tier: 'apply',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'dy = f\'(x_0)\\,dx,\\qquad f(x_0+\\Delta x)', sep: '\\approx', rhs: 'f(x_0) + f\'(x_0)\\Delta x' }
+            ],
+            tip: 'dy 是 Δy 的线性主部：Δy = dy + o(Δx)。算近似值直接套切线增量即可。'
+          }
+        ]
+      },
+      {
+        id: 'ch2-higher-order',
+        title: '高阶导数公式与莱布尼茨公式',
+        summary: '求 n 阶导数考场只有两条路：直接套这 3 组常见 n 阶导公式，或者乘积形式用莱布尼茨公式（多项式放后面只算前几项）。',
+        curation: [
+          '原笔记中的二项式展开 (a+b)^n 只是用来类比记忆莱布尼茨公式的脚手架，记熟莱布尼茨系数 C_n^k 即可。'
+        ],
+        examples: [
+          {
+            label: '莱布尼茨实战选元技巧',
+            latex: '(x^2 e^{3x})^{(n)} = C_n^0 (e^{3x})^{(n)} x^2 + C_n^1 (e^{3x})^{(n-1)}(2x) + C_n^2 (e^{3x})^{(n-2)}\\cdot 2',
+            explain: '把低次多项式放在 v 的位置，求导到超过其次数立刻归 0，只需写 2–3 项！'
+          }
+        ],
+        items: [
+          {
+            id: 'f2-ho-exp',
+            name: '指数函数 n 阶导数',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\left(a^{kx+b}\\right)^{(n)}', sep: '=', rhs: 'a^{kx+b}\\cdot (\\ln a)^n \\cdot k^n' }
+            ],
+            tip: '最常见是 (e^{kx+b})^{(n)} = k^n e^{kx+b}，链式法则每次多提一个 k。'
+          },
+          {
+            id: 'f2-ho-trig',
+            name: '正余弦函数 n 阶导数',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '[\\sin(ax+b)]^{(n)}', sep: '=', rhs: 'a^n\\sin\\left(ax+b+\\frac{n\\pi}{2}\\right)' },
+              { lhs: '[\\cos(ax+b)]^{(n)}', sep: '=', rhs: 'a^n\\cos\\left(ax+b+\\frac{n\\pi}{2}\\right)' }
+            ],
+            tip: '每求一次导相位加 π/2，并且外面乘一次系数 a；sin²x 先降幂成 (1-cos 2x)/2 再套公式！'
+          },
+          {
+            id: 'f2-ho-frac',
+            name: '有理分式 1/(ax+b) 的 n 阶导数',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\left(\\frac{1}{ax+b}\\right)^{(n)}', sep: '=', rhs: '\\frac{(-1)^n a^n n!}{(ax+b)^{n+1}}' }
+            ],
+            tip: '遇到二次分母如 1/(x²-1)，先拆成部分分式 A/(x-1) + B/(x+1)，再逐项套本公式；ln(ax+b) 先求 1 阶导就变成它！'
+          },
+          {
+            id: 'f2-leibniz',
+            name: '莱布尼茨公式（两函数乘积 n 阶导）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '(uv)^{(n)}', sep: '=', rhs: '\\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}' }
+            ],
+            tip: '形式与二项式定理完全一致，0 阶导就是函数本身。永远把多项式设为 v！'
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'ch3',
+    num: '第 3 章',
+    title: '微分中值定理与导数应用',
+    badge: '',
+    modules: [
+      {
+        id: 'ch3-mvt-curvature',
+        title: '三大微分中值定理与曲率公式',
+        summary: '中值定理考的是“看结论挑定理 + 构造辅助函数”；曲率公式纯背诵送分，别把分母的 3/2 次方忘掉。',
+        curation: [
+          '费马引理只需知道“可导极值点必有 f\'(x_0)=0”，不必背诵长段文字。',
+          '中值定理证明题不需要死背题干，重点记住：含单函数导数等于 0 → 罗尔；含函数差值或不等式 → 拉格朗日；含双函数比值 → 柯西。'
+        ],
+        examples: [
+          {
+            label: '罗尔定理辅助函数构造（原笔记 IMG_4254）',
+            latex: '\\text{证 } f\'(\\xi)=f(\\xi) \\implies \\text{构造 } F(x)=e^{-x}f(x),\\quad F\'(x)=e^{-x}[f\'(x)-f(x)]',
+            explain: '一般规律：遇到 f\'(x) + k f(x) = 0，直接乘积分因子 e^{kx} 构造 F(x)=e^{kx}f(x)！多项式方程有根则直接原函数积分构造 F(x)。'
+          },
+          {
+            label: '拉格朗日证对数不等式（原笔记 IMG_4254）',
+            latex: '\\ln\\left(1+\\frac{1}{n}\\right)=\\ln(n+1)-\\ln n = \\frac{1}{\\xi}\\cdot 1 \\quad (\\xi \\in (n, n+1))',
+            explain: '立刻得到 1/(n+1) < ln(1+1/n) < 1/n，比记过程更高效。'
+          }
+        ],
+        items: [
+          {
+            id: 'f3-rolle',
+            name: '罗尔定理（证 f\'(ξ)=0 / 方程有根）',
+            tier: 'apply',
+            source: '原笔记 3.1',
+            lines: [
+              { lhs: 'f \\in C[a,b],\\ (a,b)\\text{ 可导},\\ f(a)=f(b)', sep: '\\implies', rhs: '\\exists \\xi\\in(a,b),\\quad f\'(\\xi)=0' }
+            ],
+            tip: '三条件（闭连续、开可导、端点等）缺一不可；证明题核心是反推原函数或乘 e^{kx} 构造满足 f(a)=f(b) 的 F(x)。'
+          },
+          {
+            id: 'f3-lagrange',
+            name: '拉格朗日中值定理（证差值不等式神器）',
+            tier: 'apply',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'f \\in C[a,b],\\ (a,b)\\text{ 可导}', sep: '\\implies', rhs: 'f(b)-f(a) = f\'(\\xi)(b-a) \\quad (\\xi\\in(a,b))' }
+            ],
+            tip: '只要题目里出现 f(b)-f(a)、ln(n+1)-ln n、arctan b - arctan a 之类的同类函数相减，第一时间用拉格朗日！'
+          },
+          {
+            id: 'f3-cauchy',
+            name: '柯西中值定理（双函数比值）',
+            tier: 'apply',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'f,g \\in C[a,b],\\ (a,b)\\text{ 可导},\\ g\'(x)\\neq 0', sep: '\\implies', rhs: '\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f\'(\\xi)}{g\'(\\xi)}' }
+            ],
+            tip: '结论里同时出现两个不同函数的导数比 f\'(ξ)/g\'(ξ)（或带 2ξ 等因子，可把 g(x) 设为 x²）时优先考虑柯西。'
+          },
+          {
+            id: 'f3-curvature',
+            name: '曲率与曲率半径公式',
+            tier: 'must',
+            source: '原笔记 3.7',
+            lines: [
+              { lhs: 'K', sep: '=', rhs: '\\frac{|y\'\'|}{(1 + y\'^2)^{\\frac{3}{2}}},\\qquad R = \\frac{1}{K}' }
+            ],
+            tip: '纯公式送分题：分子别忘绝对值 |y\'\'|，分母是 (1+y\'²) 的 3/2 次方；驻点 y\'=0 处直接简化为 K=|y\'\'|。'
+          },
+          {
+            id: 'f3-fermat',
+            name: '费马引理',
+            tier: 'skim',
+            source: '原笔记 3.1',
+            lines: [
+              { lhs: 'f(x) \\text{ 在 } x_0 \\text{ 可导且取极值}', sep: '\\implies', rhs: 'f\'(x_0) = 0' }
+            ],
+            tip: '注意仅是必要条件（如 y=x³ 在 0 点导数为 0 但非极值；y=|x| 在 0 点不可导却是极值）。'
+          }
+        ]
+      },
+      {
+        id: 'ch3-taylor',
+        title: '泰勒公式与 5 大常用麦克劳林展开',
+        summary: '求极限的终极王牌（加减相消无法等价替换时，直接泰勒展开秒杀），同时也为第 5 章幂级数展开打下基础！',
+        curation: [
+          '这 5 个常用麦克劳林展开式是整个高数上册复利最高的必背组：第 1 章求极限、第 3 章证不等式、第 5 章函数展开成幂级数全都要用。',
+          '求极限不用背全项，熟记每个函数的前 2–3 个非零项，按“上下同阶”原则展开即可。'
+        ],
+        examples: [
+          {
+            label: '原笔记极限例题 1（IMG_4255）',
+            latex: '\\lim_{n\\to\\infty} n^2\\left(1 - n\\sin\\frac{1}{n}\\right) = \\lim_{n\\to\\infty} \\frac{1 - n\\left(\\frac{1}{n}-\\frac{1}{6n^3}+o\\left(\\frac{1}{n^3}\\right)\\right)}{\\frac{1}{n^2}} = \\frac{1}{6}',
+            explain: '把 sin(1/n) 展开到 1/n³ 项，与前面的 1 精确相消后直接读出系数 1/6。'
+          },
+          {
+            label: '原笔记极限例题 2（IMG_4255 铅笔题补全）',
+            latex: '\\lim_{x\\to 0}\\frac{\\cos x - e^{-\\frac{1}{2}x^2}}{x^4} = \\lim_{x\\to 0}\\frac{\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}\\right)-\\left(1-\\frac{x^2}{2}+\\frac{x^4}{8}\\right)+o(x^4)}{x^4} = -\\frac{1}{12}',
+            explain: '分母是 x⁴，分子两项都老老实实展到 x⁴ 阶：1/24 - 1/8 = -2/24 = -1/12。'
+          }
+        ],
+        items: [
+          {
+            id: 'f3-mac-exp',
+            name: 'e^x 麦克劳林展开式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'e^x', sep: '=', rhs: '1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots + \\frac{x^n}{n!} + o(x^n)' }
+            ],
+            tip: '全正号 + 全阶乘。遇到 e^{-x²/2} 直接把式中的 x 整体换成 -x²/2。'
+          },
+          {
+            id: 'f3-mac-sin',
+            name: 'sin x 麦克劳林展开式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\sin x', sep: '=', rhs: 'x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots + (-1)^n\\frac{x^{2n+1}}{(2n+1)!} + o(x^{2n+2})' }
+            ],
+            tip: '奇函数只留奇次项，正负交替带阶乘；求极限最常用前两项 x - x³/6。'
+          },
+          {
+            id: 'f3-mac-cos',
+            name: 'cos x 麦克劳林展开式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\cos x', sep: '=', rhs: '1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots + (-1)^n\\frac{x^{2n}}{(2n)!} + o(x^{2n+1})' }
+            ],
+            tip: '偶函数只留偶次项，正负交替带阶乘；求极限最常用前三项 1 - x²/2 + x⁴/24。'
+          },
+          {
+            id: 'f3-mac-ln',
+            name: 'ln(1+x) 麦克劳林展开式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\ln(1+x)', sep: '=', rhs: 'x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots + (-1)^{n-1}\\frac{x^n}{n} + o(x^n)' }
+            ],
+            tip: '易错警报：分母没有阶乘！只是 1, 2, 3, …, n，正负交替。'
+          },
+          {
+            id: 'f3-mac-binom',
+            name: '(1+x)^m 二项展开式',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '(1+x)^m', sep: '=', rhs: '1 + mx + \\frac{m(m-1)}{2!}x^2 + \\cdots + \\frac{m(m-1)\\cdots(m-n+1)}{n!}x^n + o(x^n)' }
+            ],
+            tip: '算 √(1+x) 展两项够用：1 + x/2 - x²/8；m=-1 时特化为 1/(1+x) = 1 - x + x² - x³ + …。'
+          },
+          {
+            id: 'f3-taylor-rem',
+            name: '一般泰勒公式（拉格朗日余项 vs 皮亚诺余项）',
+            tier: 'apply',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: 'f(x)', sep: '=', rhs: '\\sum_{k=0}^{n}\\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + R_n(x)' },
+              { lhs: '\\text{拉格朗日（证明用）}', sep: ':', rhs: 'R_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}' },
+              { lhs: '\\text{皮亚诺（极限用）}', sep: ':', rhs: 'R_n(x)=o((x-x_0)^n)' }
+            ],
+            tip: '口诀：算极限用皮亚诺（局部、展开到分母同阶），证不等式或中值题用拉格朗日（整体带 ξ）。'
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'ch4',
+    num: '第 4 章',
+    title: '积分及其应用',
+    badge: '周六考',
+    modules: [
+      {
+        id: 'ch4-basic-table',
+        title: '必背基本积分表与补充高频公式',
+        summary: '周六考试第一优先级！基础 (1)–(11) 是求导逆运算不用死背，把下方标 ★ 的 10 条补充高频公式背到肌肉记忆，积分速度翻倍。',
+        curation: [
+          '教材基本积分表 (1)–(11) 完全是第 2 章导数表的逆写，已折叠到下方速查抽屉，避免挤占背诵注意力。',
+          '原笔记教材第 164 页手画五角星 ★ 的 (12)–(13)、手写补充 (14)–(20)、红笔圈出的 arctan 公式，以及活页纸上的两个根式积分和蓝笔推导的 ∫sec³x dx，全部集中在本节作为死背核心！'
+        ],
+        examples: [
+          {
+            label: '基础积分表 (1)–(11) 速览（温习即可，别漏 +C 与绝对值）',
+            latex: '\\int x^\\mu\\,dx=\\frac{x^{\\mu+1}}{\\mu+1}+C\\ (\\mu\\neq -1),\\quad \\int\\frac{1}{x}\\,dx=\\ln|x|+C,\\quad \\int a^x\\,dx=\\frac{a^x}{\\ln a}+C',
+            explain: '以及 ∫cos x dx = sin x + C，∫sin x dx = -cos x + C，∫sec²x dx = tan x + C，∫csc²x dx = -cot x + C，∫1/√(1-x²) dx = arcsin x + C，∫1/(1+x²) dx = arctan x + C。'
+          },
+          {
+            label: '∫sec³x dx 忘掉时 3 步现推法（原笔记 IMG_4258）',
+            latex: '\\int\\sec^3 x\\,dx = \\int\\sec x\\,d(\\tan x) = \\sec x\\tan x - \\int(\\sec^2 x - 1)\\sec x\\,dx',
+            explain: '展开后把右边的 -∫sec³x dx 移到左边合并得 2∫sec³x dx = sec x tan x + ∫sec x dx，除以 2 即得！'
+          }
+        ],
+        items: [
+          {
+            id: 'f4-sec-tan',
+            name: '易忘基础三角积分 (12)–(13)',
+            tier: 'must',
+            source: '教材手标 ★',
+            lines: [
+              { lhs: '\\int \\sec x\\tan x\\,dx', sep: '=', rhs: '\\sec x + C' },
+              { lhs: '\\int \\csc x\\cot x\\,dx', sep: '=', rhs: '-\\csc x + C' }
+            ],
+            tip: '教材第 164 页你专门画了两个五角星 ★！记住 (sec x)\'=sec x tan x，(csc x)\'=-csc x cot x，立刻对应。'
+          },
+          {
+            id: 'f4-tan-cot',
+            name: '正切与余切积分 (14)–(15)',
+            tier: 'must',
+            source: '原笔记手写 ①②',
+            lines: [
+              { lhs: '\\int \\tan x\\,dx', sep: '=', rhs: '-\\ln|\\cos x| + C' },
+              { lhs: '\\int \\cot x\\,dx', sep: '=', rhs: '\\ln|\\sin x| + C' }
+            ],
+            tip: '千万别记反负号：tan = sin/cos，凑 d(cos x) 会吐一个负号，所以是 -ln|cos x|！'
+          },
+          {
+            id: 'f4-sec-csc',
+            name: '正割与余割积分 (16)–(17)',
+            tier: 'must',
+            source: '原笔记手写 ③',
+            lines: [
+              { lhs: '\\int \\sec x\\,dx', sep: '=', rhs: '\\ln|\\sec x + \\tan x| + C = \\frac{1}{2}\\ln\\left|\\frac{1+\\sin x}{1-\\sin x}\\right| + C' },
+              { lhs: '\\int \\csc x\\,dx', sep: '=', rhs: '\\ln|\\csc x - \\cot x| + C' }
+            ],
+            tip: '考场高频！sec 里面是加号 (sec+tan)，csc 里面是减号 (csc-cot)。两种写法完全等价。'
+          },
+          {
+            id: 'f4-a2-arctan',
+            name: '分母 x²+a² 积分 (19)（最高频！）',
+            tier: 'must',
+            source: '原笔记红笔',
+            lines: [
+              { lhs: '\\int \\frac{1}{x^2 + a^2}\\,dx', sep: '=', rhs: '\\frac{1}{a}\\arctan\\frac{x}{a} + C \\quad (a \\neq 0)' }
+            ],
+            tip: '原笔记唯一用红笔标出的公式！有理函数配方收尾必用，千万别漏最前面那个 1/a！'
+          },
+          {
+            id: 'f4-a2-ln',
+            name: '平方差倒数积分 (18)',
+            tier: 'must',
+            source: '原笔记手写补录',
+            lines: [
+              { lhs: '\\int \\frac{1}{x^2 - a^2}\\,dx', sep: '=', rhs: '\\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right| + C \\quad (a \\neq 0)' }
+            ],
+            tip: '若是 1/(a²-x²)，把绝对值里翻个个儿：1/(2a) ln|(a+x)/(a-x)| + C，系数始终是 1/(2a)。'
+          },
+          {
+            id: 'f4-a2-arcsin',
+            name: '根式 √(a²-x²) 倒数积分 (20)',
+            tier: 'must',
+            source: '教材补充 (20)',
+            lines: [
+              { lhs: '\\int \\frac{1}{\\sqrt{a^2 - x^2}}\\,dx', sep: '=', rhs: '\\arcsin\\frac{x}{a} + C \\quad (a > 0)' }
+            ],
+            tip: '对比 1/(x²+a²)：这个前面没有 1/a！只把里面的 x 换成 x/a 即可。'
+          },
+          {
+            id: 'f4-root-ln',
+            name: '根式 √(u²±a²) 倒数积分',
+            tier: 'must',
+            source: '活页纸第 1 条',
+            lines: [
+              { lhs: '\\int \\frac{du}{\\sqrt{u^2 \\pm a^2}}', sep: '=', rhs: '\\ln\\left|u + \\sqrt{u^2 \\pm a^2}\\right| + C' }
+            ],
+            tip: '背一条顶两条！不管根号里是 +a² 还是 -a²，结果都是 ln|u + 原根式| + C，直接省去繁琐三角代换！'
+          },
+          {
+            id: 'f4-root-up',
+            name: '分子根式 √(a²+t²) 积分 & ∫sec³x dx',
+            tier: 'must',
+            source: '活页纸 + 蓝笔推导',
+            lines: [
+              { lhs: '\\int \\sqrt{a^2 + t^2}\\,dt', sep: '=', rhs: '\\frac{t}{2}\\sqrt{a^2+t^2} + \\frac{a^2}{2}\\ln\\left|t + \\sqrt{a^2+t^2}\\right| + C' },
+              { lhs: '\\int \\sec^3 x\\,dx', sep: '=', rhs: '\\frac{1}{2}\\left(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right) + C' }
+            ],
+            tip: '算抛物线弧长 ∫√(1+x²)dx 时直接套第一条（a=1），10 秒出答案；三角代换算完常撞到 ∫sec³x dx，背住省 5 分钟！'
+          }
+        ]
+      },
+      {
+        id: 'ch4-var-limit',
+        title: '变上限积分求导与积分中值定理',
+        summary: '第 4 章必考大/小题！核心就两件事：上下限含 x 直接套链式法则；被积函数里混了 x，能提就提，提不出就换元赶出去。',
+        curation: [
+          '定积分的常识性质（如 ∫_a^a = 0、∫_a^b = -∫_b^a、∫_a^b 1 dx = b-a、保号性 f≥g ⇒ ∫f≥∫g）看一眼就懂，不占背诵清单。'
+        ],
+        examples: [
+          {
+            label: '原笔记经典例题：被积函数含 x 换元求导（IMG_4256 & 4258）',
+            latex: '\\frac{d}{dx}\\int_{x}^{x^2} f(x-t)\\,dt \\xRightarrow{u=x-t} -\\frac{d}{dx}\\int_{0}^{x-x^2} f(u)\\,du = -f(x-x^2)(1-2x)',
+            explain: '关键动作：令 u = x - t，则 dt = -du；t=x 时 u=0，t=x² 时 u=x-x²。换完元后被积函数里彻底没有 x 了，直接套求导通式！'
+          }
+        ],
+        items: [
+          {
+            id: 'f4-var-basic',
+            name: '变上下限积分求导通式（核心必背）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\frac{d}{dx}\\int_{h(x)}^{g(x)} f(t)\\,dt', sep: '=', rhs: 'f(g(x))\\cdot g\'(x) - f(h(x))\\cdot h\'(x)' }
+            ],
+            tip: '口诀：上限代入乘上限导，减去下限代入乘下限导！常与洛必达法则联合考 0/0 型极限。'
+          },
+          {
+            id: 'f4-var-with-x',
+            name: '被积函数含求导变量 x 的两步套路',
+            tier: 'apply',
+            source: '原笔记双下划线',
+            lines: [
+              { lhs: '\\text{情形 1（乘积可提）}\\int_x^{x^2} x f(t)\\,dt', sep: '\\to', rhs: 'x\\int_x^{x^2} f(t)\\,dt \\quad (\\text{提出后用乘法求导})' },
+              { lhs: '\\text{情形 2（复合难提）}\\int_x^{x^2} f(x-t)\\,dt', sep: '\\to', rhs: '\\text{令 } u=x-t \\text{ 换元，把 } x \\text{ 赶进上下限!}' }
+            ],
+            tip: '绝对不能对被积函数里的 x 直接求偏导或直接代入！只要积分号里出现求导变量 x，先“提”或“换元”。'
+          },
+          {
+            id: 'f4-int-mvt',
+            name: '积分中值定理（含 θ 形式）',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\int_a^b f(x)\\,dx', sep: '=', rhs: 'f(\\xi)(b-a) = f\\big(a+\\theta(b-a)\\big)(b-a)' }
+            ],
+            tip: 'f 在 [a,b] 连续时成立（ξ∈[a,b], θ∈[0,1]）。求含积分的极限或估值不等式时常用来“消掉积分号”。'
+          },
+          {
+            id: 'f4-nl-prop',
+            name: '微积分基本公式（牛顿-莱布尼茨）与变上限性质',
+            tier: 'skim',
+            source: '教材 4.2 + 笔记',
+            lines: [
+              { lhs: '\\int_a^b f(x)\\,dx = F(b) - F(a),\\qquad \\left(\\int_a^x f(t)\\,dt\\right)\'', sep: '=', rhs: 'f(x)' }
+            ],
+            tip: '只要 f(x) 连续，变上限函数一定可导且导数就是 f(x)；原函数一定存在。'
+          }
+        ]
+      },
+      {
+        id: 'ch4-substitution-parts',
+        title: '两大换元法与分部积分口诀',
+        summary: '积分计算最核心的方法论：先看能不能凑微分 → 有根号套第二类三角/根式代换 → 异类函数相乘直接背“指三幂对反”进微分！',
+        curation: [
+          '定积分换元定理 (定理 4.7) 的严谨证明不必背，只死记“换元三件套：上下限、被积函数、积分变量同步换，且换限不回代”。',
+          '三角有理式万能代换 t=tan(x/2) 计算量较大，仅作为“凑微分和三角恒等变形都无效”时的兜底方案了解即可。'
+        ],
+        examples: [
+          {
+            label: '高频凑微分 6 组速认（考场第一直觉）',
+            latex: '\\frac{dx}{x}=d(\\ln x),\\quad \\frac{dx}{\\sqrt{x}}=2d(\\sqrt{x}),\\quad e^x dx=d(e^x),\\quad \\frac{dx}{1+x^2}=d(\\arctan x)',
+            explain: '以及 sin x dx = -d(cos x)，sec²x dx = d(tan x)。看到分母或幂次里套着某个函数，立刻扫描外面是不是它的导数！'
+          },
+          {
+            label: '万能代换兜底公式（t = tan(x/2)）',
+            latex: '\\sin x = \\frac{2t}{1+t^2},\\quad \\cos x = \\frac{1-t^2}{1+t^2},\\quad dx = \\frac{2}{1+t^2}\\,dt',
+            explain: '原笔记写了“万能式法”作为备忘；仅当普通三角凑微分失效时（如 ∫1/(2+sin x)dx）使用。'
+          }
+        ],
+        items: [
+          {
+            id: 'f4-sub1',
+            name: '第一类换元（凑微分）与定积分换元三必须',
+            tier: 'apply',
+            source: '原笔记方框',
+            lines: [
+              { lhs: '\\int f(\\varphi(x))\\,\\boxed{\\varphi\'(x)\\,dx}', sep: '=', rhs: '\\int f(\\varphi(x))\\,d\\varphi(x)' },
+              { lhs: '\\text{定积分换元三必须：}', sep: '', rhs: '\\text{① 换上下限} \\quad \\text{② 换被积函数} \\quad \\text{③ 换积分变量}' }
+            ],
+            tip: '定积分换元后直接用新上下限算结果，绝对不要再回代原变量！'
+          },
+          {
+            id: 'f4-sub2-radicals',
+            name: '第二类换元 5 大根式代换模板',
+            tier: 'must',
+            source: '原笔记蓝笔 ①–⑤',
+            lines: [
+              { lhs: '\\sqrt{a^2 + x^2}', sep: '\\to', rhs: 'x = a\\tan t \\quad (\\text{或 } a\\operatorname{sh}t)' },
+              { lhs: '\\sqrt{a^2 - x^2}', sep: '\\to', rhs: 'x = a\\sin t \\quad (\\text{或 } a\\cos t)' },
+              { lhs: '\\sqrt{x^2 - a^2}', sep: '\\to', rhs: 'x = a\\sec t \\quad (\\text{或 } a\\operatorname{ch}t)' },
+              { lhs: '\\sqrt{ax^2+bx+c} \\text{ 先配方};\\quad \\sqrt[n]{ax+b}', sep: '\\to', rhs: '\\text{整体令 } \\sqrt[n]{ax+b} = t' }
+            ],
+            tip: '背法极简：利用 1+tan²=sec²、1-sin²=cos²、sec²-1=tan² 消去根号！不定积分算完别忘画直角三角形回代 x。'
+          },
+          {
+            id: 'f4-ibp-rule',
+            name: '分部积分公式与“进微分”口诀',
+            tier: 'must',
+            source: '原笔记蓝笔 + 5条规则',
+            lines: [
+              { lhs: '\\int u\\,dv', sep: '=', rhs: 'uv - \\int v\\,du' },
+              { lhs: '\\text{谁先进 } d(\\cdot)\\text{？口诀「指三幂对反」}', sep: ':', rhs: '\\text{越靠前越先进微分！（指数/三角优先，对数/反三角绝不进）}' }
+            ],
+            tip: '对照笔记 5 条：①幂×三角→三角进；②幂×指→指进；③幂×对→幂进；④幂×反三角→幂进；⑤指×三角→连做两次移项解方程！'
+          },
+          {
+            id: 'f4-exp-trick',
+            name: '指数分式巧妙凑微分（原笔记边栏例题）',
+            tier: 'apply',
+            source: '原笔记边栏',
+            lines: [
+              { lhs: '\\int \\frac{1}{1+e^x}\\,dx = \\int \\frac{e^{-x}}{e^{-x}+1}\\,dx', sep: '=', rhs: '-\\ln(1+e^{-x}) + C = x - \\ln(1+e^x) + C' }
+            ],
+            tip: '遇到 1/(1+e^x) 别急着换元，分子分母同乘 e^{-x} 一步凑成 -d(1+e^{-x})/(1+e^{-x})！'
+          }
+        ]
+      },
+      {
+        id: 'ch4-rational-wallis',
+        title: '有理函数、反常积分与对称 / 华里士秒杀',
+        summary: '定积分大题最常见的提速技巧组！华里士点火公式、奇 0 偶倍、[0,π] 消 x 公式在考场上每次都能省下 3–5 分钟。',
+        curation: [
+          '有理函数不必死背繁杂的待定系数大表，核心死磕“二次不可约分母：先凑分母导数得 ln，余常数配方得 arctan”这一套固定流程。'
+        ],
+        examples: [
+          {
+            label: '原笔记有理函数核心例题完整拆解（IMG_4258 蓝笔）',
+            latex: '\\int\\frac{3x+4}{x^2-x+1}\\,dx = \\frac{3}{2}\\int\\frac{2x-1}{x^2-x+1}\\,dx + \\frac{11}{2}\\int\\frac{dx}{\\left(x-\\frac{1}{2}\\right)^2+\\left(\\frac{\\sqrt{3}}{2}\\right)^2}',
+            explain: '第一步：凑分母导数 (x²-x+1)\'=2x-1，令 3x+4 = (3/2)(2x-1) + 11/2；第二步：前项得 (3/2)ln(x²-x+1)，后项套红笔 arctan 公式得 (11/√3)arctan((2x-1)/√3) + C。'
+          }
+        ],
+        items: [
+          {
+            id: 'f4-wallis',
+            name: '华里士公式（点火公式 · 笔记两页重复！）',
+            tier: 'must',
+            source: '活页纸 + 蓝笔重点',
+            lines: [
+              { lhs: '\\int_0^{\\frac{\\pi}{2}} \\sin^n x\\,dx = \\int_0^{\\frac{\\pi}{2}} \\cos^n x\\,dx', sep: '=', rhs: '\\begin{cases} \\frac{(n-1)!!}{n!!}\\cdot\\frac{\\pi}{2}, & n \\ge 2 \\text{ 正偶数} \\\\ \\frac{(n-1)!!}{n!!}, & n \\ge 3 \\text{ 正奇数} \\end{cases}' }
+            ],
+            tip: '必背神技！口诀：分母从 n 开始隔 2 往下乘，分子从 n-1 开始隔 2 往下乘，偶数尾巴乘 π/2，奇数不乘！'
+          },
+          {
+            id: 'f4-sym-period',
+            name: '对称区间“奇 0 偶倍”与周期平移不变',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\int_{-a}^{a} f(x)\\,dx', sep: '=', rhs: '\\int_0^a [f(x)+f(-x)]\\,dx \\quad (\\text{奇为 }0,\\ \\text{偶为 }2\\int_0^a)' },
+              { lhs: '\\int_a^{a+T} f(x)\\,dx', sep: '=', rhs: '\\int_0^T f(x)\\,dx \\quad (f \\text{ 以 } T \\text{ 为周期})' }
+            ],
+            tip: '只要看到对称上下限 [-a, a]，先拆奇偶项消掉奇函数！哪怕不是纯奇偶，套 f(x)+f(-x) 也常能化简（如 1/(1+e^x) + 1/(1+e^{-x}) = 1）。'
+          },
+          {
+            id: 'f4-pi-sin',
+            name: '[0, π] 区间消去 x 神技',
+            tier: 'must',
+            source: '活页纸第 8 条',
+            lines: [
+              { lhs: '\\int_0^{\\pi} x\\,f(\\sin x)\\,dx', sep: '=', rhs: '\\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx = \\pi\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx' }
+            ],
+            tip: '看到 [0, π] 上 x 乘以只含 sin x 的式子，直接把 x 换成区间中点 π/2 提出来！随后常接华里士公式秒出答案。'
+          },
+          {
+            id: 'f4-rational-quad',
+            name: '不可约二次分母两步套路 + 部分分式拆项',
+            tier: 'apply',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\int \\frac{Ax+B}{ax^2+bx+c}\\,dx', sep: '\\to', rhs: 'k\\int\\frac{\\text{分母}\'}{\\text{分母}}\\,dx + m\\int\\frac{dx}{u^2+p^2}' },
+              { lhs: '\\text{拆项模板：}\\frac{\\cdots}{(x-1)(x+2)^2(x^2-x+1)}', sep: '=', rhs: '\\frac{A}{x-1}+\\frac{B}{x+2}+\\frac{C}{(x+2)^2}+\\frac{Dx+E}{x^2-x+1}' }
+            ],
+            tip: '拆项口诀：单次因式配常数 A；k 重因式从 1 次拆到 k 次；不可约二次因式分子配一次式 Dx+E。'
+          },
+          {
+            id: 'f4-improper',
+            name: '反常积分本质 & 指数反常积分速记',
+            tier: 'apply',
+            source: '活页纸 + 笔记 4.7',
+            lines: [
+              { lhs: '\\int_0^{+\\infty} e^{-kx}\\,dx \\quad (k > 0)', sep: '=', rhs: '\\frac{1}{k}' }
+            ],
+            tip: '反常积分 = 定积分 + 极限！遇到瑕积分（如区间内部有分母为 0 的点）务必在瑕点处拆成两段分别取极限，绝不能直接牛顿-莱布尼茨跨过去！'
+          }
+        ]
+      },
+      {
+        id: 'ch4-applications',
+        title: '定积分几何与物理应用（基础 + 秒杀结论）',
+        summary: '面积、弧长、旋转体体积是硬必背；活页纸上记录的 4 条二级结论（质心定理、抛物线面积、抽水比例、阻尼正弦面积）专攻选填秒杀与验算！',
+        curation: [
+          '时间紧张时，优先确保前 3 条（极坐标面积、弧长、绕 x 轴旋转体体积）100% 牢记不丢分。',
+          '后 4 条二级结论属于“记了能在选填省 5 分钟、没记住也能微元法现推”的加分项，已分出层次，按精力取舍。'
+        ],
+        examples: [
+          {
+            label: '绕 y 轴旋转体补充对比（防混用）',
+            latex: 'V_x = \\pi\\int_a^b y^2\\,dx,\\qquad V_y = 2\\pi\\int_a^b x|y|\\,dx \\ (\\text{柱壳法}) = \\pi\\int_c^d x^2\\,dy',
+            explain: '绕 x 轴用圆盘法 πy²dx；绕 y 轴用柱壳法 2πx|y|dx 往往比反解 x(y) 更省事！'
+          }
+        ],
+        items: [
+          {
+            id: 'f4-polar-area',
+            name: '极坐标面积公式',
+            tier: 'must',
+            source: '活页纸加框',
+            lines: [
+              { lhs: 'S', sep: '=', rhs: '\\boxed{\\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2(\\theta)\\,d\\theta} \\quad (\\text{闭曲线取 } [0, 2\\pi])' }
+            ],
+            tip: '千万别漏系数 1/2！心形线、双纽线等对称图形先找对称轴算一瓣再翻倍，避免 r<0 算错区间。'
+          },
+          {
+            id: 'f4-arc-len',
+            name: '曲线弧长公式（直角坐标 + 极坐标）',
+            tier: 'must',
+            source: '活页纸 + 笔记 4.8',
+            lines: [
+              { lhs: 'L_{\\text{直角}}', sep: '=', rhs: '\\int_a^b \\sqrt{1 + (y\')^2}\\,dx' },
+              { lhs: 'L_{\\text{极坐标}}', sep: '=', rhs: '\\int_{\\alpha}^{\\beta} \\sqrt{r^2(\\theta) + [r\'(\\theta)]^2}\\,d\\theta' }
+            ],
+            tip: '若是参数方程 x(t), y(t)，弧长就是 ∫√(x\'²+y\'²)dt。根号里往往能配成完全平方或化为 sin/cos！'
+          },
+          {
+            id: 'f4-vol-x',
+            name: '绕 x 轴旋转体体积公式',
+            tier: 'must',
+            source: '原笔记 4.8',
+            lines: [
+              { lhs: 'V_x', sep: '=', rhs: '\\int_{x_1}^{x_2} \\pi y^2\\,dx' }
+            ],
+            tip: '两曲线 y_上 ≥ y_下 ≥ 0 围成区域绕 x 轴旋转时，注意是 π∫(y_上² - y_下²)dx，不是 (y_上 - y_下)²！'
+          },
+          {
+            id: 'f4-pappus',
+            name: '古尔丁 / 帕普斯质心旋转体体积（二级秒杀）',
+            tier: 'apply',
+            source: '活页纸第 4 条',
+            lines: [
+              { lhs: 'V', sep: '=', rhs: 'S \\times \\text{质心绕旋转轴一周的长度} = S \\cdot 2\\pi d' }
+            ],
+            tip: '圆、椭圆、正方形等质心一眼看穿的图形绕偏心直线（如 x=3、x+y=5）旋转时，用这招 10 秒出答案！'
+          },
+          {
+            id: 'f4-parabola-area',
+            name: '抛物线与直线围成面积秒杀公式',
+            tier: 'apply',
+            source: '活页纸第 5 条',
+            lines: [
+              { lhs: 'x=ay^2+by+c \\text{ 与直线围成 } S', sep: '=', rhs: '\\frac{|a|}{6}|y_2 - y_1|^3' }
+            ],
+            tip: '同理对 y=ax²+bx+c 型抛物线为 (|a|/6)|x₂-x₁|³。只需联立求出两交点坐标差，不用做三次项积分！'
+          },
+          {
+            id: 'f4-water-damped',
+            name: '半球抽水做功比例 & 阻尼正弦总面积（选填验算）',
+            tier: 'skim',
+            source: '活页纸第 3 & 9 条',
+            lines: [
+              { lhs: '\\text{半球抽水（自顶深 } h \\text{）}\\frac{W(h)}{W_{\\text{总}}}', sep: '=', rhs: '1 - \\left(1 - \\frac{h^2}{R^2}\\right)^2' },
+              { lhs: 'y=e^{-ax}\\sin(bx)\\ (x\\ge 0)\\text{ 总面积 } S', sep: '=', rhs: '\\frac{b}{a^2+b^2}\\cdot\\frac{e^{\\frac{a\\pi}{b}}+1}{e^{\\frac{a\\pi}{b}}-1} \\quad (a,b>0)' }
+            ],
+            tip: '周六考前精力有限可只混眼熟：半球抽水做功大题用微元法几步就能推，阻尼正弦总面积本质是等比级数求和。'
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'ch5',
+    num: '第 5 章',
+    title: '无穷级数',
+    badge: '持续更新',
+    modules: [
+      {
+        id: 'ch5-positive-series',
+        title: '常用基准级数与正项级数审敛法（5.1–5.2）',
+        summary: '审敛法背诵的核心不是背文字，而是“看通项长相 3 秒选对判别法”！先牢记三大基准级数，再用比较/比值/根值对号入座。',
+        curation: [
+          '原笔记 5.1–5.2 的全部重点已完整收录，尤其是标注“重”的对数 p-级数和蓝笔写的比值/根值选法特征。',
+          '最新补充的 5.3 交错级数（莱布尼茨、绝对/条件收敛）与 5.4 幂级数核心已合并到下一节，随时切换查看与抽背。'
+        ],
+        examples: [
+          {
+            label: '正项级数 3 秒选法决策树',
+            latex: '\\text{含 } n! / c^n \\to \\text{比值法};\\quad \\text{含 } (\\cdots)^n / n^n \\to \\text{根值法};\\quad \\text{分式/等价无穷小} \\to \\text{极限比较配 } p\\text{-级数}',
+            explain: '做题前先瞄一眼通项是否趋于 0：若 lim u_n ≠ 0，不用任何审敛法，直接判定发散！'
+          }
+        ],
+        items: [
+          {
+            id: 'f5-benchmarks',
+            name: '三大基准级数（等比 / p-级数 / 对数 p-级数）',
+            tier: 'must',
+            source: '原笔记标“重”',
+            lines: [
+              { lhs: '\\text{等比级数 } \\sum_{n=0}^{\\infty} aq^n', sep: ':', rhs: '|q|<1\\text{ 收敛};\\quad |q|\\ge 1\\text{ 发散}' },
+              { lhs: 'p\\text{-级数 } \\sum_{n=1}^{\\infty} \\frac{1}{n^p}', sep: ':', rhs: 'p>1\\text{ 收敛};\\quad p\\le 1\\text{ 发散}' },
+              { lhs: '\\text{对数 } p\\text{-级数 } \\sum_{n=2}^{\\infty} \\frac{1}{n^\\alpha \\ln^\\beta n}', sep: ':', rhs: '\\begin{cases} \\alpha>1\\text{ 收},\\ \\alpha<1\\text{ 发} \\\\ \\alpha=1\\text{ 时：}\\beta>1\\text{ 收},\\ \\beta\\le 1\\text{ 发} \\end{cases}' }
+            ],
+            tip: '对数 p-级数你专门标了“重”字！口诀：先看 n 的幂次 α，只有 α 刚好等于 1 时才轮到 ln 的幂次 β 决定胜负。'
+          },
+          {
+            id: 'f5-limit-comp',
+            name: '比较审敛法（极限形式）',
+            tier: 'must',
+            source: '原笔记 5.2',
+            lines: [
+              { lhs: '\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = C \\ (>0)', sep: '\\implies', rhs: '\\sum u_n \\text{ 与 } \\sum v_n \\text{ 同收同发}' },
+              { lhs: '\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = 0 \\ (\\text{或 } \\infty)', sep: '\\implies', rhs: '\\text{大收推小收，小发推大发}' }
+            ],
+            tip: '正项级数最万能的判别法！配合第 1 章等价无穷小（如 sin(1/n²) ~ 1/n²）直接换掉复杂通项，对照 p-级数秒判。'
+          },
+          {
+            id: 'f5-ratio',
+            name: '比值审敛法（达朗贝尔判别法）',
+            tier: 'must',
+            source: '原笔记蓝笔口诀',
+            lines: [
+              { lhs: '\\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\rho', sep: '\\implies', rhs: '\\begin{cases} \\rho < 1 & \\text{收敛} \\\\ \\rho > 1 & \\text{发散} \\\\ \\rho = 1 & \\text{无法判断} \\end{cases}' }
+            ],
+            tip: '蓝笔触发词：通项含阶乘 n!、常数^n、连乘积或幂级数 x^n 时，无脑先上比值法！'
+          },
+          {
+            id: 'f5-root',
+            name: '根值审敛法（柯西判别法）',
+            tier: 'must',
+            source: '原笔记蓝笔口诀',
+            lines: [
+              { lhs: '\\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\rho', sep: '\\implies', rhs: '\\begin{cases} \\rho < 1 & \\text{收敛} \\\\ \\rho > 1 & \\text{发散（且 } u_n\\to+\\infty\\text{）} \\\\ \\rho = 1 & \\text{无法判断} \\end{cases}' }
+            ],
+            tip: '蓝笔触发词：通项带整体 n 次方、复杂 a^n、n^n 时用根值法，直接把外层 n 次幂剥掉！'
+          }
+        ]
+      },
+      {
+        id: 'ch5-alt-power',
+        title: '交错级数、绝对/条件收敛与幂级数（5.3–5.4）',
+        summary: '最新笔记核心同步！含红星莱布尼茨判别法、绝对/条件收敛判定、阿贝尔定理、收敛半径（含缺项防坑）、逐项求导/积分及红笔 90% 求和底牌。',
+        curation: [
+          '已完整录入最新 3 张笔记（IMG_4270–4272）中的所有红星、蓝笔、红笔重点，并将莱布尼茨单调条件规范为 u_n ≥ u_{n+1}。',
+          '幂级数最关键的减负原则：4 类经典收敛域（(-1,1)、[-1,1)、[-1,1]、R=∞/0）背熟当参照标尺；求和函数 90% 靠红笔底牌 1/(1-x) 与 ln(1+u) 变形，无需死记偏门公式。'
+        ],
+        examples: [
+          {
+            label: '求幂级数收敛域标准四步 & 求和函数看 n 选招',
+            latex: '\\text{分子有 } n \\to \\text{先积后导};\\qquad \\text{分母有 } n \\to \\text{先导后积（从 } 0 \\text{ 到 } x \\text{）}',
+            explain: '收敛域四步：①算 R（缺项用整项比值/根值 < 1）→ ②写开区间 (-R, R) → ③单独代入左右端点判敛散 → ④拼出最终开/闭区间。'
+          }
+        ],
+        items: [
+          {
+            id: 'f5-leibniz-alt',
+            name: '交错级数莱布尼茨判别法（原笔记红星 ★）',
+            tier: 'must',
+            source: '原笔记红星 + 蓝笔',
+            lines: [
+              { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\text{ 满足：① } u_n \\ge u_{n+1}\\ (\\text{单减})\\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛}' }
+            ],
+            tip: '遇到带 (-1)^n 或 (-1)^{n-1} 的交错级数，立刻验这两条！特别常用于幂级数端点处 x = -R 的敛散性判定。'
+          },
+          {
+            id: 'f5-abs-cond',
+            name: '绝对收敛与条件收敛判定流程',
+            tier: 'must',
+            source: '原笔记 5.3',
+            lines: [
+              { lhs: '\\sum_{n=1}^{\\infty} |u_n| \\text{ 收敛}', sep: '\\implies', rhs: '\\sum_{n=1}^{\\infty} u_n \\text{ 绝对收敛（且必收敛）}' },
+              { lhs: '\\sum_{n=1}^{\\infty} u_n \\text{ 收敛，且 } \\sum_{n=1}^{\\infty} |u_n| \\text{ 发散}', sep: '\\implies', rhs: '\\text{条件收敛}' }
+            ],
+            tip: '做题顺序：先加绝对值按正项级数判！绝对值收就直接写绝对收敛；绝对值散再回头用莱布尼茨看原级数是否条件收敛。'
+          },
+          {
+            id: 'f5-abel-4domains',
+            name: '阿贝尔定理 & 4 类经典幂级数收敛域标尺',
+            tier: 'must',
+            source: '原笔记 5.4',
+            lines: [
+              { lhs: '\\text{阿贝尔定理：对称半径 } R \\ge 0', sep: '\\implies', rhs: '(-R, R) \\text{ 绝对收敛，仅端点 } \\pm R \\text{ 单独验}' },
+              { lhs: '\\sum x^n \\to (-1, 1);\\quad \\sum \\frac{x^n}{n} \\to [-1, 1);\\quad \\sum \\frac{x^n}{n^2}', sep: '\\to', rhs: '[-1, 1]' },
+              { lhs: '\\sum \\frac{x^n}{n!} \\to R = +\\infty;\\qquad \\sum n!\\,x^n', sep: '\\to', rhs: 'R = 0 \\ (\\text{仅 } x=0 \\text{ 收敛})' }
+            ],
+            tip: '0 < R < +∞ 时收敛域必为 (-R, R)、[-R, R)、(-R, R]、[-R, R] 四者之一；记住这 4 组经典例子一眼看清阶乘与 n^p 的威力！'
+          },
+          {
+            id: 'f5-radius-formula',
+            name: '求收敛半径公式 & 缺项防翻车法则',
+            tier: 'must',
+            source: '原笔记蓝笔',
+            lines: [
+              { lhs: '\\text{标准不缺项 } \\sum a_n x^n:\\ \\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}', sep: '\\implies', rhs: 'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}' },
+              { lhs: '\\text{缺项（仅偶/奇次）防坑：}', sep: '', rhs: '\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|u_n(x)|} < 1' }
+            ],
+            tip: '千万别对缺项级数（如含 x^{2n}）乱套 R=1/ρ！直接把含 x 的整体通项放进比值/根值解不等式 < 1，永不翻车。'
+          },
+          {
+            id: 'f5-power-ops-base',
+            name: '幂级数逐项求导/积分 & 90% 求和底牌（原笔记红笔！）',
+            tier: 'must',
+            source: '原笔记红笔 + 蓝笔',
+            lines: [
+              { lhs: 'S\'(x) = \\left(\\sum_{n=0}^{\\infty} a_n x^n\\right)\' = \\sum_{n=1}^{\\infty} n a_n x^{n-1},\\quad \\int_0^x S(t)\\,dt', sep: '=', rhs: '\\sum_{n=0}^{\\infty} \\frac{a_n}{n+1} x^{n+1} \\quad (|x| < R)' },
+              { lhs: '\\text{【90% 底牌】}\\sum_{n=0}^{\\infty} x^n', sep: '=', rhs: '\\boxed{\\frac{1}{1 - x}} \\quad (-1 < x < 1)' },
+              { lhs: '\\text{【对数展开】}\\ln(1 + u)', sep: '=', rhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{u^n}{n} \\quad (-1 < u \\le 1)' }
+            ],
+            tip: '逐项求导/积分保持收敛半径 R 不变（端点需重验）；求和函数核心就是通过求导或积分把陌生级数变回 1/(1-x) 或 ln(1+u)！'
+          }
+        ]
+      },
+      {
+        id: 'ch5-upcoming',
+        title: '后续待更新章节占位（5.5 下 – 5.6）',
+        summary: '目前第 5 章已录至 5.4 幂级数与 5.5 开篇 ln(1+u)。剩余 5.5（其余基准展开、间接展开、欧拉公式）与 5.6（傅里叶级数）可等你学完记笔记后再一键合入。',
+        curation: [
+          '待补充清单：5.5 完整 7 大麦克劳林展开式、非零点展开与欧拉公式；5.6 三角正交性、傅里叶系数、狄利克雷收敛定理与 2l 周期展开。（若想先系统自学，可直接打开文件夹里的《第5章后三节系统课_幂级数与傅里叶级数.html》！）'
+        ],
+        examples: [],
+        items: [
+          {
+            id: 'f5-todo-slot',
+            name: '第 5 章剩余模块预告（5.5 下 – 5.6）',
+            tier: 'skim',
+            source: '教材目录预留',
+            lines: [
+              { lhs: '\\text{5.5 展开与欧拉公式} \\cdot \\text{5.6 傅里叶级数}', sep: '', rhs: '' }
+            ],
+            tip: '学完对应章节、放进新笔记后随时告诉我继续更新此手册，也可以在顶部「考纲与更新」中手动添加。'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   1.5 自测考查题库 (QUIZ_BANK · 28 道高频公式运用与易错辨析题)
+       注：每题的 opts[0] 为正确答案，出题时自动随机打乱选项顺序！
+           后续新增章节时只需在下方追加对象即可。
+   ========================================================================== */
+const QUIZ_BANK = [
+  // ---- 第 1 章 ----
+  {
+    id: 'q1-cos', chapterId: 'ch1', formulaId: 'f1-eq-adv',
+    stem: '当 x → 0 时，下列与 1 - cos x 等价的无穷小是：',
+    stemLatex: 'x \\to 0,\\quad 1 - \\cos x \\sim\\ ?',
+    opts: [
+      { latex: '\\frac{1}{2}x^2' },
+      { latex: 'x^2' },
+      { latex: '-\\frac{1}{2}x^2' },
+      { latex: '\\frac{1}{2}x' }
+    ],
+    explain: '核心必背等价无穷小：1 - cos x ~ (1/2)x²，最常见失误是漏掉系数 1/2。'
+  },
+  {
+    id: 'q1-1inf', chapterId: 'ch1', formulaId: 'f1-one-inf',
+    stem: '套用 1^∞ 型秒杀通式计算下方极限，结果等于：',
+    stemLatex: '\\lim_{x \\to 0} (1 + 3x)^{\\frac{2}{x}} =\\ ?',
+    opts: [
+      { latex: 'e^6' },
+      { latex: 'e^3' },
+      { latex: 'e^2' },
+      { latex: 'e^{\\frac{2}{3}}' }
+    ],
+    explain: '套用 e^{lim β(α-1)}：底数减 1 为 3x，乘指数 2/x 得 6，直接写出 e⁶！'
+  },
+  {
+    id: 'q1-arctan', chapterId: 'ch1', formulaId: 'f1-inv-trig',
+    stem: '关于 x → ∞ 时 arctan x 的极限，下列判断正确的是：',
+    stemLatex: '\\lim_{x \\to \\infty} \\arctan x',
+    opts: [
+      { text: '极限不存在（x→+∞ 为 π/2，x→-∞ 为 -π/2）' },
+      { latex: '\\frac{\\pi}{2}' },
+      { latex: '0' },
+      { latex: '\\pi' }
+    ],
+    explain: '原笔记反例重点！只要遇到 arctan x 在 x→∞，必须分正负无穷，左右不等故极限不存在。'
+  },
+  {
+    id: 'q1-order', chapterId: 'ch1', formulaId: 'f1-order-mono',
+    stem: '【保序性易错坑】若 n > N 时恒有 x_n > y_n，且两数列极限 a, b 均存在，则必有：',
+    stemLatex: 'x_n > y_n \\implies \\lim x_n \\text{ 与 } \\lim y_n \\text{ 满足？}',
+    opts: [
+      { latex: 'a \\ge b \\quad (\\text{严格大于取极限后可能取等})' },
+      { latex: 'a > b' },
+      { latex: 'a = b' },
+      { latex: 'a \\le b' }
+    ],
+    explain: '原笔记画圈加星 ☆ 提醒：例如 1/n > 0，但取极限后 0 = 0，因此严格不等号必须放宽为 ≥。'
+  },
+
+  // ---- 第 2 章 ----
+  {
+    id: 'q2-cot', chapterId: 'ch2', formulaId: 'f2-trig-deriv',
+    stem: '下列三角函数求导公式完全正确的一组是：',
+    stemLatex: '(\\cot x)\'\\text{ 与 }(\\csc x)\'',
+    opts: [
+      { latex: '(\\cot x)\' = -\\csc^2 x,\\quad (\\csc x)\' = -\\csc x\\cot x' },
+      { latex: '(\\cot x)\' = -\\csc x,\\quad (\\csc x)\' = -\\csc x\\cot x' },
+      { latex: '(\\cot x)\' = \\csc^2 x,\\quad (\\csc x)\' = \\csc x\\cot x' },
+      { latex: '(\\cot x)\' = -\\sec^2 x,\\quad (\\csc x)\' = -\\sec x\\tan x' }
+    ],
+    explain: '口诀：所有 co- 开头全带负号，且 cot 求导是 -csc²x（别漏平方！）。'
+  },
+  {
+    id: 'q2-param2', chapterId: 'ch2', formulaId: 'f2-param-2',
+    stem: '由参数方程 x = φ(t), y = ψ(t) 确定的函数，其二阶导数公式为：',
+    stemLatex: '\\frac{d^2 y}{dx^2} =\\ ?',
+    opts: [
+      { latex: '\\frac{\\psi\'\'(t)\\varphi\'(t) - \\varphi\'\'(t)\\psi\'(t)}{[\\varphi\'(t)]^3}' },
+      { latex: '\\frac{\\psi\'\'(t)\\varphi\'(t) - \\varphi\'\'(t)\\psi\'(t)}{[\\varphi\'(t)]^2}' },
+      { latex: '\\frac{\\psi\'\'(t)}{\\varphi\'\'(t)}' },
+      { latex: '\\frac{\\varphi\'\'(t)\\psi\'(t) - \\psi\'\'(t)\\varphi\'(t)}{[\\varphi\'(t)]^3}' }
+    ],
+    explain: '高频易错！一阶导对 t 再求导后还要再除以一次 φ\'(t)，因此分母是 [φ\'(t)] 的三次方！'
+  },
+  {
+    id: 'q2-nth-frac', chapterId: 'ch2', formulaId: 'f2-ho-frac',
+    stem: '直接套用分式高阶导公式，函数 y = 1/(2x+1) 的 n 阶导数是：',
+    stemLatex: '\\left(\\frac{1}{2x+1}\\right)^{(n)} =\\ ?',
+    opts: [
+      { latex: '\\frac{(-1)^n 2^n n!}{(2x+1)^{n+1}}' },
+      { latex: '\\frac{(-1)^n n!}{(2x+1)^{n+1}}' },
+      { latex: '\\frac{2^n n!}{(2x+1)^{n+1}}' },
+      { latex: '\\frac{(-1)^{n-1} 2^n (n-1)!}{(2x+1)^n}' }
+    ],
+    explain: '公式 (1/(ax+b))^(n) = (-1)^n · a^n · n! / (ax+b)^{n+1}，切记别忘系数 a^n = 2^n。'
+  },
+  {
+    id: 'q2-leibniz', chapterId: 'ch2', formulaId: 'f2-leibniz',
+    stem: '用莱布尼茨公式求 (x² e^{3x})^(n) 时，最省事的拆分策略是：',
+    stemLatex: '(u \\cdot v)^{(n)} = \\sum_{k=0}^n C_n^k u^{(n-k)} v^{(k)}',
+    opts: [
+      { text: '把多项式 x² 设为 v，求导到 3 阶即归 0，只需写前 3 项' },
+      { text: '把指数 e^{3x} 设为 v，只需写前 2 项' },
+      { text: '谁设 u、谁设 v 计算量完全一样' },
+      { text: '莱布尼茨公式只能用于三角与多项式相乘' }
+    ],
+    explain: '多项式放后面逐阶求导会迅速归 0，只留 k=0, 1, 2 三项即可写出全部结果。'
+  },
+
+  // ---- 第 3 章 ----
+  {
+    id: 'q3-ln-mac', chapterId: 'ch3', formulaId: 'f3-mac-ln',
+    stem: 'ln(1+x) 的麦克劳林展开式中，x³ 项及其系数为：',
+    stemLatex: '\\ln(1+x) = x - \\frac{x^2}{2} + \\boxed{?} + o(x^3)',
+    opts: [
+      { latex: '+\\frac{x^3}{3}' },
+      { latex: '+\\frac{x^3}{3!}' },
+      { latex: '-\\frac{x^3}{3}' },
+      { latex: '-\\frac{x^3}{3!}' }
+    ],
+    explain: '易错警报：ln(1+x) 的展开分母没有阶乘！符号正负交替，奇次项为正，故为 +x³/3。'
+  },
+  {
+    id: 'q3-rolle', chapterId: 'ch3', formulaId: 'f3-rolle',
+    stem: '已知 f(a)=f(b)=0，要证存在 ξ∈(a,b) 使 f\'(ξ)=f(ξ)，应构造哪个罗尔辅助函数？',
+    stemLatex: 'f\'(\\xi) - f(\\xi) = 0 \\implies F(x) =\\ ?',
+    opts: [
+      { latex: 'F(x) = e^{-x}f(x)' },
+      { latex: 'F(x) = e^{x}f(x)' },
+      { latex: 'F(x) = x\\,f(x)' },
+      { latex: 'F(x) = f(x) - x' }
+    ],
+    explain: '原笔记经典例题！对 e^{-x}f(x) 求导得 e^{-x}[f\'(x)-f(x)]，且两端点仍为 0。'
+  },
+  {
+    id: 'q3-curv', chapterId: 'ch3', formulaId: 'f3-curvature',
+    stem: '曲线 y = f(x) 在任意一点的曲率公式 K 等于：',
+    stemLatex: 'K =\\ ?',
+    opts: [
+      { latex: '\\frac{|y\'\'|}{(1 + y\'^2)^{\\frac{3}{2}}}' },
+      { latex: '\\frac{|y\'\'|}{(1 + y\'^2)^{\\frac{1}{2}}}' },
+      { latex: '\\frac{y\'\'}{1 + y\'^2}' },
+      { latex: '\\frac{(1 + y\'^2)^{\\frac{3}{2}}}{|y\'\'|}' }
+    ],
+    explain: '分子有绝对值 |y\'\'|，分母是 (1+y\'²) 的 3/2 次方；曲率半径 R = 1/K 才是倒数。'
+  },
+
+  // ---- 第 4 章（周六考试核心 14 题！） ----
+  {
+    id: 'q4-tan', chapterId: 'ch4', formulaId: 'f4-tan-cot',
+    stem: '【第 4 章必背】正切函数的不定积分等于：',
+    stemLatex: '\\int \\tan x\\,dx =\\ ?',
+    opts: [
+      { latex: '-\\ln|\\cos x| + C' },
+      { latex: '\\ln|\\cos x| + C' },
+      { latex: '\\ln|\\sin x| + C' },
+      { latex: '-\\ln|\\sin x| + C' }
+    ],
+    explain: 'tan x = sin x / cos x，凑 d(cos x) = -sin x dx 会多出一个负号，故为 -ln|cos x| + C！'
+  },
+  {
+    id: 'q4-sec', chapterId: 'ch4', formulaId: 'f4-sec-csc',
+    stem: '【第 4 章必背】正割函数的不定积分等于：',
+    stemLatex: '\\int \\sec x\\,dx =\\ ?',
+    opts: [
+      { latex: '\\ln|\\sec x + \\tan x| + C' },
+      { latex: '\\ln|\\sec x - \\tan x| + C' },
+      { latex: '\\sec x\\tan x + C' },
+      { latex: '\\ln|\\csc x - \\cot x| + C' }
+    ],
+    explain: 'sec 对应加号 ln|sec x + tan x| + C；csc 才对应减号 ln|csc x - cot x| + C。'
+  },
+  {
+    id: 'q4-arctan', chapterId: 'ch4', formulaId: 'f4-a2-arctan',
+    stem: '【原笔记红笔必考】直接套用标准公式计算：',
+    stemLatex: '\\int \\frac{1}{x^2 + 9}\\,dx =\\ ?',
+    opts: [
+      { latex: '\\frac{1}{3}\\arctan\\frac{x}{3} + C' },
+      { latex: '\\arctan\\frac{x}{3} + C' },
+      { latex: '\\frac{1}{9}\\arctan\\frac{x}{9} + C' },
+      { latex: '\\frac{1}{6}\\ln\\left|\\frac{x-3}{x+3}\\right| + C' }
+    ],
+    explain: '这里 a = 3，套 ∫dx/(x²+a²) = (1/a)arctan(x/a) + C，千万别漏最前面的 1/3！'
+  },
+  {
+    id: 'q4-diffsq', chapterId: 'ch4', formulaId: 'f4-a2-ln',
+    stem: '【平方差公式运用】直接套用 (18) 号公式计算：',
+    stemLatex: '\\int \\frac{1}{x^2 - 4}\\,dx =\\ ?',
+    opts: [
+      { latex: '\\frac{1}{4}\\ln\\left|\\frac{x-2}{x+2}\\right| + C' },
+      { latex: '\\frac{1}{2}\\ln\\left|\\frac{x-2}{x+2}\\right| + C' },
+      { latex: '\\frac{1}{4}\\ln\\left|\\frac{x+2}{x-2}\\right| + C' },
+      { latex: '\\frac{1}{2}\\arctan\\frac{x}{2} + C' }
+    ],
+    explain: '这里 a = 2，系数是 1/(2a) = 1/4，分子是 x - a = x - 2，分母是 x + 2。'
+  },
+  {
+    id: 'q4-root-ln', chapterId: 'ch4', formulaId: 'f4-root-ln',
+    stem: '【活页纸第 1 条】根式倒数积分的结果为：',
+    stemLatex: '\\int \\frac{1}{\\sqrt{x^2 - a^2}}\\,dx =\\ ?',
+    opts: [
+      { latex: '\\ln\\left|x + \\sqrt{x^2 - a^2}\\right| + C' },
+      { latex: '\\arcsin\\frac{x}{a} + C' },
+      { latex: '\\frac{1}{a}\\arcsin\\frac{x}{a} + C' },
+      { latex: '\\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right| + C' }
+    ],
+    explain: '分清楚：√(a²-x²) 才是 arcsin(x/a)；而 √(x²±a²) 一律是对数形式 ln|x + 原根式| + C！'
+  },
+  {
+    id: 'q4-sec3', chapterId: 'ch4', formulaId: 'f4-root-up',
+    stem: '【原笔记蓝笔推导】高频积分 ∫sec³x dx 等于：',
+    stemLatex: '\\int \\sec^3 x\\,dx =\\ ?',
+    opts: [
+      { latex: '\\frac{1}{2}\\left(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right) + C' },
+      { latex: '\\sec x\\tan x + \\ln|\\sec x + \\tan x| + C' },
+      { latex: '\\frac{1}{2}\\left(\\sec x\\tan x - \\ln|\\sec x + \\tan x|\\right) + C' },
+      { latex: '\\frac{1}{3}\\sec^3 x\\tan x + C' }
+    ],
+    explain: '移项合并出 2∫sec³x dx，所以最后一定要除以 2，中间是加号 + ln|sec x + tan x|！'
+  },
+  {
+    id: 'q4-varlim', chapterId: 'ch4', formulaId: 'f4-var-basic',
+    stem: '【变上下限求导实战】计算下方导数：',
+    stemLatex: '\\frac{d}{dx}\\int_{x}^{x^2} \\sin(t^2)\\,dt =\\ ?',
+    opts: [
+      { latex: '2x\\sin(x^4) - \\sin(x^2)' },
+      { latex: '\\sin(x^4) - \\sin(x^2)' },
+      { latex: '2x\\sin(x^2) - \\sin x' },
+      { latex: '\\sin(x^4) - 2x\\sin(x^2)' }
+    ],
+    explain: '上限 x² 代入 t 得 sin(x⁴) 再乘 (x²)\'=2x；减去下限 x 代入得 sin(x²) 乘 1。'
+  },
+  {
+    id: 'q4-varlim-x', chapterId: 'ch4', formulaId: 'f4-var-with-x',
+    stem: '【原笔记双下划线重点】遇到被积函数含 x 的变上限求导，第一步正确操作是：',
+    stemLatex: '\\frac{d}{dx}\\int_{x}^{x^2} f(x - t)\\,dt',
+    opts: [
+      { text: '令 u = x - t 换元，先将 x 彻底赶出被积函数再求导' },
+      { text: '直接把 t = x² 和 t = x 代入 f(x - t) 乘上下限导数' },
+      { text: '把 x 提出积分号外变成 x∫f(-t)dt' },
+      { text: '先对 f(x-t) 关于 t 求导再代入上下限' }
+    ],
+    explain: '当 x 嵌在 f(x-t) 内部提不出来时，必须换元 u=x-t，把 x 转移到积分上下限后再求导！'
+  },
+  {
+    id: 'q4-sub2', chapterId: 'ch4', formulaId: 'f4-sub2-radicals',
+    stem: '第二类换元中，被积函数含 √(a² - x²) 时，最标准的三角代换为：',
+    stemLatex: '\\sqrt{a^2 - x^2} \\implies x =\\ ?',
+    opts: [
+      { latex: 'x = a\\sin t \\quad (\\text{或 } a\\cos t)' },
+      { latex: 'x = a\\tan t' },
+      { latex: 'x = a\\sec t' },
+      { latex: 'x = a\\operatorname{sh} t' }
+    ],
+    explain: '对应记忆：√(a²-x²)→a sin t；√(a²+x²)→a tan t；√(x²-a²)→a sec t。'
+  },
+  {
+    id: 'q4-ibp', chapterId: 'ch4', formulaId: 'f4-ibp-rule',
+    stem: '按分部积分「指三幂对反」进微分口诀，算 ∫x² ln x dx 应把谁先凑进微分？',
+    stemLatex: '\\int x^2 \\ln x\\,dx',
+    opts: [
+      { latex: '\\text{幂函数 } x^2 \\text{ 进微分：}\\int \\ln x\\,d\\left(\\frac{x^3}{3}\\right)' },
+      { latex: '\\text{对数函数 } \\ln x \\text{ 进微分}' },
+      { text: '两者谁进微分结果一样简单' },
+      { text: '必须先做三角代换才能分部积分' }
+    ],
+    explain: '口诀「指三幂对反」：幂在对数前面，所以幂进微分，对数留在外面求导变成 1/x！'
+  },
+  {
+    id: 'q4-wallis-even', chapterId: 'ch4', formulaId: 'f4-wallis',
+    stem: '【华里士点火公式 · 偶数】直接口算下方定积分：',
+    stemLatex: '\\int_0^{\\frac{\\pi}{2}} \\sin^4 x\\,dx =\\ ?',
+    opts: [
+      { latex: '\\frac{3\\pi}{16}' },
+      { latex: '\\frac{3}{8}' },
+      { latex: '\\frac{3\\pi}{8}' },
+      { latex: '\\frac{5\\pi}{16}' }
+    ],
+    explain: 'n=4 为正偶数，尾巴别忘乘 π/2：(3×1)/(4×2) × (π/2) = 3π/16！'
+  },
+  {
+    id: 'q4-wallis-odd', chapterId: 'ch4', formulaId: 'f4-wallis',
+    stem: '【华里士点火公式 · 奇数】直接口算下方定积分：',
+    stemLatex: '\\int_0^{\\frac{\\pi}{2}} \\cos^5 x\\,dx =\\ ?',
+    opts: [
+      { latex: '\\frac{8}{15}' },
+      { latex: '\\frac{8\\pi}{15}' },
+      { latex: '\\frac{4}{15}' },
+      { latex: '\\frac{4\\pi}{15}' }
+    ],
+    explain: 'n=5 为正奇数，不乘 π/2：(4×2)/(5×3×1) = 8/15！'
+  },
+  {
+    id: 'q4-pi-sin', chapterId: 'ch4', formulaId: 'f4-pi-sin',
+    stem: '【活页纸消 x 神技】直接套用 [0, π] 消 x 公式计算：',
+    stemLatex: '\\int_0^{\\pi} x\\sin x\\,dx =\\ ?',
+    opts: [
+      { latex: '\\pi' },
+      { latex: '\\frac{\\pi}{2}' },
+      { latex: '2\\pi' },
+      { latex: '0' }
+    ],
+    explain: '∫_0^π x f(sin x)dx = (π/2)∫_0^π f(sin x)dx = (π/2) × 2 = π，不用分部积分 3 秒秒杀！'
+  },
+  {
+    id: 'q4-geom', chapterId: 'ch4', formulaId: 'f4-polar-area',
+    stem: '【几何应用必背】极坐标面积 S 与直角坐标弧长 L 均正确的一组是：',
+    stemLatex: '\\text{极坐标面积 } S \\text{ 与直角弧长 } L',
+    opts: [
+      { latex: 'S=\\frac{1}{2}\\int_\\alpha^\\beta r^2\\,d\\theta,\\quad L=\\int_a^b \\sqrt{1+(y\')^2}\\,dx' },
+      { latex: 'S=\\int_\\alpha^\\beta r^2\\,d\\theta,\\quad L=\\int_a^b \\sqrt{1+y\'}\\,dx' },
+      { latex: 'S=\\frac{1}{2}\\int_\\alpha^\\beta r\\,d\\theta,\\quad L=\\int_a^b \\sqrt{1+(y\')^2}\\,dx' },
+      { latex: 'S=\\pi\\int_\\alpha^\\beta r^2\\,d\\theta,\\quad L=\\int_a^b \\sqrt{1+(y\'\')^2}\\,dx' }
+    ],
+    explain: '极坐标面积必带 1/2 且是 r²；弧长根号里是 1+(y\')²（是一阶导平方，不是二阶导）。'
+  },
+
+  // ---- 第 5 章 ----
+  {
+    id: 'q5-bertrand', chapterId: 'ch5', formulaId: 'f5-benchmarks',
+    stem: '【原笔记标“重”】对数 p-级数在 α = 1 时收敛的充要条件是：',
+    stemLatex: '\\sum_{n=2}^{\\infty} \\frac{1}{n^\\alpha \\ln^\\beta n} \\quad (\\alpha = 1)',
+    opts: [
+      { latex: '\\beta > 1' },
+      { latex: '\\beta \\ge 1' },
+      { latex: '\\beta < 1' },
+      { text: '只要 α = 1，无论 β 取何值均发散' }
+    ],
+    explain: '先看 α（>1 收、<1 发）；α=1 临界时看 β，β>1 收敛，β≤1 发散。'
+  },
+  {
+    id: 'q5-ratio', chapterId: 'ch5', formulaId: 'f5-ratio',
+    stem: '判断下列含阶乘正项级数的敛散性，首选方法与结论是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{3^n}{n!}',
+    opts: [
+      { text: '比值审敛法：ρ = lim 3/(n+1) = 0 < 1，收敛' },
+      { text: '根值审敛法：ρ = 3 > 1，发散' },
+      { text: '比值审敛法：ρ = 3 > 1，发散' },
+      { text: '比较审敛法：通项与调和级数同阶，发散' }
+    ],
+    explain: '原笔记蓝笔口诀：见阶乘 n! 与常数^n 无脑上比值法！u_{n+1}/u_n = 3/(n+1) → 0 < 1，收敛。'
+  },
+  {
+    id: 'q5-root', chapterId: 'ch5', formulaId: 'f5-root',
+    stem: '判断下列整体 n 次方正项级数的敛散性，首选方法与结论是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\left(\\frac{2n+1}{3n+2}\\right)^n',
+    opts: [
+      { text: '根值审敛法：ρ = lim (2n+1)/(3n+2) = 2/3 < 1，收敛' },
+      { text: '根值审敛法：ρ = 2/3 < 1，发散' },
+      { text: '根值审敛法：ρ = 1，无法判断' },
+      { text: '比值审敛法：ρ = 3/2 > 1，发散' }
+    ],
+    explain: '原笔记蓝笔口诀：见整体 n 次方首选根值法，直接剥掉外层 n 次幂得 2/3 < 1，收敛！'
+  },
+  {
+    id: 'q5-leibniz', chapterId: 'ch5', formulaId: 'f5-leibniz-alt',
+    stem: '【原笔记红星 ★】交错级数 ∑_{n=1}^∞ (-1)^{n-1} u_n 依莱布尼茨判别法收敛的两项条件是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\quad (u_n > 0)',
+    opts: [
+      { latex: 'u_n \\ge u_{n+1} \\text{（单调递减）且 } \\lim_{n\\to\\infty} u_n = 0' },
+      { latex: 'u_n \\le u_{n+1} \\text{（单调递增）且 } \\lim_{n\\to\\infty} u_n = 0' },
+      { latex: '\\text{只需 } \\lim_{n\\to\\infty} u_n = 0 \\text{ 即可}' },
+      { latex: '\\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = 1' }
+    ],
+    explain: '莱布尼茨判别法两条缺一不可：①通项正部单调递减 u_n ≥ u_{n+1}；②极限 lim u_n = 0。'
+  },
+  {
+    id: 'q5-abs-cond', chapterId: 'ch5', formulaId: 'f5-abs-cond',
+    stem: '【5.3 经典考题】交错调和级数 ∑_{n=1}^∞ (-1)^{n-1}/n 的敛散性属于：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}',
+    opts: [
+      { text: '条件收敛（原级数莱布尼茨收敛，加绝对值后调和级数发散）' },
+      { text: '绝对收敛' },
+      { text: '发散' },
+      { text: '无法判断' }
+    ],
+    explain: '先加绝对值成 ∑1/n（p=1 发散）；再看原级数满足 1/n 单减且趋于 0（莱布尼茨收敛），故为条件收敛！'
+  },
+  {
+    id: 'q5-domain-harm', chapterId: 'ch5', formulaId: 'f5-abel-4domains',
+    stem: '【5.4 标尺级数】调和幂级数 ∑_{n=1}^∞ x^n/n 的完整收敛域是：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{x^n}{n}',
+    opts: [
+      { latex: '[-1, 1)' },
+      { latex: '(-1, 1)' },
+      { latex: '(-1, 1]' },
+      { latex: '[-1, 1]' }
+    ],
+    explain: '原笔记标尺第 2 条！R=1，左端点 x=-1 变交错调和收敛，右端点 x=1 变调和发散，故左闭右开 [-1, 1)。'
+  },
+  {
+    id: 'q5-radius-missing', chapterId: 'ch5', formulaId: 'f5-radius-formula',
+    stem: '【原笔记蓝笔缺项防坑】缺项幂级数 ∑_{n=1}^∞ x^{2n}/4^n 的收敛半径 R 等于：',
+    stemLatex: '\\sum_{n=1}^{\\infty} \\frac{x^{2n}}{4^n}',
+    opts: [
+      { latex: 'R = 2' },
+      { latex: 'R = 4' },
+      { latex: 'R = \\frac{1}{4}' },
+      { latex: 'R = \\frac{1}{2}' }
+    ],
+    explain: '缺项不能死套 R=1/ρ！整体比值法得 |u_{n+1}(x)/u_n(x)| = |x^2/4| < 1 ⇒ |x| < 2，故 R = 2！'
+  },
+  {
+    id: 'q5-sum-base', chapterId: 'ch5', formulaId: 'f5-power-ops-base',
+    stem: '【原笔记红笔底牌运用】对底牌 ∑_{n=0}^∞ x^n = 1/(1-x) 逐项求导，可得 ∑_{n=1}^∞ n x^{n-1} 在 (-1,1) 的和函数为：',
+    stemLatex: '\\sum_{n=1}^{\\infty} n x^{n-1} =\\ ? \\quad (-1 < x < 1)',
+    opts: [
+      { latex: '\\frac{1}{(1-x)^2}' },
+      { latex: '\\frac{x}{(1-x)^2}' },
+      { latex: '-\\ln(1-x)' },
+      { latex: '\\frac{1}{1-x^2}' }
+    ],
+    explain: '幂级数在 (-R, R) 内可逐项求导，(1/(1-x))\' = 1/(1-x)²，这是分子带 n 求和函数的最经典动作！'
+  }
+];
+
+/* ==========================================================================
+   2. 零依赖离线 LaTeX 子集 → 原生 MathML 渲染引擎
+      支持：\frac, \sqrt, \sqrt[n], \int, \sum, \lim, \begin{cases}, \left/\right,
+           \boxed, \underbrace, \xRightarrow, \text, \operatorname, 希腊字母与运算符
+   ========================================================================== */
+const MATH_NS = 'http://www.w3.org/1998/Math/MathML';
+
+const SYMBOLS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε',
+  theta: 'θ', xi: 'ξ', pi: 'π', rho: 'ρ', varphi: 'φ', phi: 'φ', psi: 'ψ', mu: 'μ',
+  Delta: 'Δ', Gamma: 'Γ', infty: '∞', pm: '±', mp: '∓',
+  le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
+  sim: '∼', approx: '≈', to: '→', rightarrow: '→', leftarrow: '←',
+  Rightarrow: '⇒', implies: '⇒', Longrightarrow: '⟹',
+  Leftrightarrow: '⇔', iff: '⇔', Longleftrightarrow: '⟺',
+  uparrow: '↑', downarrow: '↓',
+  forall: '∀', exists: '∃', in: '∈', notin: '∉', subseteq: '⊆',
+  cdot: '·', times: '×', cdots: '⋯', dots: '…', ldots: '…',
+  square: '□', '{': '{', '}': '}', '|': '|'
+};
+
+const FUNC_NAMES = new Set([
+  'sin','cos','tan','cot','sec','csc',
+  'arcsin','arccos','arctan','ln','log','max','min','lim'
+]);
+
+const BIG_OPS = { int: '∫', sum: '∑', lim: 'lim' };
+
+const SPACES = {
+  ',': '0.18em', ';': '0.28em', '!': '-0.12em',
+  ' ': '0.28em', quad: '0.9em', qquad: '1.6em'
+};
+
+function tokenizeLatex(src) {
+  const tokens = [];
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const ch = src[i];
+    if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') { i++; continue; }
+    if (ch === '\\') {
+      i++;
+      if (i >= n) break;
+      if (src[i] === '\\') { tokens.push({ type: 'nl' }); i++; continue; }
+      if (/[a-zA-Z]/.test(src[i])) {
+        let cmd = '';
+        while (i < n && /[a-zA-Z]/.test(src[i])) cmd += src[i++];
+        if (cmd === 'text' || cmd === 'operatorname' || cmd === 'mathrm') {
+          while (i < n && src[i] === ' ') i++;
+          let content = '';
+          if (src[i] === '{') {
+            i++;
+            let depth = 1;
+            while (i < n && depth > 0) {
+              if (src[i] === '{') depth++;
+              else if (src[i] === '}') { depth--; if (depth === 0) { i++; break; } }
+              content += src[i++];
+            }
+          }
+          tokens.push({ type: cmd, value: content });
+        } else {
+          tokens.push({ type: 'cmd', value: cmd });
+        }
+      } else {
+        tokens.push({ type: 'cmd', value: src[i++] });
+      }
+      continue;
+    }
+    if ('{}_^&[]'.includes(ch)) {
+      tokens.push({ type: ch, value: ch });
+      i++;
+      continue;
+    }
+    if (/[0-9]/.test(ch)) {
+      let num = '';
+      while (i < n && /[0-9.]/.test(src[i])) num += src[i++];
+      tokens.push({ type: 'num', value: num });
+      continue;
+    }
+    if (/[a-zA-Z]/.test(ch)) {
+      tokens.push({ type: 'id', value: ch });
+      i++;
+      continue;
+    }
+    tokens.push({ type: 'op', value: ch });
+    i++;
+  }
+  return tokens;
+}
+
+function mEl(tag, attrs, children) {
+  const el = document.createElementNS(MATH_NS, tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  }
+  if (children) {
+    for (const c of children) {
+      if (typeof c === 'string') el.appendChild(document.createTextNode(c));
+      else if (c) el.appendChild(c);
+    }
+  }
+  return el;
+}
+
+function parseMath(src) {
+  const tokens = tokenizeLatex(src);
+  let pos = 0;
+
+  function peek() { return tokens[pos]; }
+  function next() { return tokens[pos++]; }
+
+  function isFuncNode(el) {
+    if (!el || !el.getAttribute) return false;
+    if (el.getAttribute('data-func') === '1') return true;
+    const tag = el.localName || el.tagName || el.tag;
+    const fc = el.firstChild || (el.children && el.children[0]);
+    if (['msup', 'msub', 'msubsup'].includes(tag) && fc && fc.getAttribute && fc.getAttribute('data-func') === '1') {
+      return true;
+    }
+    return false;
+  }
+
+  function pushTokenNode(arr, node, nextTok) {
+    const prev = arr[arr.length - 1];
+    const prevTag = prev && (prev.localName || prev.tagName || prev.tag);
+    if (prev && isFuncNode(node) && ['mi', 'mn', 'mfrac'].includes(prevTag)) {
+      arr.push(mEl('mspace', { width: '0.16em' }));
+    }
+    arr.push(node);
+    if (
+      isFuncNode(node) && nextTok &&
+      !['op', '}', ']', '&', 'nl'].includes(nextTok.type) &&
+      !(nextTok.type === 'cmd' && (nextTok.value in SPACES || nextTok.value === 'right'))
+    ) {
+      arr.push(mEl('mspace', { width: '0.16em' }));
+    }
+  }
+
+  function parseGroup() {
+    const t = peek();
+    if (!t) return mEl('mrow');
+    if (t.type === '{') {
+      next();
+      const items = [];
+      while (pos < tokens.length && peek().type !== '}') {
+        const nd = parseAtomWithScripts();
+        pushTokenNode(items, nd, peek());
+      }
+      if (peek() && peek().type === '}') next();
+      return items.length === 1 ? items[0] : mEl('mrow', null, items);
+    }
+    return parseAtom();
+  }
+
+  function parseBracketOpt() {
+    if (!peek() || peek().type !== '[') return null;
+    next();
+    const items = [];
+    while (pos < tokens.length && peek().type !== ']') {
+      items.push(parseAtomWithScripts());
+    }
+    if (peek() && peek().type === ']') next();
+    return items.length === 1 ? items[0] : mEl('mrow', null, items);
+  }
+
+  function parseCases() {
+    const rows = [];
+    let currentCells = [[]];
+    while (pos < tokens.length) {
+      const t = peek();
+      if (t.type === 'cmd' && t.value === 'end') {
+        next();
+        parseGroup(); // consume {cases}
+        break;
+      }
+      if (t.type === '&') {
+        next();
+        currentCells.push([]);
+        continue;
+      }
+      if (t.type === 'nl') {
+        next();
+        rows.push(currentCells);
+        currentCells = [[]];
+        continue;
+      }
+      const nd = parseAtomWithScripts();
+      pushTokenNode(currentCells[currentCells.length - 1], nd, peek());
+    }
+    if (currentCells.some(c => c.length > 0)) rows.push(currentCells);
+    const mtable = mEl('mtable', { columnalign: 'left left', rowspacing: '0.35em', columnspacing: '0.9em' },
+      rows.map(cells => mEl('mtr', null,
+        cells.map(cell => mEl('mtd', null, [mEl('mrow', null, cell)]))
+      ))
+    );
+    return mEl('mrow', null, [
+      mEl('mo', { stretchy: 'true', fence: 'true' }, ['{']),
+      mtable
+    ]);
+  }
+
+  function parseAtom() {
+    const t = next();
+    if (!t) return mEl('mrow');
+    if (t.type === '{') {
+      const items = [];
+      while (pos < tokens.length && peek().type !== '}') {
+        const nd = parseAtomWithScripts();
+        pushTokenNode(items, nd, peek());
+      }
+      if (peek() && peek().type === '}') next();
+      return items.length === 1 ? items[0] : mEl('mrow', null, items);
+    }
+    if (t.type === 'num') return mEl('mn', null, [t.value]);
+    if (t.type === 'id') return mEl('mi', null, [t.value]);
+    if (t.type === 'text') return mEl('mtext', null, [t.value]);
+    if (t.type === 'operatorname' || t.type === 'mathrm') {
+      if (t.type === 'operatorname') {
+        return mEl('mrow', null, [
+          mEl('mi', { mathvariant: 'normal' }, [t.value]),
+          mEl('mspace', { width: '0.16em' })
+        ]);
+      }
+      return mEl('mi', { mathvariant: 'normal' }, [t.value]);
+    }
+    if (t.type === 'op' || t.type === '[' || t.type === ']') {
+      const val = t.value === '-' ? '−' : t.value;
+      if (val === '|') return mEl('mo', { fence: 'true', stretchy: 'false', lspace: '0.06em', rspace: '0.06em' }, ['|']);
+      if ('()[]{}'.includes(val)) return mEl('mo', { fence: 'true', stretchy: 'false' }, [val]);
+      return mEl('mo', null, [val]);
+    }
+    if (t.type === 'cmd') {
+      const c = t.value;
+      if (c in SPACES) return mEl('mspace', { width: SPACES[c] });
+      if (c === 'frac' || c === 'dfrac' || c === 'tfrac') {
+        const num = parseGroup();
+        const den = parseGroup();
+        return mEl('mfrac', null, [num, den]);
+      }
+      if (c === 'sqrt') {
+        const idx = parseBracketOpt();
+        const body = parseGroup();
+        return idx ? mEl('mroot', null, [body, idx]) : mEl('msqrt', null, [body]);
+      }
+      if (c === 'boxed') {
+        const body = parseGroup();
+        const box = mEl('mrow', { class: 'math-boxed' }, [body]);
+        return box;
+      }
+      if (c === 'underbrace') {
+        const body = parseGroup();
+        const under = mEl('munder', null, [body, mEl('mo', { stretchy: 'true' }, ['⏟'])]);
+        if (peek() && peek().type === '_') {
+          next();
+          const lbl = parseGroup();
+          return mEl('munder', null, [under, lbl]);
+        }
+        return under;
+      }
+      if (c === 'xRightarrow') {
+        const label = parseGroup();
+        return mEl('mover', null, [mEl('mo', { stretchy: 'true' }, ['⇒']), label]);
+      }
+      if (c === 'left') {
+        const dOpen = next();
+        const chOpen = dOpen ? (dOpen.type === 'cmd' ? (SYMBOLS[dOpen.value] || dOpen.value) : dOpen.value) : '';
+        const children = [];
+        if (chOpen && chOpen !== '.') {
+          const openAttrs = { stretchy: 'true', fence: 'true' };
+          if (chOpen === '|') { openAttrs.lspace = '0.06em'; openAttrs.rspace = '0.06em'; }
+          children.push(mEl('mo', openAttrs, [chOpen]));
+        }
+        const inner = [];
+        while (pos < tokens.length) {
+          const nxt = peek();
+          if (nxt.type === 'cmd' && nxt.value === 'right') {
+            next();
+            const dClose = next();
+            const chClose = dClose ? (dClose.type === 'cmd' ? (SYMBOLS[dClose.value] || dClose.value) : dClose.value) : '';
+            children.push(...inner);
+            if (chClose && chClose !== '.') {
+              const closeAttrs = { stretchy: 'true', fence: 'true' };
+              if (chClose === '|') { closeAttrs.lspace = '0.06em'; closeAttrs.rspace = '0.06em'; }
+              children.push(mEl('mo', closeAttrs, [chClose]));
+            }
+            return mEl('mrow', null, children);
+          }
+          const nd = parseAtomWithScripts();
+          pushTokenNode(inner, nd, peek());
+        }
+        children.push(...inner);
+        return mEl('mrow', null, children);
+      }
+      if (c === 'big' || c === 'Big') {
+        const d = next();
+        const ch = d ? (d.type === 'cmd' ? (SYMBOLS[d.value] || d.value) : d.value) : '';
+        if (ch === '.') return mEl('mrow');
+        const sz = c === 'Big' ? '1.45em' : '1.2em';
+        const attrs = { stretchy: 'true', fence: 'true', minsize: sz, maxsize: sz };
+        if (ch === '|') { attrs.lspace = '0.06em'; attrs.rspace = '0.06em'; }
+        return mEl('mo', attrs, [ch]);
+      }
+      if (c === 'right') {
+        const d = next();
+        const ch = d ? (d.type === 'cmd' ? (SYMBOLS[d.value] || d.value) : d.value) : '';
+        if (ch === '.') return mEl('mrow');
+        const attrs = { stretchy: 'false', fence: 'true' };
+        if (ch === '|') { attrs.lspace = '0.06em'; attrs.rspace = '0.06em'; }
+        return mEl('mo', attrs, [ch]);
+      }
+      if (c === 'begin') {
+        const envTok = parseGroup();
+        if (envTok.textContent === 'cases') return parseCases();
+        return mEl('mrow');
+      }
+      if (c in BIG_OPS) {
+        return mEl('mo', { largeop: 'true', movablelimits: c === 'int' ? 'false' : 'true', 'data-bigop': c }, [BIG_OPS[c]]);
+      }
+      if (FUNC_NAMES.has(c)) {
+        const fnEl = mEl('mi', { mathvariant: 'normal', 'data-func': '1' }, [c]);
+        return fnEl;
+      }
+      if (c in SYMBOLS) {
+        const sym = SYMBOLS[c];
+        const isGreek = /^[α-ωΔΓ∞]$/.test(sym);
+        if ('{}|'.includes(sym)) return mEl('mo', { fence: 'true', stretchy: 'false' }, [sym]);
+        return mEl(isGreek ? 'mi' : 'mo', null, [sym]);
+      }
+      return mEl('mi', null, [c]);
+    }
+    return mEl('mrow');
+  }
+
+  function parseAtomWithScripts() {
+    let base = parseAtom();
+    let sub = null;
+    let sup = null;
+    // Collect trailing primes (', '') into superscript
+    let primes = '';
+    while (peek() && peek().type === 'op' && peek().value === "'") {
+      next();
+      primes += '′';
+    }
+    if (primes) sup = mEl('mo', null, [primes]);
+
+    while (peek() && (peek().type === '_' || peek().type === '^')) {
+      const kind = next().type;
+      const arg = parseGroup();
+      if (kind === '_') sub = arg;
+      else sup = sup ? mEl('mrow', null, [sup, arg]) : arg;
+    }
+
+    if (!sub && !sup) return base;
+    const bigKind = base.getAttribute && base.getAttribute('data-bigop');
+    if (bigKind === 'lim' || bigKind === 'sum') {
+      if (sub && sup) return mEl('munderover', null, [base, sub, sup]);
+      if (sub) return mEl('munder', null, [base, sub]);
+      return mEl('mover', null, [base, sup]);
+    }
+    if (sub && sup) return mEl('msubsup', null, [base, sub, sup]);
+    if (sub) return mEl('msub', null, [base, sub]);
+    return mEl('msup', null, [base, sup]);
+  }
+
+  const out = [];
+  while (pos < tokens.length) {
+    if (peek().type === '}') { next(); continue; }
+    const node = parseAtomWithScripts();
+    pushTokenNode(out, node, peek());
+  }
+  return mEl('math', { display: 'inline', displaystyle: 'true' }, [
+    out.length === 1 ? out[0] : mEl('mrow', null, out)
+  ]);
+}
+
+function renderLatexInto(container, latex) {
+  container.innerHTML = '';
+  container.appendChild(parseMath(latex));
+}
+
+function formatScriptsOnly(s) {
+  const uniSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n','ₖ':'k','ᵢ':'i','ₓ':'x' };
+  const uniSup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ˣ':'x','ᶻ':'z','⁺':'+','⁻':'−' };
+  let out = s;
+  out = out.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+  out = out.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+  out = out.replace(/(?<![A-Za-z])([A-Za-z\u2211\u222B])_([0-9]|[a-z]|[上下总])(?![A-Za-z0-9_])/g, '$1<sub>$2</sub>');
+  out = out.replace(/([A-Za-z0-9\)\]\u2211\u222B\u03C0>])\^([A-Za-z0-9\u221E\u03B1\u03B2\u03C0])(?![A-Za-z0-9])/g, '$1<sup>$2</sup>');
+  out = out.replace(/[₀₁₂₃₄₅₆₇₈₉ₙₖᵢₓ]+/g, m => '<sub>' + [...m].map(c => uniSub[c] || c).join('') + '</sub>');
+  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻]+/g, m => '<sup>' + [...m].map(c => uniSup[c] || c).join('') + '</sup>');
+  return out;
+}
+
+function stripOuterGroup(str) {
+  const t = str.trim();
+  if (t.length < 2) return t;
+  const open = t[0], close = t[t.length - 1];
+  if (!((open === '(' && close === ')') || (open === '[' && close === ']'))) return t;
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === open) depth++;
+    else if (t[i] === close) {
+      depth--;
+      if (depth === 0 && i < t.length - 1) return t;
+    }
+  }
+  return t.slice(1, -1);
+}
+
+function convertInlineFractions(text) {
+  const isMathCh = ch => /[A-Za-z0-9_^{}′'·×πρ∞αβξθμ□√!₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻]/.test(ch);
+  const isCN = ch => /[\u4e00-\u9fa5]/.test(ch);
+  const matchOpen = { ')': '(', ']': '[', '}': '{' };
+  const matchClose = { '(': ')', '[': ']', '{': '}' };
+
+  function insideBraceSup(str, idx) {
+    let d = 0;
+    for (let k = idx - 1; k >= 0; k--) {
+      if (str[k] === '}') d++;
+      else if (str[k] === '{') {
+        if (d === 0) return k > 0 && str[k - 1] === '^';
+        d--;
+      }
+    }
+    return false;
+  }
+
+  function scanBackGroup(str, endIdx) {
+    const closeCh = str[endIdx], openCh = matchOpen[closeCh];
+    let d = 0;
+    for (let k = endIdx; k >= 0; k--) {
+      if (str[k] === closeCh) d++;
+      else if (str[k] === openCh) {
+        d--;
+        if (d === 0) return k;
+      }
+    }
+    return -1;
+  }
+
+  function scanFwdGroup(str, startIdx) {
+    const openCh = str[startIdx], closeCh = matchClose[openCh];
+    let d = 0;
+    for (let k = startIdx; k < str.length; k++) {
+      if (str[k] === openCh) d++;
+      else if (str[k] === closeCh) {
+        d--;
+        if (d === 0) return k;
+      }
+    }
+    return -1;
+  }
+
+  function parseChunk(str) {
+    let i = 0;
+    while (i < str.length) {
+      if (str[i] !== '/') { i++; continue; }
+      const prev = str[i - 1] || '', next = str[i + 1] || '';
+      if (!prev || !next || prev === ' ' || next === ' ' || isCN(prev) || isCN(next) || insideBraceSup(str, i)) {
+        i++; continue;
+      }
+      let l = i - 1;
+      while (l >= 0 && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[l])) l--;
+      if (l >= 0 && str[l] === '}') {
+        const bStart = scanBackGroup(str, l);
+        if (bStart > 0 && (str[bStart - 1] === '^' || str[bStart - 1] === '_')) l = bStart - 2;
+      }
+      if (l >= 0 && (str[l] === ')' || str[l] === ']')) {
+        const gStart = scanBackGroup(str, l);
+        if (gStart >= 0) {
+          l = gStart - 1;
+          while (l >= 0 && isMathCh(str[l])) {
+            if (str[l] === '}') {
+              const bStart = scanBackGroup(str, l);
+              if (bStart >= 0) { l = bStart - 1; continue; }
+            }
+            l--;
+          }
+        }
+      } else {
+        while (l >= 0 && isMathCh(str[l])) {
+          if (str[l] === '}') {
+            const bStart = scanBackGroup(str, l);
+            if (bStart >= 0) { l = bStart - 1; continue; }
+          }
+          l--;
+        }
+      }
+      const numStart = l + 1;
+
+      let r = i + 1;
+      if (r < str.length && (str[r] === '(' || str[r] === '[')) {
+        const gEnd = scanFwdGroup(str, r);
+        if (gEnd >= 0) {
+          r = gEnd + 1;
+          while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′'^_]/.test(str[r])) {
+            if (str[r] === '^' || str[r] === '_') {
+              if (str[r + 1] === '{') {
+                const bEnd = scanFwdGroup(str, r + 1);
+                if (bEnd >= 0) { r = bEnd + 1; continue; }
+              }
+              r += 2; continue;
+            }
+            r++;
+          }
+        }
+      } else {
+        while (r < str.length && isMathCh(str[r])) {
+          if (str[r] === '{') {
+            const bEnd = scanFwdGroup(str, r);
+            if (bEnd >= 0) { r = bEnd + 1; continue; }
+          }
+          r++;
+        }
+        if (r < str.length && str[r] === '(') {
+          const gEnd = scanFwdGroup(str, r);
+          if (gEnd >= 0) {
+            r = gEnd + 1;
+            while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[r])) r++;
+          }
+        }
+      }
+      const denEnd = r;
+
+      const rawNum = str.slice(numStart, i);
+      const rawDen = str.slice(i + 1, denEnd);
+      if (!rawNum || !rawDen) { i++; continue; }
+
+      const numHtml = parseChunk(stripOuterGroup(rawNum));
+      const denHtml = parseChunk(stripOuterGroup(rawDen));
+      const fracHtml = `<span class="ifrac"><span class="ifrac-num">${numHtml}</span><span class="ifrac-den">${denHtml}</span></span>`;
+      return parseChunk(str.slice(0, numStart)) + fracHtml + parseChunk(str.slice(denEnd));
+    }
+    return formatScriptsOnly(str);
+  }
+  return parseChunk(text);
+}
+
+function formatProse(str) {
+  if (!str) return '';
+  return String(str).split(/(<[^>]+>)/g).map(part => {
+    if (part.startsWith('<')) return part;
+    return convertInlineFractions(part);
+  }).join('');
+}
+
+/* ==========================================================================
+   3. 应用状态管理与持久化 (localStorage)
+   ========================================================================== */
+const STORAGE_KEYS = {
+  theme: 'gaoshu_claude_theme_v1',
+  mastered: 'gaoshu_claude_mastered_v1',
+  custom: 'gaoshu_claude_custom_v1',
+  wrongQuiz: 'gaoshu_claude_wrong_quiz_v1'
+};
+
+const state = {
+  mode: 'study',             // 'study' | 'drill' | 'guide'
+  scope: 'ch4',              // 'ch4' (周六考纲聚焦) | 'all'
+  tier: 'all',               // 'all' | 'must' | 'apply' | 'skim'
+  search: '',
+  activeModuleId: 'ch4-basic-table',
+  recallMask: false,         // 遮盖默背开关
+  onlyUnmastered: false,
+  mastered: new Set(),
+  customItems: [],           // 用户自行扩充的公式
+  wrongQuizIds: new Set(),   // 自测考查错题本（持久化）
+  // Drill & Quiz submode state
+  drillSubmode: 'flash',     // 'flash' (闪卡记背) | 'quiz' (计分考查)
+  drillScope: 'ch4',
+  drillTier: 'must',
+  drillDeck: [],
+  drillIndex: 0,
+  drillRevealed: false,
+  // Quiz session state
+  quizScope: 'ch4',          // 'ch4' | 'all' | 'wrong' | 'ch1'..'ch5'
+  quizCount: 10,             // 5 | 10 | 99
+  quizQueue: [],
+  quizIndex: 0,
+  quizAnswered: null,        // selected index in current shuffled options
+  quizHistory: []            // { q, chosenIdx, correctIdx, isRight }
+};
+
+function loadPersistence() {
+  const savedTheme = localStorage.getItem('studyhub_theme_v1') || localStorage.getItem(STORAGE_KEYS.theme) || 'light';
+  applyTheme(savedTheme, false);
+  try {
+    const m = JSON.parse(localStorage.getItem(STORAGE_KEYS.mastered) || '[]');
+    if (Array.isArray(m)) state.mastered = new Set(m);
+  } catch (_) {}
+  try {
+    const c = JSON.parse(localStorage.getItem(STORAGE_KEYS.custom) || '[]');
+    if (Array.isArray(c)) state.customItems = c;
+  } catch (_) {}
+  try {
+    const w = JSON.parse(localStorage.getItem(STORAGE_KEYS.wrongQuiz) || '[]');
+    if (Array.isArray(w)) state.wrongQuizIds = new Set(w);
+  } catch (_) {}
+}
+
+function saveWrongQuiz() {
+  localStorage.setItem(STORAGE_KEYS.wrongQuiz, JSON.stringify([...state.wrongQuizIds]));
+}
+
+function saveMastered() {
+  localStorage.setItem(STORAGE_KEYS.mastered, JSON.stringify([...state.mastered]));
+}
+
+function saveCustomItems() {
+  localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(state.customItems));
+}
+
+function applyTheme(theme, persist = true) {
+  if (theme === 'light') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeSet === theme);
+  });
+  if (persist) {
+    localStorage.setItem(STORAGE_KEYS.theme, theme);
+    localStorage.setItem('studyhub_theme_v1', theme);
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* Merge base chapters with user-added custom formulas cleanly */
+function getMergedChapters() {
+  const cloned = BASE_CHAPTERS.map(ch => ({
+    ...ch,
+    modules: ch.modules.map(m => ({ ...m, items: [...m.items] }))
+  }));
+  for (const item of state.customItems) {
+    const ch = cloned.find(c => c.id === item.chapterId) || cloned[cloned.length - 1];
+    const mod = ch.modules.find(m => m.id === item.moduleId) || ch.modules[0];
+    mod.items.push(item);
+  }
+  return cloned;
+}
+
+function getAllModules(chapters) {
+  const list = [];
+  for (const ch of chapters) {
+    for (const m of ch.modules) {
+      list.push({ chapter: ch, module: m });
+    }
+  }
+  return list;
+}
+
+function getAllItems(chapters) {
+  const out = [];
+  for (const ch of chapters) {
+    for (const m of ch.modules) {
+      for (const it of m.items) {
+        if (it.id === 'f5-todo-slot') continue;
+        out.push({ chapter: ch, module: m, item: it });
+      }
+    }
+  }
+  return out;
+}
+
+function itemMatchesFilter(item) {
+  if (state.tier !== 'all' && item.tier !== state.tier) return false;
+  if (state.onlyUnmastered && state.mastered.has(item.id)) return false;
+  if (state.search.trim()) {
+    const q = state.search.trim().toLowerCase();
+    const hay = [
+      item.name, item.tip, item.source || '',
+      ...item.lines.map(l => (l.lhs || '') + ' ' + (l.rhs || ''))
+    ].join(' ').toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+/* ==========================================================================
+   4. UI 渲染：顶部进度、左侧索引、核心单焦纸张页
+   ========================================================================== */
+function updateTopProgress() {
+  const chapters = getMergedChapters();
+  const items = getAllItems(chapters);
+  const scoped = state.scope === 'ch4' ? items.filter(x => x.chapter.id === 'ch4') : items;
+  const total = scoped.length;
+  const done = scoped.filter(x => state.mastered.has(x.item.id)).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('top-progress-text').textContent = `${done} / ${total}`;
+  document.getElementById('top-progress-bar').style.width = `${pct}%`;
+}
+
+function renderSidebar() {
+  const chapters = getMergedChapters();
+  const visibleChapters = state.scope === 'ch4'
+    ? chapters.filter(c => c.id === 'ch4')
+    : chapters;
+
+  document.getElementById('scope-all').classList.toggle('active', state.scope === 'all');
+  document.getElementById('scope-ch4').classList.toggle('active', state.scope === 'ch4');
+
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+
+  let activeStillVisible = false;
+  let firstVisibleModuleId = null;
+
+  for (const ch of visibleChapters) {
+    const group = document.createElement('div');
+    group.className = 'chapter-group';
+
+    const head = document.createElement('div');
+    head.className = 'chapter-heading';
+    head.innerHTML = `<span>${ch.num} · ${ch.title}</span>` +
+      (ch.badge ? `<span class="chapter-tag ${ch.id === 'ch4' ? '' : 'subtle'}">${ch.badge}</span>` : '');
+    group.appendChild(head);
+
+    let groupCount = 0;
+    for (const mod of ch.modules) {
+      const matched = mod.items.filter(itemMatchesFilter);
+      if (state.search.trim() && matched.length === 0) continue;
+      groupCount++;
+      if (!firstVisibleModuleId) firstVisibleModuleId = mod.id;
+      if (mod.id === state.activeModuleId) activeStillVisible = true;
+
+      const countable = mod.items.filter(i => i.id !== 'f5-todo-slot');
+      const done = countable.filter(i => state.mastered.has(i.id)).length;
+
+      const btn = document.createElement('button');
+      btn.className = 'nav-item' + (mod.id === state.activeModuleId ? ' active' : '');
+      btn.innerHTML = `<span class="nav-item-label">${mod.title}</span>` +
+        `<span class="nav-item-count">${done}/${countable.length}</span>`;
+      btn.addEventListener('click', () => {
+        state.activeModuleId = mod.id;
+        renderStudy();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      group.appendChild(btn);
+    }
+
+    if (groupCount > 0) nav.appendChild(group);
+  }
+
+  if (!activeStillVisible && firstVisibleModuleId) {
+    state.activeModuleId = firstVisibleModuleId;
+  }
+}
+
+function tierBadgeHTML(tier) {
+  if (tier === 'must') return '<span class="tier-badge tier-must">必背</span>';
+  if (tier === 'apply') return '<span class="tier-badge tier-apply">活用</span>';
+  return '<span class="tier-badge tier-skim">了解</span>';
+}
+
+function buildFormulaCard(item) {
+  const isDone = state.mastered.has(item.id);
+  const card = document.createElement('div');
+  card.className = 'formula-card' + (isDone ? ' mastered' : '');
+
+  const head = document.createElement('div');
+  head.className = 'formula-head';
+  head.innerHTML = `
+    <div class="formula-meta">
+      ${tierBadgeHTML(item.tier)}
+      <span class="formula-name">${formatProse(item.name)}</span>
+      ${item.source ? `<span class="source-tag">${item.source}</span>` : ''}
+    </div>
+  `;
+
+  if (item.id !== 'f5-todo-slot') {
+    const mBtn = document.createElement('button');
+    mBtn.className = 'mastery-btn' + (isDone ? ' done' : '');
+    mBtn.textContent = isDone ? '✓ 已记住' : '○ 标记记住';
+    mBtn.addEventListener('click', () => {
+      if (state.mastered.has(item.id)) state.mastered.delete(item.id);
+      else state.mastered.add(item.id);
+      saveMastered();
+      updateTopProgress();
+      renderSidebar();
+      renderStudySheet();
+    });
+    head.appendChild(mBtn);
+  }
+  card.appendChild(head);
+
+  const stage = document.createElement('div');
+  stage.className = 'math-stage';
+
+  for (const line of item.lines) {
+    const row = document.createElement('div');
+    row.className = 'math-row';
+
+    if (line.lhs) {
+      const lhsEl = document.createElement('span');
+      lhsEl.className = 'math-side';
+      renderLatexInto(lhsEl, line.lhs);
+      row.appendChild(lhsEl);
+    }
+    if (line.sep) {
+      const sepEl = document.createElement('span');
+      sepEl.className = 'math-sep';
+      if (line.sep.startsWith('\\')) renderLatexInto(sepEl, line.sep);
+      else sepEl.textContent = line.sep;
+      row.appendChild(sepEl);
+    }
+    if (line.rhs) {
+      const ansWrap = document.createElement('span');
+      ansWrap.className = 'math-answer-wrap' + (state.recallMask ? ' masked' : '');
+      const inner = document.createElement('span');
+      inner.className = 'math-answer-content';
+      renderLatexInto(inner, line.rhs);
+      ansWrap.appendChild(inner);
+
+      ansWrap.addEventListener('click', () => {
+        if (!state.recallMask) return;
+        if (ansWrap.classList.contains('masked')) {
+          ansWrap.classList.remove('masked');
+          ansWrap.classList.add('revealed');
+        } else {
+          ansWrap.classList.remove('revealed');
+          ansWrap.classList.add('masked');
+        }
+      });
+      row.appendChild(ansWrap);
+    }
+    stage.appendChild(row);
+  }
+  card.appendChild(stage);
+
+  if (item.tip) {
+    const tip = document.createElement('div');
+    tip.className = 'formula-tip';
+    tip.innerHTML = `<span class="tip-lead">✦ 运用</span><span>${formatProse(item.tip)}</span>`;
+    card.appendChild(tip);
+  }
+
+  return card;
+}
+
+function renderStudySheet() {
+  const chapters = getMergedChapters();
+  const visibleChapters = state.scope === 'ch4' ? chapters.filter(c => c.id === 'ch4') : chapters;
+  const flat = getAllModules(visibleChapters);
+  let idx = flat.findIndex(x => x.module.id === state.activeModuleId);
+  if (idx < 0) {
+    idx = 0;
+    if (flat[0]) state.activeModuleId = flat[0].module.id;
+  }
+
+  const sheet = document.getElementById('study-sheet');
+  sheet.innerHTML = '';
+  if (!flat[idx]) {
+    sheet.innerHTML = '<div class="empty-state">暂无匹配内容，试试清空搜索词或切换筛选条件。</div>';
+    return;
+  }
+
+  const { chapter, module } = flat[idx];
+  const filteredItems = module.items.filter(itemMatchesFilter);
+
+  // Header
+  const header = document.createElement('div');
+  header.className = 'sheet-header';
+  header.innerHTML = `
+    <div class="breadcrumb">
+      <span>${chapter.num} · ${chapter.title}</span>
+      ${chapter.id === 'ch4' ? '<span class="exam-badge">✦ 周六考试核心范围</span>' : ''}
+      ${chapter.id === 'ch5' ? '<span class="source-tag">已录 5.1–5.4 + ln(1+u) · 持续更新</span>' : ''}
+    </div>
+    <h1 class="paper-title">${formatProse(module.title)}</h1>
+    <p class="sheet-summary">${formatProse(module.summary)}</p>
+  `;
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'sheet-toolbar';
+
+  const leftBtns = document.createElement('div');
+  leftBtns.className = 'toolbar-group';
+
+  const maskBtn = document.createElement('button');
+  maskBtn.className = 'btn' + (state.recallMask ? ' active-soft' : '');
+  maskBtn.innerHTML = state.recallMask ? '✦ 退出遮盖默背' : '◇ 遮盖默背模式';
+  maskBtn.title = '快捷键 M：隐藏每条公式右侧结论，点击单独揭晓';
+  maskBtn.addEventListener('click', () => {
+    state.recallMask = !state.recallMask;
+    renderStudySheet();
+  });
+
+  const unmBtn = document.createElement('button');
+  unmBtn.className = 'btn' + (state.onlyUnmastered ? ' active-soft' : '');
+  unmBtn.textContent = state.onlyUnmastered ? '✓ 仅看未背' : '○ 仅看未背';
+  unmBtn.addEventListener('click', () => {
+    state.onlyUnmastered = !state.onlyUnmastered;
+    renderStudySheet();
+  });
+
+  leftBtns.append(maskBtn, unmBtn);
+
+  const rightBtns = document.createElement('div');
+  rightBtns.className = 'toolbar-group';
+  const drillSectionBtn = document.createElement('button');
+  drillSectionBtn.className = 'btn';
+  drillSectionBtn.textContent = '◇ 闪卡抽背';
+  drillSectionBtn.addEventListener('click', () => {
+    state.drillSubmode = 'flash';
+    state.drillScope = chapter.id;
+    state.drillTier = 'must';
+    switchMode('drill');
+  });
+  const quizSectionBtn = document.createElement('button');
+  quizSectionBtn.className = 'btn primary';
+  quizSectionBtn.textContent = '→ 考查本章';
+  quizSectionBtn.addEventListener('click', () => {
+    state.drillSubmode = 'quiz';
+    state.quizScope = chapter.id;
+    switchMode('drill');
+  });
+  rightBtns.append(drillSectionBtn, quizSectionBtn);
+
+  toolbar.append(leftBtns, rightBtns);
+  header.appendChild(toolbar);
+  sheet.appendChild(header);
+
+  // Formula list
+  const listEl = document.createElement('div');
+  listEl.className = 'formula-list';
+  if (filteredItems.length === 0) {
+    listEl.innerHTML = '<div class="empty-state">本节在当前筛选下没有未显示的公式（可切换「全部」或取消「仅看未背」）。</div>';
+  } else {
+    for (const item of filteredItems) {
+      listEl.appendChild(buildFormulaCard(item));
+    }
+  }
+  sheet.appendChild(listEl);
+
+  // Collapsible Drawers (strictly collapsed by default & auto-reset on navigation)
+  const drawers = document.createElement('div');
+  drawers.className = 'drawers-section';
+
+  if (module.curation && module.curation.length) {
+    const d1 = document.createElement('details');
+    d1.className = 'drawer';
+    d1.innerHTML = `
+      <summary><span>◇ 本节取舍与减负说明（为什么不用全背）</span><span class="chev">▾</span></summary>
+      <div class="drawer-body">
+        <ul>${module.curation.map(c => `<li>${formatProse(c)}</li>`).join('')}</ul>
+      </div>
+    `;
+    drawers.appendChild(d1);
+  }
+
+  if (module.examples && module.examples.length) {
+    const d2 = document.createElement('details');
+    d2.className = 'drawer';
+    const body = document.createElement('div');
+    body.className = 'drawer-body';
+    for (const ex of module.examples) {
+      const box = document.createElement('div');
+      box.style.marginBottom = '14px';
+      const lbl = document.createElement('div');
+      lbl.style.fontWeight = '600';
+      lbl.style.marginBottom = '6px';
+      lbl.innerHTML = '✦ ' + formatProse(ex.label);
+      const mBox = document.createElement('div');
+      mBox.className = 'math-stage';
+      mBox.style.marginBottom = '6px';
+      renderLatexInto(mBox, ex.latex);
+      const exp = document.createElement('div');
+      exp.style.fontSize = '13.5px';
+      exp.style.color = 'var(--muted)';
+      exp.innerHTML = formatProse(ex.explain);
+      box.append(lbl, mBox, exp);
+      body.appendChild(box);
+    }
+    d2.innerHTML = `<summary><span>◇ 原笔记例题、口诀与速查补充（${module.examples.length} 项）</span><span class="chev">▾</span></summary>`;
+    d2.appendChild(body);
+    drawers.appendChild(d2);
+  }
+
+  if (drawers.children.length) sheet.appendChild(drawers);
+
+  // Bottom prev / next pagination
+  const footer = document.createElement('div');
+  footer.className = 'sheet-footer';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'btn';
+  prevBtn.disabled = idx === 0;
+  prevBtn.textContent = idx > 0 ? `← ${flat[idx - 1].module.title}` : '← 已是第一节';
+  prevBtn.addEventListener('click', () => {
+    if (idx > 0) {
+      state.activeModuleId = flat[idx - 1].module.id;
+      renderStudy();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn';
+  nextBtn.disabled = idx >= flat.length - 1;
+  nextBtn.textContent = idx < flat.length - 1 ? `${flat[idx + 1].module.title} →` : '已是最后一节 →';
+  nextBtn.addEventListener('click', () => {
+    if (idx < flat.length - 1) {
+      state.activeModuleId = flat[idx + 1].module.id;
+      renderStudy();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  footer.append(prevBtn, nextBtn);
+  sheet.appendChild(footer);
+}
+
+function renderStudy() {
+  renderSidebar();
+  renderStudySheet();
+  updateTopProgress();
+}
+
+/* ==========================================================================
+   5. 模式二：记背与考查双引擎（闪卡抽背 + 计分自测考查 & 错题本）
+   ========================================================================== */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildDrillDeck(shuffle = false) {
+  const chapters = getMergedChapters();
+  let items = getAllItems(chapters).filter(x => x.item.lines.some(l => l.rhs));
+  if (state.drillScope !== 'all') {
+    items = items.filter(x => x.chapter.id === state.drillScope);
+  }
+  if (state.drillTier === 'must') {
+    items = items.filter(x => x.item.tier === 'must');
+  } else if (state.drillTier === 'core') {
+    items = items.filter(x => x.item.tier === 'must' || x.item.tier === 'apply');
+  } else if (state.drillTier === 'unmastered') {
+    items = items.filter(x => !state.mastered.has(x.item.id));
+  }
+  state.drillDeck = shuffle ? shuffleArray(items) : items;
+  state.drillIndex = 0;
+  state.drillRevealed = false;
+}
+
+function startQuizSession() {
+  let pool = [...QUIZ_BANK];
+  if (state.quizScope === 'wrong') {
+    pool = pool.filter(q => state.wrongQuizIds.has(q.id));
+  } else if (state.quizScope !== 'all') {
+    pool = pool.filter(q => q.chapterId === state.quizScope);
+  }
+  const picked = shuffleArray(pool).slice(0, state.quizCount);
+  state.quizQueue = picked.map(q => {
+    const tagged = q.opts.map((opt, idx) => ({ ...opt, isCorrect: idx === 0 }));
+    const mixed = shuffleArray(tagged);
+    return {
+      ...q,
+      shuffledOpts: mixed,
+      correctIdx: mixed.findIndex(o => o.isCorrect)
+    };
+  });
+  state.quizIndex = 0;
+  state.quizAnswered = null;
+  state.quizHistory = [];
+}
+
+function renderDrillSubmodeBar(wrap) {
+  const bar = document.createElement('div');
+  bar.className = 'submode-bar';
+
+  const sw = document.createElement('div');
+  sw.className = 'submode-switch';
+
+  const bFlash = document.createElement('button');
+  bFlash.className = 'submode-btn' + (state.drillSubmode === 'flash' ? ' active' : '');
+  bFlash.textContent = '◇ 闪卡记背';
+  bFlash.addEventListener('click', () => {
+    state.drillSubmode = 'flash';
+    buildDrillDeck(false);
+    renderDrill();
+  });
+
+  const wrongCnt = state.wrongQuizIds.size;
+  const bQuiz = document.createElement('button');
+  bQuiz.className = 'submode-btn' + (state.drillSubmode === 'quiz' ? ' active' : '');
+  bQuiz.innerHTML = `✦ 自测考查` + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
+  bQuiz.addEventListener('click', () => {
+    state.drillSubmode = 'quiz';
+    startQuizSession();
+    renderDrill();
+  });
+
+  sw.append(bFlash, bQuiz);
+  bar.appendChild(sw);
+  wrap.appendChild(bar);
+  return bar;
+}
+
+function renderQuizView(wrap, topBar) {
+  const controls = document.createElement('div');
+  controls.className = 'toolbar-group';
+
+  const scSel = document.createElement('select');
+  scSel.className = 'select-clean';
+  scSel.innerHTML = `
+    <option value="ch4">✦ 周六考纲 · 第4章 (14题)</option>
+    <option value="all">第 1–5 章综合考查 (33题)</option>
+    <option value="wrong">◇ 错题本专刷 (${state.wrongQuizIds.size}题)</option>
+    <option value="ch1">第 1 章 · 极限与连续</option>
+    <option value="ch2">第 2 章 · 导数与微分</option>
+    <option value="ch3">第 3 章 · 中值与泰勒</option>
+    <option value="ch5">第 5 章 · 无穷级数 (8题)</option>
+  `;
+  scSel.value = state.quizScope;
+  scSel.addEventListener('change', () => {
+    state.quizScope = scSel.value;
+    startQuizSession();
+    renderDrill();
+  });
+
+  const cntSel = document.createElement('select');
+  cntSel.className = 'select-clean';
+  cntSel.innerHTML = `
+    <option value="5">速测 5 题</option>
+    <option value="10">标准 10 题</option>
+    <option value="99">全部刷完</option>
+  `;
+  cntSel.value = String(state.quizCount);
+  cntSel.addEventListener('change', () => {
+    state.quizCount = Number(cntSel.value);
+    startQuizSession();
+    renderDrill();
+  });
+
+  const restartBtn = document.createElement('button');
+  restartBtn.className = 'btn';
+  restartBtn.textContent = '◇ 重新出题';
+  restartBtn.addEventListener('click', () => {
+    startQuizSession();
+    renderDrill();
+  });
+
+  controls.append(scSel, cntSel, restartBtn);
+  topBar.appendChild(controls);
+
+  if (state.quizQueue.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'quiz-card empty-state';
+    empty.innerHTML = state.quizScope === 'wrong'
+      ? '<p>太棒了，当前错题本为空！切换回「周六考纲 · 第4章」或「综合考查」测验一下吧。</p>'
+      : '<p>当前范围暂无题目，请切换其他章节。</p>';
+    wrap.appendChild(empty);
+    return;
+  }
+
+  // Finished: render score report
+  if (state.quizIndex >= state.quizQueue.length) {
+    const total = state.quizHistory.length;
+    const right = state.quizHistory.filter(h => h.isRight).length;
+    const pct = total ? Math.round((right / total) * 100) : 0;
+    const wrongs = state.quizHistory.filter(h => !h.isRight);
+
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div style="text-align:center;">
+        <div class="exam-badge" style="margin-bottom:8px;">✦ 本轮考查完成</div>
+        <div class="quiz-summary-score">
+          <strong>${pct}%</strong>
+          <span style="color:var(--muted);font-size:15px;">答对 ${right} / ${total} 题</span>
+        </div>
+        <p class="sheet-summary" style="margin-bottom:18px;">
+          ${pct === 100 ? '全对通关！这些公式和易错坑你已经稳稳拿捏了。'
+            : pct >= 80 ? '整体很稳！把下面答错的几处易错坑再过一遍就万无一失。'
+            : '错题已自动收进错题本，建议立刻点「专刷错题」把薄弱公式清零！'}
+        </p>
+        <div class="flashcard-actions" style="margin-top:0;">
+          <button class="btn primary" id="quiz-again-btn">◇ 再测一轮</button>
+          ${state.wrongQuizIds.size > 0 ? `<button class="btn" id="quiz-wrong-btn">✦ 专刷错题本 (${state.wrongQuizIds.size})</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    if (wrongs.length > 0) {
+      const rev = document.createElement('div');
+      rev.className = 'quiz-review-list';
+      const ttl = document.createElement('div');
+      ttl.style.fontWeight = '700';
+      ttl.style.fontSize = '14px';
+      ttl.style.marginTop = '8px';
+      ttl.textContent = `本轮错题速览（${wrongs.length} 题已自动加入错题本）：`;
+      rev.appendChild(ttl);
+
+      for (const w of wrongs) {
+        const row = document.createElement('div');
+        row.className = 'quiz-review-item';
+        const correctOpt = w.q.shuffledOpts[w.correctIdx];
+        const ansSpan = document.createElement('span');
+        ansSpan.className = 'inline-math';
+        if (correctOpt.latex) renderLatexInto(ansSpan, correctOpt.latex);
+        else ansSpan.innerHTML = formatProse(correctOpt.text);
+
+        const qLine = document.createElement('div');
+        qLine.style.fontWeight = '600';
+        qLine.style.marginBottom = '4px';
+        qLine.innerHTML = '◇ ' + formatProse(w.q.stem);
+
+        const aLine = document.createElement('div');
+        aLine.style.display = 'flex';
+        aLine.style.alignItems = 'center';
+        aLine.style.gap = '6px';
+        aLine.style.flexWrap = 'wrap';
+        aLine.style.marginBottom = '4px';
+        const lbl = document.createElement('span');
+        lbl.style.color = 'var(--ok)';
+        lbl.style.fontWeight = '600';
+        lbl.textContent = '正解：';
+        aLine.append(lbl, ansSpan);
+
+        const exp = document.createElement('div');
+        exp.style.color = 'var(--muted)';
+        exp.style.fontSize = '13px';
+        exp.innerHTML = formatProse(w.q.explain);
+
+        row.append(qLine, aLine, exp);
+        rev.appendChild(row);
+      }
+      card.appendChild(rev);
+    }
+
+    wrap.appendChild(card);
+    document.getElementById('quiz-again-btn').addEventListener('click', () => {
+      startQuizSession();
+      renderDrill();
+    });
+    const wb = document.getElementById('quiz-wrong-btn');
+    if (wb) {
+      wb.addEventListener('click', () => {
+        state.quizScope = 'wrong';
+        startQuizSession();
+        renderDrill();
+      });
+    }
+    return;
+  }
+
+  // Active quiz question
+  const q = state.quizQueue[state.quizIndex];
+  const pct = Math.round(((state.quizIndex) / state.quizQueue.length) * 100);
+  const keys = ['A', 'B', 'C', 'D'];
+
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+
+  const prog = document.createElement('div');
+  prog.className = 'quiz-progress-bar';
+  prog.innerHTML = `<span style="width:${pct}%"></span>`;
+  card.appendChild(prog);
+
+  const meta = document.createElement('div');
+  meta.className = 'flashcard-top';
+  meta.innerHTML = `
+    <span>第 ${q.chapterId.replace('ch', '')} 章 · 实战考查${state.wrongQuizIds.has(q.id) ? ' · <span style="color:var(--danger)">错题重练</span>' : ''}</span>
+    <span style="font-family:var(--font-mono)">第 ${state.quizIndex + 1} / ${state.quizQueue.length} 题</span>
+  `;
+  card.appendChild(meta);
+
+  const stem = document.createElement('h3');
+  stem.className = 'quiz-question-stem';
+  stem.innerHTML = formatProse(q.stem);
+  card.appendChild(stem);
+
+  if (q.stemLatex) {
+    const sm = document.createElement('div');
+    sm.className = 'quiz-stem-math';
+    renderLatexInto(sm, q.stemLatex);
+    card.appendChild(sm);
+  }
+
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'quiz-options';
+
+  q.shuffledOpts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    if (state.quizAnswered !== null) {
+      btn.disabled = true;
+      if (idx === q.correctIdx) btn.classList.add('correct');
+      else if (idx === state.quizAnswered) btn.classList.add('wrong');
+    }
+
+    const kEl = document.createElement('span');
+    kEl.className = 'quiz-opt-key';
+    kEl.textContent = keys[idx];
+
+    const cEl = document.createElement('span');
+    if (opt.latex) renderLatexInto(cEl, opt.latex);
+    else cEl.innerHTML = formatProse(opt.text);
+
+    btn.append(kEl, cEl);
+    btn.addEventListener('click', () => {
+      if (state.quizAnswered !== null) return;
+      state.quizAnswered = idx;
+      const isRight = idx === q.correctIdx;
+      state.quizHistory.push({ q, chosenIdx: idx, correctIdx: q.correctIdx, isRight });
+      if (isRight) {
+        if (state.wrongQuizIds.has(q.id)) {
+          state.wrongQuizIds.delete(q.id);
+          saveWrongQuiz();
+        }
+        if (q.formulaId) {
+          state.mastered.add(q.formulaId);
+          saveMastered();
+          updateTopProgress();
+        }
+      } else {
+        state.wrongQuizIds.add(q.id);
+        saveWrongQuiz();
+      }
+      renderDrill();
+    });
+    optsWrap.appendChild(btn);
+  });
+  card.appendChild(optsWrap);
+
+  if (state.quizAnswered !== null) {
+    const isRight = state.quizAnswered === q.correctIdx;
+    const fb = document.createElement('div');
+    fb.className = 'quiz-feedback ' + (isRight ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>${isRight ? '✓ 回答正确！' : `◇ 答错了，正确答案是 ${keys[q.correctIdx]}（已自动收录错题本）`}</strong><br>${formatProse(q.explain)}`;
+    card.appendChild(fb);
+
+    const nextRow = document.createElement('div');
+    nextRow.className = 'flashcard-actions';
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn primary';
+    nextBtn.textContent = state.quizIndex + 1 < state.quizQueue.length ? '下一题 (Enter / Space) →' : '查看本轮成绩单 →';
+    nextBtn.addEventListener('click', () => {
+      state.quizIndex++;
+      state.quizAnswered = null;
+      renderDrill();
+    });
+    nextRow.appendChild(nextBtn);
+    card.appendChild(nextRow);
+  }
+
+  wrap.appendChild(card);
+
+  const hint = document.createElement('div');
+  hint.className = 'kbd-hint';
+  hint.innerHTML = '快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选择 A–D · <kbd>Enter</kbd> 或 <kbd>Space</kbd> 下一题';
+  wrap.appendChild(hint);
+}
+
+function renderDrill() {
+  const wrap = document.getElementById('view-drill');
+  wrap.innerHTML = '';
+
+  const topBar = renderDrillSubmodeBar(wrap);
+
+  if (state.drillSubmode === 'quiz') {
+    renderQuizView(wrap, topBar);
+    return;
+  }
+
+  // Submode 1: Flashcard active recall
+  const controls = document.createElement('div');
+  controls.className = 'toolbar-group';
+
+  const chSel = document.createElement('select');
+  chSel.className = 'select-clean';
+  chSel.innerHTML = `
+    <option value="ch4">✦ 周六考纲 · 第4章</option>
+    <option value="all">全部第 1–5 章</option>
+    <option value="ch1">第 1 章 · 极限与连续</option>
+    <option value="ch2">第 2 章 · 导数与微分</option>
+    <option value="ch3">第 3 章 · 中值定理与泰勒</option>
+    <option value="ch5">第 5 章 · 无穷级数</option>
+  `;
+  chSel.value = state.drillScope;
+  chSel.addEventListener('change', () => {
+    state.drillScope = chSel.value;
+    buildDrillDeck(false);
+    renderDrill();
+  });
+
+  const tierSel = document.createElement('select');
+  tierSel.className = 'select-clean';
+  tierSel.innerHTML = `
+    <option value="must">仅抽「必背」公式</option>
+    <option value="core">抽「必背 + 活用」</option>
+    <option value="unmastered">只抽尚未记住的</option>
+    <option value="all">全部公式</option>
+  `;
+  tierSel.value = state.drillTier;
+  tierSel.addEventListener('change', () => {
+    state.drillTier = tierSel.value;
+    buildDrillDeck(false);
+    renderDrill();
+  });
+
+  const shufBtn = document.createElement('button');
+  shufBtn.className = 'btn';
+  shufBtn.textContent = '◇ 打乱顺序';
+  shufBtn.addEventListener('click', () => {
+    buildDrillDeck(true);
+    renderDrill();
+    showToast('已重新洗牌');
+  });
+
+  controls.append(chSel, tierSel, shufBtn);
+  topBar.appendChild(controls);
+
+  if (state.drillDeck.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'paper-card empty-state';
+    empty.innerHTML = '<p>当前筛选下没有可抽背的卡片（也许都已经背完啦！）。</p>';
+    wrap.appendChild(empty);
+    return;
+  }
+
+  const entry = state.drillDeck[state.drillIndex];
+  const { chapter, module, item } = entry;
+  const isDone = state.mastered.has(item.id);
+
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+
+  const top = document.createElement('div');
+  top.className = 'flashcard-top';
+  top.innerHTML = `
+    <span>${chapter.num} · ${module.title} ${tierBadgeHTML(item.tier)}</span>
+    <span style="font-family:var(--font-mono)">${state.drillIndex + 1} / ${state.drillDeck.length} ${isDone ? ' · ✓ 已掌握' : ''}</span>
+  `;
+  card.appendChild(top);
+
+  const prompt = document.createElement('div');
+  prompt.className = 'flashcard-prompt';
+  const title = document.createElement('h2');
+  title.innerHTML = formatProse(item.name);
+  prompt.appendChild(title);
+
+  const qBox = document.createElement('div');
+  qBox.className = 'flashcard-math-box';
+  for (const line of item.lines) {
+    const r = document.createElement('div');
+    r.className = 'math-row';
+    if (line.lhs) {
+      const lhs = document.createElement('span');
+      renderLatexInto(lhs, line.lhs);
+      r.appendChild(lhs);
+    }
+    if (line.sep) {
+      const sep = document.createElement('span');
+      sep.className = 'math-sep';
+      if (line.sep.startsWith('\\')) renderLatexInto(sep, line.sep);
+      else sep.textContent = line.sep;
+      r.appendChild(sep);
+    }
+    const qMark = document.createElement('span');
+    qMark.style.color = 'var(--accent)';
+    qMark.style.fontWeight = '700';
+    qMark.textContent = ' ? ';
+    r.appendChild(qMark);
+    qBox.appendChild(r);
+  }
+  prompt.appendChild(qBox);
+
+  const ans = document.createElement('div');
+  ans.className = 'flashcard-answer' + (state.drillRevealed ? '' : ' hidden');
+  const aBox = document.createElement('div');
+  aBox.className = 'flashcard-math-box';
+  aBox.style.borderColor = 'var(--accent)';
+  for (const line of item.lines) {
+    if (!line.rhs) continue;
+    const r = document.createElement('div');
+    r.className = 'math-row';
+    renderLatexInto(r, line.rhs);
+    aBox.appendChild(r);
+  }
+  ans.appendChild(aBox);
+
+  if (item.tip) {
+    const tip = document.createElement('div');
+    tip.className = 'flashcard-answer-tip';
+    tip.innerHTML = `<span class="tip-lead">✦ 考场运用：</span>${formatProse(item.tip)}`;
+    ans.appendChild(tip);
+  }
+  prompt.appendChild(ans);
+  card.appendChild(prompt);
+
+  const actions = document.createElement('div');
+  actions.className = 'flashcard-actions';
+
+  if (!state.drillRevealed) {
+    const revBtn = document.createElement('button');
+    revBtn.className = 'btn primary';
+    revBtn.textContent = '揭晓公式 (Space)';
+    revBtn.addEventListener('click', () => {
+      state.drillRevealed = true;
+      renderDrill();
+    });
+    actions.appendChild(revBtn);
+  } else {
+    const againBtn = document.createElement('button');
+    againBtn.className = 'btn';
+    againBtn.textContent = '◇ 还要再背 (1)';
+    againBtn.addEventListener('click', () => {
+      state.mastered.delete(item.id);
+      saveMastered();
+      updateTopProgress();
+      stepDrill(1);
+    });
+
+    const okBtn = document.createElement('button');
+    okBtn.className = 'btn primary';
+    okBtn.textContent = '✓ 已记住，下一张 (2)';
+    okBtn.addEventListener('click', () => {
+      state.mastered.add(item.id);
+      saveMastered();
+      updateTopProgress();
+      stepDrill(1);
+    });
+    actions.append(againBtn, okBtn);
+  }
+
+  const prevC = document.createElement('button');
+  prevC.className = 'btn quiet';
+  prevC.textContent = '← 上一张';
+  prevC.disabled = state.drillIndex === 0;
+  prevC.addEventListener('click', () => stepDrill(-1));
+
+  const nextC = document.createElement('button');
+  nextC.className = 'btn quiet';
+  nextC.textContent = '下一张 →';
+  nextC.disabled = state.drillIndex >= state.drillDeck.length - 1;
+  nextC.addEventListener('click', () => stepDrill(1));
+
+  const rowNav = document.createElement('div');
+  rowNav.style.display = 'flex';
+  rowNav.style.justifyContent = 'space-between';
+  rowNav.style.marginTop = '14px';
+  rowNav.append(prevC, nextC);
+
+  const bottomWrap = document.createElement('div');
+  bottomWrap.append(actions, rowNav);
+  card.appendChild(bottomWrap);
+  wrap.appendChild(card);
+
+  const hint = document.createElement('div');
+  hint.className = 'kbd-hint';
+  hint.innerHTML = '快捷键：<kbd>Space</kbd> 揭晓答案 · <kbd>1</kbd> 还要再背 · <kbd>2</kbd> 已记住 · <kbd>←</kbd> <kbd>→</kbd> 切换卡片';
+  wrap.appendChild(hint);
+}
+
+function stepDrill(delta) {
+  const next = state.drillIndex + delta;
+  if (next >= 0 && next < state.drillDeck.length) {
+    state.drillIndex = next;
+    state.drillRevealed = false;
+    renderDrill();
+  } else if (next >= state.drillDeck.length) {
+    showToast('本轮闪卡已全部过完！');
+  }
+}
+
+/* ==========================================================================
+   6. 模式三：周六考纲冲刺、取舍策略总览 & 持续更新面板
+   ========================================================================== */
+function renderGuide() {
+  const wrap = document.getElementById('view-guide');
+  const chapters = getMergedChapters();
+  const allItems = getAllItems(chapters);
+  const ch4Must = allItems.filter(x => x.chapter.id === 'ch4' && x.item.tier === 'must');
+  const ch4MustDone = ch4Must.filter(x => state.mastered.has(x.item.id)).length;
+
+  wrap.innerHTML = `
+    <section class="paper-card">
+      <div class="breadcrumb"><span class="exam-badge">✦ 周六第二次考试冲刺</span><span>范围：第 4 章 积分及其应用</span></div>
+      <h2 class="paper-title">三步高效背诵路线（只抓得分公式）</h2>
+      <p class="sheet-summary">第 4 章最怕陷入“公式太多背不完”的焦虑。按下面三步刷，考前只需牢记 <strong>${ch4Must.length} 组必背核心</strong>（当前已掌握 ${ch4MustDone} / ${ch4Must.length}）。</p>
+      <div class="sprint-grid">
+        <div class="sprint-step">
+          <div class="sprint-step-num">STAGE 01 · 30 分钟</div>
+          <h4>死磕补充积分表</h4>
+          <p>tan / cot / sec / csc、红笔 1/(x²+a²)、平方差、√(a²-x²)、√(u²±a²) 与 sec³x。直接进「抽背闪卡」刷两轮。</p>
+        </div>
+        <div class="sprint-step">
+          <div class="sprint-step-num">STAGE 02 · 25 分钟</div>
+          <h4>记牢 4 套计算模板</h4>
+          <p>变上限求导（含 x 提/换）、第二类 3 大三角代换、分部积分「指三幂对反」、二次分母凑导数+配方。</p>
+        </div>
+        <div class="sprint-step">
+          <div class="sprint-step-num">STAGE 03 · 15 分钟</div>
+          <h4>刷熟定积分提速技</h4>
+          <p>华里士点火公式、奇 0 偶倍、[0,π] 消 x、极坐标面积、弧长、旋转体体积；抽水/阻尼正弦等二级结论扫一眼即可。</p>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn primary" id="guide-start-ch4-quiz">→ 开始第 4 章实战考查（14题）</button>
+        <button class="btn" id="guide-start-ch4-drill">◇ 第 4 章闪卡抽背</button>
+        <button class="btn" id="guide-jump-ch4">○ 回到第 4 章精读</button>
+      </div>
+    </section>
+
+    <section class="paper-card">
+      <h2 class="paper-title" style="font-size:21px;">第 1–5 章笔记取舍对照总览</h2>
+      <p class="sheet-summary">已逐页核对全部 26 张笔记图片（并修正原笔记微小符号笔误），以下为主动保留与主动舍弃的边界：</p>
+      <table class="curation-table">
+        <thead>
+          <tr><th style="width:16%">章节</th><th style="width:42%">必背 & 活用（重点得分）</th><th style="width:42%">主动舍弃 / 仅作了解（减轻记忆负担）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第 1 章</strong><br><span style="color:var(--muted);font-size:12px;">极限与连续</span></td>
+            <td>10 条等价无穷小、两重要极限、1^∞ 通式、抓大头三分法、4 条数列极限、间断点四类判定、三角平方关系、arctan 无穷极限。</td>
+            <td>ε-N/ε-δ 形式证明、有界性/邻域定义、e 的二项展开证明、曲边梯形求和推导、和差化积 8 式（保留在抽屉速查）。</td>
+          </tr>
+          <tr>
+            <td><strong>第 2 章</strong><br><span style="color:var(--muted);font-size:12px;">导数与微分</span></td>
+            <td>三角 4 式 & 反三角 4 式导数、参数方程一/二阶导数、3 组 n 阶导数、莱布尼茨公式、可微/可导/连续关系链。</td>
+            <td>微分四则运算（与导数同形）、复杂线性近似推导（只记一阶切线公式即可）。</td>
+          </tr>
+          <tr>
+            <td><strong>第 3 章</strong><br><span style="color:var(--muted);font-size:12px;">中值与泰勒</span></td>
+            <td>5 大麦克劳林展开式、三大中值定理选型与辅助函数构造、曲率与曲率半径公式。</td>
+            <td>费马引理长文字、各定理严谨证明过程、繁琐高次泰勒展开手工计算。</td>
+          </tr>
+          <tr>
+            <td><strong>第 4 章 ★</strong><br><span style="color:var(--accent);font-size:12px;">周六考纲</span></td>
+            <td>补充积分表 (12)–(20)+根式+sec³x、变上限求导、5 类根式代换、分部口诀、华里士公式、对称/周期/[0,π]消x、极坐标面积/弧长/旋转体体积。</td>
+            <td>最基础 (1)–(11) 逆求导表（折叠温习）、定积分直觉性质、万能代换繁琐计算、半球抽水/阻尼正弦面积（选填余力再背）。</td>
+          </tr>
+          <tr>
+            <td><strong>第 5 章</strong><br><span style="color:var(--muted);font-size:12px;">已更新至 5.4</span></td>
+            <td>三大基准级数（含标“重”对数 p-级数）、正项三大判别法、红星莱布尼茨与绝对/条件收敛、阿贝尔与 4 类收敛域标尺、收敛半径（含缺项）、逐项求导/积分、红笔底牌 1/(1-x) 与 ln(1+u)。</td>
+            <td>5.5（其余展开与欧拉公式）及 5.6（傅里叶级数）已预留扩展位，记完新笔记后随时继续合入。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="paper-card">
+      <h2 class="paper-title" style="font-size:21px;">后续更新与自定义扩充</h2>
+      <p class="sheet-summary">这份手账采用单一数据数组驱动，方便你随着第 5 章及后续课程推进持续增补。</p>
+      <div class="drawers-section" style="margin-top:16px;">
+        <details class="drawer">
+          <summary><span>◇ 直接在页面中添加一条新公式（实时保存在本机浏览器）</span><span class="chev">▾</span></summary>
+          <div class="drawer-body">
+            <form id="custom-formula-form" class="form-grid">
+              <div class="form-field">
+                <label>所属章节</label>
+                <select id="cf-chapter">
+                  <option value="ch5">第 5 章 · 无穷级数</option>
+                  <option value="ch4">第 4 章 · 积分及其应用</option>
+                  <option value="ch1">第 1 章 · 极限与连续</option>
+                  <option value="ch2">第 2 章 · 导数与微分</option>
+                  <option value="ch3">第 3 章 · 中值定理与泰勒</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>重要程度</label>
+                <select id="cf-tier">
+                  <option value="must">必背</option>
+                  <option value="apply">活用</option>
+                  <option value="skim">了解</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label>公式名称</label>
+                <input id="cf-name" type="text" required placeholder="例如：莱布尼茨交错级数审敛法" />
+              </div>
+              <div class="form-field">
+                <label>左侧 / 题面（LaTeX）</label>
+                <input id="cf-lhs" type="text" required placeholder="例如：\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n" />
+              </div>
+              <div class="form-field">
+                <label>右侧 / 结论（LaTeX，默背时会被遮盖）</label>
+                <input id="cf-rhs" type="text" required placeholder="例如：u_n\\downarrow \\text{ 且 } \\lim u_n=0 \\implies \\text{收敛}" />
+              </div>
+              <div class="form-field full">
+                <label>一句话考场运用提示</label>
+                <input id="cf-tip" type="text" placeholder="例如：条件收敛常见题型，先验加绝对值是否收敛，再看原级数。" />
+              </div>
+              <div class="form-field full">
+                <button class="btn primary" type="submit" style="width:fit-content;">+ 添加并实时生效</button>
+              </div>
+            </form>
+          </div>
+        </details>
+
+        <details class="drawer">
+          <summary><span>◇ 进度备份 / 导出自定义公式代码 & 源码扩充模板</span><span class="chev">▾</span></summary>
+          <div class="drawer-body">
+            <div class="toolbar-group" style="margin-bottom:12px;">
+              <button class="btn" id="btn-export-json">◇ 复制当前进度与新增公式 JSON</button>
+              <button class="btn" id="btn-reset-progress">○ 重置已背进度</button>
+            </div>
+            <p style="margin:0 0 8px;">若需永久写入 HTML 源码，打开本文件找到顶部的 <code>BASE_CHAPTERS</code> 数组，在对应章节追加如下对象即可：</p>
+<pre class="code-pre"><span class="tok-cm">// 在对应章节 modules[i].items 中追加一条公式：</span>
+{
+  <span class="tok-kw">id</span>: <span class="tok-st">'f5-leibniz-alt'</span>,
+  <span class="tok-kw">name</span>: <span class="tok-st">'交错级数莱布尼茨判别法'</span>,
+  <span class="tok-kw">tier</span>: <span class="tok-st">'must'</span>,               <span class="tok-cm">// 'must' | 'apply' | 'skim'</span>
+  <span class="tok-kw">source</span>: <span class="tok-st">'第 5 章新笔记'</span>,
+  <span class="tok-kw">lines</span>: [{ <span class="tok-kw">lhs</span>: <span class="tok-st">'u_n \\ge u_{n+1},\\ \\lim u_n = 0'</span>, <span class="tok-kw">sep</span>: <span class="tok-st">'\\implies'</span>, <span class="tok-kw">rhs</span>: <span class="tok-st">'\\sum (-1)^{n-1} u_n \\text{ 收敛}'</span> }],
+  <span class="tok-kw">tip</span>: <span class="tok-st">'单调递减且趋于 0 必收敛，余项绝对值不超过首弃项 u_{n+1}。'</span>
+}</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+  `;
+
+  document.getElementById('guide-start-ch4-quiz').addEventListener('click', () => {
+    state.drillSubmode = 'quiz';
+    state.quizScope = 'ch4';
+    state.quizCount = 99;
+    switchMode('drill');
+  });
+  document.getElementById('guide-start-ch4-drill').addEventListener('click', () => {
+    state.drillSubmode = 'flash';
+    state.drillScope = 'ch4';
+    state.drillTier = 'must';
+    switchMode('drill');
+  });
+  document.getElementById('guide-jump-ch4').addEventListener('click', () => {
+    state.scope = 'ch4';
+    state.activeModuleId = 'ch4-basic-table';
+    switchMode('study');
+  });
+
+  document.getElementById('custom-formula-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const chId = document.getElementById('cf-chapter').value;
+    const chaptersNow = getMergedChapters();
+    const targetCh = chaptersNow.find(c => c.id === chId);
+    const newItem = {
+      id: 'custom-' + Date.now(),
+      chapterId: chId,
+      moduleId: targetCh.modules[0].id,
+      name: document.getElementById('cf-name').value.trim(),
+      tier: document.getElementById('cf-tier').value,
+      source: '自定义补充',
+      lines: [{
+        lhs: document.getElementById('cf-lhs').value.trim(),
+        sep: '=',
+        rhs: document.getElementById('cf-rhs').value.trim()
+      }],
+      tip: document.getElementById('cf-tip').value.trim() || '自定义补充公式。'
+    };
+    state.customItems.push(newItem);
+    saveCustomItems();
+    e.target.reset();
+    updateTopProgress();
+    showToast(`已添加到 ${targetCh.num}！切换回「公式精读」即可查看`);
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', async () => {
+    const payload = JSON.stringify({
+      mastered: [...state.mastered],
+      wrongQuizIds: [...state.wrongQuizIds],
+      customItems: state.customItems
+    }, null, 2);
+    try {
+      await navigator.clipboard.writeText(payload);
+      showToast('已复制进度与新增公式 JSON 到剪贴板');
+    } catch (_) {
+      prompt('请手动复制以下 JSON 备份：', payload);
+    }
+  });
+
+  document.getElementById('btn-reset-progress').addEventListener('click', () => {
+    if (!confirm('确定要清空所有“已记住”标记吗？（自定义的公式会保留）')) return;
+    state.mastered.clear();
+    saveMastered();
+    updateTopProgress();
+    renderGuide();
+    showToast('已重置背诵进度');
+  });
+}
+
+/* ==========================================================================
+   7. 模式切换与全局事件绑定
+   ========================================================================== */
+function switchMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  document.getElementById('view-study').style.display = mode === 'study' ? '' : 'none';
+  document.getElementById('view-drill').style.display = mode === 'drill' ? '' : 'none';
+  document.getElementById('view-guide').style.display = mode === 'guide' ? '' : 'none';
+
+  if (mode === 'study') renderStudy();
+  else if (mode === 'drill') {
+    if (state.drillSubmode === 'quiz') startQuizSession();
+    else buildDrillDeck(false);
+    renderDrill();
+  }
+  else if (mode === 'guide') renderGuide();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function init() {
+  loadPersistence();
+
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
+  });
+
+  document.getElementById('scope-all').addEventListener('click', () => {
+    state.scope = 'all';
+    renderStudy();
+  });
+
+  document.getElementById('scope-ch4').addEventListener('click', () => {
+    state.scope = 'ch4';
+    state.activeModuleId = 'ch4-basic-table';
+    renderStudy();
+  });
+
+  document.getElementById('search-input').addEventListener('input', e => {
+    state.search = e.target.value;
+    if (state.search.trim() && state.scope === 'ch4') {
+      // Searching searches across all 1-5 chapters smoothly
+      state.scope = 'all';
+    }
+    renderStudy();
+  });
+
+  document.querySelectorAll('#tier-filters .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.tier = pill.dataset.tier;
+      document.querySelectorAll('#tier-filters .pill').forEach(p => p.classList.toggle('active', p === pill));
+      renderStudy();
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (state.mode === 'drill' && state.drillSubmode === 'flash') {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (!state.drillRevealed) { state.drillRevealed = true; renderDrill(); }
+      } else if (e.key === '1' && state.drillRevealed) {
+        const entry = state.drillDeck[state.drillIndex];
+        if (entry) { state.mastered.delete(entry.item.id); saveMastered(); updateTopProgress(); stepDrill(1); }
+      } else if (e.key === '2' && state.drillRevealed) {
+        const entry = state.drillDeck[state.drillIndex];
+        if (entry) { state.mastered.add(entry.item.id); saveMastered(); updateTopProgress(); stepDrill(1); }
+      } else if (e.key === 'ArrowLeft') {
+        stepDrill(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepDrill(1);
+      }
+    } else if (state.mode === 'drill' && state.drillSubmode === 'quiz') {
+      if (state.quizAnswered === null && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const btns = document.querySelectorAll('.quiz-option');
+        if (btns[idx]) btns[idx].click();
+      } else if (state.quizAnswered !== null && (e.code === 'Space' || e.code === 'Enter')) {
+        e.preventDefault();
+        state.quizIndex++;
+        state.quizAnswered = null;
+        renderDrill();
+      }
+    } else if (state.mode === 'study') {
+      if (e.key.toLowerCase() === 'm') {
+        state.recallMask = !state.recallMask;
+        renderStudySheet();
+      }
+    }
+  });
+
+  // Start with all 1-5 chapters visible in sidebar, while focusing active sheet on Chapter 4 (Saturday exam!)
+  state.scope = 'all';
+  state.activeModuleId = 'ch4-basic-table';
+  updateTopProgress();
+
+  // Optional hash deep-links (#quiz, #flash, #mask, #guide, #dark, #eye, #mod=ch1-equivalents)
+  const h = (location.hash || '').toLowerCase();
+  const modMatch = h.match(/mod=([a-z0-9-]+)/);
+  if (modMatch) state.activeModuleId = modMatch[1];
+  if (h.includes('dark')) applyTheme('dark', false);
+  else if (h.includes('eye')) applyTheme('eye', false);
+  if (h.includes('mask')) state.recallMask = true;
+  if (h.includes('quiz')) {
+    state.drillSubmode = 'quiz';
+    switchMode('drill');
+  } else if (h.includes('flash')) {
+    state.drillSubmode = 'flash';
+    switchMode('drill');
+  } else if (h.includes('guide')) {
+    switchMode('guide');
+  } else {
+    renderStudy();
+  }
+}
+
+init();
+</script>
+</body>
+</html>

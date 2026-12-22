@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="个人多学科复习资料手账：零依赖纯静态速记手册、系统微课与自测题库，离线可用，本地保存个人学习进度。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F4F2EC'/%3E%3Cpath d='M32 10 L37.5 26.5 L54 32 L37.5 37.5 L32 54 L26.5 37.5 L10 32 L26.5 26.5 Z' fill='%23C96442'/%3E%3C/svg%3E" />
+<title>复习资料手账 · StudyHub 多学科速记与微课</title>
+<style>
+/* ==========================================================================
+   Claude Editorial UI — Multi-Subject Study Portal (Zero-Dependency Static)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* Default: 米白 (Claude Warm Oat Parchment) */
+  --bg: #F4F2EC;
+  --bg-translucent: rgba(244, 242, 236, 0.88);
+  --surface: #FAF9F5;
+  --surface-2: #ECE9E0;
+  --surface-hover: #E5E1D6;
+  --text: #22201D;
+  --text-body: #33302B;
+  --muted: #736E65;
+  --border: #DFDBD0;
+  --border-strong: #CEC8BA;
+
+  /* Signature Terracotta Clay Accent */
+  --accent: #C96442;
+  --accent-hover: #B45333;
+  --accent-soft: #F3E5DE;
+  --accent-ring: rgba(201, 100, 66, 0.20);
+
+  /* Quiet Editorial Type Badges */
+  --ok: #2D6A4F;
+  --ok-bg: #E6F0EA;
+  --ok-border: #B9D4C4;
+  --warn: #8E5B17;
+  --warn-bg: #FBF3E1;
+  --warn-border: #E8D5AE;
+  --danger: #AE3E30;
+  --danger-bg: #F8E5E2;
+
+  /* Warm Shadow & Typography */
+  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
+  --shadow-hover: 0 2px 6px rgba(38, 30, 20, 0.06), 0 12px 28px rgba(38, 30, 20, 0.055);
+  --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+
+[data-theme="eye"] {
+  /* 护眼: Warm Botanical Sage */
+  --bg: #E6EDE3;
+  --bg-translucent: rgba(230, 237, 227, 0.90);
+  --surface: #F1F6EF;
+  --surface-2: #DCE6D8;
+  --surface-hover: #D2DFCD;
+  --text: #1F2B21;
+  --text-body: #2D3B30;
+  --muted: #5A6D5E;
+  --border: #C7D5C3;
+  --border-strong: #B3C5AE;
+  --accent: #316B4B;
+  --accent-hover: #25563B;
+  --accent-soft: #D7E8DC;
+  --accent-ring: rgba(49, 107, 75, 0.20);
+  --ok: #256442;
+  --ok-bg: #D5EAD9;
+  --ok-border: #A8CEB4;
+  --warn: #855814;
+  --warn-bg: #F3EBD1;
+  --warn-border: #DECFA3;
+  --danger: #A63B32;
+  --danger-bg: #F3DDDD;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* 深褐: Claude Warm Obsidian Dark */
+  --bg: #1A1917;
+  --bg-translucent: rgba(26, 25, 23, 0.90);
+  --surface: #23221F;
+  --surface-2: #2C2A26;
+  --surface-hover: #35322D;
+  --text: #EDEAE3;
+  --text-body: #D6D1C7;
+  --muted: #989286;
+  --border: #35332E;
+  --border-strong: #47443D;
+  --accent: #D97757;
+  --accent-hover: #E58667;
+  --accent-soft: rgba(217, 119, 87, 0.15);
+  --accent-ring: rgba(217, 119, 87, 0.28);
+  --ok: #6BC490;
+  --ok-bg: rgba(107, 196, 144, 0.13);
+  --ok-border: rgba(107, 196, 144, 0.30);
+  --warn: #E0A952;
+  --warn-bg: rgba(224, 169, 82, 0.11);
+  --warn-border: rgba(224, 169, 82, 0.26);
+  --danger: #E57A6D;
+  --danger-bg: rgba(229, 122, 109, 0.14);
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.30);
+  --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+button, input { font-family: inherit; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ==========================================================================
+   Sticky Editorial Topbar
+   ========================================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: 58px;
+  background: var(--bg-translucent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-serif); font-weight: 700; font-size: 17px; letter-spacing: 0.2px;
+  color: var(--text); text-decoration: none;
+}
+.brand-mark { color: var(--accent); font-size: 18px; line-height: 1; }
+.brand-sub {
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
+  color: var(--muted); padding: 2px 9px; border-radius: 99px;
+  background: var(--surface-2);
+}
+.topbar-right {
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.summary-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px; border-radius: 99px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.summary-pill strong {
+  color: var(--text); font-family: var(--font-mono); font-weight: 600;
+}
+.theme-switcher {
+  display: inline-flex; gap: 2px; background: var(--surface-2);
+  padding: 3px; border-radius: 9px; border: 1px solid var(--border);
+}
+.theme-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: color .15s ease, background .15s ease;
+}
+.theme-btn:hover { color: var(--text); }
+.theme-btn.active {
+  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Main Container & Hero
+   ========================================================================== */
+.portal-main {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 38px 24px 60px;
+  flex: 1;
+}
+.hero {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 30px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.35px;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 4px 13px; border-radius: 99px; margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 33px; font-weight: 700; line-height: 1.28; letter-spacing: 0.2px;
+  color: var(--text);
+}
+.hero p {
+  margin: 0;
+  font-size: 15px; color: var(--muted); line-height: 1.8;
+}
+
+/* ==========================================================================
+   Control Bar: Subject Filter + Type Filter + Search
+   ========================================================================== */
+.control-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.filter-label {
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.3px; margin-right: 2px;
+}
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-body);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.pill-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.pill-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(201, 100, 66, 0.25);
+  font-weight: 600;
+}
+[data-theme="eye"] .pill-btn.active { border-color: rgba(49, 107, 75, 0.25); }
+.pill-count {
+  font-family: var(--font-mono); font-size: 11px; opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 230px;
+  max-width: 300px;
+  min-width: 200px;
+}
+.search-icon {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; color: var(--muted); pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 54px 0 33px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.2px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-input:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.search-kbd {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 5px; padding: 1px 6px; line-height: 1.4;
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: none; background: var(--surface-2); color: var(--muted);
+  width: 20px; height: 20px; border-radius: 99px; font-size: 12px;
+  line-height: 1; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+}
+.search-clear:hover { color: var(--text); background: var(--surface-hover); }
+.search-wrap.has-value .search-clear { display: inline-flex; }
+.search-wrap.has-value .search-kbd { display: none; }
+
+.sub-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+  padding-top: 9px; border-top: 1px solid var(--border);
+}
+.type-pills {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.type-chip {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s ease;
+}
+.type-chip:hover { color: var(--text); border-color: var(--border-strong); }
+.type-chip.active {
+  background: var(--text); color: var(--surface); border-color: var(--text);
+}
+.result-meta {
+  font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Material Cards Grid
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.entry-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-decoration: none; color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+.entry-card:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.card-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 13px; flex-wrap: wrap;
+}
+.card-badges {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.subject-chip {
+  font-size: 11.5px; font-weight: 600;
+  color: var(--text-body); background: var(--surface-2);
+  padding: 3px 9px; border-radius: 6px;
+}
+.type-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 600;
+  padding: 3px 9px; border-radius: 99px;
+}
+.type-badge.terracotta {
+  background: var(--accent-soft); color: var(--accent);
+}
+.type-badge.sage {
+  background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+}
+.type-badge.ochre {
+  background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border);
+}
+.type-badge.ink {
+  background: var(--surface-2); color: var(--text-body); border: 1px solid var(--border);
+}
+.card-date {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-card h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 20.5px; font-weight: 700; line-height: 1.36;
+  color: var(--text);
+}
+.card-subtitle {
+  font-size: 12.5px; color: var(--muted); margin-bottom: 11px;
+}
+.card-desc {
+  margin: 0 0 16px;
+  font-size: 14px; color: var(--text-body); line-height: 1.75;
+}
+.feature-pills {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+}
+.fpill {
+  font-size: 11.8px; color: var(--muted);
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 2.5px 9px; border-radius: 7px;
+}
+
+/* Live LocalStorage Progress Strip */
+.progress-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+.progress-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; margin-bottom: 7px;
+}
+.progress-label {
+  color: var(--text-body); font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.progress-extras {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.wrong-tag {
+  color: var(--danger); background: var(--danger-bg);
+  padding: 1px 7px; border-radius: 99px; font-weight: 600;
+}
+.progress-track {
+  height: 5px; border-radius: 99px;
+  background: var(--surface-2); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 99px;
+  background: var(--accent);
+  transition: width .25s ease;
+}
+.progress-fill.done { background: var(--ok); }
+
+.card-cta {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--border);
+  font-size: 13.6px; font-weight: 600; color: var(--accent);
+}
+.card-cta .arrow { transition: transform .16s ease; }
+.entry-card:hover .card-cta .arrow { transform: translateX(3px); }
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 44px 24px;
+}
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif); font-size: 19px; color: var(--text);
+}
+.empty-state p {
+  margin: 0 0 18px; font-size: 13.8px; color: var(--muted);
+}
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+  padding: 7px 16px; border-radius: 9px; font-size: 13px; cursor: pointer;
+  font-weight: 500; box-shadow: var(--shadow-sm); transition: all .15s ease;
+}
+.btn:hover { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+
+/* ==========================================================================
+   Recent Update Strip & Collapsible Roadmap / Changelog Drawer
+   ========================================================================== */
+.update-strip {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px;
+  font-size: 13.5px; color: var(--text-body);
+}
+.update-strip strong { color: var(--text); }
+.update-meta {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  white-space: nowrap;
+}
+
+.drawer {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color .16s ease;
+}
+.drawer:hover, .drawer[open] { border-color: var(--border-strong); }
+.drawer summary {
+  list-style: none; cursor: pointer;
+  padding: 13px 20px; font-size: 13.6px; font-weight: 600;
+  color: var(--text-body);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  user-select: none;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary:hover { background: var(--bg); color: var(--text); }
+.drawer-hint {
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.drawer-body {
+  padding: 18px 20px 20px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+.drawer-col h3 {
+  margin: 0 0 11px;
+  font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--text);
+}
+.changelog-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.changelog-item {
+  font-size: 13px; color: var(--text-body); line-height: 1.65;
+  padding-left: 12px; border-left: 2px solid var(--border-strong);
+}
+.changelog-head {
+  display: flex; align-items: center; gap: 7px; margin-bottom: 2px;
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+}
+.changelog-ver {
+  color: var(--accent); font-weight: 600;
+}
+.roadmap-list {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.roadmap-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 11px; border-radius: 9px;
+  background: var(--bg); border: 1px solid var(--border);
+  font-size: 13px;
+}
+.roadmap-name { font-weight: 600; color: var(--text); }
+.roadmap-note { font-size: 11.8px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+.roadmap-status {
+  font-size: 11.5px; font-family: var(--font-mono); white-space: nowrap;
+  padding: 2px 8px; border-radius: 99px;
+}
+.roadmap-status.live { background: var(--ok-bg); color: var(--ok); }
+.roadmap-status.planned { background: var(--surface-2); color: var(--muted); }
+
+footer {
+  text-align: center;
+  padding: 18px 24px 30px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 820px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .drawer-body { grid-template-columns: 1fr; }
+  .update-strip { flex-wrap: wrap; gap: 8px; }
+  .hero h1 { font-size: 27px; }
+  .portal-main { padding: 28px 16px 44px; }
+  .topbar { padding: 0 14px; }
+  .brand-sub, .summary-pill { display: none; }
+  .search-wrap { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="./index.html">
+    <span class="brand-mark">✦</span>
+    <span id="site-brand">复习资料手账</span>
+    <span class="brand-sub" id="site-brand-sub">StudyHub · 持续更新</span>
+  </a>
+  <div class="topbar-right">
+    <div class="summary-pill" id="top-summary" title="已收录学科与资料数">
+      <span>收录</span>
+      <strong id="top-summary-val">2 份</strong>
+    </div>
+    <div class="theme-switcher" role="group" aria-label="配色主题">
+      <button class="theme-btn active" type="button" data-theme-set="light">米白</button>
+      <button class="theme-btn" type="button" data-theme-set="eye">护眼</button>
+      <button class="theme-btn" type="button" data-theme-set="dark">深褐</button>
+    </div>
+  </div>
+</header>
+
+<main class="portal-main">
+  <section class="hero">
+    <div class="hero-eyebrow" id="hero-eyebrow">✦ 零依赖纯静态 · 国内秒开 · 本地独立保存个人进度</div>
+    <h1 id="hero-title">个人复习资料手账</h1>
+    <p id="hero-desc">按学科持续沉淀的公式速记手册、零基础系统微课与自测题库。无需账号登录，每位同学的背诵进度、课时打卡与错题本都独立保存在当前浏览器中。</p>
+  </section>
+
+  <section class="control-bar" aria-label="筛选与检索">
+    <div class="control-row">
+      <div class="filter-group" id="subject-filters" role="tablist" aria-label="学科筛选"></div>
+      <div class="search-wrap" id="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="搜索学科、章节、公式或关键词…"
+          aria-label="搜索复习资料"
+          autocomplete="off"
+        />
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索">×</button>
+      </div>
+    </div>
+    <div class="sub-row">
+      <div class="type-pills" id="type-filters" role="group" aria-label="资料类型筛选"></div>
+      <div class="result-meta" id="result-meta"></div>
+    </div>
+  </section>
+
+  <section class="card-grid" id="card-grid" aria-live="polite"></section>
+
+  <section class="update-strip" id="latest-update"></section>
+
+  <details class="drawer" id="archive-drawer">
+    <summary>
+      <span>◇ 更新日志与后续学科规划</span>
+      <span class="drawer-hint" id="drawer-hint">展开查看 ▾</span>
+    </summary>
+    <div class="drawer-body">
+      <div class="drawer-col">
+        <h3>近期更新记录</h3>
+        <ul class="changelog-list" id="changelog-list"></ul>
+      </div>
+      <div class="drawer-col">
+        <h3>学科专栏路线图</h3>
+        <div class="roadmap-list" id="roadmap-list"></div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer id="site-footer">
+  每位访问者的背诵进度、课时打卡与错题本均通过浏览器 localStorage 独立保存在本地，按资料严格隔离，互不干扰。
+</footer>
+
+<script>
+/* ==========================================================================
+   1. 站点配置区 — 后续新增学科或资料，只需在下方数组新增一条对象即可
+   ========================================================================== */
+const SITE_CONFIG = {
+  brand: '复习资料手账',
+  brandSub: 'StudyHub · 持续更新',
+  eyebrow: '✦ 零依赖纯静态 · 国内秒开 · 本地独立保存个人进度',
+  title: '个人复习资料手账',
+  desc: '按学科持续沉淀的公式速记手册、零基础系统微课与自测题库。无需账号登录，每位同学的背诵进度、课时打卡与错题本都独立保存在当前浏览器中。',
+  footer: '每位访问者的背诵进度、课时打卡与错题本均通过浏览器 localStorage 独立保存在本地，按资料严格隔离，互不干扰。'
+};
+
+// 资料类型徽章定义（支持自由扩展）
+const MATERIAL_TYPES = {
+  formula: { label: '公式手册', glyph: '✦', tone: 'terracotta' },
+  course:  { label: '系统微课', glyph: '◇', tone: 'sage' },
+  quiz:    { label: '自测题库', glyph: '◈', tone: 'ochre' },
+  notes:   { label: '考点精讲', glyph: '❖', tone: 'ink' }
+};
+
+// 学科目录（有对应 MATERIALS 时会自动出现在顶部筛选栏；暂无资料时自动归入路线图）
+const SUBJECTS = [
+  { id: 'gaoshu',  name: '高等数学', en: 'Calculus',               note: '极限、导数、积分与级数' },
+  { id: 'xiandai', name: '线性代数', en: 'Linear Algebra',         note: '矩阵、向量空间与特征值' },
+  { id: 'gailv',   name: '概率统计', en: 'Probability & Stats',    note: '分布函数与参数估计' },
+  { id: 'dawu',    name: '大学物理', en: 'College Physics',        note: '力学、电磁学与光学' },
+  { id: 'major',   name: '专业课',   en: 'Major Courses',          note: '核心专业课速记与专题' },
+  { id: 'english', name: '英语',     en: 'English',                note: '高频词根与写作框架' }
+];
+
+// 资料清单（每份资料使用独立的 localStorage 键，互不串数据）
+const MATERIALS = [
+  {
+    id: 'gaoshu-formulas',
+    subject: 'gaoshu',
+    type: 'formula',
+    title: '第 1–5 章公式速记手册',
+    subtitle: '高等数学（上）· 必背 / 活用 / 了解分级',
+    description: '围绕实战得分精心取舍，主动删去纯证明冗余；重点聚焦第 4 章积分考纲，并已同步收录第 5.3–5.4 节交错级数与幂级数，支持遮盖默背、闪卡抽背与错题本。',
+    href: './gaoshu/formulas.html',
+    cta: '进入公式速记手册',
+    updatedAt: '2026-12-22',
+    tags: ['74 组高频公式', '一键遮盖默背', '闪卡抽背', '33 题自测 + 错题本'],
+    keywords: '高等数学 高数 公式 极限 导数 微分 积分 不定积分 定积分 广义积分 交错级数 莱布尼茨 幂级数 泰勒 速记 默背 闪卡 自测 错题本',
+    progress: {
+      key: 'gaoshu_claude_mastered_v1',
+      total: 74,
+      unit: '组',
+      verb: '已背',
+      wrongKey: 'gaoshu_claude_wrong_quiz_v1',
+      customKey: 'gaoshu_claude_custom_v1'
+    }
+  },
+  {
+    id: 'gaoshu-series-course',
+    subject: 'gaoshu',
+    type: 'course',
+    title: '5.4–5.6 幂级数与傅里叶级数系统课',
+    subtitle: '高等数学（上）· 零基础直觉精讲',
+    description: '专为零基础设计的 9 节渐进式精讲课（含近三年期末 7–8 分真题拆解），配套收敛域、泰勒逼近、傅里叶谐波 3 个实时 Canvas 交互实验与 18 题过关自测。',
+    href: './gaoshu/series-course.html',
+    cta: '开始系统微课',
+    updatedAt: '2026-12-22',
+    tags: ['9 节直觉精讲', '3 个 Canvas 实验', '随堂小测', '18 题过关自测'],
+    keywords: '高等数学 高数 幂级数 收敛半径 收敛域 泰勒级数 麦克劳林 傅里叶级数 周期延拓 狄利克雷 谐波 Canvas 实验 微课 真题 过关自测',
+    progress: {
+      key: 'series_course_done_v1',
+      total: 9,
+      unit: '课',
+      verb: '已学',
+      wrongKey: 'series_course_wrong_v1'
+    }
+  }
+];
+
+// 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
+const CHANGELOG = [
+  {
+    date: '2026-12-22',
+    version: 'v2.0',
+    subject: '全站架构',
+    summary: '升级为多学科复习资料总站（StudyHub），迁入高等数学独立目录 gaoshu/，新增学科筛选、类型徽章、关键词检索与跨页本地进度自动同步。'
+  },
+  {
+    date: '2026-12-22',
+    version: 'v1.3',
+    subject: '高等数学',
+    summary: '公式手册合入第 5.3 节交错级数（莱布尼茨判别法、绝对/条件收敛）与第 5.4 节幂级数核心公式及 5 道自测题；全站数学分式采用原生 MathML 与标准分数线排版。'
+  },
+  {
+    date: '2026-12-22',
+    version: 'v1.2',
+    subject: '高等数学',
+    summary: '上线 5.4–5.6 幂级数与傅里叶级数零基础系统课，内置 9 节精讲、3 个动态 Canvas 可视化实验与 18 题过关自测。'
+  }
+];
+
+/* ==========================================================================
+   2. 主题同步（全站统一米白 / 护眼 / 深褐，并同步兼容高数子页面键名）
+   ========================================================================== */
+const THEME_KEY = 'studyhub_theme_v1';
+const LEGACY_THEME_KEYS = ['gaoshu_claude_theme_v1', 'series_course_theme_v1'];
+
+function getSavedTheme() {
+  const keys = [THEME_KEY, ...LEGACY_THEME_KEYS];
+  for (const k of keys) {
+    try {
+      const v = localStorage.getItem(k);
+      if (v === 'light' || v === 'eye' || v === 'dark') return v;
+    } catch (_) {}
+  }
+  return 'light';
+}
+
+function applyTheme(theme, persist = true) {
+  const safeTheme = (theme === 'eye' || theme === 'dark') ? theme : 'light';
+  if (safeTheme === 'light') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', safeTheme);
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeSet === safeTheme);
+  });
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_KEY, safeTheme);
+      for (const k of LEGACY_THEME_KEYS) localStorage.setItem(k, safeTheme);
+    } catch (_) {}
+  }
+}
+
+/* ==========================================================================
+   3. 本地进度读取（严格按各资料独立 localStorage 键隔离）
+   ========================================================================== */
+function readJsonArray(key) {
+  if (!key) return [];
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function readMaterialProgress(material) {
+  const p = material.progress;
+  if (!p) return null;
+  const doneArr = readJsonArray(p.key);
+  const customArr = p.customKey ? readJsonArray(p.customKey) : [];
+  const wrongArr = p.wrongKey ? readJsonArray(p.wrongKey) : [];
+  const total = Math.max(1, (Number(p.total) || 0) + customArr.length);
+  const done = Math.min(doneArr.length, total);
+  const pct = Math.round((done / total) * 100);
+  return {
+    done,
+    total,
+    pct,
+    unit: p.unit || '项',
+    verb: p.verb || '已完成',
+    wrongCount: wrongArr.length
+  };
+}
+
+/* ==========================================================================
+   4. 状态、过滤与渲染
+   ========================================================================== */
+const uiState = {
+  subject: 'all',
+  type: 'all',
+  query: ''
+};
+
+const subjectMap = new Map(SUBJECTS.map(s => [s.id, s]));
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getActiveSubjects() {
+  const counts = new Map();
+  for (const m of MATERIALS) {
+    counts.set(m.subject, (counts.get(m.subject) || 0) + 1);
+  }
+  return SUBJECTS
+    .filter(s => counts.has(s.id))
+    .map(s => ({ ...s, count: counts.get(s.id) }));
+}
+
+function getAvailableTypes() {
+  const counts = new Map();
+  for (const m of MATERIALS) {
+    if (uiState.subject !== 'all' && m.subject !== uiState.subject) continue;
+    counts.set(m.type, (counts.get(m.type) || 0) + 1);
+  }
+  return Object.entries(MATERIAL_TYPES)
+    .filter(([id]) => counts.has(id))
+    .map(([id, cfg]) => ({ id, ...cfg, count: counts.get(id) }));
+}
+
+function filterMaterials() {
+  const q = uiState.query.trim().toLowerCase();
+  return MATERIALS.filter(m => {
+    if (uiState.subject !== 'all' && m.subject !== uiState.subject) return false;
+    if (uiState.type !== 'all' && m.type !== uiState.type) return false;
+    if (!q) return true;
+    const subj = subjectMap.get(m.subject);
+    const typeCfg = MATERIAL_TYPES[m.type];
+    const haystack = [
+      m.title,
+      m.subtitle,
+      m.description,
+      (m.tags || []).join(' '),
+      m.keywords || '',
+      subj ? `${subj.name} ${subj.en}` : '',
+      typeCfg ? typeCfg.label : ''
+    ].join(' ').toLowerCase();
+    return q.split(/\s+/).every(token => haystack.includes(token));
+  });
+}
+
+function renderTopSummary() {
+  const activeSubjects = getActiveSubjects();
+  const el = document.getElementById('top-summary-val');
+  el.textContent = `${MATERIALS.length} 份 · ${activeSubjects.length} 学科`;
+}
+
+function renderSubjectFilters() {
+  const activeSubjects = getActiveSubjects();
+  const container = document.getElementById('subject-filters');
+  const items = [
+    { id: 'all', name: '全部学科', count: MATERIALS.length },
+    ...activeSubjects
+  ];
+  container.innerHTML = `<span class="filter-label">学科</span>` + items.map(item => `
+    <button
+      type="button"
+      class="pill-btn ${uiState.subject === item.id ? 'active' : ''}"
+      role="tab"
+      aria-selected="${uiState.subject === item.id}"
+      data-subject-id="${escHtml(item.id)}"
+    >
+      <span>${escHtml(item.name)}</span>
+      <span class="pill-count">${item.count}</span>
+    </button>
+  `).join('');
+
+  container.querySelectorAll('[data-subject-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      uiState.subject = btn.dataset.subjectId;
+      // Reset type filter if selected type doesn't exist in newly selected subject
+      const typesNow = getAvailableTypes();
+      if (uiState.type !== 'all' && !typesNow.some(t => t.id === uiState.type)) {
+        uiState.type = 'all';
+      }
+      renderFiltersAndCards();
+    });
+  });
+}
+
+function renderTypeFilters() {
+  const types = getAvailableTypes();
+  const container = document.getElementById('type-filters');
+  const subjectTotal = uiState.subject === 'all'
+    ? MATERIALS.length
+    : MATERIALS.filter(m => m.subject === uiState.subject).length;
+
+  const chips = [
+    { id: 'all', label: '全部类型', glyph: '', count: subjectTotal },
+    ...types
+  ];
+
+  container.innerHTML = chips.map(ch => `
+    <button
+      type="button"
+      class="type-chip ${uiState.type === ch.id ? 'active' : ''}"
+      data-type-id="${escHtml(ch.id)}"
+    >${ch.glyph ? escHtml(ch.glyph) + ' ' : ''}${escHtml(ch.label)} (${ch.count})</button>
+  `).join('');
+
+  container.querySelectorAll('[data-type-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      uiState.type = btn.dataset.typeId;
+      renderFiltersAndCards();
+    });
+  });
+}
+
+function renderCards() {
+  const list = filterMaterials();
+  const grid = document.getElementById('card-grid');
+  const meta = document.getElementById('result-meta');
+
+  if (uiState.query.trim() || uiState.subject !== 'all' || uiState.type !== 'all') {
+    meta.textContent = `筛选命中 ${list.length} / ${MATERIALS.length} 份资料`;
+  } else {
+    meta.textContent = `共收录 ${MATERIALS.length} 份资料 · 本地实时记录进度`;
+  }
+
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <h3>未找到匹配的复习资料</h3>
+        <p>试试更换关键词，或重置当前的学科与类型筛选条件。</p>
+        <button type="button" class="btn" id="reset-filters-btn">重置全部筛选</button>
+      </div>
+    `;
+    const resetBtn = document.getElementById('reset-filters-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        uiState.subject = 'all';
+        uiState.type = 'all';
+        uiState.query = '';
+        const input = document.getElementById('search-input');
+        input.value = '';
+        document.getElementById('search-wrap').classList.remove('has-value');
+        renderFiltersAndCards();
+      });
+    }
+    return;
+  }
+
+  grid.innerHTML = list.map(m => {
+    const subj = subjectMap.get(m.subject) || { name: m.subject };
+    const typeCfg = MATERIAL_TYPES[m.type] || { label: '学习资料', glyph: '✦', tone: 'terracotta' };
+    const prog = readMaterialProgress(m);
+    const progressHtml = prog ? `
+      <div class="progress-box">
+        <div class="progress-head">
+          <span class="progress-label">${escHtml(prog.verb)} ${prog.done} / ${prog.total} ${escHtml(prog.unit)}</span>
+          <span class="progress-extras">
+            ${prog.wrongCount > 0 ? `<span class="wrong-tag">错题 ${prog.wrongCount}</span>` : ''}
+            <span>${prog.pct}%</span>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${prog.pct >= 100 ? 'done' : ''}" style="width:${prog.pct}%"></div>
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <a class="entry-card" href="${escHtml(m.href)}">
+        <div>
+          <div class="card-top">
+            <div class="card-badges">
+              <span class="subject-chip">${escHtml(subj.name)}</span>
+              <span class="type-badge ${escHtml(typeCfg.tone)}">${escHtml(typeCfg.glyph)} ${escHtml(typeCfg.label)}</span>
+            </div>
+            <span class="card-date">更新 ${escHtml(m.updatedAt)}</span>
+          </div>
+          <h2>${escHtml(m.title)}</h2>
+          <div class="card-subtitle">${escHtml(m.subtitle)}</div>
+          <p class="card-desc">${escHtml(m.description)}</p>
+          <div class="feature-pills">
+            ${(m.tags || []).map(t => `<span class="fpill">${escHtml(t)}</span>`).join('')}
+          </div>
+        </div>
+        <div>
+          ${progressHtml}
+          <div class="card-cta">
+            <span>${escHtml(m.cta || '打开资料')}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+function renderUpdatesAndRoadmap() {
+  const latest = CHANGELOG[0];
+  const strip = document.getElementById('latest-update');
+  if (latest) {
+    strip.innerHTML = `
+      <div>
+        <strong>◇ 最近更新（${escHtml(latest.subject)}）：</strong>${escHtml(latest.summary)}
+      </div>
+      <span class="update-meta">${escHtml(latest.version)} · ${escHtml(latest.date)}</span>
+    `;
+  }
+
+  const logList = document.getElementById('changelog-list');
+  logList.innerHTML = CHANGELOG.map(item => `
+    <li class="changelog-item">
+      <div class="changelog-head">
+        <span class="changelog-ver">${escHtml(item.version)}</span>
+        <span>${escHtml(item.date)}</span>
+        <span>· ${escHtml(item.subject)}</span>
+      </div>
+      <div>${escHtml(item.summary)}</div>
+    </li>
+  `).join('');
+
+  const counts = new Map();
+  for (const m of MATERIALS) counts.set(m.subject, (counts.get(m.subject) || 0) + 1);
+  const roadmap = document.getElementById('roadmap-list');
+  roadmap.innerHTML = SUBJECTS.map(s => {
+    const cnt = counts.get(s.id) || 0;
+    const statusHtml = cnt > 0
+      ? `<span class="roadmap-status live">已上线 ${cnt} 份</span>`
+      : `<span class="roadmap-status planned">筹备中</span>`;
+    return `
+      <div class="roadmap-item">
+        <div>
+          <span class="roadmap-name">${escHtml(s.name)}</span>
+          <span class="roadmap-note">${escHtml(s.note)}</span>
+        </div>
+        ${statusHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderFiltersAndCards() {
+  renderSubjectFilters();
+  renderTypeFilters();
+  renderCards();
+}
+
+/* ==========================================================================
+   5. 初始化与事件绑定
+   ========================================================================== */
+function initSite() {
+  document.getElementById('site-brand').textContent = SITE_CONFIG.brand;
+  document.getElementById('site-brand-sub').textContent = SITE_CONFIG.brandSub;
+  document.getElementById('hero-eyebrow').textContent = SITE_CONFIG.eyebrow;
+  document.getElementById('hero-title').textContent = SITE_CONFIG.title;
+  document.getElementById('hero-desc').textContent = SITE_CONFIG.desc;
+  document.getElementById('site-footer').textContent = SITE_CONFIG.footer;
+
+  applyTheme(getSavedTheme(), false);
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
+  });
+
+  const searchInput = document.getElementById('search-input');
+  const searchWrap = document.getElementById('search-wrap');
+  const searchClear = document.getElementById('search-clear');
+
+  searchInput.addEventListener('input', () => {
+    uiState.query = searchInput.value;
+    searchWrap.classList.toggle('has-value', Boolean(uiState.query));
+    renderCards();
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    uiState.query = '';
+    searchWrap.classList.remove('has-value');
+    searchInput.focus();
+    renderCards();
+  });
+
+  // Keyboard shortcut: '/' focuses search, 'Escape' clears search
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
+      searchInput.value = '';
+      uiState.query = '';
+      searchWrap.classList.remove('has-value');
+      renderCards();
+    }
+  });
+
+  const drawer = document.getElementById('archive-drawer');
+  const drawerHint = document.getElementById('drawer-hint');
+  drawer.addEventListener('toggle', () => {
+    drawerHint.textContent = drawer.open ? '收起 ▴' : '展开查看 ▾';
+  });
+
+  renderTopSummary();
+  renderFiltersAndCards();
+  renderUpdatesAndRoadmap();
+
+  // Refresh local progress & theme when returning from subpages (including bfcache)
+  const syncLiveState = () => {
+    applyTheme(getSavedTheme(), false);
+    renderCards();
+  };
+  window.addEventListener('pageshow', syncLiveState);
+  window.addEventListener('focus', syncLiveState);
+  window.addEventListener('storage', syncLiveState);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncLiveState();
+  });
+}
+
+initSite();
+</script>
+</body>
+</html>
