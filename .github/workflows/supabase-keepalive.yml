@@ -1,0 +1,19 @@
+name: Supabase Free-Tier Keepalive
+
+on:
+  schedule:
+    # Run every 4 days at 03:15 UTC to prevent 7-day inactivity pause
+    - cron: '15 3 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping StudyHub Supabase RPC
+        run: |
+          curl -fsS -X POST "https://gsvvbiyrycxlwtxhrppp.supabase.co/rest/v1/rpc/studyhub_ping" \
+            -H "apikey: sb_publishable_S9eFP5GIpTIlcVqHwiPbJA_AR8WouGF" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+          echo ""

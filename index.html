@@ -160,6 +160,154 @@ button, input { font-family: inherit; }
 .summary-pill strong {
   color: var(--text); font-family: var(--font-mono); font-weight: 600;
 }
+.account-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-body);
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .15s ease; white-space: nowrap;
+}
+.account-btn:hover {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.account-btn.signed-in {
+  border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); font-weight: 600;
+}
+.account-btn.signed-in:hover {
+  border-color: var(--ok); color: var(--ok); background: var(--ok-bg);
+}
+.acc-dot {
+  width: 7px; height: 7px; border-radius: 99px;
+  background: var(--accent); display: inline-block; flex-shrink: 0;
+}
+.account-btn.signed-in .acc-dot { background: var(--ok); }
+.account-btn.busy .acc-dot { background: var(--accent); }
+.account-btn.err .acc-dot { background: var(--danger); }
+
+/* Account & Sync Modal (Claude Editorial Sheet) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(24, 21, 17, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-sheet {
+  width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: 0 20px 56px rgba(24, 20, 14, 0.24);
+  padding: 24px 26px 26px;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
+}
+.modal-title {
+  margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--text);
+}
+.modal-close {
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  width: 30px; height: 30px; border-radius: 8px; font-size: 16px; line-height: 1;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+.modal-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: var(--surface-2); padding: 4px; border-radius: 10px;
+  border: 1px solid var(--border); margin-bottom: 18px;
+}
+.modal-tab {
+  border: none; background: transparent; color: var(--muted);
+  padding: 7px 10px; border-radius: 7px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+}
+.modal-tab.active {
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm);
+}
+.auth-mode-switch {
+  display: inline-flex; gap: 16px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--border); width: 100%;
+}
+.auth-mode-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 6px 2px 9px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.auth-mode-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.field { margin-bottom: 13px; }
+.field label {
+  display: block; font-size: 12.5px; font-weight: 600; color: var(--text-body); margin-bottom: 5px;
+}
+.field input[type="text"], .field input[type="password"], .field textarea {
+  width: 100%; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+  padding: 9px 12px; font-size: 13.5px; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field textarea {
+  min-height: 76px; resize: vertical; font-family: var(--font-mono); font-size: 12px;
+}
+.field input:focus, .field textarea:focus {
+  background: var(--surface); border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.field-hint {
+  font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.55;
+}
+.modal-tip {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 12.3px; color: var(--text-body); line-height: 1.65;
+  margin-bottom: 14px;
+}
+.modal-msg {
+  display: none; border-radius: 9px; padding: 9px 12px; font-size: 12.6px;
+  margin-bottom: 13px; line-height: 1.55;
+}
+.modal-msg.show { display: block; }
+.modal-msg.err { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(174, 62, 48, 0.25); }
+.modal-msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.btn.primary {
+  background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600;
+}
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FAF9F5; }
+.btn.primary:disabled, .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-full { width: 100%; padding: 10px 16px; font-size: 13.8px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-row .btn { flex: 1 1 130px; text-align: center; }
+.profile-card {
+  display: flex; align-items: center; gap: 13px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 15px; margin-bottom: 14px;
+}
+.profile-avatar {
+  width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-serif); font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.profile-name { font-weight: 700; font-size: 15px; color: var(--text); }
+.profile-meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-top: 2px; }
+.check-line {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12.5px; color: var(--text-body); margin: 14px 0 12px; cursor: pointer;
+}
+.check-line input { margin-top: 3px; accent-color: var(--accent); }
+.backup-section {
+  padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--border);
+}
+.backup-section:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+.backup-section h4 {
+  margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--text);
+}
+.radio-row {
+  display: flex; gap: 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--text-body);
+}
+.radio-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.radio-row input { accent-color: var(--accent); }
 .theme-switcher {
   display: inline-flex; gap: 2px; background: var(--surface-2);
   padding: 3px; border-radius: 9px; border: 1px solid var(--border);
@@ -599,8 +747,12 @@ footer {
   <div class="topbar-right">
     <div class="summary-pill" id="top-summary" title="已收录学科与资料数">
       <span>收录</span>
-      <strong id="top-summary-val">2 份</strong>
+      <strong id="top-summary-val">8 份</strong>
     </div>
+    <button type="button" class="account-btn" id="account-btn" title="云端账号同步与本地存档备份">
+      <span class="acc-dot" aria-hidden="true"></span>
+      <span id="account-btn-text">登录 / 云同步</span>
+    </button>
     <div class="theme-switcher" role="group" aria-label="配色主题">
       <button class="theme-btn active" type="button" data-theme-set="light">米白</button>
       <button class="theme-btn" type="button" data-theme-set="eye">护眼</button>
@@ -665,9 +817,114 @@ footer {
 </main>
 
 <footer id="site-footer">
-  每位访问者的背诵进度、课时打卡与错题本均通过浏览器 localStorage 独立保存在本地，按资料严格隔离，互不干扰。
+  免登录即可在本地独立保存全部进度；注册免费云端账号后，全站所有学科进度与错题本将自动跨设备加密同步，账号间严格隔离。
 </footer>
 
+<!-- Account & Cloud Sync Modal -->
+<div class="modal-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h2 class="modal-title" id="modal-title">✦ 云端账号与存档中心</h2>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-tabs" role="tablist">
+      <button type="button" class="modal-tab active" data-modal-tab="cloud" role="tab">云端账号同步</button>
+      <button type="button" class="modal-tab" data-modal-tab="local" role="tab">本地备份 / 口令</button>
+    </div>
+
+    <div class="modal-msg" id="modal-msg" role="status"></div>
+
+    <!-- Tab 1: Cloud Account -->
+    <div id="tab-panel-cloud">
+      <div id="cloud-signed-out">
+        <div class="auth-mode-switch">
+          <button type="button" class="auth-mode-btn active" data-auth-mode="login">账号登录</button>
+          <button type="button" class="auth-mode-btn" data-auth-mode="register">3 秒注册新账号</button>
+        </div>
+
+        <form id="auth-form" autocomplete="on">
+          <div class="field">
+            <label for="auth-username">用户名</label>
+            <input id="auth-username" type="text" required minlength="3" maxlength="24" placeholder="3–24 位字母、数字、下划线（如 zhangsan_26）" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="auth-password">密码</label>
+            <input id="auth-password" type="password" required minlength="6" placeholder="至少 6 位密码" autocomplete="current-password" />
+          </div>
+          <div class="field" id="auth-confirm-wrap" style="display:none;">
+            <label for="auth-confirm">确认密码</label>
+            <input id="auth-confirm" type="password" minlength="6" placeholder="请再输入一次密码" autocomplete="new-password" />
+            <p class="field-hint">提示：免邮箱注册无法通过邮件找回密码，请牢记用户名和密码。</p>
+          </div>
+
+          <div class="modal-tip" id="auth-tip">
+            ✦ 登录后，你在手机、平板、电脑上所有学科的背诵进度、刷题打卡与错题本将自动云端同步；本机已有进度会自动智能合并，不会丢失。
+          </div>
+
+          <button type="submit" class="btn primary btn-full" id="auth-submit-btn">登录并同步进度</button>
+        </form>
+      </div>
+
+      <div id="cloud-signed-in" style="display:none;">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div>
+            <div class="profile-name" id="profile-name">—</div>
+            <div class="profile-meta" id="profile-meta">云端同步已开启</div>
+          </div>
+        </div>
+
+        <div class="modal-tip">
+          ✦ 你在任意资料页背公式、刷题或打卡后，约 2 秒会自动静默同步到云端。换设备登录同一账号即可立刻恢复。
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-sync-now">立即双向同步</button>
+          <button type="button" class="btn" id="btn-logout">退出登录</button>
+        </div>
+
+        <label class="check-line">
+          <input type="checkbox" id="logout-clear-local" />
+          <span>退出时同时清空本机浏览器进度（在公共电脑 / 图书馆电脑上建议勾选）</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Tab 2: Offline Local Backup / Sync Code -->
+    <div id="tab-panel-local" style="display:none;">
+      <div class="backup-section">
+        <h4>导入方式</h4>
+        <div class="radio-row">
+          <label><input type="radio" name="import-mode" value="merge" checked /> 智能合并（保留两边进度，推荐）</label>
+          <label><input type="radio" name="import-mode" value="replace" /> 完全覆盖本机</label>
+        </div>
+      </div>
+
+      <div class="backup-section">
+        <h4>方式一：JSON 存档文件（最稳妥）</h4>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-export-json">导出全站存档 (.json)</button>
+          <button type="button" class="btn" id="btn-import-json">导入存档文件</button>
+          <input type="file" id="import-json-file" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="backup-section">
+        <h4>方式二：跨设备同步口令（适合微信发给自己）</h4>
+        <div class="field">
+          <textarea id="sync-code-box" placeholder="点下方「生成并复制口令」导出当前进度，或把其他设备生成的 SHZ1:... 口令粘贴到这里"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-gen-code">生成并复制口令</button>
+          <button type="button" class="btn primary" id="btn-apply-code">导入上方口令</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./shared/cloud-sync.js"></script>
 <script>
 /* ==========================================================================
    1. 站点配置区 — 后续新增学科或资料，只需在下方数组新增一条对象即可
@@ -675,10 +932,10 @@ footer {
 const SITE_CONFIG = {
   brand: '复习资料手账',
   brandSub: 'StudyHub · 持续更新',
-  eyebrow: '✦ 零依赖纯静态 · 国内秒开 · 本地独立保存个人进度',
+  eyebrow: '✦ 零依赖纯静态 · 免登录本地保存 · 支持账号跨设备云同步',
   title: '个人复习资料手账',
-  desc: '按学科持续沉淀的公式速记手册、零基础系统微课与自测题库。无需账号登录，每位同学的背诵进度、课时打卡与错题本都独立保存在当前浏览器中。',
-  footer: '每位访问者的背诵进度、课时打卡与错题本均通过浏览器 localStorage 独立保存在本地，按资料严格隔离，互不干扰。'
+  desc: '按学科持续沉淀的公式速记手册、零基础系统微课与自测题库。直接打开就能用，登录免费账号即可在手机与电脑之间自动同步全部学习进度。',
+  footer: '免登录即可在本地独立保存全部进度；注册免费云端账号后，全站所有学科进度与错题本将自动跨设备同步，账号间严格隔离。'
 };
 
 // 资料类型徽章定义（支持自由扩展）
@@ -889,6 +1146,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-22',
+    version: 'v2.2',
+    subject: '云端同步',
+    summary: '上线免费云端账号系统（用户名 + 密码 3 秒注册，RLS 行级安全隔离），全站 8 份资料自动增量同步、跨设备智能合并，并内置 JSON 备份与同步口令兜底。'
+  },
   {
     date: '2026-12-22',
     version: 'v2.1',
@@ -1356,6 +1619,7 @@ function initSite() {
   const syncLiveState = () => {
     applyTheme(getSavedTheme(), false);
     renderCards();
+    refreshAccountUi();
   };
   window.addEventListener('pageshow', syncLiveState);
   window.addEventListener('focus', syncLiveState);
@@ -1363,6 +1627,292 @@ function initSite() {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncLiveState();
   });
+
+  initAccountCenter();
+}
+
+/* ==========================================================================
+   6. 云端账号弹窗与本地存档中心交互
+   ========================================================================== */
+let authMode = 'login';
+
+function formatSyncTime(iso) {
+  if (!iso) return '尚未同步';
+  try {
+    const d = new Date(iso);
+    const diffSec = Math.round((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 45) return '刚刚同步';
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分钟前同步`;
+    return d.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  } catch (_) {
+    return '已同步';
+  }
+}
+
+function showModalMsg(text, kind) {
+  const el = document.getElementById('modal-msg');
+  if (!text) {
+    el.className = 'modal-msg';
+    el.textContent = '';
+    return;
+  }
+  el.textContent = text;
+  el.className = `modal-msg show ${kind === 'err' ? 'err' : 'ok'}`;
+}
+
+function refreshAccountUi() {
+  const sync = window.StudyHubSync;
+  if (!sync) return;
+  const session = sync.getSession();
+  const meta = sync.getSyncMeta();
+  const st = sync.getStatus();
+
+  const btn = document.getElementById('account-btn');
+  const btnText = document.getElementById('account-btn-text');
+  btn.classList.remove('signed-in', 'busy', 'err');
+
+  const outBox = document.getElementById('cloud-signed-out');
+  const inBox = document.getElementById('cloud-signed-in');
+
+  if (session) {
+    btn.classList.add('signed-in');
+    if (st.status === 'syncing') {
+      btn.classList.add('busy');
+      btnText.textContent = `${session.username} · 同步中…`;
+    } else if (st.status === 'error' || st.status === 'offline') {
+      btn.classList.add('err');
+      btnText.textContent = `${session.username} · 待同步`;
+    } else {
+      btnText.textContent = `${session.username} · 已同步`;
+    }
+    outBox.style.display = 'none';
+    inBox.style.display = 'block';
+    document.getElementById('profile-avatar').textContent = (session.username || 'U').slice(0, 1).toUpperCase();
+    document.getElementById('profile-name').textContent = session.username;
+    const statusText = st.status === 'syncing'
+      ? '正在与云端同步…'
+      : (st.status === 'error' || st.status === 'offline')
+        ? `离线/待重试 · ${formatSyncTime(meta.lastSyncedAt)}`
+        : `云端已同步 · ${formatSyncTime(meta.lastSyncedAt)}`;
+    document.getElementById('profile-meta').textContent = statusText;
+  } else {
+    btnText.textContent = '登录 / 云同步';
+    outBox.style.display = 'block';
+    inBox.style.display = 'none';
+  }
+}
+
+function openAccountModal(defaultTab) {
+  const modal = document.getElementById('account-modal');
+  showModalMsg('', '');
+  if (defaultTab) switchModalTab(defaultTab);
+  refreshAccountUi();
+  modal.classList.add('open');
+  if (!window.StudyHubSync?.getSession() && (!defaultTab || defaultTab === 'cloud')) {
+    setTimeout(() => document.getElementById('auth-username')?.focus(), 50);
+  }
+}
+
+function closeAccountModal() {
+  document.getElementById('account-modal').classList.remove('open');
+  if (location.hash === '#account') {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+function switchModalTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach(b => b.classList.toggle('active', b.dataset.modalTab === tab));
+  document.getElementById('tab-panel-cloud').style.display = tab === 'cloud' ? 'block' : 'none';
+  document.getElementById('tab-panel-local').style.display = tab === 'local' ? 'block' : 'none';
+  showModalMsg('', '');
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.querySelectorAll('.auth-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.authMode === mode));
+  const confirmWrap = document.getElementById('auth-confirm-wrap');
+  const confirmInput = document.getElementById('auth-confirm');
+  const passInput = document.getElementById('auth-password');
+  const submitBtn = document.getElementById('auth-submit-btn');
+  if (mode === 'register') {
+    confirmWrap.style.display = 'block';
+    confirmInput.required = true;
+    passInput.setAttribute('autocomplete', 'new-password');
+    submitBtn.textContent = '立即注册并同步本机进度';
+  } else {
+    confirmWrap.style.display = 'none';
+    confirmInput.required = false;
+    confirmInput.value = '';
+    passInput.setAttribute('autocomplete', 'current-password');
+    submitBtn.textContent = '登录并同步进度';
+  }
+  showModalMsg('', '');
+}
+
+function initAccountCenter() {
+  const sync = window.StudyHubSync;
+  if (!sync) return;
+
+  document.getElementById('account-btn').addEventListener('click', () => openAccountModal('cloud'));
+  document.getElementById('modal-close-btn').addEventListener('click', closeAccountModal);
+  document.getElementById('account-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'account-modal') closeAccountModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('account-modal').classList.contains('open')) {
+      closeAccountModal();
+    }
+  });
+
+  document.querySelectorAll('.modal-tab').forEach(b => {
+    b.addEventListener('click', () => switchModalTab(b.dataset.modalTab));
+  });
+  document.querySelectorAll('.auth-mode-btn').forEach(b => {
+    b.addEventListener('click', () => setAuthMode(b.dataset.authMode));
+  });
+
+  document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = document.getElementById('auth-username').value;
+    const p = document.getElementById('auth-password').value;
+    const c = document.getElementById('auth-confirm').value;
+    const btn = document.getElementById('auth-submit-btn');
+
+    if (authMode === 'register' && p !== c) {
+      showModalMsg('两次输入的密码不一致，请检查后重试', 'err');
+      return;
+    }
+
+    btn.disabled = true;
+    showModalMsg(authMode === 'register' ? '正在创建账号并同步进度…' : '正在登录并拉取云端存档…', 'ok');
+    try {
+      if (authMode === 'register') {
+        await sync.register(u, p);
+        showModalMsg('注册成功！已自动将本机进度保存到云端账号。', 'ok');
+      } else {
+        const res = await sync.login(u, p);
+        showModalMsg(
+          res.isolated
+            ? '登录成功！已切换到你的专属云端存档（已自动隔离上一账号缓存）。'
+            : '登录成功！已智能合并本机与云端进度。',
+          'ok'
+        );
+      }
+      document.getElementById('auth-password').value = '';
+      document.getElementById('auth-confirm').value = '';
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      refreshAccountUi();
+    } catch (err) {
+      showModalMsg(err.message || '操作失败，请稍后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btn-sync-now').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-sync-now');
+    btn.disabled = true;
+    showModalMsg('正在与云端双向合并同步…', 'ok');
+    const res = await sync.syncNow();
+    btn.disabled = false;
+    if (res.synced) {
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      showModalMsg(res.changed ? '同步完成！已合并云端最新进度。' : '已是最新状态，云端与本机完全一致。', 'ok');
+    } else {
+      showModalMsg(res.error || '同步失败，请稍后重试', 'err');
+    }
+    refreshAccountUi();
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    const clearLocal = document.getElementById('logout-clear-local').checked;
+    const btn = document.getElementById('btn-logout');
+    btn.disabled = true;
+    await sync.logout({ clearLocal });
+    btn.disabled = false;
+    document.getElementById('logout-clear-local').checked = false;
+    applyTheme(getSavedTheme(), false);
+    renderCards();
+    refreshAccountUi();
+    showModalMsg(clearLocal ? '已退出登录并清空本机进度。' : '已退出登录，云端进度已安全保留。', 'ok');
+  });
+
+  // Offline backup handlers
+  const getImportMode = () => {
+    const checked = document.querySelector('input[name="import-mode"]:checked');
+    return checked ? checked.value : 'merge';
+  };
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    sync.downloadBackupFile();
+    showModalMsg('已下载全站存档 JSON 文件，可发至微信或网盘保存。', 'ok');
+  });
+
+  const fileInput = document.getElementById('import-json-file');
+  document.getElementById('btn-import-json').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const cnt = await sync.importBackupObject(JSON.parse(text), getImportMode());
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      showModalMsg(`导入成功！已恢复 ${cnt} 项全站进度数据。`, 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '文件解析失败，请确认是 StudyHub 导出的 JSON', 'err');
+    } finally {
+      fileInput.value = '';
+    }
+  });
+
+  document.getElementById('btn-gen-code').addEventListener('click', async () => {
+    try {
+      const code = await sync.exportSyncCode();
+      const box = document.getElementById('sync-code-box');
+      box.value = code;
+      box.select();
+      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      showModalMsg(`已生成同步口令（${code.length} 字符）并复制到剪贴板，发给另一台设备粘贴导入即可。`, 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '生成口令失败', 'err');
+    }
+  });
+
+  document.getElementById('btn-apply-code').addEventListener('click', async () => {
+    const code = document.getElementById('sync-code-box').value;
+    try {
+      const cnt = await sync.importSyncCode(code, getImportMode());
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      showModalMsg(`口令导入成功！已合并/恢复 ${cnt} 项进度数据。`, 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '口令解析失败', 'err');
+    }
+  });
+
+  // Subscribe to background sync updates
+  sync.subscribe((ev) => {
+    refreshAccountUi();
+    if (ev.event === 'sync-done' && ev.detail && ev.detail.changed) {
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+    }
+  });
+
+  refreshAccountUi();
+
+  // Auto-sync on portal entry if signed in
+  if (sync.getSession()) {
+    sync.syncNow();
+  }
+
+  // Support #account deep link from subpage status chip
+  if (location.hash === '#account') {
+    openAccountModal('cloud');
+  }
 }
 
 initSite();

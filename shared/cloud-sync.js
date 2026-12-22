@@ -1,0 +1,995 @@
+/* ==========================================================================
+   StudyHub Cloud Account & Progress Sync (Zero External Dependencies)
+   - Supabase Auth (Username + Password) + PostgREST RLS Storage
+   - Schema-aware smart merge across all study materials
+   - Multi-account isolation on shared browsers
+   - Automatic debounced sync on all subpages + keepalive flush on tab close
+   - Offline fallback: JSON export/import + Gzip sync code
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const CONFIG = {
+    url: 'https://gsvvbiyrycxlwtxhrppp.supabase.co',
+    publishableKey: 'sb_publishable_S9eFP5GIpTIlcVqHwiPbJA_AR8WouGF',
+    emailDomain: 'users.studyhub.app',
+    table: 'studyhub_saves',
+    maxPayloadBytes: 480000
+  };
+
+  // Authoritative list of study progress & theme keys synced across devices.
+  // When adding a new study page, append its localStorage key(s) here.
+  const SYNC_KEYS = [
+    'studyhub_theme_v1',
+    'gaoshu_claude_theme_v1',
+    'series_course_theme_v1',
+    'neu-calc-editorial-theme-v1',
+    'gaoshu_claude_mastered_v1',
+    'gaoshu_claude_custom_v1',
+    'gaoshu_claude_wrong_quiz_v1',
+    'series_course_done_v1',
+    'series_course_wrong_v1',
+    'neu-calc-editorial-progress-v1',
+    'neu_c_ch6_8_tutorial_v1',
+    'c_final_past_exams_v1',
+    'xigai_728_study_v1',
+    'ns_acad_eng_progress_v1',
+    'ns_acad_eng_prefs_v1',
+    'ns_acad_eng_daily_v1',
+    'ns_acad_eng_exams_v1',
+    'cet4_aio_v1'
+  ];
+
+  const SYNC_KEY_SET = new Set(SYNC_KEYS);
+  const AUTH_SESSION_KEY = 'studyhub_auth_session_v1';
+  const SYNC_META_KEY = 'studyhub_sync_meta_v1';
+
+  const origSetItem = Storage.prototype.setItem;
+  const origRemoveItem = Storage.prototype.removeItem;
+
+  let isApplyingRemote = false;
+  let pushTimer = null;
+  let syncStatus = 'idle'; // 'idle' | 'syncing' | 'synced' | 'error' | 'offline'
+  let syncErrorMsg = '';
+  let pullInFlight = null;
+  let pushInFlight = null;
+  const listeners = new Set();
+
+  function emit(eventName, detail) {
+    const payload = { event: eventName, status: syncStatus, error: syncErrorMsg, session: getSession(), meta: getSyncMeta(), detail };
+    listeners.forEach((fn) => {
+      try { fn(payload); } catch (_) {}
+    });
+    updateSubpageChip();
+  }
+
+  function safeParse(str, fallback) {
+    if (typeof str !== 'string' || !str) return fallback;
+    try {
+      const v = JSON.parse(str);
+      return v !== null && v !== undefined ? v : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function rawSet(key, val) {
+    try { origSetItem.call(localStorage, key, val); } catch (_) {}
+  }
+
+  function rawRemove(key) {
+    try { origRemoveItem.call(localStorage, key); } catch (_) {}
+  }
+
+  function getSession() {
+    const s = safeParse(localStorage.getItem(AUTH_SESSION_KEY), null);
+    if (!s || !s.access_token || !s.user_id) return null;
+    return s;
+  }
+
+  function saveSession(s) {
+    if (!s) rawRemove(AUTH_SESSION_KEY);
+    else rawSet(AUTH_SESSION_KEY, JSON.stringify(s));
+  }
+
+  function getSyncMeta() {
+    return safeParse(localStorage.getItem(SYNC_META_KEY), {
+      ownerId: null,
+      ownerName: null,
+      lastSyncedAt: null,
+      dirty: false
+    });
+  }
+
+  function saveSyncMeta(patch) {
+    const next = Object.assign(getSyncMeta(), patch);
+    rawSet(SYNC_META_KEY, JSON.stringify(next));
+    return next;
+  }
+
+  function normalizeUsername(raw) {
+    return String(raw || '').trim();
+  }
+
+  function validateUsername(raw) {
+    const name = normalizeUsername(raw);
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,23}$/.test(name)) {
+      return { ok: false, error: '用户名需为 3–24 位字母、数字、下划线或短横线，且以字母或数字开头' };
+    }
+    return { ok: true, username: name, email: `${name.toLowerCase()}@${CONFIG.emailDomain}` };
+  }
+
+  function translateError(errMsg, status) {
+    const m = String(errMsg || '');
+    const low = m.toLowerCase();
+    if (low.includes('user already registered') || low.includes('already been registered')) {
+      return '该用户名已被注册，请换一个或直接切换到「登录」';
+    }
+    if (low.includes('invalid login credentials')) {
+      return '用户名或密码不正确';
+    }
+    if (low.includes('password should be at least') || low.includes('weak_password')) {
+      return '密码至少需要 6 位字符';
+    }
+    if (low.includes('email not confirmed')) {
+      return '账号尚未激活，请联系站点管理员关闭邮箱确认开关';
+    }
+    if (status === 429 || low.includes('rate limit')) {
+      return '请求过于频繁，请稍候片刻再试';
+    }
+    if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('abort')) {
+      return '暂时无法连接云端服务器（本地进度不受影响，稍后可重试）';
+    }
+    return m || `云端请求失败（HTTP ${status || '网络错误'}）`;
+  }
+
+  async function apiFetch(path, options) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutMs = (options && options.timeoutMs) || 12000;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const headers = Object.assign({
+        apikey: CONFIG.publishableKey,
+        'Content-Type': 'application/json'
+      }, (options && options.headers) || {});
+
+      const res = await fetch(CONFIG.url + path, {
+        method: (options && options.method) || 'GET',
+        headers,
+        body: options && options.body !== undefined ? options.body : undefined,
+        keepalive: Boolean(options && options.keepalive),
+        signal: controller && !(options && options.keepalive) ? controller.signal : undefined
+      });
+      const text = await res.text();
+      const json = safeParse(text, null);
+      if (!res.ok) {
+        const msg = (json && (json.msg || json.error_description || json.message || json.error)) || text || `HTTP ${res.status}`;
+        const err = new Error(translateError(msg, res.status));
+        err.status = res.status;
+        err.raw = msg;
+        throw err;
+      }
+      return json;
+    } catch (e) {
+      if (e && e.status) throw e;
+      throw new Error(translateError(e && e.message, 0));
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  /* ========================================================================
+     Snapshot Capture, Schema-Aware Smart Merge & Apply
+     ======================================================================== */
+  function captureLocalSnapshot() {
+    const data = {};
+    for (const k of SYNC_KEYS) {
+      const v = localStorage.getItem(k);
+      if (v !== null && v !== '') data[k] = v;
+    }
+    return data;
+  }
+
+  function hasMeaningfulProgress(snap) {
+    if (!snap || typeof snap !== 'object') return false;
+    const themeKeys = new Set([
+      'studyhub_theme_v1',
+      'gaoshu_claude_theme_v1',
+      'series_course_theme_v1',
+      'neu-calc-editorial-theme-v1'
+    ]);
+    return Object.keys(snap).some((k) => !themeKeys.has(k) && snap[k] && snap[k] !== '[]' && snap[k] !== '{}');
+  }
+
+  function unionArray(a, b) {
+    const arrA = Array.isArray(a) ? a : [];
+    const arrB = Array.isArray(b) ? b : [];
+    return Array.from(new Set([...arrA, ...arrB]));
+  }
+
+  function mergeObjectById(a, b) {
+    const map = new Map();
+    for (const item of (Array.isArray(a) ? a : [])) {
+      if (item && item.id !== undefined) map.set(String(item.id), item);
+    }
+    for (const item of (Array.isArray(b) ? b : [])) {
+      if (item && item.id !== undefined) map.set(String(item.id), item);
+    }
+    return Array.from(map.values());
+  }
+
+  function orMap(a, b) {
+    const out = Object.assign({}, a && typeof a === 'object' ? a : {});
+    if (b && typeof b === 'object') {
+      for (const [k, v] of Object.entries(b)) {
+        if (v) out[k] = true;
+        else if (!(k in out)) out[k] = v;
+      }
+    }
+    return out;
+  }
+
+  function mergeStringMap(a, b) {
+    const out = Object.assign({}, a && typeof a === 'object' ? a : {});
+    if (b && typeof b === 'object') {
+      for (const [k, v] of Object.entries(b)) {
+        const s = String(v || '');
+        if (s && (!out[k] || s.length >= String(out[k]).length)) out[k] = s;
+      }
+    }
+    return out;
+  }
+
+  function mergeKeyValue(key, localRaw, cloudRaw) {
+    if (localRaw === undefined || localRaw === null) return cloudRaw;
+    if (cloudRaw === undefined || cloudRaw === null) return localRaw;
+    if (localRaw === cloudRaw) return localRaw;
+
+    // Theme keys: keep local device preference
+    if (key.includes('theme')) return localRaw;
+
+    const lv = safeParse(localRaw, null);
+    const cv = safeParse(cloudRaw, null);
+    if (lv === null) return cloudRaw;
+    if (cv === null) return localRaw;
+
+    // 1. Plain ID arrays
+    if (
+      key === 'gaoshu_claude_mastered_v1' ||
+      key === 'gaoshu_claude_wrong_quiz_v1' ||
+      key === 'series_course_done_v1' ||
+      key === 'series_course_wrong_v1'
+    ) {
+      return JSON.stringify(unionArray(cv, lv));
+    }
+
+    // 2. Custom formula objects
+    if (key === 'gaoshu_claude_custom_v1') {
+      return JSON.stringify(mergeObjectById(cv, lv));
+    }
+
+    // 3. Gaoshu past exams: { done: {}, flagged: {} }
+    if (key === 'neu-calc-editorial-progress-v1') {
+      return JSON.stringify({
+        done: orMap(cv.done, lv.done),
+        flagged: orMap(cv.flagged, lv.flagged)
+      });
+    }
+
+    // 4. C ch6-8 tutorial
+    if (key === 'neu_c_ch6_8_tutorial_v1') {
+      return JSON.stringify(Object.assign({}, cv, lv, {
+        done: orMap(cv.done, lv.done),
+        chk: orMap(cv.chk, lv.chk),
+        ex: Object.assign({}, cv.ex || {}, lv.ex || {}),
+        quiz: Object.assign({}, cv.quiz || {}, lv.quiz || {}),
+        notes: mergeStringMap(cv.notes, lv.notes)
+      }));
+    }
+
+    // 5. C past exams 105
+    if (key === 'c_final_past_exams_v1') {
+      return JSON.stringify(Object.assign({}, cv, lv, {
+        done: orMap(cv.done, lv.done)
+      }));
+    }
+
+    // 6. Xigai 728
+    if (key === 'xigai_728_study_v1') {
+      const mergedProg = Object.assign({}, cv.progress || {});
+      for (const [id, lp] of Object.entries(lv.progress || {})) {
+        const cp = mergedProg[id];
+        if (!cp) {
+          mergedProg[id] = lp;
+        } else {
+          const newer = (lp.last || 0) >= (cp.last || 0) ? lp : cp;
+          mergedProg[id] = Object.assign({}, newer, {
+            right: Math.max(cp.right || 0, lp.right || 0),
+            wrong: Math.max(cp.wrong || 0, lp.wrong || 0),
+            mastered: Boolean(cp.mastered || lp.mastered)
+          });
+        }
+      }
+      const sameDay = cv.todayDate && cv.todayDate === lv.todayDate;
+      return JSON.stringify(Object.assign({}, cv, lv, {
+        progress: mergedProg,
+        wrongIds: unionArray(cv.wrongIds, lv.wrongIds),
+        starIds: unionArray(cv.starIds, lv.starIds),
+        todayCount: sameDay ? Math.max(cv.todayCount || 0, lv.todayCount || 0) : (lv.todayDate >= (cv.todayDate || '') ? (lv.todayCount || 0) : (cv.todayCount || 0))
+      }));
+    }
+
+    // 7. Academic English SM-2 progress map
+    if (key === 'ns_acad_eng_progress_v1') {
+      const merged = Object.assign({}, cv);
+      for (const [wk, lp] of Object.entries(lv)) {
+        const cp = merged[wk];
+        if (!cp) {
+          merged[wk] = lp;
+        } else {
+          const newer = (lp.last || 0) >= (cp.last || 0) ? lp : cp;
+          const note = (lp.note && lp.note.length >= (cp.note || '').length) ? lp.note : (cp.note || lp.note);
+          const next = Object.assign({}, newer, {
+            star: Boolean(cp.star || lp.star),
+            wrong: Math.max(cp.wrong || 0, lp.wrong || 0)
+          });
+          if (note) next.note = note;
+          merged[wk] = next;
+        }
+      }
+      return JSON.stringify(merged);
+    }
+
+    if (key === 'ns_acad_eng_daily_v1') {
+      const merged = Object.assign({}, cv);
+      for (const [day, cnt] of Object.entries(lv)) {
+        merged[day] = Math.max(Number(merged[day]) || 0, Number(cnt) || 0);
+      }
+      return JSON.stringify(merged);
+    }
+
+    if (key === 'ns_acad_eng_exams_v1') {
+      const seen = new Set();
+      const combined = [...(Array.isArray(lv) ? lv : []), ...(Array.isArray(cv) ? cv : [])];
+      const dedup = [];
+      for (const item of combined) {
+        const sig = JSON.stringify(item);
+        if (!seen.has(sig)) { seen.add(sig); dedup.push(item); }
+      }
+      return JSON.stringify(dedup.slice(0, 20));
+    }
+
+    // 8. CET-4
+    if (key === 'cet4_aio_v1') {
+      const sameDay = cv.todayDate && cv.todayDate === lv.todayDate;
+      return JSON.stringify(Object.assign({}, cv, lv, {
+        masteredWords: unionArray(cv.masteredWords, lv.masteredWords),
+        wrongWords: unionArray(cv.wrongWords, lv.wrongWords),
+        transMastered: unionArray(cv.transMastered, lv.transMastered),
+        planChecked: unionArray(cv.planChecked, lv.planChecked),
+        packChecked: unionArray(cv.packChecked, lv.packChecked),
+        todayCount: sameDay ? Math.max(cv.todayCount || 0, lv.todayCount || 0) : (lv.todayCount || cv.todayCount || 0)
+      }));
+    }
+
+    // Generic fallback for future keys
+    if (Array.isArray(lv) && Array.isArray(cv)) return JSON.stringify(unionArray(cv, lv));
+    if (typeof lv === 'object' && typeof cv === 'object') return JSON.stringify(Object.assign({}, cv, lv));
+    return localRaw;
+  }
+
+  function mergeSnapshots(localSnap, cloudSnap) {
+    const out = {};
+    const keys = new Set([...Object.keys(cloudSnap || {}), ...Object.keys(localSnap || {})]);
+    for (const k of keys) {
+      if (!SYNC_KEY_SET.has(k)) continue;
+      const merged = mergeKeyValue(k, localSnap[k], cloudSnap[k]);
+      if (merged !== undefined && merged !== null) out[k] = merged;
+    }
+    return out;
+  }
+
+  function clearAllStudyKeys() {
+    isApplyingRemote = true;
+    try {
+      for (const k of SYNC_KEYS) rawRemove(k);
+    } finally {
+      isApplyingRemote = false;
+    }
+  }
+
+  function flatMapsEqual(a, b) {
+    const keysA = Object.keys(a || {});
+    const keysB = Object.keys(b || {});
+    if (keysA.length !== keysB.length) return false;
+    return keysA.every((k) => a[k] === b[k]);
+  }
+
+  function applySnapshotToLocal(snap, replaceAll) {
+    let changed = false;
+    isApplyingRemote = true;
+    try {
+      if (replaceAll) {
+        for (const k of SYNC_KEYS) {
+          if (!(k in snap) && localStorage.getItem(k) !== null) {
+            rawRemove(k);
+            changed = true;
+          }
+        }
+      }
+      for (const [k, v] of Object.entries(snap || {})) {
+        if (!SYNC_KEY_SET.has(k)) continue;
+        const strVal = typeof v === 'string' ? v : JSON.stringify(v);
+        if (localStorage.getItem(k) !== strVal) {
+          rawSet(k, strVal);
+          changed = true;
+        }
+      }
+    } finally {
+      isApplyingRemote = false;
+    }
+    return changed;
+  }
+
+  /* ========================================================================
+     Supabase Auth: Refresh, Register, Login, Logout
+     ======================================================================== */
+  function buildSessionFromAuth(data, fallbackUsername) {
+    const user = data.user || {};
+    const uname = (user.user_metadata && user.user_metadata.username) ||
+      fallbackUsername ||
+      (user.email ? user.email.split('@')[0] : 'user');
+    const expiresIn = Number(data.expires_in) || 3600;
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Date.now() + expiresIn * 1000,
+      user_id: user.id,
+      username: uname
+    };
+  }
+
+  async function ensureFreshSession() {
+    const s = getSession();
+    if (!s) return null;
+    if (s.expires_at && Date.now() < s.expires_at - 60000) return s;
+    if (!s.refresh_token) return s;
+    try {
+      const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      if (data && data.access_token) {
+        const next = buildSessionFromAuth(data, s.username);
+        saveSession(next);
+        return next;
+      }
+    } catch (e) {
+      if (e && (e.status === 400 || e.status === 401)) {
+        saveSession(null);
+        syncStatus = 'idle';
+        emit('session-expired');
+        return null;
+      }
+    }
+    return s;
+  }
+
+  async function fetchCloudRow(session) {
+    const rows = await apiFetch(
+      `/rest/v1/${CONFIG.table}?user_id=eq.${encodeURIComponent(session.user_id)}&select=payload,updated_at,username`,
+      {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      }
+    );
+    return Array.isArray(rows) && rows.length ? rows[0] : null;
+  }
+
+  async function upsertCloudRow(session, snap, keepalive) {
+    const nowIso = new Date().toISOString();
+    const body = JSON.stringify({
+      user_id: session.user_id,
+      username: session.username,
+      payload: snap,
+      updated_at: nowIso
+    });
+    if (body.length > CONFIG.maxPayloadBytes) {
+      throw new Error('存档体积超过云端上限（480 KB），请导出本地 JSON 备份');
+    }
+    await apiFetch(`/rest/v1/${CONFIG.table}?on_conflict=user_id`, {
+      method: 'POST',
+      keepalive: Boolean(keepalive),
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body
+    });
+    return nowIso;
+  }
+
+  async function register(rawUsername, password) {
+    const check = validateUsername(rawUsername);
+    if (!check.ok) throw new Error(check.error);
+    if (!password || String(password).length < 6) {
+      throw new Error('密码至少需要 6 位字符');
+    }
+
+    syncStatus = 'syncing';
+    syncErrorMsg = '';
+    emit('auth-start');
+
+    try {
+      const data = await apiFetch('/auth/v1/signup', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: check.email,
+          password: String(password),
+          data: { username: check.username }
+        })
+      });
+
+      if (!data || !data.access_token) {
+        throw new Error('注册已提交，但服务端要求邮箱验证；请联系管理员关闭 Confirm email 开关');
+      }
+
+      const session = buildSessionFromAuth(data, check.username);
+      const prevMeta = getSyncMeta();
+      // If local data belonged to a different previously signed-in user, clear it before binding new account
+      if (prevMeta.ownerId && prevMeta.ownerId !== session.user_id) {
+        clearAllStudyKeys();
+      }
+      saveSession(session);
+
+      const snap = captureLocalSnapshot();
+      const updatedAt = await upsertCloudRow(session, snap, false);
+      saveSyncMeta({
+        ownerId: session.user_id,
+        ownerName: session.username,
+        lastSyncedAt: updatedAt,
+        dirty: false
+      });
+
+      syncStatus = 'synced';
+      emit('login', { mode: 'register', merged: false });
+      return session;
+    } catch (e) {
+      syncStatus = 'error';
+      syncErrorMsg = e.message;
+      emit('error', e);
+      throw e;
+    }
+  }
+
+  async function login(rawUsername, password) {
+    const check = validateUsername(rawUsername);
+    if (!check.ok) throw new Error(check.error);
+    if (!password) throw new Error('请输入密码');
+
+    syncStatus = 'syncing';
+    syncErrorMsg = '';
+    emit('auth-start');
+
+    try {
+      const data = await apiFetch('/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: check.email,
+          password: String(password)
+        })
+      });
+
+      const session = buildSessionFromAuth(data, check.username);
+      const prevMeta = getSyncMeta();
+      const isDifferentPreviousUser = Boolean(prevMeta.ownerId && prevMeta.ownerId !== session.user_id);
+
+      saveSession(session);
+      const cloudRow = await fetchCloudRow(session);
+      const cloudSnap = (cloudRow && cloudRow.payload && typeof cloudRow.payload === 'object') ? cloudRow.payload : {};
+
+      let finalSnap;
+      let changed = false;
+
+      if (isDifferentPreviousUser) {
+        // Strict isolation: clear previous classmate's local progress and load only this user's cloud save
+        finalSnap = cloudSnap;
+        changed = applySnapshotToLocal(finalSnap, true);
+      } else {
+        // Same user or guest upgrading: smart union merge local + cloud so zero work is lost
+        const localSnap = captureLocalSnapshot();
+        finalSnap = mergeSnapshots(localSnap, cloudSnap);
+        changed = applySnapshotToLocal(finalSnap, false);
+      }
+
+      const updatedAt = await upsertCloudRow(session, finalSnap, false);
+      saveSyncMeta({
+        ownerId: session.user_id,
+        ownerName: session.username,
+        lastSyncedAt: updatedAt,
+        dirty: false
+      });
+
+      syncStatus = 'synced';
+      emit('login', { mode: 'login', changed, isolated: isDifferentPreviousUser });
+      return { session, changed, isolated: isDifferentPreviousUser };
+    } catch (e) {
+      syncStatus = 'error';
+      syncErrorMsg = e.message;
+      emit('error', e);
+      throw e;
+    }
+  }
+
+  async function logout(opts) {
+    const clearLocal = Boolean(opts && opts.clearLocal);
+    const s = getSession();
+    if (s) {
+      try {
+        if (getSyncMeta().dirty) await pushNow();
+      } catch (_) {}
+      try {
+        await apiFetch('/auth/v1/logout', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${s.access_token}` }
+        });
+      } catch (_) {}
+    }
+    clearTimeout(pushTimer);
+    saveSession(null);
+    if (clearLocal) {
+      clearAllStudyKeys();
+      saveSyncMeta({ ownerId: null, ownerName: null, lastSyncedAt: null, dirty: false });
+    }
+    syncStatus = 'idle';
+    syncErrorMsg = '';
+    emit('logout', { clearLocal });
+  }
+
+  /* ========================================================================
+     Push / Pull Bidirectional Sync
+     ======================================================================== */
+  async function pushNow(opts) {
+    if (pushInFlight && !(opts && opts.keepalive)) return pushInFlight;
+    const run = async () => {
+      const session = await ensureFreshSession();
+      if (!session) return false;
+      syncStatus = 'syncing';
+      syncErrorMsg = '';
+      emit('sync-start');
+      try {
+        const snap = captureLocalSnapshot();
+        const updatedAt = await upsertCloudRow(session, snap, Boolean(opts && opts.keepalive));
+        saveSyncMeta({
+          ownerId: session.user_id,
+          ownerName: session.username,
+          lastSyncedAt: updatedAt,
+          dirty: false
+        });
+        syncStatus = 'synced';
+        emit('sync-done', { direction: 'push', updatedAt });
+        return true;
+      } catch (e) {
+        syncStatus = navigator.onLine === false ? 'offline' : 'error';
+        syncErrorMsg = e.message;
+        emit('sync-error', e);
+        return false;
+      } finally {
+        pushInFlight = null;
+      }
+    };
+    const p = run();
+    if (!(opts && opts.keepalive)) pushInFlight = p;
+    return p;
+  }
+
+  async function syncNow(opts) {
+    if (pullInFlight) return pullInFlight;
+    const run = async () => {
+      const session = await ensureFreshSession();
+      if (!session) return { synced: false, changed: false };
+      syncStatus = 'syncing';
+      syncErrorMsg = '';
+      emit('sync-start');
+      try {
+        const cloudRow = await fetchCloudRow(session);
+        const cloudSnap = (cloudRow && cloudRow.payload && typeof cloudRow.payload === 'object') ? cloudRow.payload : {};
+        const localSnap = captureLocalSnapshot();
+        const merged = mergeSnapshots(localSnap, cloudSnap);
+        const changed = applySnapshotToLocal(merged, false);
+
+        const needPush = getSyncMeta().dirty ||
+          !cloudRow ||
+          !flatMapsEqual(merged, cloudSnap);
+
+        let updatedAt = (cloudRow && cloudRow.updated_at) || new Date().toISOString();
+        if (needPush) {
+          updatedAt = await upsertCloudRow(session, merged, false);
+        }
+
+        saveSyncMeta({
+          ownerId: session.user_id,
+          ownerName: session.username,
+          lastSyncedAt: updatedAt,
+          dirty: false
+        });
+
+        syncStatus = 'synced';
+        emit('sync-done', { direction: 'both', changed, updatedAt });
+
+        if (changed && opts && opts.notifySubpageReload) {
+          showSubpageReloadBanner();
+        }
+        return { synced: true, changed, updatedAt };
+      } catch (e) {
+        syncStatus = navigator.onLine === false ? 'offline' : 'error';
+        syncErrorMsg = e.message;
+        emit('sync-error', e);
+        return { synced: false, changed: false, error: e.message };
+      } finally {
+        pullInFlight = null;
+      }
+    };
+    pullInFlight = run();
+    return pullInFlight;
+  }
+
+  function schedulePush() {
+    if (!getSession()) return;
+    saveSyncMeta({ dirty: true });
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => { pushNow(); }, 2200);
+  }
+
+  /* ========================================================================
+     Transparent localStorage Write Watcher (Zero Changes Needed in Subpages!)
+     ======================================================================== */
+  Storage.prototype.setItem = function (key, value) {
+    origSetItem.call(this, key, value);
+    if (this === localStorage && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
+      schedulePush();
+    }
+  };
+
+  Storage.prototype.removeItem = function (key) {
+    origRemoveItem.call(this, key);
+    if (this === localStorage && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
+      schedulePush();
+    }
+  };
+
+  /* ========================================================================
+     Offline Backup: JSON Export/Import & Gzip Sync Code
+     ======================================================================== */
+  function buildBackupObject() {
+    const s = getSession();
+    return {
+      app: 'StudyHub',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      username: s ? s.username : null,
+      data: captureLocalSnapshot()
+    };
+  }
+
+  function downloadBackupFile() {
+    const obj = buildBackupObject();
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateTag = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `studyhub-backup-${dateTag}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return obj;
+  }
+
+  async function importBackupObject(obj, mode) {
+    if (!obj || typeof obj !== 'object' || !obj.data || typeof obj.data !== 'object') {
+      throw new Error('存档格式无效，请确认是 StudyHub 导出的备份文件或同步口令');
+    }
+    const incoming = {};
+    for (const [k, v] of Object.entries(obj.data)) {
+      if (SYNC_KEY_SET.has(k) && v !== null && v !== undefined) {
+        incoming[k] = typeof v === 'string' ? v : JSON.stringify(v);
+      }
+    }
+    const replaceAll = mode === 'replace';
+    const finalSnap = replaceAll ? incoming : mergeSnapshots(captureLocalSnapshot(), incoming);
+    applySnapshotToLocal(finalSnap, replaceAll);
+
+    if (getSession()) {
+      await pushNow();
+    }
+    emit('import-done', { mode: replaceAll ? 'replace' : 'merge', keys: Object.keys(incoming).length });
+    return Object.keys(incoming).length;
+  }
+
+  function bytesToBase64Url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(str) {
+    const pad = str.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(pad + '==='.slice((pad.length + 3) % 4));
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  async function exportSyncCode() {
+    const json = JSON.stringify(buildBackupObject());
+    const rawBytes = new TextEncoder().encode(json);
+    if (typeof CompressionStream !== 'undefined') {
+      const cs = new CompressionStream('gzip');
+      const writer = cs.writable.getWriter();
+      writer.write(rawBytes);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return 'SHZ1:' + bytesToBase64Url(new Uint8Array(buf));
+    }
+    return 'SHJ1:' + bytesToBase64Url(rawBytes);
+  }
+
+  async function importSyncCode(rawCode, mode) {
+    const code = String(rawCode || '').trim();
+    if (!code) throw new Error('请先粘贴同步口令');
+    let jsonStr = '';
+    if (code.startsWith('SHZ1:')) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('当前浏览器不支持解压口令，请改用 JSON 文件导入');
+      }
+      const bytes = base64UrlToBytes(code.slice(5));
+      const ds = new DecompressionStream('gzip');
+      const writer = ds.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      jsonStr = await new Response(ds.readable).text();
+    } else if (code.startsWith('SHJ1:')) {
+      const bytes = base64UrlToBytes(code.slice(5));
+      jsonStr = new TextDecoder().decode(bytes);
+    } else if (code.startsWith('{')) {
+      jsonStr = code;
+    } else {
+      throw new Error('口令格式无法识别，请确认完整复制了 SHZ1: 开头的内容');
+    }
+    const obj = safeParse(jsonStr, null);
+    return importBackupObject(obj, mode);
+  }
+
+  /* ========================================================================
+     Quiet Editorial Status Chip & Reload Toast on Subpages
+     ======================================================================== */
+  function isSubpage() {
+    return Boolean(document.querySelector('.home-back'));
+  }
+
+  let subpageChipEl = null;
+
+  function ensureSubpageStyles() {
+    if (document.getElementById('sh-cloud-sync-style')) return;
+    const style = document.createElement('style');
+    style.id = 'sh-cloud-sync-style';
+    style.textContent = `
+      .sh-sync-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:var(--muted,var(--text-muted,var(--text-2,#666)));text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#DFDBD0);background:var(--surface,var(--card,#FAF9F5));white-space:nowrap;flex-shrink:0;line-height:1.4;cursor:pointer;transition:all .15s ease;}
+      .sh-sync-chip:hover{color:var(--accent,var(--primary,#C96442));border-color:var(--accent,var(--primary,#C96442));background:var(--accent-soft,var(--primary-soft,rgba(201,100,66,.1)));}
+      .sh-sync-dot{width:6px;height:6px;border-radius:99px;background:var(--muted,#888);display:inline-block;}
+      .sh-sync-chip.ok .sh-sync-dot{background:#2D6A4F;}
+      .sh-sync-chip.busy .sh-sync-dot{background:#C96442;}
+      .sh-sync-chip.err .sh-sync-dot{background:#AE3E30;}
+      .sh-reload-toast{position:fixed;right:20px;bottom:20px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#23221F;color:#FAF9F5;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.24);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+      .sh-reload-toast button{border:none;background:#C96442;color:#FAF9F5;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;}
+      .sh-reload-toast button.dismiss{background:transparent;color:#BBB5AA;padding:4px 6px;}
+      @media (max-width:720px){.sh-sync-chip .sh-sync-text-extra{display:none;}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function updateSubpageChip() {
+    if (!subpageChipEl) return;
+    const s = getSession();
+    subpageChipEl.classList.remove('ok', 'busy', 'err');
+    if (!s) {
+      subpageChipEl.innerHTML = '<span class="sh-sync-dot"></span><span>云同步登录</span>';
+      subpageChipEl.title = '前往总站登录账号，跨设备自动保存进度';
+      subpageChipEl.setAttribute('href', '../index.html#account');
+      return;
+    }
+    subpageChipEl.setAttribute('href', '../index.html#account');
+    if (syncStatus === 'syncing') {
+      subpageChipEl.classList.add('busy');
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 同步中…</span>`;
+      subpageChipEl.title = '正在同步最新进度到云端';
+    } else if (syncStatus === 'error' || syncStatus === 'offline') {
+      subpageChipEl.classList.add('err');
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 待同步</span>`;
+      subpageChipEl.title = syncErrorMsg || '暂未连上云端，本地已保存';
+    } else {
+      subpageChipEl.classList.add('ok');
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 已同步</span>`;
+      subpageChipEl.title = '云端已自动同步，点击返回总站管理账号';
+    }
+  }
+
+  function escapeSimple(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function showSubpageReloadBanner() {
+    if (document.getElementById('sh-reload-toast')) return;
+    ensureSubpageStyles();
+    const div = document.createElement('div');
+    div.id = 'sh-reload-toast';
+    div.className = 'sh-reload-toast';
+    div.innerHTML = `
+      <span>✦ 已合并其他设备的云端新进度</span>
+      <button type="button" id="sh-reload-now">刷新显示</button>
+      <button type="button" class="dismiss" id="sh-reload-dismiss" aria-label="关闭">×</button>
+    `;
+    document.body.appendChild(div);
+    div.querySelector('#sh-reload-now').addEventListener('click', () => location.reload());
+    div.querySelector('#sh-reload-dismiss').addEventListener('click', () => div.remove());
+  }
+
+  function initSubpageIntegration() {
+    const homeBack = document.querySelector('.home-back');
+    if (!homeBack) return;
+    ensureSubpageStyles();
+    const chip = document.createElement('a');
+    chip.className = 'sh-sync-chip';
+    chip.href = '../index.html#account';
+    homeBack.insertAdjacentElement('afterend', chip);
+    subpageChipEl = chip;
+    updateSubpageChip();
+
+    if (getSession()) {
+      syncNow({ notifySubpageReload: true });
+    }
+  }
+
+  // Flush dirty progress cleanly on page hide / tab close
+  function flushOnExit() {
+    if (getSession() && getSyncMeta().dirty) {
+      clearTimeout(pushTimer);
+      pushNow({ keepalive: true });
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushOnExit();
+  });
+  window.addEventListener('pagehide', flushOnExit);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSubpageIntegration);
+  } else {
+    initSubpageIntegration();
+  }
+
+  global.StudyHubSync = {
+    CONFIG,
+    SYNC_KEYS,
+    getSession,
+    getSyncMeta,
+    getStatus: () => ({ status: syncStatus, error: syncErrorMsg }),
+    hasMeaningfulProgress: () => hasMeaningfulProgress(captureLocalSnapshot()),
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    register,
+    login,
+    logout,
+    syncNow,
+    pushNow,
+    downloadBackupFile,
+    importBackupObject,
+    exportSyncCode,
+    importSyncCode
+  };
+})(window);
