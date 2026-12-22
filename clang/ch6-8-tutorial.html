@@ -1,0 +1,4816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C语言 第 6–8 章 · 系统学习教程（全 9 课）</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #f0f2f6;
+    --surface-3: #e7ebf2;
+    --text: #1c2430;
+    --text-soft: #334155;
+    --muted: #5d6a7d;
+    --border: #dde3ec;
+    --accent: #27509b;
+    --accent-hover: #1d3f7d;
+    --accent-soft: #e8effb;
+    --code-bg: #151a22;
+    --code-bar: #1e2530;
+    --code-text: #e6edf3;
+    --code-border: #2a3342;
+    --ok: #18794e;
+    --ok-bg: #e6f6ee;
+    --ok-border: #b4e4cd;
+    --warn: #945600;
+    --warn-bg: #fff6e5;
+    --warn-border: #f3d59b;
+    --danger: #b42318;
+    --danger-bg: #feeceb;
+    --danger-border: #f6c2be;
+    --purple: #6344b3;
+    --purple-bg: #f0ebfc;
+    --purple-border: #d4c6f6;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+    --shadow: 0 2px 8px rgba(15, 23, 42, .06);
+    --radius: 12px;
+    --base-fs: 16px;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  [data-theme="eye"] {
+    --bg: #d0e7d2;
+    --surface: #ddeee0;
+    --surface-2: #c6e0c9;
+    --surface-3: #b7d7bb;
+    --text: #182b1b;
+    --text-soft: #26402a;
+    --muted: #3f5e44;
+    --border: #a5c9a9;
+    --accent: #1a6337;
+    --accent-hover: #134d2a;
+    --accent-soft: #bcdfc2;
+    --code-bg: #17221a;
+    --code-bar: #202f24;
+    --code-text: #e3efe6;
+    --code-border: #2c4031;
+    --ok: #136133;
+    --ok-bg: #bfe5c8;
+    --ok-border: #8ecba0;
+    --warn: #7a4700;
+    --warn-bg: #eee5c4;
+    --warn-border: #d6c281;
+    --danger: #961f16;
+    --danger-bg: #ecd1ce;
+    --danger-border: #d9a7a2;
+    --purple: #4e3b8c;
+    --purple-bg: #d2d9e2;
+    --purple-border: #aebad0;
+  }
+  [data-theme="dark"] {
+    --bg: #0e1319;
+    --surface: #151c25;
+    --surface-2: #1c2531;
+    --surface-3: #243040;
+    --text: #e4eaf2;
+    --text-soft: #cbd5e1;
+    --muted: #90a0b5;
+    --border: #283445;
+    --accent: #73adff;
+    --accent-hover: #96c2ff;
+    --accent-soft: #1b2c44;
+    --code-bg: #0a0e13;
+    --code-bar: #131a23;
+    --code-text: #e6edf3;
+    --code-border: #243040;
+    --ok: #4ade80;
+    --ok-bg: #122b1e;
+    --ok-border: #1e4d34;
+    --warn: #fbbf24;
+    --warn-bg: #2b2210;
+    --warn-border: #554016;
+    --danger: #f87171;
+    --danger-bg: #321619;
+    --danger-border: #5f262b;
+    --purple: #b794f6;
+    --purple-bg: #231c38;
+    --purple-border: #3d3064;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  }
+  [data-fs="sm"] { --base-fs: 14.5px; }
+  [data-fs="md"] { --base-fs: 16px; }
+  [data-fs="lg"] { --base-fs: 17.5px; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: var(--base-fs);
+    line-height: 1.75;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .menu-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16.5px;
+    cursor: pointer;
+  }
+  .brand .sub {
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .countdown {
+    font-size: 12.5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .top-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .prog-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .prog-bar {
+    width: 110px;
+    height: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width .25s ease;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 20px 72px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 66px;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  .search-box {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); background: var(--surface); }
+  .search-results {
+    display: none;
+    margin-top: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  .search-results.open { display: block; }
+  .sr-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .sr-item:last-child { border-bottom: none; }
+  .sr-item:hover { background: var(--accent-soft); }
+  .sr-item small { display: block; color: var(--muted); font-size: 11px; }
+
+  .nav-group {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .04em;
+    padding: 10px 8px 4px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-group:first-of-type { border-top: none; margin-top: 0; padding-top: 4px; }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-soft);
+    padding: 7px 8px;
+    border-radius: 8px;
+    font-size: 13.2px;
+    line-height: 1.35;
+    cursor: pointer;
+    margin-bottom: 2px;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .nav-num {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-btn.active .nav-num { background: var(--accent); color: #fff; }
+  .nav-btn.done .nav-num { background: var(--ok); color: #fff; }
+  .nav-btn.done .nav-num::after { content: "✓"; }
+  .nav-btn.done .nav-num span { display: none; }
+  .nav-label { flex: 1; min-width: 0; }
+  .nav-tag {
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .nav-toc {
+    padding: 2px 0 6px 32px;
+    display: none;
+  }
+  .nav-btn.active + .nav-toc { display: block; }
+  .nav-toc a {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 3px 6px;
+    border-left: 2px solid var(--border);
+    line-height: 1.4;
+  }
+  .nav-toc a:hover { color: var(--accent); border-left-color: var(--accent); text-decoration: none; }
+
+  .side-actions {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .side-actions button {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+  .side-actions button:hover { background: var(--surface-3); color: var(--text); }
+  .side-actions button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+  /* Main content */
+  .main { min-width: 0; }
+  .lesson {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 34px 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .lesson.active, body.show-all .lesson { display: block; }
+
+  .lesson-head {
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .b-core { background: var(--accent-soft); color: var(--accent); }
+  .b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .b-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+  .b-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+  .b-muted { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+  .lesson h1 {
+    margin: 0 0 8px;
+    font-size: 1.72em;
+    line-height: 1.28;
+    letter-spacing: -.01em;
+  }
+  .lesson-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98em;
+  }
+  .goals {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.92em;
+  }
+  .goals strong { display: block; margin-bottom: 4px; color: var(--text); }
+  .goals ul { margin: 0; padding-left: 18px; }
+  .goals li { margin: 2px 0; color: var(--text-soft); }
+
+  .lesson h2 {
+    margin: 32px 0 12px;
+    font-size: 1.3em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+    scroll-margin-top: 78px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson h2 .sec-no {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+  .lesson h3 {
+    margin: 22px 0 8px;
+    font-size: 1.07em;
+    color: var(--text);
+    scroll-margin-top: 78px;
+  }
+  .lesson p { margin: 10px 0; color: var(--text-soft); }
+  .lesson ul, .lesson ol { margin: 8px 0 12px; padding-left: 22px; color: var(--text-soft); }
+  .lesson li { margin: 5px 0; }
+  .lesson strong { color: var(--text); }
+
+  /* Inline code */
+  :not(pre) > code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--accent);
+  }
+
+  /* Code blocks */
+  .code-wrap {
+    margin: 14px 0 18px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--code-border);
+    background: var(--code-bg);
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: var(--code-bar);
+    border-bottom: 1px solid var(--code-border);
+    font-size: 12px;
+    color: #9fb0c7;
+    font-family: var(--mono);
+  }
+  .copy-btn {
+    border: 1px solid #39465a;
+    background: #252e3d;
+    color: #d7e2f0;
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .copy-btn:hover { background: #334155; }
+  pre.code {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--code-text);
+    tab-size: 4;
+  }
+  .code-out {
+    border-top: 1px dashed #334155;
+    padding: 9px 16px;
+    background: rgba(255, 255, 255, .03);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #a7f3d0;
+    white-space: pre-wrap;
+  }
+  .code-out::before {
+    content: "运行输出：";
+    display: block;
+    font-size: 11px;
+    color: #8b9bb4;
+    font-family: var(--sans);
+    margin-bottom: 2px;
+  }
+  /* Syntax tokens */
+  .tk-com { color: #7f91a8; font-style: italic; }
+  .tk-pre { color: #f472b6; }
+  .tk-str { color: #a5d6ff; }
+  .tk-kw  { color: #ff7b72; font-weight: 600; }
+  .tk-ty  { color: #ffa657; }
+  .tk-num { color: #79c0ff; }
+  .tk-fn  { color: #d2a8ff; }
+
+  /* Callouts */
+  .box {
+    margin: 14px 0;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    background: var(--surface-2);
+    font-size: 0.94em;
+  }
+  .box-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .box-core { background: var(--accent-soft); border-color: var(--border); border-left-color: var(--accent); }
+  .box-core .box-title { color: var(--accent); }
+  .box-ok { background: var(--ok-bg); border-color: var(--ok-border); border-left-color: var(--ok); }
+  .box-ok .box-title { color: var(--ok); }
+  .box-warn { background: var(--warn-bg); border-color: var(--warn-border); border-left-color: var(--warn); }
+  .box-warn .box-title { color: var(--warn); }
+  .box-danger { background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger); }
+  .box-danger .box-title { color: var(--danger); }
+  .box-muted { background: var(--surface-2); border-color: var(--border); border-left-color: var(--muted); }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    background: var(--surface);
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .ok-txt { color: var(--ok); font-weight: 700; }
+  .no-txt { color: var(--danger); font-weight: 700; }
+
+  /* Visual diagrams */
+  .diagram {
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    overflow-x: auto;
+  }
+  .diagram-cap {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+  .mem-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .frame {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 185px;
+  }
+  .frame-hd {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    text-align: center;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 4px;
+  }
+  .cells { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .cell {
+    min-width: 66px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    text-align: center;
+    overflow: hidden;
+    font-family: var(--mono);
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .cell.hl { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); transform: translateY(-2px); }
+  .cell.hl-ok { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
+  .cell.hl-bad { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-bg); }
+  .cell .c-addr { font-size: 10.5px; color: var(--muted); background: var(--surface-2); padding: 2px 4px; border-bottom: 1px solid var(--border); }
+  .cell .c-val { font-size: 15px; font-weight: 700; color: var(--text); padding: 6px 8px; }
+  .cell .c-name { font-size: 11px; color: var(--accent); padding: 2px 4px 4px; }
+  .cell .c-ptr { font-size: 10.5px; font-weight: 700; color: #fff; background: var(--accent); padding: 1px 4px; }
+  .arrow-box { font-size: 13px; color: var(--muted); text-align: center; font-weight: 600; padding: 0 4px; }
+  .arrow-box .big { display: block; font-size: 20px; color: var(--accent); line-height: 1.1; }
+
+  /* Linked list nodes */
+  .ll-track {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    padding: 8px 4px;
+  }
+  .ll-head-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+  }
+  .ll-node {
+    display: inline-flex;
+    border: 1.5px solid var(--text-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .ll-node.dummy { border-style: dashed; border-color: var(--purple); background: var(--purple-bg); }
+  .ll-node.new { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
+  .ll-node.del { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-bg); }
+  .ll-data { padding: 6px 12px; font-weight: 700; border-right: 1px solid var(--border); min-width: 44px; text-align: center; }
+  .ll-next { padding: 6px 8px; font-size: 11px; color: var(--muted); background: var(--surface-2); }
+  .ll-arrow { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: 16px; padding: 0 2px; }
+  .ll-null { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--danger); padding: 4px 7px; border-radius: 6px; background: var(--danger-bg); }
+
+  /* Two-column compare */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .card-mini {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 0.93em;
+  }
+  .card-mini h4 { margin: 0 0 6px; font-size: 1em; color: var(--text); }
+  .card-mini p:last-child, .card-mini ul:last-child { margin-bottom: 0; }
+
+  /* Roadmap grid on intro */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .rm-card {
+    text-align: left;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color .15s, transform .15s;
+    color: var(--text);
+  }
+  .rm-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .rm-card.done { border-color: var(--ok); background: var(--ok-bg); }
+  .rm-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .rm-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; line-height: 1.35; }
+  .rm-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  /* Interactive widgets */
+  .widget {
+    margin: 18px 0;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .widget-hd {
+    background: var(--accent-soft);
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .widget-bd { padding: 15px; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.8px;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .tab-btn:hover { border-color: var(--accent); }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .ctrl-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.8px;
+    font-family: var(--mono);
+    cursor: pointer;
+  }
+  .ctrl-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .ctrl-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-family: var(--sans); }
+  .ctrl-btn.primary:hover { background: var(--accent-hover); }
+  .ctrl-input {
+    width: 72px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 12.8px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+  }
+  .stat-strip span strong { color: var(--accent); }
+
+  /* Collapsible details */
+  details.fold {
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  details.fold > summary {
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92em;
+    color: var(--accent);
+    background: var(--surface-2);
+    user-select: none;
+  }
+  details.fold > summary:hover { background: var(--accent-soft); }
+  details.fold > .fold-bd { padding: 12px 15px; border-top: 1px solid var(--border); }
+
+  /* Coding exercises */
+  .ex-card {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    background: var(--surface-2);
+  }
+  .ex-card.done { border-color: var(--ok); }
+  .ex-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .ex-title { font-weight: 700; font-size: 1em; color: var(--text); }
+  .ex-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    background: var(--surface);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+  .ex-check input { accent-color: var(--ok); cursor: pointer; }
+  .io-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .io-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    white-space: pre-wrap;
+  }
+  .io-box b { display: block; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+
+  /* Quizzes */
+  .q-card {
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+  }
+  .q-card.is-right { border-color: var(--ok); background: var(--ok-bg); }
+  .q-card.is-wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .q-stem { font-weight: 600; color: var(--text); margin-bottom: 9px; font-size: 0.95em; }
+  .q-stem pre {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 7px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    overflow-x: auto;
+  }
+  .q-opts { display: grid; gap: 6px; }
+  .q-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.91em;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+  .q-opt.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+  .q-exp {
+    display: none;
+    margin-top: 9px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.88em;
+    color: var(--text-soft);
+  }
+  .q-card.answered .q-exp { display: block; }
+  .q-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin: 14px 0;
+    font-size: 14px;
+  }
+
+  /* Notes */
+  .note-area {
+    width: 100%;
+    min-height: 82px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  /* Lesson footer */
+  .lesson-foot {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .foot-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .foot-btn:hover { background: var(--surface-3); }
+  .foot-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot-btn.primary:hover { background: var(--accent-hover); }
+  .foot-btn.done-btn.is-done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+  /* Checklist */
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    margin: 4px 0;
+    background: var(--surface-2);
+    font-size: 0.93em;
+  }
+  .chk-list input { margin-top: 5px; accent-color: var(--ok); cursor: pointer; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-flex; }
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 10px;
+      right: 10px;
+      max-height: calc(100vh - 70px);
+      z-index: 55;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+    }
+    .sidebar.open { display: block; }
+    .lesson { padding: 20px 16px 28px; }
+    .cols-2, .roadmap, .io-grid { grid-template-columns: 1fr; }
+    .prog-bar { width: 76px; }
+  }
+  @media print {
+    .topbar, .sidebar, .lesson-foot, .copy-btn, .ctrl-row, .tabs, details.fold > summary::after { display: none !important; }
+    .layout { display: block; padding: 0; max-width: none; }
+    .lesson { display: block !important; border: none; box-shadow: none; padding: 0; page-break-after: always; }
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+  }
+</style>
+<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted,var(--text-muted,var(--text-2,#666)));text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--border,#DFDBD0);background:var(--surface,var(--card,#FAF9F5));transition:all .15s ease;white-space:nowrap;flex-shrink:0;line-height:1.4;}.home-back:hover{color:var(--accent,var(--primary,#C96442));border-color:var(--accent,var(--primary,#C96442));background:var(--accent-soft,var(--primary-soft,rgba(201,100,66,.12)));}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+  <button class="menu-btn" id="menuBtn" type="button">☰ 目录</button>
+  <div class="brand" id="brandHome" title="返回导读页">
+    <span>C语言 第 6–8 章</span>
+    <span class="sub">系统学习教程 · 全 9 课（现代 C99）</span>
+  </div>
+  <span class="countdown" id="countdownBadge">机试 12/27</span>
+  <div class="top-right">
+    <div class="prog-wrap" title="课程完成进度（自动保存在本地浏览器）">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progTxt">0 / 9 课</span>
+    </div>
+    <div class="seg" role="group" aria-label="字号">
+      <button type="button" data-fs="sm">A-</button>
+      <button type="button" data-fs="md" class="active">A</button>
+      <button type="button" data-fs="lg">A+</button>
+    </div>
+    <div class="seg" role="group" aria-label="主题">
+      <button type="button" data-theme="light" class="active">浅色</button>
+      <button type="button" data-theme="eye">护眼</button>
+      <button type="button" data-theme="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="搜索知识点，如 static、链表...">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="nav-group">开篇</div>
+    <button class="nav-btn active" data-target="intro" type="button">
+      <span class="nav-num"><span>★</span></span>
+      <span class="nav-label">导读、路线与避坑总表</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <div class="nav-group">第一阶段：核心主线（先学）</div>
+    <button class="nav-btn" data-target="l1" type="button">
+      <span class="nav-num"><span>1</span></span>
+      <span class="nav-label">函数基础与值传递</span>
+      <span class="nav-tag">25m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l2" type="button">
+      <span class="nav-num"><span>2</span></span>
+      <span class="nav-label">数组传参、递归与存储属性</span>
+      <span class="nav-tag">30m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l3" type="button">
+      <span class="nav-num"><span>3</span></span>
+      <span class="nav-label">指针入门与地址传递</span>
+      <span class="nav-tag">35m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l4" type="button">
+      <span class="nav-num"><span>4</span></span>
+      <span class="nav-label">一维数组与指针运算</span>
+      <span class="nav-tag">30m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l5" type="button">
+      <span class="nav-num"><span>5</span></span>
+      <span class="nav-label">字符串与指针</span>
+      <span class="nav-tag">35m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l6" type="button">
+      <span class="nav-num"><span>6</span></span>
+      <span class="nav-label">结构体与排序实战</span>
+      <span class="nav-tag">35m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l7" type="button">
+      <span class="nav-num"><span>7</span></span>
+      <span class="nav-label">动态内存与单链表</span>
+      <span class="nav-tag">45m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <div class="nav-group">第二阶段：进阶与收尾</div>
+    <button class="nav-btn" data-target="l8" type="button">
+      <span class="nav-num"><span>8</span></span>
+      <span class="nav-label">二维/二级指针与函数指针</span>
+      <span class="nav-tag">40m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <button class="nav-btn" data-target="l9" type="button">
+      <span class="nav-num"><span>9</span></span>
+      <span class="nav-label">共用体、枚举与考前速查</span>
+      <span class="nav-tag">25m</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <div class="nav-group">检测</div>
+    <button class="nav-btn" data-target="final" type="button">
+      <span class="nav-num"><span>测</span></span>
+      <span class="nav-label">综合自测（18 题）</span>
+      <span class="nav-tag" id="finalScoreTag">0/18</span>
+    </button>
+    <div class="nav-toc"></div>
+
+    <div class="side-actions">
+      <button type="button" id="toggleAllBtn" title="切换单课专注模式 / 全部展开模式">全部展开</button>
+      <button type="button" onclick="window.print()">打印/PDF</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+<!-- ==================== INTRO ==================== -->
+<article class="lesson active" id="intro" data-title="导读、路线与避坑总表">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">东北大学《C 语言程序设计》</span>
+      <span class="badge b-ok">完全离线 · 单文件</span>
+      <span class="badge b-muted">对标课件第 6–8 章（共 184 页）</span>
+    </div>
+    <h1>第 6–8 章 系统学习教程（全 9 课）</h1>
+    <p class="lesson-lead">从零系统打通函数、指针、结构体与单链表。全部采用现代 C99 标准写法，自动标出老课件里的过时口径与笔误，并内置内存图解、交互演示、随堂自测与编程练习。</p>
+  </div>
+
+  <h2><span class="sec-no">01</span> 一句话贯通这三章</h2>
+  <p>很多人觉得第 6–8 章难，是因为把它们当成三堆互不相关的语法。其实它们全围绕同一个核心——<strong>“内存盒子 + 地址”</strong>：</p>
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="frame">
+        <div class="frame-hd">第 6 章 · 函数（第 1–2 课）</div>
+        <p style="margin:0;font-size:13px;text-align:center;">怎么划分独立地盘<br>（作用域/生存期）<br>以及怎么在函数间传数据</p>
+      </div>
+      <div class="arrow-box"><span class="big">→</span>传地址</div>
+      <div class="frame">
+        <div class="frame-hd">第 7 章 · 指针（第 3–5、8 课）</div>
+        <p style="margin:0;font-size:13px;text-align:center;">怎么拿着“地址编号”<br>跨地盘直接读写数据<br>（数组、字符串、函数）</p>
+      </div>
+      <div class="arrow-box"><span class="big">→</span>串起来</div>
+      <div class="frame">
+        <div class="frame-hd">第 8 章 · 复杂类型（第 6–7、9 课）</div>
+        <p style="margin:0;font-size:13px;text-align:center;">把不同数据打包成一个盒子<br>（结构体），再用指针<br>按需串成链条（单链表）</p>
+      </div>
+    </div>
+    <div class="diagram-cap">为什么把“结构体”排在“指针进阶”之前？因为结构体简单、机试必考，还能直接为单链表铺路；先拿稳主线分，最后再攻冷门指针！</div>
+  </div>
+
+  <h2><span class="sec-no">02</span> 9 课学习路线（点击直接开始）</h2>
+  <div class="roadmap" id="roadmapGrid">
+    <button class="rm-card" data-jump="l1" type="button">
+      <div class="rm-top"><span>第 1 课 · 核心</span><span>约 25 分钟</span></div>
+      <div class="rm-title">函数基础与值传递</div>
+      <div class="rm-desc">声明/定义/调用、void、return、形参实参、为什么 swap 换不动。</div>
+    </button>
+    <button class="rm-card" data-jump="l2" type="button">
+      <div class="rm-top"><span>第 2 课 · 核心</span><span>约 30 分钟</span></div>
+      <div class="rm-title">数组传参、递归与存储属性</div>
+      <div class="rm-desc">一维/二维数组传参、递归两步法、局部/全局、static 与 extern。</div>
+    </button>
+    <button class="rm-card" data-jump="l3" type="button">
+      <div class="rm-top"><span>第 3 课 · 核心</span><span>约 35 分钟</span></div>
+      <div class="rm-title">指针入门与地址传递</div>
+      <div class="rm-desc">&amp; 与 *、NULL、野指针、5 版 swap 交互对比、多返回值套路。</div>
+    </button>
+    <button class="rm-card" data-jump="l4" type="button">
+      <div class="rm-top"><span>第 4 课 · 核心</span><span>约 30 分钟</span></div>
+      <div class="rm-title">一维数组与指针运算</div>
+      <div class="rm-desc">步长交互演示、p++ 与 (*p)++、数组名 vs 指针变量、数组逆序。</div>
+    </button>
+    <button class="rm-card" data-jump="l5" type="button">
+      <div class="rm-top"><span>第 5 课 · 核心</span><span>约 35 分钟</span></div>
+      <div class="rm-title">字符串与指针</div>
+      <div class="rm-desc">char[] vs char*、手写 4 大字符串库函数、双指针过滤字符。</div>
+    </button>
+    <button class="rm-card" data-jump="l6" type="button">
+      <div class="rm-top"><span>第 6 课 · 核心</span><span>约 35 分钟</span></div>
+      <div class="rm-title">结构体与排序实战</div>
+      <div class="rm-desc">struct 与 typedef、. 与 -&gt;、指针传参、多关键字排序王牌模板。</div>
+    </button>
+    <button class="rm-card" data-jump="l7" type="button">
+      <div class="rm-top"><span>第 7 课 · 核心</span><span>约 45 分钟</span></div>
+      <div class="rm-title">动态内存与单链表</div>
+      <div class="rm-desc">malloc/free、链表交互演示、头插/尾插/插入/删除（双版本）。</div>
+    </button>
+    <button class="rm-card" data-jump="l8" type="button">
+      <div class="rm-top"><span>第 8 课 · 进阶</span><span>约 40 分钟</span></div>
+      <div class="rm-title">二维/二级指针与函数指针</div>
+      <div class="rm-desc">行/列指针、指针数组排字符串、二级指针、复杂声明拆解器。</div>
+    </button>
+    <button class="rm-card" data-jump="l9" type="button">
+      <div class="rm-top"><span>第 9 课 · 收尾</span><span>约 25 分钟</span></div>
+      <div class="rm-title">共用体、枚举与考前速查</div>
+      <div class="rm-desc">union、enum、typedef vs #define、5 大高频模板与考前清单。</div>
+    </button>
+  </div>
+
+  <h2><span class="sec-no">03</span> 9 天冲刺节奏建议（每天 1.5–2 小时）</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>日程</th><th>学习内容</th><th>配套实操（必做）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Day 1</strong>（12/18）</td><td>第 1 课 + 第 2 课</td><td>敲完两课练习题 + 刷 CG 第 6 章函数作业</td></tr>
+        <tr><td><strong>Day 2</strong>（12/19）</td><td>第 3 课（指针入门）</td><td>玩透 5 版 swap 交互图 + 敲完 <code>min_max</code></td></tr>
+        <tr><td><strong>Day 3</strong>（12/20）</td><td>第 4 课（一维数组与指针）</td><td>玩透步长演示器 + 写双指针数组逆序与查找</td></tr>
+        <tr><td><strong>Day 4</strong>（12/21）</td><td>第 5 课（字符串与指针）</td><td>手写 4 个库函数 + 刷 <a href="./past-exams.html">C语言历年真题汇编</a> 指针 8 题</td></tr>
+        <tr><td><strong>Day 5</strong>（12/22）</td><td>第 6 课（结构体与排序）</td><td>刷 <a href="./past-exams.html">C语言历年真题汇编</a> 结构体 5 题 + 默写多条件排序</td></tr>
+        <tr><td><strong>Day 6–7</strong>（12/23–24）</td><td>第 7 课（动态内存与单链表）</td><td>闭卷写出头插/尾插/释放/插入/删除（含无哨兵版）+ CG 作业</td></tr>
+        <tr><td><strong>Day 8</strong>（12/25）</td><td>第 8 课 + 第 9 课</td><td>重点搞懂二维数组指针、指针数组、union/enum/typedef</td></tr>
+        <tr><td><strong>Day 9</strong>（12/26）</td><td>综合自测 18 题 + 限时模拟</td><td>90 分钟限时写 3–4 道 CG 综合题，复查 5 组边界</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols-2">
+    <div class="box box-ok" style="margin:0;">
+      <div class="box-title">三条自学铁律</div>
+      <ul>
+        <li><strong>先猜再看</strong>：每道“先猜输出”必须先在脑子里推演完，再点开解析。</li>
+        <li><strong>每课必敲</strong>：看懂 ≠ 会写。参考代码看懂后，关掉它自己在编译器里敲一遍。</li>
+        <li><strong>多用调试器</strong>：输出不对时，打断点看 <code>p</code> 和 <code>*p</code>，比干瞪眼快十倍。</li>
+      </ul>
+    </div>
+    <div class="box box-core" style="margin:0;">
+      <div class="box-title">交卷前必测 5 组万能边界</div>
+      <ul>
+        <li>空输入 / <code>n = 0</code> / 空链表</li>
+        <li>只有 <strong>1</strong> 个元素或 <strong>1</strong> 个结点</li>
+        <li>目标正好在<strong>第一个</strong>位置</li>
+        <li>目标正好在<strong>最后一个</strong>位置</li>
+        <li>目标<strong>不存在</strong>，或<strong>连续重复</strong>出现</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">04</span> 老课件（Turbo C）与现代 C99 口径对照总表</h2>
+  <p>原 PPT 沿用了不少 16 位 Turbo C / 早期 K&amp;R 写法。<strong>在 CG 平台等现代编译器上写题，请以右侧为准</strong>（期末若出选择题，遇到“设 int 占 2 字节”则按题干假设算）：</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>知识点</th><th>老课件写法 / 说法</th><th>现代 C99 / CG 平台正确做法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>main</code> 函数</td><td><code>main()</code> 或 <code>void main()</code></td><td><code>int main(void)</code>，末尾 <code>return 0;</code></td></tr>
+        <tr><td><code>int</code> 与指针大小</td><td><code>int</code> 2 字节，指针 2 字节</td><td><code>int</code> 通常 4 字节；指针 32 位 4 字节、64 位 8 字节</td></tr>
+        <tr><td>形参列表</td><td>偶见 <code>int max(int x, y)</code></td><td>必须每个写类型：<code>int max(int x, int y)</code></td></tr>
+        <tr><td>整行读字符串</td><td><code>gets(s)</code>（C11 已移除）</td><td>用 <code>fgets(s, sizeof(s), stdin)</code>（或按题用 <code>scanf</code>）</td></tr>
+        <tr><td>修改字符串指针</td><td>第 7 章向 <code>char *b = "You..."</code> 写入</td><td>字符串字面量在<strong>只读区</strong>，写入会崩溃！目标须用 <code>char b[50]</code></td></tr>
+        <tr><td>结构体初始化/赋值</td><td>第 8 章说只能全局/静态初始化、不能整体赋值、不能定义时初始化结构体指针</td><td>C89 起全部允许：局部结构体可初始化、同类型可 <code>s2 = s1</code>、可 <code>Stu *p = &amp;s1</code></td></tr>
+        <tr><td>结构体 <code>sizeof</code></td><td>各成员字节数直接相加（如 33）</td><td>存在<strong>内存对齐</strong>，可能更大；代码里永远写 <code>sizeof(struct X)</code></td></tr>
+        <tr><td><code>typedef</code> 处理时机</td><td>第 8 章写“在预编译时处理”</td><td>在<strong>编译阶段</strong>由编译器处理（<code>#define</code> 才是预处理）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-muted" style="font-size:0.9em;">
+    <div class="box-title">小提示：关于考核安排（据第 1 章导论）</div>
+    <p>第一次机试 10 分（第 1–5 章）；<strong>第二次机试 15 分（第 6–8 章，12 月 27 日 9:30–11:00，CG 平台）</strong>；期末考试 50 分（19–20 周，选择/填空/编程）；实验 10 分；平时 15 分（MOOC 测试 5 分 + CG 作业 5 分 + 编程规范 5 分）。你的学习进度、自测记录和笔记会自动保存在当前浏览器中。</p>
+  </div>
+
+  <div class="lesson-foot">
+    <span></span>
+    <button class="foot-btn primary" data-jump="l1" type="button">开始第 1 课：函数基础与值传递 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 1 ==================== -->
+<article class="lesson" id="l1" data-lesson="l1" data-title="第 1 课：函数基础与值传递">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">第 1 课 · 核心主线</span>
+      <span class="badge b-muted">对应课件：第 6 章 6.1–6.5（P1–P23）</span>
+      <span class="badge b-muted">约 25 分钟</span>
+      <span class="badge b-ok">机试基础</span>
+    </div>
+    <h1>第 1 课：函数基础与值传递</h1>
+    <p class="lesson-lead">学会把程序拆成一个个独立的小模块，并彻底搞懂 C 语言最核心的传参机制——值传递。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>掌握函数“声明、调用、定义”三步写法与 <code>void</code> / <code>return</code> 规则。</li>
+        <li>分清<strong>形参</strong>与<strong>实参</strong>，能用函数嵌套调用拆分简单问题。</li>
+        <li>看懂“值传递”的内存本质，知道为什么 <code>swap(a, b)</code> 交换不了实参。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">1.1</span> 函数是什么？三步看懂</h2>
+  <p>如果把所有代码都塞进 <code>main()</code>，程序一长就又乱又难改。<strong>模块化程序设计</strong>的核心思想是<strong>自顶向下、逐步分解、分而治之</strong>——把一个大任务拆成若干功能单一的小函数。</p>
+  <p>你可以把函数想象成一台“榨汁机”：塞进原料（<strong>参数</strong>），内部加工（<strong>函数体</strong>），吐出果汁（<strong>返回值</strong>）。C 语言程序<strong>必须有且只有一个 <code>main</code> 函数</strong>，执行总是从 <code>main</code> 开始、在 <code>main</code> 结束。</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l1_max.c · 函数三部曲</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// ① 函数声明（原型）：告诉编译器“后面有这个函数，参数和返回值长什么样”
+//    注意：末尾【必须有】分号！如果把定义直接写在 main 前面，声明可以省略。
+int max(int x, int y);
+void print_line(void);
+
+int main(void) {
+    int a, b;
+    scanf("%d %d", &amp;a, &amp;b);
+
+    // ② 函数调用：a、b 叫【实参】（实际传进去的值）
+    int m = max(a, b);
+    print_line();
+    printf("max = %d\n", m);
+    return 0;
+}
+
+// ③ 函数定义：真正干活的代码，函数头末尾【不能有】分号！
+//    x、y 叫【形参】（函数被调用时临时创建的变量，用来接收实参的值）
+int max(int x, int y) {
+    if (x &gt; y) {
+        return x;   // 把结果带回 main，并【立刻结束】本函数
+    }
+    return y;
+}
+
+// void 表示“无返回值”，括号里写 void 表示“无参数”
+void print_line(void) {
+    printf("----------\n");
+}</code></pre>
+    <div class="code-out">输入：12 35
+----------
+max = 35</div>
+  </div>
+
+  <h3>函数的 3 种调用方式</h3>
+  <ul>
+    <li><strong>函数语句</strong>：单独成句，通常用于不需要返回值或忽略返回值时，如 <code>print_line();</code>。</li>
+    <li><strong>函数表达式</strong>：参与运算，如 <code>int m = max(a, b) * 2;</code>。</li>
+    <li><strong>函数参数</strong>：一个函数的返回值直接当另一个函数的实参（嵌套调用），如 <code>printf("%d", max(a, max(b, c)));</code>。</li>
+  </ul>
+
+  <h2><span class="sec-no">1.2</span> 初学者最常踩的 5 个坑</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>规则</th><th>正确写法</th><th>错误写法 / 常见坑</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>每个形参都要写类型</td><td><code>int max(int x, int y)</code></td><td><code>int max(int x, y)</code>（<span class="no-txt">报错</span>）</td></tr>
+        <tr><td>分号位置</td><td>声明有 <code>;</code>，定义无 <code>;</code></td><td><code>int max(int x, int y); { ... }</code>（<span class="no-txt">多写分号</span>）</td></tr>
+        <tr><td>先声明后使用</td><td>定义放 <code>main</code> 前，或在前面加原型</td><td>放 <code>main</code> 后且不声明（现代 C 报错）</td></tr>
+        <tr><td>不可嵌套定义</td><td>两个函数<strong>平级</strong>写，互相调用</td><td>在 <code>main() { }</code> 内部定义 <code>int f() { }</code></td></tr>
+        <tr><td>返回值与类型</td><td>以<strong>函数头类型</strong>为准</td><td><code>int f()</code> 里 <code>return 3.9;</code> 实际返回 <code>3</code>；<code>int k = print_line();</code> <span class="no-txt">报错</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">老课件避坑（第 6 章）</div>
+    <ul>
+      <li><strong>传统风格（K&amp;R）</strong>：课件里出现过 <code>int max(x, y) int x, y; { ... }</code>，现在<strong>不要这么写</strong>，只在考题里认识它就行。</li>
+      <li><strong>表 6.1 库函数笔误</strong>：平方根是 <code>sqrt(x)</code>（不是 <code>sqr</code>），长整型绝对值是 <code>labs(n)</code>（不是 <code>lasb</code>），<code>rand()</code> 返回 <code>int</code>（不是 <code>void</code>）。</li>
+      <li><strong>实参求值顺序</strong>：课件举例 <code>f(i, ++i)</code> 并说 Turbo C 自右向左求值。实际上 C 标准规定同一表达式里既修改 <code>i</code> 又读取 <code>i</code> 属于<strong>未定义行为</strong>，自己写代码绝对别这么写。</li>
+    </ul>
+  </div>
+
+  <h3>常用标准库函数速查（记住对应头文件）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>头文件</th><th>常用函数</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>, <code>scanf</code>, <code>getchar</code>, <code>putchar</code>, <code>fgets</code>, <code>puts</code></td><td>标准输入输出</td></tr>
+        <tr><td><code>&lt;math.h&gt;</code></td><td><code>sqrt(x)</code>, <code>pow(x, y)</code>, <code>fabs(x)</code>, <code>sin/cos/tan</code>, <code>log/exp</code></td><td>数学运算（参数/返回多为 <code>double</code>）</td></tr>
+        <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>abs(n)</code>, <code>labs(n)</code>, <code>rand()</code>, <code>srand()</code>, <code>malloc</code>, <code>calloc</code>, <code>free</code></td><td>整数绝对值、随机数、动态内存</td></tr>
+        <tr><td><code>&lt;ctype.h&gt;</code></td><td><code>tolower(c)</code>, <code>toupper(c)</code>, <code>isdigit(c)</code>, <code>isalpha(c)</code></td><td>字符判断与大小写转换</td></tr>
+        <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen</code>, <code>strcpy</code>, <code>strcat</code>, <code>strcmp</code></td><td>字符串处理（第 5 课手写）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="sec-no">1.3</span> 本课核心：值传递（为什么 <code>swap</code> 换不动？）</h2>
+  <p>调用函数时，形参在调用前<strong>不占内存</strong>；调用时才临时分配空间，把实参的值<strong>复制一份</strong>放进去；函数返回时，形参空间立刻释放。</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l1_swap_fail.c · 值传递演示</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+void swap(int x, int y) {
+    int t = x;
+    x = y;
+    y = t;
+    printf("swap 里: x=%d, y=%d\n", x, y);
+}
+
+int main(void) {
+    int a = 3, b = 8;
+    swap(a, b);
+    printf("main 里: a=%d, b=%d\n", a, b);
+    return 0;
+}</code></pre>
+    <div class="code-out">swap 里: x=8, y=3
+main 里: a=3, b=8</div>
+  </div>
+
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="frame">
+        <div class="frame-hd">main 的地盘（原件）</div>
+        <div class="cells">
+          <div class="cell"><div class="c-addr">0x100</div><div class="c-val">3</div><div class="c-name">a</div></div>
+          <div class="cell"><div class="c-addr">0x104</div><div class="c-val">8</div><div class="c-name">b</div></div>
+        </div>
+      </div>
+      <div class="arrow-box"><span class="big">→</span>复制一份<br>（单向）</div>
+      <div class="frame">
+        <div class="frame-hd">swap 的地盘（复印件，调用结束销毁）</div>
+        <div class="cells">
+          <div class="cell hl"><div class="c-addr">0x200</div><div class="c-val">3→8</div><div class="c-name">x</div></div>
+          <div class="cell hl"><div class="c-addr">0x204</div><div class="c-val">8→3</div><div class="c-name">y</div></div>
+          <div class="cell"><div class="c-addr">0x208</div><div class="c-val">3</div><div class="c-name">t</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-cap">就算把 <code>swap</code> 的形参也改名叫 <code>a</code> 和 <code>b</code>，它们依然在 <code>0x200</code>/<code>0x204</code>，和 <code>main</code> 里的 <code>a</code>、<code>b</code> 毫无关系！</div>
+  </div>
+
+  <div class="box box-core">
+    <div class="box-title">一句话记住值传递</div>
+    <p>形参和实参占<strong>不同的内存单元</strong>，就像把作业复印一份给同桌——同桌改烂了复印件，你的原件也不变。想真正改掉原件，需要传递它的<strong>地址</strong>（第 3 课指针解决）。</p>
+  </div>
+
+  <h2><span class="sec-no">1.4</span> 嵌套调用示例：求三数极差</h2>
+  <p>每个函数只管一件小事，<code>dif</code> 调用 <code>max</code> 和 <code>min</code>，逻辑非常清爽：</p>
+  <div class="code-wrap">
+    <div class="code-bar"><span>l1_dif.c · 函数嵌套调用</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int max3(int x, int y, int z) {
+    int r = (x &gt; y) ? x : y;
+    return (r &gt; z) ? r : z;
+}
+
+int min3(int x, int y, int z) {
+    int r = (x &lt; y) ? x : y;
+    return (r &lt; z) ? r : z;
+}
+
+int dif(int x, int y, int z) {
+    return max3(x, y, z) - min3(x, y, z);
+}
+
+int main(void) {
+    int a = 4, b = 19, c = 7;
+    printf("Max - Min = %d\n", dif(a, b, c));
+    return 0;
+}</code></pre>
+    <div class="code-out">Max - Min = 15</div>
+  </div>
+
+  <h2><span class="sec-no">1.5</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l1"></div>
+
+  <div class="ex-card" data-ex="l1-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 1-1：判断奇偶数 <code>is_even</code></span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写函数 <code>int is_even(int n)</code>，若 <code>n</code> 是偶数返回 <code>1</code>，奇数返回 <code>0</code>。在 <code>main</code> 中读入一个整数（可能为负数或 0），输出 <code>even</code> 或 <code>odd</code>。</p>
+    <div class="io-grid">
+      <div class="io-box"><b>输入样例</b>-3</div>
+      <div class="io-box"><b>输出样例</b>odd</div>
+    </div>
+    <details class="fold"><summary>查看思路提示</summary><div class="fold-bd">用 <code>n % 2 == 0</code> 判断偶数。<strong>别写 <code>n % 2 == 1</code> 判断奇数</strong>，因为 C 语言里 <code>-3 % 2</code> 等于 <code>-1</code>！</div></details>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_1_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int is_even(int n) {
+    return (n % 2 == 0) ? 1 : 0;
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &amp;n);
+    if (is_even(n)) {
+        printf("even\n");
+    } else {
+        printf("odd\n");
+    }
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l1-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 1-2：阶乘之和 <code>a! + b!</code></span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写 <code>long long fact(int n)</code> 返回 <code>n!</code>（约定 <code>0! = 1</code>），在 <code>main</code> 中读入两个非负整数 <code>a, b</code>（<code>0 &lt;= a, b &lt;= 15</code>），输出 <code>a! + b!</code>。</p>
+    <div class="io-grid">
+      <div class="io-box"><b>输入样例</b>3 5</div>
+      <div class="io-box"><b>输出样例</b>126</div>
+    </div>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_1_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+long long fact(int n) {
+    long long res = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        res *= i;
+    }
+    return res;
+}
+
+int main(void) {
+    int a, b;
+    scanf("%d %d", &amp;a, &amp;b);
+    printf("%lld\n", fact(a) + fact(b));
+    return 0;
+}</code></pre></div>
+      <p style="font-size:0.88em;color:var(--muted);">边界：试试 <code>0 0</code>（输出 <code>2</code>）和 <code>15 0</code>（<code>15!</code> 超过 32 位 <code>int</code>，所以用 <code>long long</code> 和 <code>%lld</code>）。</p>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l1" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="intro" type="button">← 返回导读</button>
+    <button class="foot-btn done-btn" data-done="l1" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l2" type="button">下一课：数组传参、递归与存储属性 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 2 ==================== -->
+<article class="lesson" id="l2" data-lesson="l2" data-title="第 2 课：数组传参、递归与存储属性">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">第 2 课 · 核心主线</span>
+      <span class="badge b-muted">对应课件：第 6 章 6.6–6.8（P24–P56）</span>
+      <span class="badge b-muted">约 30 分钟</span>
+      <span class="badge b-warn">选择填空高频</span>
+    </div>
+    <h1>第 2 课：数组传参、递归与存储属性</h1>
+    <p class="lesson-lead">掌握数组怎么传给函数、递归的正确思考姿势，以及期末选择题必考的 <code>static</code>、作用域与生存期。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>分清“传数组元素（值传递）”与“传数组名（地址传递，会改原数组）”。</li>
+        <li>会写一维/二维数组传参函数（牢记二维数组必须写列数）。</li>
+        <li>掌握写递归的两步法，并理解调用栈与栈溢出风险。</li>
+        <li>彻底区分局部变量、全局变量、同名屏蔽，以及 <code>auto</code> / <code>register</code> / <code>static</code> / <code>extern</code>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">2.1</span> 数组作为函数参数</h2>
+  <p>核心结论只有一句话：<strong>传数组元素 <code>a[i]</code> 是值传递（改不动）；传数组名 <code>a</code> 是地址传递（共享同一块内存，会改掉原数组！）</strong></p>
+
+  <div class="cols-2">
+    <div class="code-wrap" style="margin:0;">
+      <div class="code-bar"><span>传元素：值传递（改不动）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>void swap_val(int x, int y) {
+    int t = x; x = y; y = t;
+}
+int main(void) {
+    int a[2] = {1, 2};
+    swap_val(a[0], a[1]);
+    // 输出：1 2（原数组没变！）
+    printf("%d %d\n", a[0], a[1]);
+    return 0;
+}</code></pre>
+    </div>
+    <div class="code-wrap" style="margin:0;">
+      <div class="code-bar"><span>传数组名：地址传递（改掉了）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>void swap_arr(int x[]) {
+    int t = x[0]; x[0] = x[1]; x[1] = t;
+}
+int main(void) {
+    int a[2] = {1, 2};
+    swap_arr(a);
+    // 输出：2 1（原数组变了！）
+    printf("%d %d\n", a[0], a[1]);
+    return 0;
+}</code></pre>
+    </div>
+  </div>
+
+  <h3>一维 &amp; 二维数组传参的 2 条硬规定</h3>
+  <ol>
+    <li><strong>一维数组必须额外传长度 <code>n</code></strong>：函数形参 <code>int arr[]</code> 实质上会被编译器当成指针 <code>int *arr</code>，所以<strong>不能</strong>在函数里用 <code>sizeof(arr) / sizeof(arr[0])</code> 算元素个数！</li>
+    <li><strong>二维数组第一维可省，第二维（列数）必须写死且与实参一致</strong>：因为按行优先存储，编译器需要知道每行有几列才能算出 <code>a[i][j]</code> 的位置。</li>
+  </ol>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l2_arrays.c · 选择排序 &amp; 二维数组求行和</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 一维数组：选择排序（升序），直接修改实参数组
+void sort(int a[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int k = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (a[j] &lt; a[k]) k = j;
+        }
+        if (k != i) {
+            int t = a[i]; a[i] = a[k]; a[k] = t;
+        }
+    }
+}
+
+// 二维数组：列数 3 不能省！写成 int x[][] 是错的
+void get_row_sum(int x[][3], int result[], int rows) {
+    for (int i = 0; i &lt; rows; i++) {
+        result[i] = 0;
+        for (int j = 0; j &lt; 3; j++) {
+            result[i] += x[i][j];
+        }
+    }
+}
+
+int main(void) {
+    int a[] = {49, 13, 68, 27};
+    sort(a, 4);
+    for (int i = 0; i &lt; 4; i++) printf("%d ", a[i]); // 13 27 49 68
+    printf("\n");
+
+    int mat[2][3] = {{3, 6, 9}, {1, 4, 7}};
+    int sums[2];
+    get_row_sum(mat, sums, 2);
+    printf("row0=%d, row1=%d\n", sums[0], sums[1]);   // 18, 12
+    return 0;
+}</code></pre>
+    <div class="code-out">13 27 49 68
+row0=18, row1=12</div>
+  </div>
+
+  <h2><span class="sec-no">2.2</span> 函数的递归调用</h2>
+  <p><strong>定义</strong>：函数<strong>直接或间接调用自己</strong>叫递归。每次调用都会在内存栈区压入一块空间保存局部变量与返回地址，如果<strong>忘了写终止条件</strong>或层数太深，就会发生<strong>栈溢出（Stack Overflow）</strong>。</p>
+  <div class="box box-core">
+    <div class="box-title">写递归两步法（千万别在脑子里展开 10 层！）</div>
+    <ol>
+      <li><strong>找出口（终止条件）</strong>：最小、最简单的问题直接返回答案（如 <code>0! = 1</code>）。</li>
+      <li><strong>写递推关系</strong>：假装函数已经写好了，直接用它解决小一号的问题（如 <code>n! = n * fac(n - 1)</code>）。</li>
+    </ol>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l2_recursion.c · 阶乘与最大公约数 gcd</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 阶乘：fac(4) = 4 * fac(3) = 4 * 3 * fac(2) = ... = 24
+long long fac(int n) {
+    if (n &lt;= 1) return 1;        // ① 出口
+    return n * fac(n - 1);       // ② 递推
+}
+
+// 辗转相除法求最大公约数（机试超实用！）
+int gcd(int a, int b) {
+    if (b == 0) return a;        // ① 出口
+    return gcd(b, a % b);        // ② 递推
+}
+
+int main(void) {
+    printf("5! = %lld\n", fac(5));
+    printf("gcd(48, 18) = %d\n", gcd(48, 18));
+    return 0;
+}</code></pre>
+    <div class="code-out">5! = 120
+gcd(48, 18) = 6</div>
+  </div>
+  <p style="font-size:0.9em;color:var(--muted);">注：课件中 <code>fac</code> 对 <code>n &lt; 0</code> 仅打印报错未赋初值便 <code>return f</code>（会返回垃圾值），实际写题要确保所有路径都返回确定值。另：斐波那契数列直接递归 <code>fib(n-1)+fib(n-2)</code> 在 <code>n &gt; 40</code> 时会因大量重复计算超时，此时应用循环/数组递推。</p>
+
+  <h2><span class="sec-no">2.3</span> 变量的存储属性（选择填空重灾区！）</h2>
+  <p>变量除了数据类型，还有两个维度：<strong>作用域</strong>（在哪些代码里“看得见”）和<strong>生存期</strong>（在内存里“活多久”）。</p>
+
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="frame" style="min-width:150px;">
+        <div class="frame-hd">程序区（代码区）</div>
+        <p style="margin:0;font-size:12.5px;text-align:center;">存放编译后的<br>机器指令</p>
+      </div>
+      <div class="frame" style="min-width:200px;border-color:var(--ok);">
+        <div class="frame-hd" style="color:var(--ok);">静态存储区（活整个程序）</div>
+        <p style="margin:0;font-size:12.5px;text-align:center;">• 全局变量（外部变量）<br>• <strong>局部 <code>static</code> 变量</strong><br><em>未初始化时自动清 0</em></p>
+      </div>
+      <div class="frame" style="min-width:210px;border-color:var(--warn);">
+        <div class="frame-hd" style="color:var(--warn);">动态存储区（用完即释放）</div>
+        <p style="margin:0;font-size:12.5px;text-align:center;">• 栈区：形参、<code>auto</code> 局部变量<br>• 堆区：<code>malloc</code>/<code>calloc</code>（第 7 课）<br><em>栈上未初始化是垃圾值！</em></p>
+      </div>
+    </div>
+  </div>
+
+  <h3>局部变量 vs 全局变量</h3>
+  <ul>
+    <li><strong>局部变量</strong>：在函数内或复合语句 <code>{ }</code> 内定义（<strong>形参也属于局部变量</strong>），只在该块内有效。不同函数里的同名局部变量互不干扰。</li>
+    <li><strong>全局变量（外部变量）</strong>：在所有函数之外定义，从定义位置到本文件末尾都有效。<strong>同名屏蔽原则</strong>：若函数内定义了与全局变量同名的局部变量，则在该函数内<strong>全局变量被屏蔽</strong>，优先用局部的。</li>
+    <li><strong>为什么尽量少用全局变量？</strong> 一是全程占内存；二是容易互相串改（看下面经典“循环变量冲突”副作用）。</li>
+  </ul>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l2_global_bug.c · 全局变量副作用（课件原例）</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+int i;  // 全局变量，main 和 prt 共用同一个 i！
+
+void prt(void) {
+    for (i = 0; i &lt; 5; i++) printf("*");
+    printf("\n");
+}
+int main(void) {
+    for (i = 0; i &lt; 5; i++) prt();
+    return 0;
+}</code></pre>
+    <div class="code-out">*****
+（原本想打 5 行，结果只打 1 行！因为第 1 次调 prt() 后全局 i 已经变成 5 了。）</div>
+  </div>
+
+  <h3>4 种存储类别总对比表</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>存储类别</th><th>存放位置</th><th>作用域（可见性）</th><th>生存期</th><th>未赋初值</th><th>初始化时机</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>auto</code>（局部默认）</td><td>动态区（栈）</td><td>本函数 / 本 <code>{ }</code></td><td>调用开始 → 结束</td><td><strong>随机垃圾值</strong></td><td><strong>每次</strong>调用都重新赋</td></tr>
+        <tr><td><code>register</code></td><td>建议放寄存器</td><td>本函数 / 本 <code>{ }</code></td><td>调用开始 → 结束</td><td>随机垃圾值</td><td>每次调用（不能取地址 <code>&amp;</code>）</td></tr>
+        <tr><td><strong>局部 <code>static</code></strong></td><td>静态存储区</td><td>本函数 / 本 <code>{ }</code></td><td><strong>整个程序运行期间</strong></td><td><strong>自动为 0</strong></td><td><strong>只初始化一次！</strong></td></tr>
+        <tr><td>普通全局变量</td><td>静态存储区</td><td>本文件（<code>extern</code> 可扩到其他文件）</td><td>整个程序运行期间</td><td>自动为 0</td><td>只初始化一次</td></tr>
+        <tr><td>全局 <code>static</code></td><td>静态存储区</td><td><strong>仅限本文件</strong>（隐藏，防重名）</td><td>整个程序运行期间</td><td>自动为 0</td><td>只初始化一次</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-ok">
+    <div class="box-title">关于 <code>extern</code> 与局部 <code>static</code> 的两个必背点</div>
+    <ul>
+      <li><strong>局部 <code>static</code></strong> = <strong>“全局寿命，局部可见，记忆上次的值”</strong>。把 <code>int x = 0; x++;</code> 改成 <code>static int x = 0; x++;</code>，连续调 3 次，输出从 <code>1 1 1</code> 变成 <code>1 2 3</code>！</li>
+      <li><strong><code>extern</code> 是声明，不是定义</strong>：不分配内存，通常不写初始化。用法：① 同一文件里全局变量写在 <code>main</code> 后面，在 <code>main</code> 里写 <code>extern int a;</code> 提前引用；② 多文件工程里引用 <code>file2.c</code> 中定义的全局变量。</li>
+    </ul>
+  </div>
+
+  <details class="fold">
+    <summary>先猜再看：课件 P53 经典综合跟踪题（static + 全局 + 局部）</summary>
+    <div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>l2_trace.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+int i = 1;
+
+void other(void) {
+    static int a = 2;   // 只初始化一次！
+    static int b;       // 自动为 0，只初始化一次！
+    int c = 10;         // 每次调用重置为 10
+    a += 2; i += 32; c += 5;
+    printf("OTHER: i=%d a=%d b=%d c=%d\n", i, a, b, c);
+    b = a;
+}
+
+int main(void) {
+    static int a;       // 自动为 0（和 other 的 a 不是同一个！）
+    int b = -10, c = 0;
+    printf("MAIN1: i=%d a=%d b=%d c=%d\n", i, a, b, c);
+    c += 8;
+    other();
+    printf("MAIN2: i=%d a=%d b=%d c=%d\n", i, a, b, c);
+    i += 10;
+    other();
+    return 0;
+}</code></pre></div>
+      <details class="fold"><summary>点击核对 4 行输出</summary><div class="fold-bd">
+        <pre class="code" style="background:var(--code-bg);border-radius:8px;">MAIN1: i=1 a=0 b=-10 c=0
+OTHER: i=33 a=4 b=0 c=15     (结束后 other.b 变为 4)
+MAIN2: i=33 a=0 b=-10 c=8    (main 的 a、b 完全不受 other 影响)
+OTHER: i=75 a=6 b=4 c=15     (i=33+10+32=75; a=4+2=6; b=4; c 重置 10+5=15)</pre>
+      </div></details>
+    </div>
+  </details>
+
+  <h2><span class="sec-no">2.4</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l2"></div>
+
+  <div class="ex-card" data-ex="l2-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 2-1：数组平均值与高于平均分人数</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>写两个函数：<code>double calc_avg(const int a[], int n)</code> 返回平均值；<code>int count_above(const int a[], int n, double avg)</code> 返回<strong>严格大于</strong>平均值的元素个数。输入 <code>n</code> 和 <code>n</code> 个整数，输出平均值（保留 2 位小数）和人数。</p>
+    <div class="io-grid">
+      <div class="io-box"><b>输入样例</b>5
+60 80 90 70 100</div>
+      <div class="io-box"><b>输出样例</b>80.00 2</div>
+    </div>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_2_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+double calc_avg(const int a[], int n) {
+    if (n &lt;= 0) return 0.0;
+    long long sum = 0;
+    for (int i = 0; i &lt; n; i++) sum += a[i];
+    return (double)sum / n;
+}
+
+int count_above(const int a[], int n, double avg) {
+    int cnt = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] &gt; avg) cnt++;
+    }
+    return cnt;
+}
+
+int main(void) {
+    int n, a[1005];
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf("%d", &amp;a[i]);
+    double avg = calc_avg(a, n);
+    printf("%.2f %d\n", avg, count_above(a, n, avg));
+    return 0;
+}</code></pre></div>
+      <p style="font-size:0.88em;color:var(--muted);">小技巧：形参加 <code>const</code> 表示“这个函数承诺只读不改数组”，是很好的工程习惯。</p>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l2-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 2-2：递归求各位数字之和</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写递归函数 <code>int digit_sum(int n)</code>，计算非负整数 <code>n</code> 的各位数字之和（如 <code>1234 → 10</code>，<code>0 → 0</code>）。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_2_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int digit_sum(int n) {
+    if (n &lt; 10) return n;                    // 出口：个位数
+    return (n % 10) + digit_sum(n / 10);     // 递推：末位 + 其余位之和
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &amp;n);
+    printf("%d\n", digit_sum(n));
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l2" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l1" type="button">← 上一课：函数基础</button>
+    <button class="foot-btn done-btn" data-done="l2" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l3" type="button">下一课：指针入门与地址传递 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 3 ==================== -->
+<article class="lesson" id="l3" data-lesson="l3" data-title="第 3 课：指针入门与地址传递">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-danger">第 3 课 · 最核心</span>
+      <span class="badge b-muted">对应课件：第 7 章 7.1–7.2（P1–P20）</span>
+      <span class="badge b-muted">约 35 分钟</span>
+      <span class="badge b-ok">机试必考</span>
+    </div>
+    <h1>第 3 课：指针入门与地址传递</h1>
+    <p class="lesson-lead">撕掉指针的“神秘面纱”：它就是一张写着门牌号的纸条。学完这课，你就能真正让函数修改外部变量并返回多个结果。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>用“三栏内存图”分清变量 <code>i</code>、地址 <code>&amp;i</code>、指针变量 <code>p</code> 和目标值 <code>*p</code>。</li>
+        <li>熟练区分定义时的 <code>*</code> 与使用时的 <code>*</code>，避开野指针、<code>int *p1, p2</code> 两大陷阱。</li>
+        <li>理解 <code>NULL</code> 空指针与 <code>void *</code> 通用指针的用途。</li>
+        <li>彻底看懂 5 个版本的 <code>swap</code>，并学会用指针实现函数“多返回值”。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">3.1</span> 指针到底是什么？</h2>
+  <p>计算机内存就像一排带编号的储物柜，<strong>每个字节都有一个唯一编号（地址 / 门牌号）</strong>。以前我们学 <code>scanf("%d", &amp;i);</code> 时早就见过 <code>&amp;i</code>——它就是变量 <code>i</code> 的门牌号！</p>
+  <ul>
+    <li><strong>指针</strong>：一个变量的<strong>地址</strong>（如 <code>0x2000</code>）。</li>
+    <li><strong>指针变量</strong>：<strong>专门用来存放地址</strong>的变量（比如 <code>int *p = &amp;i;</code>）。</li>
+    <li><strong>直接访问</strong>：<code>i = 20;</code>（直接找叫 <code>i</code> 的柜子）。</li>
+    <li><strong>间接访问</strong>：<code>*p = 20;</code>（先看纸条 <code>p</code> 上写的 <code>0x2000</code>，再打开 <code>0x2000</code> 号柜子改成 <code>20</code>）。</li>
+  </ul>
+
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="cell hl-ok" style="min-width:110px;">
+        <div class="c-addr">地址：0x2000</div>
+        <div class="c-val">10</div>
+        <div class="c-name">int i（目标变量）</div>
+      </div>
+      <div class="arrow-box"><span class="big">←</span><code>*p</code> 找到它<br><code>&amp;i</code> 取它地址</div>
+      <div class="cell hl" style="min-width:130px;">
+        <div class="c-addr">地址：0x2008</div>
+        <div class="c-val">0x2000</div>
+        <div class="c-name">int *p（指针变量）</div>
+      </div>
+    </div>
+    <div class="diagram-cap">对照记忆：<code>p</code> 是 <code>0x2000</code>（= <code>&amp;i</code>）；<code>*p</code> 是 <code>10</code>（= <code>i</code>）；<code>&amp;p</code> 是 <code>0x2008</code>（指针变量自己的地址）。<code>&amp;</code> 与 <code>*</code> 互为逆运算：<code>*(&amp;i) == i</code>，<code>&amp;(*p) == p</code>。</div>
+  </div>
+
+  <h3>为什么 C 语言需要指针？</h3>
+  <ol>
+    <li><strong>让函数“返回”多个结果</strong>（通过地址直接把结果写回调用方变量）。</li>
+    <li><strong>高效操作数组与字符串</strong>，避免大块数据拷贝。</li>
+    <li><strong>动态分配内存</strong>与构建<strong>链表</strong>等复杂数据结构（第 7 课）。</li>
+  </ol>
+
+  <h2><span class="sec-no">3.2</span> 定义、初始化与两个必避深坑</h2>
+  <p>定义格式：<code>数据类型 *指针名;</code>。<strong>切记区分两种 <code>*</code></strong>：</p>
+  <ul>
+    <li><strong>定义时的 <code>*</code></strong>（<code>int *p = &amp;i;</code>）：只是“类型标记”，说明 <code>p</code> 是指向 <code>int</code> 的指针变量。变量名是 <code>p</code>，<strong>不是</strong> <code>*p</code>！初始化是把 <code>&amp;i</code> 赋给 <code>p</code>。</li>
+    <li><strong>使用时的 <code>*</code></strong>（<code>*p = 20;</code>）：才是“解引用运算符”，意思是“去 <code>p</code> 指向的那个柜子里读写数据”。（单目、优先级 2、右结合）</li>
+  </ul>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l3_basic.c · 打印值与地址（%p）</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int i = 10;
+    int *p = &amp;i;         // 等价于：int *p; p = &amp;i;
+
+    printf("i = %d, *p = %d\n", i, *p);
+    *p = 99;             // 间接修改 i 的值！
+    printf("修改后 i = %d\n", i);
+
+    // 打印地址用 %p（现代 C 推荐强转为 void *）
+    printf("&amp;i = %p, p = %p\n", (void *)&amp;i, (void *)p);
+    printf("sizeof(p) = %d\n", (int)sizeof(p)); // 64位系统为 8，32位为 4
+    return 0;
+}</code></pre>
+    <div class="code-out">i = 10, *p = 10
+修改后 i = 99
+&amp;i = 0x7ffe..., p = 0x7ffe...（两者完全相同）
+sizeof(p) = 8</div>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">四大高频雷区</div>
+    <ul>
+      <li><strong>雷区 1（野指针）</strong>：<code>int *p; *p = 10;</code> — <code>p</code> 没初始化，里面是随机地址！往随机内存乱写会直接崩溃（Segmentation fault）。<strong>铁律：指针用前必须指向合法变量或先设 <code>NULL</code>。</strong></li>
+      <li><strong>雷区 2（漏写 <code>*</code>）</strong>：<code>int *p1, p2;</code> 中 <code>p1</code> 是指针，<strong><code>p2</code> 是普通 <code>int</code></strong>！两个都是指针必须写 <code>int *p1, *p2;</code>。</li>
+      <li><strong>雷区 3（类型不匹配）</strong>：<code>double d = 3.14; int *p = &amp;d;</code> ❌，指针只能指向与其基类型一致的变量。</li>
+      <li><strong>雷区 4（初始化顺序）</strong>：<code>int *p = &amp;i; int i = 5;</code> ❌，被指向的变量必须先定义。</li>
+    </ul>
+  </div>
+
+  <h3>空指针 <code>NULL</code> 与无类型指针 <code>void *</code></h3>
+  <div class="cols-2">
+    <div class="card-mini">
+      <h4>空指针 <code>NULL</code></h4>
+      <p>定义在 <code>&lt;stdio.h&gt;</code>/<code>&lt;stdlib.h&gt;</code> 中，表示“<strong>明确不指向任何地方</strong>”。</p>
+      <p><code>int *p = NULL;</code> ≠ 未初始化的野指针！链表尾结点、查找失败、<code>malloc</code> 失败都会用 <code>NULL</code>，使用前用 <code>if (p != NULL)</code> 检查（绝不能对 <code>NULL</code> 做 <code>*p</code>）。</p>
+    </div>
+    <div class="card-mini">
+      <h4>无类型指针 <code>void *</code></h4>
+      <p>通用指针，可以保存任意类型的地址，但<strong>不知道指向多大的数据</strong>。</p>
+      <p>因此<strong>不能直接 <code>*p</code> 或 <code>p++</code></strong>，必须先强制转换成具体类型指针（如 <code>(int *)p</code>）。后面学的 <code>malloc</code> 返回值就是 <code>void *</code>。</p>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">3.3</span> 核心交互：5 版 <code>swap</code> 终极对比</h2>
+  <p>第 7 章课件花了整整 7 页对比 5 个 <code>swap</code>，这是机试和选择判断最经典的考法。<strong>逐个点击下方标签</strong>，结合内存变化彻底吃透：</p>
+
+  <div class="widget" id="swapWidget">
+    <div class="widget-hd">
+      <span>交互对比器：5 种 swap 写法（输入 a = 5, b = 9）</span>
+      <span style="font-size:12px;font-weight:400;">点击切换不同版本</span>
+    </div>
+    <div class="widget-bd">
+      <div class="tabs" id="swapTabs"></div>
+      <div id="swapBody"></div>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">3.4</span> 机试神技：用指针实现“多返回值”</h2>
+  <p>C 函数只能 <code>return</code> 一个值。想同时算出数组的最小值和最大值怎么办？把两个结果变量的<strong>地址</strong>作为参数传进去（也叫“输出型参数”）：</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l3_minmax.c · 一个函数带回两个结果</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+void get_min_max(const int a[], int n, int *pmin, int *pmax) {
+    int mn = a[0], mx = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &lt; mn) mn = a[i];
+        if (a[i] &gt; mx) mx = a[i];
+    }
+    *pmin = mn;   // 直接写回 main 里的 min_val
+    *pmax = mx;   // 直接写回 main 里的 max_val
+}
+
+int main(void) {
+    int a[] = {7, 2, 15, -4, 9};
+    int min_val, max_val;
+    get_min_max(a, 5, &amp;min_val, &amp;max_val); // 注意传 &amp;！
+    printf("min=%d, max=%d\n", min_val, max_val);
+    return 0;
+}</code></pre>
+    <div class="code-out">min=-4, max=15</div>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">老课件对比小提示</div>
+    <p>如果只要求按从大到小<strong>输出</strong>两个数而不修改 <code>a</code>、<code>b</code> 本身（课件 P13），可以直接交换两个指针的指向：<code>if (a &lt; b) { int *t = p1; p1 = p2; p2 = t; }</code>，最后输出 <code>*p1, *p2</code>。注意：在 <code>main</code> <strong>自己里面</strong>改 <code>p1</code>、<code>p2</code> 是有效的；在子函数里只改形参 <code>p1</code>、<code>p2</code> 则无效（见上面第 5 版 swap）。</p>
+  </div>
+
+  <h2><span class="sec-no">3.5</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l3"></div>
+
+  <div class="ex-card" data-ex="l3-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 3-1：用指针把 3 个整数从小到大排序</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>写 <code>void swap(int *x, int *y)</code> 和 <code>void sort3(int *a, int *b, int *c)</code>，使调用后 <code>*a &lt;= *b &lt;= *c</code>。在 <code>main</code> 中输入 3 个整数，调用后输出。</p>
+    <div class="io-grid">
+      <div class="io-box"><b>输入样例</b>9 2 5</div>
+      <div class="io-box"><b>输出样例</b>2 5 9</div>
+    </div>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_3_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+void swap(int *x, int *y) {
+    int t = *x;
+    *x = *y;
+    *y = t;
+}
+
+void sort3(int *a, int *b, int *c) {
+    if (*a &gt; *b) swap(a, b); // 注意：a、b 已经是地址了，不要再加 &amp;！
+    if (*a &gt; *c) swap(a, c);
+    if (*b &gt; *c) swap(b, c);
+}
+
+int main(void) {
+    int a, b, c;
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    sort3(&amp;a, &amp;b, &amp;c);
+    printf("%d %d %d\n", a, b, c);
+    return 0;
+}</code></pre></div>
+      <p style="font-size:0.88em;color:var(--muted);">关键细节：在 <code>sort3</code> 里调用 <code>swap</code> 时传的是 <code>a, b</code>，不是 <code>&amp;a, &amp;b</code>（因为 <code>a</code> 本身就是 <code>int *</code>）。</p>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l3-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 3-2：写 <code>div_mod</code> 同时返回商、余数和是否合法</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写函数 <code>int div_mod(int a, int b, int *q, int *r)</code>：若 <code>b == 0</code> 返回 <code>0</code>（表示失败）；否则把商存入 <code>*q</code>、余数存入 <code>*r</code> 并返回 <code>1</code>。这是工程与机试里非常标准的“返回值报状态 + 指针带结果”写法。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_3_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int div_mod(int a, int b, int *q, int *r) {
+    if (b == 0) return 0;
+    *q = a / b;
+    *r = a % b;
+    return 1;
+}
+
+int main(void) {
+    int a, b, q, r;
+    scanf("%d %d", &amp;a, &amp;b);
+    if (div_mod(a, b, &amp;q, &amp;r)) {
+        printf("q=%d, r=%d\n", q, r);
+    } else {
+        printf("error\n");
+    }
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l3" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l2" type="button">← 上一课：数组与存储属性</button>
+    <button class="foot-btn done-btn" data-done="l3" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l4" type="button">下一课：一维数组与指针运算 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 4 ==================== -->
+<article class="lesson" id="l4" data-lesson="l4" data-title="第 4 课：一维数组与指针运算">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">第 4 课 · 核心主线</span>
+      <span class="badge b-muted">对应课件：第 7 章 7.3（P21–P35）</span>
+      <span class="badge b-muted">约 30 分钟</span>
+      <span class="badge b-ok">机试 + 选择必考</span>
+    </div>
+    <h1>第 4 课：一维数组与指针运算</h1>
+    <p class="lesson-lead">搞懂指针加减的“步长”规律，彻底分清 <code>*p++</code> 与 <code>(*p)++</code>，以及为什么数组名几乎就是指针、却又不是指针变量。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>掌握指针的赋值、算术（<code>p ± i</code>、<code>p2 - p1</code>）与关系运算规则。</li>
+        <li>熟练互换 4 种数组元素写法：<code>a[i]</code>、<code>*(a+i)</code>、<code>p[i]</code>、<code>*(p+i)</code>。</li>
+        <li>准确判断 <code>*p++</code>、<code>(*p)++</code>、<code>*++p</code>、<code>++*p</code> 的执行结果。</li>
+        <li>分清数组名（地址常量）与指针变量（地址变量）的区别，避免 <code>a++</code> 和忘记重置 <code>p</code>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">4.1</span> 指针的 3 类合法运算</h2>
+  <p>设 <code>int a[10], *p = a;</code>（即 <code>p = &amp;a[0]</code>，数组名就是首元素地址）：</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>运算类别</th><th>合法写法</th><th>含义 / 注意事项</th><th>非法写法</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>赋值</strong></td>
+          <td><code>p = &amp;x;</code> <code>p = a;</code><br><code>p = &amp;a[2];</code> <code>p1 = p2;</code></td>
+          <td>同类型地址互相赋值（或赋 <code>NULL</code>）</td>
+          <td><code>p = 1000;</code> <span class="no-txt">❌</span><br><code>int i = p;</code> <span class="no-txt">❌</span></td>
+        </tr>
+        <tr>
+          <td><strong>算术</strong></td>
+          <td><code>p + i</code>, <code>p - i</code>, <code>p++</code>, <code>p--</code><br>同数组 <code>p2 - p1</code></td>
+          <td><code>p + 1</code> 不是地址加 1 字节，而是加 <strong><code>1 × sizeof(基类型)</code></strong>（如 <code>int</code> 加 4 字节，正好指向下一个元素）！<br><code>p2 - p1</code> 得到<strong>相差的元素个数</strong>。</td>
+          <td><code>p1 + p2</code> <span class="no-txt">❌</span><br><code>p * 2</code>, <code>p / 2</code> <span class="no-txt">❌</span></td>
+        </tr>
+        <tr>
+          <td><strong>关系</strong></td>
+          <td>同数组 <code>&lt; &gt; &lt;= &gt;= == !=</code><br>任意 <code>p == NULL</code></td>
+          <td>比较哪个元素在数组前面/后面，或是否指向同一元素</td>
+          <td>不同数组 <code>p1 &lt; q1</code>（无意义）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="sec-no">4.2</span> 核心交互：数组与指针步长沙盒</h2>
+  <p>假设现代系统上 <code>int</code> 占 <strong>4 字节</strong>。依次点击按钮，观察 <code>p</code> 的地址如何每次跳 4 字节，并亲眼对比 <code>*p++</code> 和 <code>(*p)++</code> 的区别：</p>
+
+  <div class="widget" id="ptrWidget">
+    <div class="widget-hd">
+      <span>交互沙盒：int a[5] = {10, 20, 30, 40, 50}; int *p = a;</span>
+      <button class="ctrl-btn" id="ptrReset" type="button">重置</button>
+    </div>
+    <div class="widget-bd">
+      <div class="cells" id="ptrCells"></div>
+      <div class="stat-strip" id="ptrStats"></div>
+      <div class="ctrl-row" id="ptrBtns">
+        <button class="ctrl-btn" data-op="reset_p" type="button">p = a</button>
+        <button class="ctrl-btn" data-op="inc_p" type="button">p++</button>
+        <button class="ctrl-btn" data-op="dec_p" type="button">p--</button>
+        <button class="ctrl-btn" data-op="add_val" type="button">*p += 5</button>
+        <button class="ctrl-btn" data-op="star_p_inc" type="button">x = *p++</button>
+        <button class="ctrl-btn" data-op="inc_star_p_post" type="button">x = (*p)++</button>
+        <button class="ctrl-btn" data-op="star_inc_p" type="button">x = *++p</button>
+        <button class="ctrl-btn" data-op="inc_star_p_pre" type="button">x = ++*p</button>
+      </div>
+      <p id="ptrLog" style="margin:6px 0 0;font-size:13px;color:var(--text-soft);"></p>
+    </div>
+  </div>
+
+  <div class="box box-core">
+    <div class="box-title">一眼秒杀 <code>*p++</code> vs <code>(*p)++</code> vs <code>*++p</code></div>
+    <p><code>*</code> 和 <code>++</code> 同为单目运算符，优先级相同且<strong>从右向左结合</strong>（后缀 <code>++</code> 优先级更高）：</p>
+    <ul>
+      <li><code>*p++</code> 等价于 <code>*(p++)</code>：<strong>先取出 <code>*p</code> 的值，再让指针 <code>p</code> 后移一格</strong>（数组元素本身不变！）。</li>
+      <li><code>(*p)++</code>：<strong>先取出 <code>*p</code> 的值，再把 <code>*p</code> 那个元素本身加 1</strong>（指针 <code>p</code> 不动！）。</li>
+      <li><code>*++p</code> 等价于 <code>*(++p)</code>：<strong>先让指针 <code>p</code> 后移一格，再取新位置的 <code>*p</code></strong>。</li>
+      <li><code>++*p</code> 等价于 <code>++(*p)</code>：<strong>先把当前元素加 1，再取加完后的值</strong>（指针 <code>p</code> 不动！）。</li>
+    </ul>
+  </div>
+
+  <h2><span class="sec-no">4.3</span> 4 种等价写法 &amp; 数组名 vs 指针变量</h2>
+  <p>在 C 语言里，下标运算符 <code>[]</code> 本质上就是语法糖——<strong><code>a[i]</code> 完全等价于 <code>*(a + i)</code></strong>。只要 <code>p = a</code>，以下全部等价：</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>要表示什么</th><th>下标法（用 <code>a</code>）</th><th>下标法（用 <code>p</code>）</th><th>指针法（用 <code>a</code>）</th><th>指针法（用 <code>p</code>）</th></tr></thead>
+      <tbody>
+        <tr><td>第 <code>i</code> 个元素的<strong>值</strong></td><td><code>a[i]</code></td><td><code>p[i]</code></td><td><code>*(a + i)</code></td><td><code>*(p + i)</code></td></tr>
+        <tr><td>第 <code>i</code> 个元素的<strong>地址</strong></td><td><code>&amp;a[i]</code></td><td><code>&amp;p[i]</code></td><td><code>a + i</code></td><td><code>p + i</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>数组名 <code>a</code> 和指针变量 <code>p</code> 的 2 个本质区别（高频考点）</h3>
+  <ol>
+    <li><strong><code>a</code> 是地址常量，不能被修改</strong>：<code>p++</code> <span class="ok-txt">✅</span>、<code>p = a + 2</code> <span class="ok-txt">✅</span>、<code>a + 1</code> <span class="ok-txt">✅</span>（只是算出新地址，没改 <code>a</code>）；但 <code>a++</code> <span class="no-txt">❌</span>、<code>a = p</code> <span class="no-txt">❌</span>、<code>&amp;(a + 1)</code> <span class="no-txt">❌</span>（表达式结果不能取地址）。</li>
+    <li><strong><code>sizeof</code> 不同</strong>：对于 <code>int a[10], *p = a;</code>，<code>sizeof(a)</code> 是 <strong><code>10 × 4 = 40</code></strong>（整个数组），而 <code>sizeof(p)</code> 是 <strong><code>8</code></strong>（64 位下一个指针变量的大小）。</li>
+    <li><strong>例外（函数形参）</strong>：在函数形参里，<code>void f(int a[])</code> 与 <code>void f(int *a)</code> <strong>完全等价</strong>，此时 <code>a</code> 是指针变量，可以 <code>a++</code>，且 <code>sizeof(a)</code> 是指针大小。</li>
+  </ol>
+
+  <h2><span class="sec-no">4.4</span> 经典陷阱与双指针数组逆序</h2>
+  <div class="box box-danger">
+    <div class="box-title">90% 新手都会犯的错：忘了重置 <code>p = a</code>！</div>
+    <p>下面这段代码（课件 P29），第一个 <code>for</code> 读完 5 个数后，<code>p</code> 已经指到 <code>a[5]</code>（数组末尾之后，越界了！）。第二个 <code>for</code> 之前<strong>必须写 <code>p = a;</code></strong>，否则会打印一堆垃圾值！</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l4_reverse.c · 输入、重置指针、双指针原地逆序</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 双指针头尾交换：l 从左向右，r 从右向左
+void reverse(int *x, int n) {
+    int *l = x;
+    int *r = x + n - 1;
+    while (l &lt; r) {
+        int t = *l;
+        *l = *r;
+        *r = t;
+        l++;
+        r--;
+    }
+}
+
+int main(void) {
+    int a[5], *p;
+    for (p = a; p &lt; a + 5; p++) {
+        scanf("%d", p);          // p 本身是地址，不要加 &amp;！
+    }
+
+    reverse(a, 5);               // 实参/形参：数组和指针 4 种组合全部等价
+
+    for (p = a; p &lt; a + 5; p++) { // 必须重新 p = a！
+        printf("%d ", *p);
+    }
+    printf("\n");
+    return 0;
+}</code></pre>
+    <div class="code-out">输入：3 7 9 11 2
+2 11 9 7 3</div>
+  </div>
+  <p style="font-size:0.9em;color:var(--muted);">注：调用 <code>reverse</code> 时，实参用数组/指针、形参用 <code>int x[]</code> / <code>int *x</code> 共 4 种组合完全等价。C 语言也允许指针<strong>指向</strong>“最后一个元素之后的下一个位置”（如 <code>a + 5</code>）用来做循环比较，只是<strong>不能解引用</strong>它（<code>*(a + 5)</code> 越界）。</p>
+
+  <h2><span class="sec-no">4.5</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l4"></div>
+
+  <div class="ex-card" data-ex="l4-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 4-1：用指针查找元素，返回下标</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写函数 <code>int find_idx(const int *a, int n, int key)</code>，用指针遍历数组，找到第一个等于 <code>key</code> 的元素时利用<strong>指针相减</strong>（<code>p - a</code>）返回它的下标；找不到返回 <code>-1</code>。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_4_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+int find_idx(const int *a, int n, int key) {
+    for (const int *p = a; p &lt; a + n; p++) {
+        if (*p == key) {
+            return (int)(p - a);
+        }
+    }
+    return -1;
+}
+
+int main(void) {
+    int a[] = {10, 25, 30, 25, 50};
+    int key;
+    scanf("%d", &amp;key);
+    printf("%d\n", find_idx(a, 5, key));
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l4-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 4-2：数组元素循环右移 <code>k</code> 位（三次逆序法）</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>利用上面写的 <code>reverse(int *x, int n)</code>，把长度为 <code>n</code> 的数组循环右移 <code>k</code> 位（如 <code>1 2 3 4 5</code> 右移 2 位得 <code>4 5 1 2 3</code>）。注意 <code>k</code> 可能大于 <code>n</code>！</p>
+    <details class="fold"><summary>查看思路提示</summary><div class="fold-bd">先 <code>k %= n</code>。然后：① 整体逆序 <code>reverse(a, n)</code> → <code>5 4 3 2 1</code>；② 逆序前 <code>k</code> 个 <code>reverse(a, k)</code> → <code>4 5 3 2 1</code>；③ 逆序后 <code>n - k</code> 个 <code>reverse(a + k, n - k)</code> → <code>4 5 1 2 3</code>！看看 <code>a + k</code> 传给指针有多丝滑！</div></details>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_4_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+void reverse(int *l, int n) {
+    int *r = l + n - 1;
+    while (l &lt; r) {
+        int t = *l; *l = *r; *r = t;
+        l++; r--;
+    }
+}
+
+int main(void) {
+    int n, k, a[1005];
+    scanf("%d %d", &amp;n, &amp;k);
+    for (int i = 0; i &lt; n; i++) scanf("%d", a + i);
+    if (n &gt; 0) {
+        k %= n;
+        if (k &gt; 0) {
+            reverse(a, n);
+            reverse(a, k);
+            reverse(a + k, n - k);
+        }
+    }
+    for (int i = 0; i &lt; n; i++) {
+        printf("%s%d", i ? " " : "", a[i]);
+    }
+    printf("\n");
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l4" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l3" type="button">← 上一课：指针入门</button>
+    <button class="foot-btn done-btn" data-done="l4" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l5" type="button">下一课：字符串与指针 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 5 ==================== -->
+<article class="lesson" id="l5" data-lesson="l5" data-title="第 5 课：字符串与指针">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">第 5 课 · 核心主线</span>
+      <span class="badge b-muted">对应课件：第 7 章 7.4（P44–P48）</span>
+      <span class="badge b-muted">约 35 分钟</span>
+      <span class="badge b-ok">机试最高频</span>
+    </div>
+    <h1>第 5 课：字符串与指针</h1>
+    <p class="lesson-lead">C 语言没有专门的 <code>string</code> 类型，字符串本质就是“以 <code>'\0'</code> 结尾的字符数组”。学会用指针操作字符串，机试就稳了一大块。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>彻底分清 <code>char s[] = "hello"</code> 与 <code>char *p = "hello"</code> 在内存、修改权限与赋值上的区别。</li>
+        <li>能不看书用指针手写 <code>strlen</code>、<code>strcpy</code>、<code>strcat</code>、<code>strcmp</code>。</li>
+        <li>掌握机试字符串题最通用的<strong>快慢双指针</strong>套路（删除字符 / 去首尾空格）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">5.1</span> 字符数组 vs 字符指针（必考对比）</h2>
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="frame" style="border-color:var(--ok);">
+        <div class="frame-hd" style="color:var(--ok);">char s[] = "Hi!";（栈区，可读写）</div>
+        <div class="cells">
+          <div class="cell" style="min-width:42px;"><div class="c-val">'H'</div><div class="c-name">s[0]</div></div>
+          <div class="cell" style="min-width:42px;"><div class="c-val">'i'</div><div class="c-name">s[1]</div></div>
+          <div class="cell" style="min-width:42px;"><div class="c-val">'!'</div><div class="c-name">s[2]</div></div>
+          <div class="cell hl-ok" style="min-width:42px;"><div class="c-val">'\0'</div><div class="c-name">s[3]</div></div>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;text-align:center;">把字面量<strong>拷贝</strong>到自己的数组里<br><code>s[0] = 'h'</code> <span class="ok-txt">✅</span> ｜ <code>s = "Bye"</code> <span class="no-txt">❌</span></p>
+      </div>
+      <div class="frame" style="border-color:var(--warn);">
+        <div class="frame-hd" style="color:var(--warn);">const char *p = "Hi!";（指向只读区）</div>
+        <div class="mem-row" style="gap:8px;">
+          <div class="cell hl" style="min-width:60px;"><div class="c-val">addr</div><div class="c-name">p (栈)</div></div>
+          <div class="arrow-box"><span class="big">→</span></div>
+          <div class="cells">
+            <div class="cell" style="min-width:38px;"><div class="c-val">'H'</div></div>
+            <div class="cell" style="min-width:38px;"><div class="c-val">'i'</div></div>
+            <div class="cell" style="min-width:38px;"><div class="c-val">'!'</div></div>
+            <div class="cell" style="min-width:38px;"><div class="c-val">'\0'</div></div>
+          </div>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;text-align:center;">只存了常量区首地址（推荐加 <code>const</code>）<br><code>p[0] = 'h'</code> <span class="no-txt">❌崩溃</span> ｜ <code>p = "Bye"</code> <span class="ok-txt">✅</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>操作</th><th><code>char s[20] = "Hi";</code></th><th><code>char *p = "Hi";</code></th></tr></thead>
+      <tbody>
+        <tr><td>整体重新赋另一个串</td><td><code>s = "Bye";</code> <span class="no-txt">❌</span>（须用 <code>strcpy</code>）</td><td><code>p = "Bye";</code> <span class="ok-txt">✅</span>（改了指向）</td></tr>
+        <tr><td>修改其中某个字符</td><td><code>s[0] = 'B';</code> <span class="ok-txt">✅</span></td><td><code>p[0] = 'B';</code> <span class="no-txt">❌</span>（写只读区崩溃）</td></tr>
+        <tr><td>用 <code>scanf</code> 读入</td><td><code>scanf("%s", s);</code> <span class="ok-txt">✅</span>（不加 <code>&amp;</code>）</td><td><code>char *cp; scanf("%s", cp);</code> <span class="no-txt">❌野指针</span><br>必须先指到数组：<code>cp = s; scanf("%s", cp);</code> <span class="ok-txt">✅</span></td></tr>
+        <tr><td>移动指针 <code>++</code></td><td><code>s++</code> <span class="no-txt">❌</span>（地址常量）</td><td><code>p++</code> <span class="ok-txt">✅</span>（但注意别丢原首地址）</td></tr>
+        <tr><td><code>sizeof</code></td><td><code>20</code>（数组总字节数）</td><td><code>8</code>（64 位指针大小）</td></tr>
+        <tr><td><code>strlen</code></td><td><code>2</code>（不含 <code>'\0'</code>）</td><td><code>2</code>（不含 <code>'\0'</code>）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">老课件重要避坑（第 7 章 P46）</div>
+    <p>原课件里有这样一段代码：</p>
+    <pre class="code" style="background:var(--code-bg);border-radius:7px;padding:8px 12px;font-size:12.5px;">char *a = "I am a teacher.";
+char *b = "You are a student.";
+copy_string(a, b);   // ❌ 现代编译器/系统上会直接段错误崩溃！</pre>
+    <p style="margin-top:6px;">因为 <code>b</code> 指向只读字符串常量区，不能往里拷贝。<strong>正确写法</strong>是把目标 <code>b</code> 改成足够大的字符数组：<code>char b[50] = "You are a student.";</code>。</p>
+  </div>
+
+  <h2><span class="sec-no">5.2</span> 手写 4 大字符串库函数（指针版黄金模板）</h2>
+  <p>记住：<code>while (*p)</code> 等价于 <code>while (*p != '\0')</code>（因为 <code>'\0'</code> 的 ASCII 码就是 0）。这 4 个函数建议全部自己默写一遍：</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l5_strfuncs.c · 手写 strlen / strcpy / strcat / strcmp</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 1. 求长度（不含 '\0'）
+int my_strlen(const char *s) {
+    const char *p = s;
+    while (*p != '\0') {
+        p++;
+    }
+    return (int)(p - s);
+}
+
+// 2. 拷贝：把 src 拷到 dst（调用方须保证 dst 空间足够大！）
+char *my_strcpy(char *dst, const char *src) {
+    char *p = dst;
+    while (*src != '\0') {
+        *p = *src;
+        p++;
+        src++;
+    }
+    *p = '\0';   // ★ 千万别忘了补结尾 '\0'！
+    return dst;
+}
+
+// 3. 拼接：把 src 接到 dst 末尾
+char *my_strcat(char *dst, const char *src) {
+    char *p = dst;
+    while (*p != '\0') p++;      // 先走到 dst 原来的 '\0' 处
+    while (*src != '\0') {
+        *p++ = *src++;           // 逐个拷贝并后移
+    }
+    *p = '\0';                   // ★ 补新 '\0'
+    return dst;
+}
+
+// 4. 按字典序比较（&lt;0 表示 s1&lt;s2，0 相等，&gt;0 表示 s1&gt;s2）
+int my_strcmp(const char *s1, const char *s2) {
+    while (*s1 != '\0' &amp;&amp; *s1 == *s2) {
+        s1++;
+        s2++;
+    }
+    return (unsigned char)*s1 - (unsigned char)*s2;
+}
+
+int main(void) {
+    char buf[50];
+    my_strcpy(buf, "Hello");
+    my_strcat(buf, ", NEU!");
+    printf("%s (len=%d)\n", buf, my_strlen(buf));
+    printf("cmp = %d\n", my_strcmp("abc", "abd"));
+    return 0;
+}</code></pre>
+    <div class="code-out">Hello, NEU! (len=11)
+cmp = -1</div>
+  </div>
+  <p style="font-size:0.9em;color:var(--muted);">小技巧：你经常会在书上看到 <code>while ((*p++ = *src++) != '\0');</code>，它把“赋值、判断、自增、拷贝 <code>'\0'</code>”压成了一行，但机试时写上面展开的版本<strong>可读性更好、绝不易出错</strong>。</p>
+
+  <h2><span class="sec-no">5.3</span> 机试高频：快慢双指针 &amp; <code>fgets</code> 安全读行</h2>
+  <p>遇到“删除字符串中所有某字符”“去除多余空格”时，别用双重循环傻傻往左挪！用 <strong>快指针 <code>r</code>（负责读）+ 慢指针 <code>w</code>（负责写）</strong>，一趟搞定：</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l5_remove_char.c · 快慢双指针原地删除指定字符</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+void remove_char(char *s, char target) {
+    char *r = s; // 读指针：扫描每个字符
+    char *w = s; // 写指针：只把“要保留”的字符写下来
+    while (*r != '\0') {
+        if (*r != target) {
+            *w = *r;
+            w++;
+        }
+        r++;
+    }
+    *w = '\0';   // ★ 封口！没有这句尾巴会残留旧字符
+}
+
+int main(void) {
+    char s[200];
+    fgets(s, sizeof(s), stdin);          // 读整行（含空格），比 gets 安全
+    s[strcspn(s, "\r\n")] = '\0';        // 一行去掉末尾可能带有的换行符！
+
+    char ch;
+    scanf("%c", &amp;ch);
+    remove_char(s, ch);
+    printf("%s\n", s);
+    return 0;
+}</code></pre>
+    <div class="code-out">输入：
+banana apple
+a
+bnn pple</div>
+  </div>
+
+  <div class="box box-ok">
+    <div class="box-title">顺手记住：用 <code>printf("%s", p)</code> 从中间输出子串</div>
+    <p>若 <code>char s[] = "I love China!";</code>，<code>printf("%s\n", s + 7);</code> 会从下标 7（<code>'C'</code>）一直打印到 <code>'\0'</code>，输出 <code>China!</code>。<code>printf("%s", ...)</code> 只认两样东西：<strong>起始地址</strong>和<strong>第一个 <code>'\0'</code></strong>。</p>
+  </div>
+
+  <div class="box box-core">
+    <div class="box-title">配合你现有的复习资料刷题</div>
+    <p>学完本课后，强烈建议立刻打开同目录下的 <a href="./past-exams.html">C语言期末历年真题汇编</a>，把<strong>“二、指针与字符串（共 8 题）”</strong>（字符删除、指针参数-1、字符插入、trim 函数等）亲手刷完！</p>
+  </div>
+
+  <h2><span class="sec-no">5.4</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l5"></div>
+
+  <div class="ex-card" data-ex="l5-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 5-1：编写 <code>trim</code> 去掉字符串首尾空格</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>输入一行可能带前后空格的字符串，去掉开头和结尾的所有空格（中间空格保留）后输出。例如 <code>"   hi  c   "</code> → <code>"hi  c"</code>。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_5_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+void trim(char *s) {
+    char *l = s;
+    while (*l == ' ') l++;                 // 跳过前导空格
+    if (*l == '\0') { s[0] = '\0'; return; } // 全是空格或空串！
+
+    char *r = l + strlen(l) - 1;
+    while (r &gt; l &amp;&amp; *r == ' ') r--;        // 跳过尾部空格
+    *(r + 1) = '\0';                       // 在最后一个非空格后封口
+
+    if (l != s) {
+        char *w = s;
+        while (*l != '\0') *w++ = *l++;
+        *w = '\0';
+    }
+}
+
+int main(void) {
+    char s[200];
+    fgets(s, sizeof(s), stdin);
+    s[strcspn(s, "\r\n")] = '\0';
+    trim(s);
+    printf("[%s]\n", s);
+    return 0;
+}</code></pre></div>
+      <p style="font-size:0.88em;color:var(--muted);">边界：一定测“空串”“全是空格”“没有空格”“只有 1 个字符”。</p>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l5-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 5-2：查找字符最后一次出现的地址</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写函数 <code>const char *find_last(const char *s, char ch)</code>，返回 <code>ch</code> 在 <code>s</code> 中<strong>最右侧</strong>出现位置的指针；若未找到返回 <code>NULL</code>。在 <code>main</code> 中若找到，用 <code>p - s</code> 输出其下标，否则输出 <code>-1</code>。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_5_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+const char *find_last(const char *s, char ch) {
+    const char *ans = NULL;
+    for (const char *p = s; *p != '\0'; p++) {
+        if (*p == ch) ans = p;
+    }
+    return ans;
+}
+
+int main(void) {
+    char s[200], ch;
+    scanf("%s %c", s, &amp;ch); // %c 前加空格，跳过前面残留的空格/回车！
+    const char *p = find_last(s, ch);
+    if (p != NULL) printf("%d\n", (int)(p - s));
+    else printf("-1\n");
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l5" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l4" type="button">← 上一课：一维数组与指针</button>
+    <button class="foot-btn done-btn" data-done="l5" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l6" type="button">下一课：结构体与排序实战 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 6 ==================== -->
+<article class="lesson" id="l6" data-lesson="l6" data-title="第 6 课：结构体与排序实战">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">第 6 课 · 核心主线</span>
+      <span class="badge b-muted">对应课件：第 8 章 8.1（P1–P29）</span>
+      <span class="badge b-muted">约 35 分钟</span>
+      <span class="badge b-ok">机试必考</span>
+    </div>
+    <h1>第 6 课：结构体与排序实战</h1>
+    <p class="lesson-lead">数组只能装<strong>同一类型</strong>的数据；结构体把<strong>不同类型</strong>的相关数据打包成一个整体。它是机试大题常客，也是下一课单链表的基石。</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>掌握 <code>struct</code> 的 3 种定义方式，习惯用 <code>typedef struct</code> 简化类型名。</li>
+        <li>熟练使用 3 种成员访问方式：<code>s.age</code>、<code>(*p).age</code>、<code>p-&gt;age</code>，以及嵌套结构体访问。</li>
+        <li>能默写<strong>结构体数组多条件排序</strong>与<strong>结构体指针传参</strong>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">6.1</span> 定义与初始化（记住末尾分号！）</h2>
+  <p>先分清<strong>类型</strong>和<strong>变量</strong>：<code>struct Student</code> 只是“图纸”（不占内存），用它定义出来的 <code>s1</code> 才是“造好的房子”（占内存）。</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l6_define.c · 3 种定义方式 + 推荐写法</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>// 方式 1：先定义类型，再定义变量（最经典）
+struct Student {
+    int id;
+    char name[20];
+    double score;
+};  // ★ 千万别漏右花括号后面的分号！
+struct Student s1, s2;
+
+// 方式 2：定义类型的同时定义变量
+struct Point { int x; int y; } p1, p2;
+
+// 方式 3：无名结构体（一次性，以后不能再用它定义新变量）
+struct { int a; int b; } temp;
+
+// ★ 最推荐写法：用 typedef 起别名，以后不用每次写 struct！
+typedef struct {
+    int year, month, day;
+} Date;
+
+typedef struct {
+    int id;
+    char name[20];
+    Date birthday;   // 结构体嵌套：成员本身可以是另一个结构体
+    double score;
+} Stu;</code></pre>
+  </div>
+
+  <h3>初始化、赋值与对比规则</h3>
+  <ul>
+    <li><strong>初始化</strong>：按成员顺序给初值，如 <code>Stu s1 = {101, "Alice", {2008, 5, 1}, 95.5};</code>（未写到的后面成员自动清 0）。</li>
+    <li><strong>整体赋值</strong>：同类型结构体可以直接 <code>Stu s2 = s1;</code>（或 <code>s2 = s1;</code>），会逐字节拷贝全部成员（包括里面的字符数组！）。</li>
+    <li><strong>不能整体输入输出或 <code>==</code> 比较</strong>：<code>printf("%s", s1);</code> <span class="no-txt">❌</span>、<code>if (s1 == s2)</code> <span class="no-txt">❌</span>，必须对各个成员分别读写/比较。</li>
+    <li><strong>成员名可与普通变量同名</strong>：<code>s1.id</code> 和外面的 <code>int id</code> 互不干扰。</li>
+  </ul>
+
+  <div class="box box-warn">
+    <div class="box-title">老课件避坑（第 8 章 P10、P12、P17、P19）</div>
+    <ul>
+      <li>老课件写“不能整体赋值”“结构体/结构体数组只能对全局或 static 初始化”“不允许 <code>struct Stu *p = &amp;s1;</code>”——这些都是 1989 年以前的旧规定，<strong>现代 C 全部支持</strong>！</li>
+      <li><strong><code>sizeof</code> 与内存对齐</strong>：老课件把 <code>int m1[10]; char m2; float m3; double m4;</code> 直接相加得 <code>33</code>。现代编译器会做<strong>字节对齐</strong>（在 <code>m2</code> 等成员后补空白字节以加速读取），所以实际 <code>sizeof</code> 通常大于成员之和。<strong>写代码永远用 <code>sizeof(Stu)</code>，不要手算！</strong></li>
+    </ul>
+  </div>
+
+  <h2><span class="sec-no">6.2</span> 结构体指针与 3 种访问方式</h2>
+  <p>设 <code>Stu s = {101, "Bob", {2008, 3, 2}, 88.0}; Stu *p = &amp;s;</code>，访问成员有 <strong>3 种完全等价的写法</strong>：</p>
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="cell hl-ok" style="min-width:130px;"><div class="c-addr">变量名 + 点</div><div class="c-val">s.score</div><div class="c-name">s.birthday.year</div></div>
+      <div class="cell hl" style="min-width:145px;"><div class="c-addr">先解引用再点（须加括号）</div><div class="c-val">(*p).score</div><div class="c-name">*p.score ❌ 错！</div></div>
+      <div class="cell hl" style="min-width:145px;"><div class="c-addr">指向运算符（最常用）</div><div class="c-val">p-&gt;score</div><div class="c-name">p-&gt;birthday.year</div></div>
+    </div>
+    <div class="diagram-cap">因为 <code>.</code> 和 <code>-&gt;</code> 的优先级<strong>高于</strong> <code>*</code>，所以 <code>*p.score</code> 会被理解成 <code>*(p.score)</code> 报错！最清爽的记忆：<strong>左边是结构体变量用 <code>.</code>，左边是结构体指针用 <code>-&gt;</code></strong>。</div>
+  </div>
+
+  <div class="box box-core">
+    <div class="box-title">期末选择高频：<code>p-&gt;n++</code> vs <code>++p-&gt;n</code> vs <code>(p++)-&gt;n</code></div>
+    <p><code>-&gt;</code> 优先级最高（与 <code>[]</code>、<code>()</code> 同级，高于 <code>++</code>），所以：</p>
+    <ul>
+      <li><code>p-&gt;n++</code> 等价于 <code>(p-&gt;n)++</code>：先取成员 <code>n</code> 的值，再把 <code>n</code> 加 1（<code>p</code> 不动）。</li>
+      <li><code>++p-&gt;n</code> 等价于 <code>++(p-&gt;n)</code>：先把成员 <code>n</code> 加 1，再取新值（<code>p</code> 不动）。</li>
+      <li><code>(p++)-&gt;n</code>：先取当前结构体的 <code>n</code>，再让 <code>p</code> 指向<strong>数组里的下一个结构体</strong>。</li>
+    </ul>
+  </div>
+
+  <h2><span class="sec-no">6.3</span> 结构体与函数：3 种传参对比</h2>
+  <ul>
+    <li><strong>传单个成员</strong>（<code>print(s.score)</code>）：就是普通变量的值传递。</li>
+    <li><strong>传整个结构体变量</strong>（<code>void f(Stu s)</code>）：<strong>值传递！</strong>会把整个结构体拷贝一份（既改不动原变量，结构体大时又费时间）。</li>
+    <li><strong>传结构体指针（<code>void f(Stu *p)</code>）★ 最常用</strong>：只传一个 8 字节地址，<strong>既快又能修改原变量</strong>；如果只读不改，加上 <code>const Stu *p</code>。</li>
+    <li>函数返回值也可以是 <code>Stu</code> 或 <code>Stu *</code>（同样切记：<strong>不要返回局部结构体变量的地址</strong>！）。</li>
+  </ul>
+
+  <h2><span class="sec-no">6.4</span> 机试王牌：结构体数组多条件排序</h2>
+  <p>几乎每次涉及结构体的机试都会考类似套路：读入 <code>n</code> 个学生/商品 → 计算或统计 → <strong>按主键降序，主键相同按次键升序</strong> → 输出。注意交换两个结构体直接用 <code>Stu tmp = a[i];</code> 即可，不用一个字段一个字段换！</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l6_sort_stu.c · 结构体数组 + 指针遍历 + 双条件排序</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    int id;
+    char name[25];
+    double score;
+} Stu;
+
+// 返回 1 表示“b 应该排在 a 前面”（按 score 降序；同分按 id 升序）
+int should_swap(const Stu *a, const Stu *b) {
+    if (a-&gt;score != b-&gt;score) {
+        return b-&gt;score &gt; a-&gt;score;
+    }
+    return b-&gt;id &lt; a-&gt;id;
+    // 若同分按姓名升序，则写：return strcmp(b-&gt;name, a-&gt;name) &lt; 0;
+}
+
+void sort_stu(Stu a[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int best = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (should_swap(&amp;a[best], &amp;a[j])) {
+                best = j;
+            }
+        }
+        if (best != i) {
+            Stu tmp = a[i];   // 整体交换！
+            a[i] = a[best];
+            a[best] = tmp;
+        }
+    }
+}
+
+void print_all(const Stu *p, int n) {
+    for (int i = 0; i &lt; n; i++, p++) { // 结构体指针 ++ 会跳过一整份 sizeof(Stu)
+        printf("%d %s %.1f\n", p-&gt;id, p-&gt;name, p-&gt;score);
+    }
+}
+
+int main(void) {
+    Stu cls[3] = {
+        {103, "Wang", 85.0},
+        {101, "Li",   92.5},
+        {102, "Zhang",85.0}
+    };
+    sort_stu(cls, 3);
+    print_all(cls, 3);
+    return 0;
+}</code></pre>
+    <div class="code-out">101 Li 92.5
+102 Zhang 85.0
+103 Wang 85.0</div>
+  </div>
+
+  <div class="box box-ok">
+    <div class="box-title">配合你现有的复习资料刷题</div>
+    <p>学完本课后，打开同目录下的 <a href="./past-exams.html">C语言期末历年真题汇编</a>，刷完<strong>“三、结构体（共 5 题）”</strong>（求最高分、总分平均分、按成绩排序、花费、物资库存）！</p>
+  </div>
+
+  <h2><span class="sec-no">6.5</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l6"></div>
+
+  <div class="ex-card" data-ex="l6-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 6-1：候选人计票统计（课件经典题）</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>设 3 位候选人 <code>Li</code>、<code>Zhang</code>、<code>Liu</code>。先输入总票数 <code>n</code>，再输入 <code>n</code> 个名字（可能是无效名字），统计并输出每位候选人的得票数（无效票忽略）。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_6_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    char name[20];
+    int count;
+} Person;
+
+int main(void) {
+    Person leader[3] = {{"Li", 0}, {"Zhang", 0}, {"Liu", 0}};
+    int n;
+    char vote[20];
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%s", vote);
+        for (int j = 0; j &lt; 3; j++) {
+            if (strcmp(vote, leader[j].name) == 0) {
+                leader[j].count++;
+                break;
+            }
+        }
+    }
+    for (int i = 0; i &lt; 3; i++) {
+        printf("%s:%d\n", leader[i].name, leader[i].count);
+    }
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l6-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 6-2：找出总分最高的学生并输出</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>输入 <code>n</code>（<code>1 &lt;= n &lt;= 100</code>），每行给出 <code>学号 姓名 语 数 英</code>（3 门整数成绩）。写函数 <code>const Stu *find_top(const Stu a[], int n)</code> 返回总分最高学生的指针（并列取先出现的），在 <code>main</code> 中输出其学号、姓名和总分。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_6_2.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    int id;
+    char name[25];
+    int c, m, e, total;
+} Stu;
+
+const Stu *find_top(const Stu a[], int n) {
+    const Stu *best = &amp;a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i].total &gt; best-&gt;total) { // 严格 &gt; 保证并列取先出现的
+            best = &amp;a[i];
+        }
+    }
+    return best; // 安全！指向的是 main 里的数组元素，不是局部变量
+}
+
+int main(void) {
+    int n;
+    Stu a[100];
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d %s %d %d %d", &amp;a[i].id, a[i].name, &amp;a[i].c, &amp;a[i].m, &amp;a[i].e);
+        a[i].total = a[i].c + a[i].m + a[i].e;
+    }
+    const Stu *top = find_top(a, n);
+    printf("%d %s %d\n", top-&gt;id, top-&gt;name, top-&gt;total);
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l6" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l5" type="button">← 上一课：字符串与指针</button>
+    <button class="foot-btn done-btn" data-done="l6" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l7" type="button">下一课：动态内存与单链表 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 7 ==================== -->
+<article class="lesson" id="l7" data-lesson="l7" data-title="第 7 课：动态内存与单链表">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-danger">第 7 课 · 压轴难点</span>
+      <span class="badge b-muted">对应课件：第 8 章 8.2（P30–P36）</span>
+      <span class="badge b-muted">约 45 分钟</span>
+      <span class="badge b-ok">机试 + 期末大题</span>
+    </div>
+    <h1>第 7 课：动态内存与单链表</h1>
+    <p class="lesson-lead">数组像“提前订死的连续电影院座位”，链表像“寻宝线索链”——每个结点藏着数据和下一站的地址。记住<strong>先连后断</strong>，链表其实只有几十行！</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>会用 <code>malloc</code>、<code>calloc</code>、<code>free</code>（<code>&lt;stdlib.h&gt;</code>），并懂判空与防内存泄漏。</li>
+        <li>会写单链表结点自引用定义（避开 <code>typedef</code> 内部写错的坑）。</li>
+        <li>能独立默写单链表 5 大操作：<strong>头插建表、尾插建表、遍历与释放、有序插入、按值删除</strong>。</li>
+        <li>同时掌握<strong>有虚拟头结点（哨兵）</strong>与<strong>无虚拟头结点（裸 <code>head</code>）</strong>两种写法。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">7.1</span> 动态内存管理（堆区 3 个函数）</h2>
+  <p>头文件：<code>#include &lt;stdlib.h&gt;</code>。向内存<strong>堆区</strong>按需申请空间，<strong>不会</strong>随函数结束自动释放，必须手动 <code>free</code>！</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>函数</th><th>作用</th><th>是否清零</th><th>常用写法</th></tr></thead>
+      <tbody>
+        <tr><td><code>void *malloc(size_t size)</code></td><td>分配连续 <code>size</code> 字节</td><td><span class="no-txt">否</span>（随机值）</td><td><code>int *p = malloc(n * sizeof(int));</code></td></tr>
+        <tr><td><code>void *calloc(size_t n, size_t size)</code></td><td>分配 <code>n</code> 块、每块 <code>size</code> 字节</td><td><span class="ok-txt">是</span>（全 0）</td><td><code>int *p = calloc(n, sizeof(int));</code></td></tr>
+        <tr><td><code>void free(void *ptr)</code></td><td>归还之前 <code>malloc/calloc</code> 的内存</td><td>—</td><td><code>free(p); p = NULL;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.9em;color:var(--muted);">注：① 分配失败会返回 <code>NULL</code>，养成 <code>if (p == NULL) return ...;</code> 的习惯。② 在纯 C 里 <code>void *</code> 可自动转为任意指针类型，加不加强转 <code>(Node *)</code> 均可（为兼容 C++ 编译器加上 <code>(Node *)</code> 也常见）。③ <strong>不要</strong>对同一块内存 <code>free</code> 两次，也<strong>不要</strong> <code>free</code> 普通栈变量；<code>free(NULL)</code> 是安全的，什么都不做。</p>
+
+  <h2><span class="sec-no">7.2</span> 单链表结点定义</h2>
+  <p>每个结点由两部分组成：<strong>数据域</strong>（存业务数据）+ <strong>指针域</strong>（<code>next</code>，存下一个结点的地址；最后一个结点的 <code>next</code> 为 <code>NULL</code>）。（若每个结点还有指向前驱的 <code>prev</code>，则称<strong>双链表</strong>。）</p>
+  <div class="code-wrap">
+    <div class="code-bar"><span>l7_node.c · 自引用结构体（注意 typedef 写法！）</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>typedef struct Node {   // ★ 这里必须写上标签名 Node！
+    int data;           // 数据域（也可以放 id、name、score 等多个字段）
+    struct Node *next;  // ★ 里面必须写 struct Node *，不能写 Node *（此时别名还没生效！）
+} Node;                 // 到这里之后，外面就可以直接用 Node 了</code></pre>
+  </div>
+
+  <h2><span class="sec-no">7.3</span> 核心交互：单链表动态可视化演示</h2>
+  <p>先动手点几下，感受<strong>头插、尾插、删除</strong>的指针变化，特别切换<strong>“无虚拟头结点” vs “有虚拟头结点（哨兵）”</strong>对比删除第 1 个结点时的代码差异：</p>
+
+  <div class="widget" id="llWidget">
+    <div class="widget-hd">
+      <span>交互演示器：单链表操作</span>
+      <div class="seg" id="llModeSeg">
+        <button type="button" data-mode="bare" class="active">无虚拟头结点（裸 head）</button>
+        <button type="button" data-mode="dummy">有虚拟头结点（哨兵）</button>
+      </div>
+    </div>
+    <div class="widget-bd">
+      <div class="ll-track" id="llTrack"></div>
+      <div class="ctrl-row" style="justify-content:center;">
+        <input class="ctrl-input" id="llVal" type="number" value="40" placeholder="值">
+        <button class="ctrl-btn primary" data-act="push_front" type="button">头插</button>
+        <button class="ctrl-btn primary" data-act="push_back" type="button">尾插</button>
+        <button class="ctrl-btn" data-act="del" type="button">按值删除</button>
+        <button class="ctrl-btn" data-act="reset" type="button">重置 [10,20,30]</button>
+      </div>
+      <div id="llExplain" class="box box-core" style="margin:10px 0 0;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">三条保命口诀（写链表前默念！）</div>
+    <ol>
+      <li><strong>插入：先连后面，再断前面！</strong><br>
+        <code>node-&gt;next = q-&gt;next;</code> → <code>q-&gt;next = node;</code>（写反了就会把后面整串链表丢掉！）。</li>
+      <li><strong>删除：先跨过去，再 <code>free</code>！</strong><br>
+        <code>pre-&gt;next = p-&gt;next;</code> → <code>free(p);</code>（千万别 <code>free(p)</code> 之后再读 <code>p-&gt;next</code>！）。</li>
+      <li><strong>访问 <code>p-&gt;next</code> 之前，先确认 <code>p != NULL</code>！</strong>（对空指针用 <code>-&gt;</code> 是链表崩溃头号元凶）。</li>
+    </ol>
+  </div>
+
+  <h2><span class="sec-no">7.4</span> 完整模板：单链表 5 件套（无虚拟头结点版）</h2>
+  <p>如果机试让你写整道题，你可以用自己喜欢的虚拟头结点；但<strong>如果机试是“补全函数”题</strong>（比如 <code>Node *del(Node *head, int key)</code>），题目传进来的往往是<strong>裸 <code>head</code></strong>（课件 P36 就是这样）。<strong>裸 <code>head</code> 的铁律：凡是可能改变首结点的函数，都必须 <code>return head;</code>，且调用方要写 <code>head = ...(head, ...);</code>！</strong></p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l7_list_bare.c · 建表(头插/尾插)、遍历、有序插入、删除、释放</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+// 辅助：创建单个新结点
+Node *new_node(int x) {
+    Node *node = (Node *)malloc(sizeof(Node));
+    if (node != NULL) {
+        node-&gt;data = x;
+        node-&gt;next = NULL;
+    }
+    return node;
+}
+
+// 1A. 头插法建表（输入 1 2 3 -1，得到 3 -&gt; 2 -&gt; 1）
+Node *push_front(Node *head, int x) {
+    Node *node = new_node(x);
+    node-&gt;next = head;   // 先连原头结点
+    return node;         // 新结点成为新头结点
+}
+
+// 1B. 尾插法建表（输入 1 2 3 -1，保持原序 1 -&gt; 2 -&gt; 3）
+Node *build_tail(void) {
+    Node *head = NULL, *tail = NULL;
+    int x;
+    while (scanf("%d", &amp;x) == 1 &amp;&amp; x != -1) {
+        Node *node = new_node(x);
+        if (head == NULL) {
+            head = tail = node;  // 空表：头尾都是它
+        } else {
+            tail-&gt;next = node;   // 挂到尾巴后面
+            tail = node;         // 更新 tail
+        }
+    }
+    return head;
+}
+
+// 2. 遍历打印（空格分隔，行尾无多余空格）
+void print_list(const Node *head) {
+    for (const Node *p = head; p != NULL; p = p-&gt;next) {
+        if (p != head) printf(" ");
+        printf("%d", p-&gt;data);
+    }
+    printf("\n");
+}
+
+// 3. 在升序链表中插入 x，保持升序（覆盖空表、插头、插中、插尾）
+Node *insert_sorted(Node *head, int x) {
+    Node *node = new_node(x);
+    if (head == NULL || x &lt;= head-&gt;data) { // 情况①：空表或插在最前面
+        node-&gt;next = head;
+        return node;
+    }
+    Node *pre = head;
+    while (pre-&gt;next != NULL &amp;&amp; pre-&gt;next-&gt;data &lt; x) {
+        pre = pre-&gt;next;
+    }
+    node-&gt;next = pre-&gt;next; // ★ 先连后面
+    pre-&gt;next = node;       // ★ 再断前面
+    return head;
+}
+
+// 4. 删除【第一个】等于 key 的结点（修复了课件 P36 空表崩溃问题）
+Node *del_first(Node *head, int key) {
+    if (head == NULL) return NULL;         // ★ 必须先判空！
+    Node *p = head, *pre = NULL;
+    while (p != NULL &amp;&amp; p-&gt;data != key) {
+        pre = p;
+        p = p-&gt;next;
+    }
+    if (p == NULL) return head;            // 没找到
+    if (p == head) {
+        head = head-&gt;next;                 // 删的是首结点
+    } else {
+        pre-&gt;next = p-&gt;next;               // 删的是中间或尾结点
+    }
+    free(p);                               // ★ 跨过去之后再 free
+    return head;
+}
+
+// 5. 彻底释放整条链表（★ 必须先存 nxt 再 free！）
+void free_list(Node *head) {
+    Node *p = head;
+    while (p != NULL) {
+        Node *nxt = p-&gt;next;
+        free(p);
+        p = nxt;
+    }
+}
+
+int main(void) {
+    Node *head = NULL;
+    head = insert_sorted(head, 20);
+    head = insert_sorted(head, 10);
+    head = insert_sorted(head, 30);
+    head = insert_sorted(head, 25);
+    print_list(head);               // 10 20 25 30
+
+    head = del_first(head, 10);     // 删头
+    head = del_first(head, 25);     // 删中
+    head = del_first(head, 99);     // 删不存在
+    print_list(head);               // 20 30
+
+    free_list(head);
+    head = NULL;
+    return 0;
+}</code></pre>
+    <div class="code-out">10 20 25 30
+20 30</div>
+  </div>
+
+  <h2><span class="sec-no">7.5</span> 为什么自写题推荐“虚拟头结点（哨兵）”？</h2>
+  <p>在真正的首结点前面多放一个不存数据的栈上假结点 <code>Node dummy = {0, head};</code>，原来的首结点就变成了“普通中间结点”，<strong>所有 <code>if (p == head)</code> 特判全部消失！</strong>哪怕是题目传裸 <code>head</code>，你也可以在函数<strong>内部</strong>临时挂一个 <code>dummy</code>，最后 <code>return dummy.next;</code>：</p>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l7_del_all_dummy.c · 删除【所有】等于 key 的结点（神清气爽版）</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>Node *del_all(Node *head, int key) {
+    Node dummy = {0, head};   // 临时挂在栈上，不用 free！
+    Node *pre = &amp;dummy;
+    Node *p = head;
+    while (p != NULL) {
+        if (p-&gt;data == key) {
+            pre-&gt;next = p-&gt;next;
+            free(p);
+            p = pre-&gt;next;    // ★ 注意：删除时 pre 不能后移！（否则会漏掉连续的 key）
+        } else {
+            pre = p;
+            p = p-&gt;next;
+        }
+    }
+    return dummy.next;        // 返回真正的新头结点
+}</code></pre>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">老课件避坑（第 8 章 P36）</div>
+    <p>课件的 <code>del</code> 函数直接写了 <code>while ((p-&gt;num != key) &amp;&amp; (p-&gt;next != NULL))</code>，<strong>没有检查 <code>head == NULL</code></strong>！如果传入空链表，第一步 <code>p-&gt;num</code> 就会直接崩溃。另外里面还漏了 <code>int score</code> 后的分号。自己写题务必先判 <code>p != NULL</code>！</p>
+  </div>
+
+  <h2><span class="sec-no">7.6</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l7"></div>
+
+  <div class="ex-card" data-ex="l7-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 7-1：尾插法建表 + 删除所有指定值（合体练习）</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>第一行输入若干整数以 <code>-1</code> 结束，按<strong>输入原顺序</strong>（尾插法）建立单链表；第二行输入整数 <code>d</code>，删除链表中所有等于 <code>d</code> 的结点，按空格分隔输出剩余元素（空表输出 <code>EMPTY</code>），最后释放链表。</p>
+    <div class="io-grid">
+      <div class="io-box"><b>输入样例</b>2 2 5 2 8 2 -1
+2</div>
+      <div class="io-box"><b>输出样例</b>5 8</div>
+    </div>
+    <p style="font-size:0.86em;color:var(--muted);">必测边界：<code>-1</code> / <code>2</code>（空表）、<code>2 2 2 -1</code> / <code>2</code>（全删光 → <code>EMPTY</code>）、<code>2 3 4 -1</code> / <code>2</code>（删头）、<code>3 4 2 -1</code> / <code>2</code>（删尾）。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_7_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int v;
+    struct Node *next;
+} Node;
+
+Node *build_tail(void) {
+    Node dummy = {0, NULL}, *tail = &amp;dummy;
+    int x;
+    while (scanf("%d", &amp;x) == 1 &amp;&amp; x != -1) {
+        Node *node = (Node *)malloc(sizeof(Node));
+        node-&gt;v = x;
+        node-&gt;next = NULL;
+        tail-&gt;next = node;
+        tail = node;
+    }
+    return dummy.next;
+}
+
+Node *del_all(Node *head, int d) {
+    Node dummy = {0, head}, *pre = &amp;dummy, *p = head;
+    while (p != NULL) {
+        if (p-&gt;v == d) {
+            pre-&gt;next = p-&gt;next;
+            free(p);
+            p = pre-&gt;next;
+        } else {
+            pre = p;
+            p = p-&gt;next;
+        }
+    }
+    return dummy.next;
+}
+
+void free_list(Node *head) {
+    while (head != NULL) {
+        Node *nxt = head-&gt;next;
+        free(head);
+        head = nxt;
+    }
+}
+
+int main(void) {
+    Node *head = build_tail();
+    int d;
+    scanf("%d", &amp;d);
+    head = del_all(head, d);
+    if (head == NULL) {
+        printf("EMPTY\n");
+    } else {
+        for (Node *p = head; p != NULL; p = p-&gt;next) {
+            printf("%s%d", p == head ? "" : " ", p-&gt;v);
+        }
+        printf("\n");
+    }
+    free_list(head);
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <div class="ex-card" data-ex="l7-2">
+    <div class="ex-top">
+      <span class="ex-title">编程 7-2：原地反转单链表（高频进阶）</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>编写函数 <code>Node *reverse_list(Node *head)</code>，不新开结点，直接把单链表箭头全部反向（如 <code>1 -&gt; 2 -&gt; 3</code> 变成 <code>3 -&gt; 2 -&gt; 1</code>）并返回新头结点。</p>
+    <details class="fold"><summary>查看思路提示</summary><div class="fold-bd">三指针 <code>pre = NULL, cur = head</code>。循环内 4 步：① <code>nxt = cur-&gt;next</code>（先留后路）；② <code>cur-&gt;next = pre</code>（翻转箭头）；③ <code>pre = cur</code>；④ <code>cur = nxt</code>。最后返回 <code>pre</code>！</div></details>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_7_2.c（核心函数）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>Node *reverse_list(Node *head) {
+    Node *pre = NULL, *cur = head;
+    while (cur != NULL) {
+        Node *nxt = cur-&gt;next; // ① 先存下一个
+        cur-&gt;next = pre;       // ② 箭头反向
+        pre = cur;             // ③ pre 前进
+        cur = nxt;             // ④ cur 前进
+    }
+    return pre;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l7" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l6" type="button">← 上一课：结构体</button>
+    <button class="foot-btn done-btn" data-done="l7" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l8" type="button">下一课：指针进阶（二维/二级/函数指针） →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 8 ==================== -->
+<article class="lesson" id="l8" data-lesson="l8" data-title="第 8 课：二维/二级指针与函数指针">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-purple">第 8 课 · 进阶补齐</span>
+      <span class="badge b-muted">对应课件：第 7 章 P36–P43、P49–P78</span>
+      <span class="badge b-muted">约 40 分钟</span>
+      <span class="badge b-warn">选择/填空冲高分</span>
+    </div>
+    <h1>第 8 课：二维/二级指针与函数指针</h1>
+    <p class="lesson-lead">先把心态放轻松：前 7 课已经拿下了绝大多数机试编程分。这一课补齐第 7 章剩下的 5 个进阶点——重点攻克<strong>8.1 二维数组行/列指针</strong>和<strong>8.2 指针数组</strong>，8.3–8.5 先做到<strong>能看懂、会做选择填空</strong>即可！</p>
+    <div class="goals">
+      <strong>本课学习目标</strong>
+      <ul>
+        <li>分清二维数组中的<strong>行指针</strong>（<code>a + i</code>）与<strong>列指针</strong>（<code>a[i]</code> / <code>*(a + i)</code>）。</li>
+        <li>彻底区分 <strong>指针数组</strong> <code>int *p[4]</code> 与 <strong>数组指针</strong> <code>int (*p)[4]</code>，会用 <code>char *[]</code> 排字符串。</li>
+        <li>看懂函数指针、返回指针的函数（严禁返回局部地址）、二级指针 <code>int **p</code> 与 <code>argc/argv</code>。</li>
+        <li>用“由内向外”口诀 10 秒拆解任意复杂指针声明。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">8.1</span> 二维数组与指针（<span style="font-size:0.75em;color:var(--warn);">选择高频</span>）</h2>
+  <p>把 <code>int a[3][4]</code> 想象成：<strong>一个由 3 个元素（<code>a[0]</code>、<code>a[1]</code>、<code>a[2]</code>）组成的大数组，而每个元素本身又是一个含 4 个 <code>int</code> 的一维数组。</strong></p>
+
+  <div class="diagram">
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <div class="mem-row" style="gap:6px;">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--accent);width:90px;text-align:right;"><strong>a</strong> / a[0] →</span>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x2000</div><div class="c-val">a[0][0]</div></div>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x2004</div><div class="c-val">a[0][1]</div></div>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x2008</div><div class="c-val">a[0][2]</div></div>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x200C</div><div class="c-val">a[0][3]</div></div>
+      </div>
+      <div class="mem-row" style="gap:6px;">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--ok);width:90px;text-align:right;"><strong>a+1</strong> / a[1] →</span>
+        <div class="cell hl-ok" style="min-width:58px;"><div class="c-addr">0x2010</div><div class="c-val">a[1][0]</div></div>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x2014</div><div class="c-val">a[1][1]</div></div>
+        <div class="cell hl" style="min-width:58px;"><div class="c-addr">0x2018</div><div class="c-val">a[1][2]</div></div>
+        <div class="cell" style="min-width:58px;"><div class="c-addr">0x201C</div><div class="c-val">a[1][3]</div></div>
+      </div>
+    </div>
+    <div class="diagram-cap"><code>a + 1</code> 和 <code>a[1]</code> 的<strong>地址数值完全一样</strong>（都是 <code>0x2010</code>），但<strong>步长（类型）不同</strong>！<code>(a + 1) + 1</code> 跳过<strong>一整行</strong>（+16 字节），<code>a[1] + 1</code> 只跳过<strong>一个元素</strong>（+4 字节）。</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>表达式</th><th>含义（以 <code>int a[3][4]</code> 为例）</th><th>指针类型（加 1 跨多大）</th></tr></thead>
+      <tbody>
+        <tr><td><code>a</code>, <code>&amp;a[0]</code></td><td>第 0 行首地址</td><td><strong>行指针</strong> <code>int (*)[4]</code>（+1 跨 1 行）</td></tr>
+        <tr><td><code>a + i</code>, <code>&amp;a[i]</code></td><td>第 <code>i</code> 行首地址</td><td><strong>行指针</strong> <code>int (*)[4]</code>（+1 跨 1 行）</td></tr>
+        <tr><td><code>a[i]</code>, <code>*(a + i)</code>, <code>&amp;a[i][0]</code></td><td>第 <code>i</code> 行第 0 列元素地址</td><td><strong>列指针</strong> <code>int *</code>（+1 跨 1 个 <code>int</code>）</td></tr>
+        <tr><td><code>a[i] + j</code>, <code>*(a + i) + j</code>, <code>&amp;a[i][j]</code></td><td>第 <code>i</code> 行第 <code>j</code> 列元素地址</td><td><strong>列指针</strong> <code>int *</code></td></tr>
+        <tr><td><code>a[i][j]</code>, <code>*(a[i] + j)</code>, <code>*(*(a + i) + j)</code></td><td>第 <code>i</code> 行第 <code>j</code> 列元素的<strong>值</strong></td><td><code>int</code>（值，不是指针）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-core">
+    <div class="box-title">巧记二维数组解引用：每加一个 <code>*</code>，降一级！</div>
+    <p><code>a</code> 是行指针 → <code>*a</code>（即 <code>a[0]</code>）降成列指针 → <code>**a</code>（即 <code>a[0][0]</code>）降成元素值！</p>
+    <p>也可以用普通列指针把二维数组当成连续的一维数组遍历：<code>int *p = &amp;a[0][0];</code>（或 <code>p = a[0];</code>），然后 <code>for (int i = 0; i &lt; 12; i++) printf("%d ", p[i]);</code>。<strong>注意不能直接写 <code>int *p = a;</code></strong>（类型不匹配，会警告！）。</p>
+  </div>
+
+  <h2><span class="sec-no">8.2</span> 指针数组 vs 数组指针（<span style="font-size:0.75em;color:var(--warn);">选择必考</span>）</h2>
+  <p>只差一对括号，意思天差地别（因为 <code>[]</code> 优先级高于 <code>*</code>）：</p>
+  <div class="cols-2">
+    <div class="card-mini">
+      <h4><code>int *p[4];</code> — 指针数组</h4>
+      <p>本质是<strong>数组</strong>！里面装了 4 个元素，每个元素都是 <code>int *</code> 指针。</p>
+      <p>最常用场景：<code>const char *name[5]</code> 存 5 个长度不等的字符串首地址，比 <code>char name[5][20]</code> 省空间，<strong>排序时只需交换两个指针，不用拷贝字符串！</strong></p>
+    </div>
+    <div class="card-mini">
+      <h4><code>int (*p)[4];</code> — 数组指针（行指针）</h4>
+      <p>本质是<strong>指针</strong>（只有 1 个指针变量）！它指向一个“含 4 个 <code>int</code> 的一维数组”。</p>
+      <p>最常用场景：指向二维数组的一行，<code>int (*p)[4] = a;</code>，<code>p++</code> 跳到下一行，与函数形参 <code>int a[][4]</code> 完全等价。</p>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l8_ptr_array_sort.c · 指针数组对字符串排序</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+void sort_names(const char *name[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int k = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (strcmp(name[j], name[k]) &lt; 0) k = j;
+        }
+        if (k != i) {
+            const char *tmp = name[i]; // ★ 只交换指针（8字节），不动字符串内容！
+            name[i] = name[k];
+            name[k] = tmp;
+        }
+    }
+}
+
+int main(void) {
+    const char *name[] = {"Follow me", "BASIC", "Great Wall", "FORTRAN", "Computer"};
+    int n = 5;
+    sort_names(name, n);
+    for (int i = 0; i &lt; n; i++) {
+        printf("%s\n", name[i]);
+    }
+    return 0;
+}</code></pre>
+    <div class="code-out">BASIC
+Computer
+FORTRAN
+Follow me
+Great Wall</div>
+  </div>
+
+  <h2><span class="sec-no">8.3</span> 函数指针 &amp; 返回指针的函数（<span style="font-size:0.75em;color:var(--muted);">看懂为主</span>）</h2>
+  <ul>
+    <li><strong>函数指针</strong>：函数名本身就是该函数代码在内存中的入口地址。定义：<code>int (*fun)(int, int);</code>（括号不能省！）。赋值 <code>fun = max;</code>，调用 <code>fun(a, b)</code> 或 <code>(*fun)(a, b)</code> 均可。<strong>不能</strong>对函数指针做 <code>++</code> / <code>--</code>。</li>
+    <li><strong>常见用途</strong>：把函数作为参数传给另一个函数（“回调”思想，比如一个通用 <code>process</code> 函数根据传入 <code>max</code>/<code>min</code>/<code>add</code> 执行不同运算）。</li>
+    <li><strong>返回指针的函数</strong>（指针函数）：如 <code>int *find_max(int *a, int *b)</code>，注意没有括住 <code>*find_max</code> 的括号！</li>
+  </ul>
+
+  <div class="cols-2">
+    <div class="code-wrap" style="margin:0;">
+      <div class="code-bar"><span>函数指针作参数（回调）</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>int add(int x, int y) { return x + y; }
+int mul(int x, int y) { return x * y; }
+
+void process(int a, int b, int (*op)(int, int)) {
+    printf("%d\n", op(a, b));
+}
+// main 中：
+// process(3, 4, add);  -&gt; 输出 7
+// process(3, 4, mul);  -&gt; 输出 12</code></pre>
+    </div>
+    <div class="code-wrap" style="margin:0;">
+      <div class="code-bar"><span>返回指针：绝对不能返回局部变量地址！</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>// ✅ 正确：返回的是外部传进来的地址
+int *bigger_ok(int *x, int *y) {
+    return (*x &gt; *y) ? x : y;
+}
+// ❌ 严重错误：x、y 是形参，返回后立刻销毁！
+int *bigger_bad(int x, int y) {
+    return (x &gt; y) ? &amp;x : &amp;y; // 悬空指针！
+}</code></pre>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">8.4</span> 二级指针 &amp; 命令行参数（<span style="font-size:0.75em;color:var(--muted);">看懂为主</span>）</h2>
+  <p><strong>二级指针</strong>：专门存放<strong>一级指针变量的地址</strong>的指针，定义：<code>int **p2;</code>。</p>
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="cell hl-ok"><div class="c-addr">0x1000</div><div class="c-val">5</div><div class="c-name">int i</div></div>
+      <div class="arrow-box"><span class="big">←</span><code>*p1</code> / <code>**p2</code></div>
+      <div class="cell hl"><div class="c-addr">0x2000</div><div class="c-val">0x1000</div><div class="c-name">int *p1</div></div>
+      <div class="arrow-box"><span class="big">←</span><code>*p2</code></div>
+      <div class="cell hl"><div class="c-addr">0x3000</div><div class="c-val">0x2000</div><div class="c-name">int **p2</div></div>
+    </div>
+    <div class="diagram-cap">唯一核心用途：想在子函数里<strong>修改外部一级指针的指向</strong>（而不是改它指向的值），就传 <code>&amp;p</code>，形参用 <code>int **</code>！另外，<strong>指针数组 <code>char *q[]</code> 作形参时等价于 <code>char **q</code></strong>（但作普通变量定义时不同：<code>q</code> 占数组空间，<code>p</code> 只占 1 个指针空间）。</div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l8_ptr_swap_and_argv.c · 二级指针交换指向 + 命令行参数</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 真正交换 main 里两个一级指针 p、q 的指向
+void swap_ptr(int **r, int **s) {
+    int *t = *r;
+    *r = *s;
+    *s = t;
+}
+
+// 命令行参数：若运行 test.exe hello world
+// 则 argc = 3，argv[0]="test.exe"，argv[1]="hello"，argv[2]="world"
+int main(int argc, char *argv[]) {
+    int a = 1, b = 2, *p = &amp;a, *q = &amp;b;
+    swap_ptr(&amp;p, &amp;q);
+    printf("*p=%d, *q=%d (a=%d, b=%d)\n", *p, *q, a, b); // 2, 1 (a,b本身没变)
+
+    for (int i = 0; i &lt; argc; i++) {
+        printf("argv[%d] = %s\n", i, argv[i]);
+    }
+    return 0;
+}</code></pre>
+  </div>
+
+  <h2><span class="sec-no">8.5</span> 核心交互：复杂指针声明拆解器</h2>
+  <p>对应课件 P77–P78 全部题型。<strong>口诀（由内向外，右先左后）</strong>：找到变量名 <code>p</code> → 先看它紧挨着的<strong>右边</strong>（<code>[]</code> 是数组，<code>()</code> 是函数）→ 再看<strong>左边</strong>（<code>*</code> 是指针）→ 遇到括号就先把括号里当整体读完！</p>
+
+  <div class="widget" id="declWidget">
+    <div class="widget-hd">
+      <span>交互拆解器：点击任一声明查看逐步翻译</span>
+    </div>
+    <div class="widget-bd">
+      <div class="tabs" id="declTabs"></div>
+      <div id="declBody"></div>
+    </div>
+  </div>
+
+  <h2><span class="sec-no">8.6</span> 随堂自测与编程练习</h2>
+  <div class="quiz-slot" data-group="l8"></div>
+
+  <div class="ex-card" data-ex="l8-1">
+    <div class="ex-top">
+      <span class="ex-title">编程 8-1：读入 <code>n</code> 个字符串，用指针数组按字典序排序</span>
+      <label class="ex-check"><input type="checkbox"> 我已自己敲通</label>
+    </div>
+    <p>输入 <code>n</code>（<code>1 &lt;= n &lt;= 50</code>）和 <code>n</code> 个不含空格的单词（每个最长 30 字符）。用二维数组存字符串、用指针数组 <code>char *p[50]</code> 指向每一行，<strong>通过交换指针</strong>按升序排序并输出。</p>
+    <details class="fold"><summary>查看参考代码</summary><div class="fold-bd">
+      <div class="code-wrap"><div class="code-bar"><span>sol_8_1.c</span><button class="copy-btn" type="button">复制</button></div>
+      <pre class="code"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    int n;
+    char words[50][35];
+    char *p[50];
+    scanf("%d", &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%s", words[i]);
+        p[i] = words[i];     // p[i] 指向第 i 行首地址
+    }
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (strcmp(p[j], p[j + 1]) &gt; 0) {
+                char *t = p[j]; p[j] = p[j + 1]; p[j + 1] = t;
+            }
+        }
+    }
+    for (int i = 0; i &lt; n; i++) {
+        printf("%s\n", p[i]);
+    }
+    return 0;
+}</code></pre></div>
+    </div></details>
+  </div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l8" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l7" type="button">← 上一课：单链表</button>
+    <button class="foot-btn done-btn" data-done="l8" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="l9" type="button">下一课：共用体、枚举与考前速查 →</button>
+  </div>
+</article>
+
+<!-- ==================== LESSON 9 ==================== -->
+<article class="lesson" id="l9" data-lesson="l9" data-title="第 9 课：共用体、枚举与考前速查">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-purple">第 9 课 · 收尾总复盘</span>
+      <span class="badge b-muted">对应课件：第 8 章 8.2–8.5（P37–P50）</span>
+      <span class="badge b-muted">约 25 分钟</span>
+      <span class="badge b-warn">选择/填空 + 考前清单</span>
+    </div>
+    <h1>第 9 课：共用体、枚举与考前速查</h1>
+    <p class="lesson-lead">最后一课很轻松：搞定 <code>union</code>、<code>enum</code> 和 <code>typedef</code> 三个小知识点，再把整套 6–8 章的<strong>5 大高频代码模板</strong>和<strong>考前排错清单</strong>收进一页。</p>
+  </div>
+
+  <h2><span class="sec-no">9.1</span> 共用体 <code>union</code>（联合体）</h2>
+  <p>结构体给每个成员<strong>各自</strong>分一间房；共用体让所有成员<strong>合租同一间房</strong>（共占同一段起始地址的内存）以节省空间。</p>
+
+  <div class="diagram">
+    <div class="mem-row">
+      <div class="frame">
+        <div class="frame-hd">struct S { char c; int i; double d; };</div>
+        <div class="cells">
+          <div class="cell" style="min-width:45px;"><div class="c-val">c</div><div class="c-name">1B</div></div>
+          <div class="cell" style="min-width:75px;"><div class="c-val">i</div><div class="c-name">4B</div></div>
+          <div class="cell" style="min-width:115px;"><div class="c-val">d</div><div class="c-name">8B</div></div>
+        </div>
+        <p style="margin:6px 0 0;font-size:12px;text-align:center;">各自独立，互不覆盖<br>大小 = 之和 + 对齐（如 16B）</p>
+      </div>
+      <div class="frame" style="border-color:var(--purple);">
+        <div class="frame-hd" style="color:var(--purple);">union U { char c; int i; double d; };</div>
+        <div class="cells">
+          <div class="cell hl" style="min-width:170px;border-color:var(--purple);"><div class="c-val">c / i / d 重叠</div><div class="c-name">同一起始地址，大小 = 8B</div></div>
+        </div>
+        <p style="margin:6px 0 0;font-size:12px;text-align:center;"><code>&amp;u == &amp;u.c == &amp;u.i == &amp;u.d</code><br>大小 ≥ 最长成员（且按最大对齐取整）</p>
+      </div>
+    </div>
+  </div>
+
+  <ul>
+    <li><strong>4 条核心特点</strong>：① 同一时刻<strong>只有最后一次赋值</strong>的成员有效（写新成员会覆盖旧成员）；② 共用体变量和所有成员起始地址相同；③ 大小等于最长成员大小（按对齐向上取整）；④ 不能直接 <code>printf("%d", u)</code>，只能引用成员 <code>u.i</code>。</li>
+    <li><strong>典型用法</strong>：和结构体嵌套，配一个标志字段 <code>job</code> 记录当前存的是谁（如教师存教研室 <code>office</code>，学生存班级 <code>cls</code>）。</li>
+  </ul>
+
+  <div class="code-wrap">
+    <div class="code-bar"><span>l9_union.c · 结构体嵌套共用体（已修正课件 P42 的两处 bug）</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    char name[15];
+    int age;
+    char job;           // 's' 表示学生，'t' 表示教师
+    union {
+        int cls;        // 班级（避免用 class，以免在 C++ 模式下冲突）
+        char office[15];// 教研室
+    } dep;
+} Member;
+
+int main(void) {
+    Member m;
+    // ★ %c 前加空格跳过空白字符！
+    scanf("%s %d %c", m.name, &amp;m.age, &amp;m.job);
+    if (m.job == 's') {
+        scanf("%d", &amp;m.dep.cls);     // ★ 课件漏了 &amp;！
+        printf("%s %d s class=%d\n", m.name, m.age, m.dep.cls);
+    } else {
+        scanf("%s", m.dep.office);   // 字符数组名本身是地址，不加 &amp;
+        printf("%s %d t office=%s\n", m.name, m.age, m.dep.office);
+    }
+    return 0;
+}</code></pre>
+  </div>
+  <p style="font-size:0.88em;color:var(--muted);">注：老课件 P39 说共用体不能初始化、不能作函数参数，那是 C89 之前的旧规则；现代 C 允许初始化首个成员（如 <code>union U u = {'A'};</code>），也允许作函数参数或返回值。</p>
+
+  <h2><span class="sec-no">9.2</span> 枚举类型 <code>enum</code></h2>
+  <p>当一个变量只有<strong>有限几种固定取值</strong>（如星期、颜色、状态）时，用枚举把它们一一列举出来，提高可读性。</p>
+  <div class="code-wrap">
+    <div class="code-bar"><span>l9_enum.c · 默认值与自定义递增</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>#include &lt;stdio.h&gt;
+
+// 默认从 0 开始：RED=0, GREEN=1, BLUE=2
+enum Color { RED, GREEN, BLUE };
+
+// 手动指定后，后面的元素在此基础上每次 +1：
+// sun=7, mon=1, tue=2, wed=3, thu=4, fri=5, sat=6
+enum Weekday { sun = 7, mon = 1, tue, wed, thu, fri, sat };
+
+int main(void) {
+    enum Weekday today = sat;
+    // sat = 10;              // ❌ 错！枚举元素是常量，不能被赋值！
+    printf("%d\n", today);    // 输出 6（用 %d 输出，不能用 %s 直接打印名字！）
+    printf("%d\n", wed);      // 输出 3
+    if (today == sat) {
+        printf("weekend!\n");
+    }
+    return 0;
+}</code></pre>
+    <div class="code-out">6
+3
+weekend!</div>
+  </div>
+  <p style="font-size:0.9em;color:var(--muted);">注：若把整数赋给枚举变量，课件要求强转 <code>today = (enum Weekday)2;</code>（在纯 C 中隐式也允许，加上强转更规范且符合考题口径）。</p>
+
+  <h2><span class="sec-no">9.3</span> <code>typedef</code> 与 <code>#define</code> 的本质区别（必考！）</h2>
+  <p><code>typedef 已有类型 新类型名;</code> 只给<strong>已有类型</strong>起别名，<strong>不会</strong>创建新类型，也<strong>不能</strong>用来定义变量。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>对比项</th><th><code>typedef int* IntPtr;</code></th><th><code>#define IntPtr int*</code></th></tr></thead>
+      <tbody>
+        <tr><td>处理时机</td><td><strong>编译阶段</strong>（编译器处理）<br><em style="font-size:12px;color:var(--danger);">※老课件 P47 误写为“预编译时”</em></td><td><strong>预处理阶段</strong>（纯文本替换，不做语法检查）</td></tr>
+        <tr><td>末尾分号</td><td><strong>必须有 <code>;</code></strong></td><td><strong>不能有 <code>;</code></strong></td></tr>
+        <tr><td><strong>连续定义指针（经典考题！）</strong></td><td><code>IntPtr a, b;</code><br>等价于 <code>int *a, *b;</code>（<strong>a、b 都是指针！</strong>）</td><td><code>IntPtr a, b;</code><br>展开为 <code>int* a, b;</code>（<strong>a 是指针，b 是 int！</strong>）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="sec-no">9.4</span> 第 6–8 章 5 大高频代码模板一页速查</h2>
+  <div class="code-wrap">
+    <div class="code-bar"><span>cheatsheet_ch6_8.c · 考前 3 分钟过一遍</span><button class="copy-btn" type="button">复制</button></div>
+    <pre class="code"><code>// 【模板 1】指针多返回值（输出型参数）
+void min_max(const int *a, int n, int *mn, int *mx) {
+    *mn = *mx = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &lt; *mn) *mn = a[i];
+        if (a[i] &gt; *mx) *mx = a[i];
+    }
+}
+
+// 【模板 2】安全读整行（含空格）+ 快慢双指针过滤字符
+fgets(s, sizeof(s), stdin);
+s[strcspn(s, "\r\n")] = '\0';
+char *r = s, *w = s;
+for (; *r; r++) if (/* 要保留 *r */) *w++ = *r;
+*w = '\0';
+
+// 【模板 3】结构体数组双条件排序（主键降序，次键升序）
+typedef struct { int id; char name[20]; double score; } Stu;
+for (int i = 0; i &lt; n - 1; i++)
+    for (int j = i + 1; j &lt; n; j++)
+        if (a[j].score &gt; a[i].score ||
+           (a[j].score == a[i].score &amp;&amp; a[j].id &lt; a[i].id)) {
+            Stu t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+
+// 【模板 4】单链表：尾插建表（虚拟头结点）
+typedef struct Node { int v; struct Node *next; } Node;
+Node dummy = {0, NULL}, *tail = &amp;dummy;
+while (scanf("%d", &amp;x) == 1 &amp;&amp; x != -1) {
+    Node *p = (Node *)malloc(sizeof(Node));
+    p-&gt;v = x; p-&gt;next = NULL;
+    tail-&gt;next = p; tail = p;
+}
+Node *head = dummy.next;
+
+// 【模板 5】单链表：删全部匹配值 + 释放整条链表
+Node *del_all(Node *head, int key) {
+    Node dummy = {0, head}, *pre = &amp;dummy, *p = head;
+    while (p) {
+        if (p-&gt;v == key) { pre-&gt;next = p-&gt;next; free(p); p = pre-&gt;next; }
+        else { pre = p; p = p-&gt;next; }
+    }
+    return dummy.next;
+}
+void free_list(Node *head) {
+    while (head) { Node *nxt = head-&gt;next; free(head); head = nxt; }
+}</code></pre>
+  </div>
+
+  <h2><span class="sec-no">9.5</span> 常见崩溃速查 &amp; 机试考前检查清单</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>现象</th><th>90% 的真正原因</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Segmentation fault / 闪退</strong></td><td>① 野指针或 <code>NULL</code> 解引用（链表漏判 <code>p != NULL</code>）；② <code>scanf</code> 漏写 <code>&amp;</code>；③ 修改 <code>char *p = "abc"</code>；④ 数组越界</td></tr>
+        <tr><td><strong>字符串尾巴出现乱码</strong></td><td>手动拷贝/删除/逆序后<strong>忘了补 <code>'\0'</code></strong>，或数组长度没多留 1 位给 <code>'\0'</code></td></tr>
+        <tr><td><strong><code>scanf("%c")</code> 跳过不让输入</strong></td><td>吃掉了上一行留下的回车 <code>'\n'</code>！改成 <code>scanf(" %c", &amp;ch)</code>（前面加空格）</td></tr>
+        <tr><td><strong>链表删除漏删一半</strong></td><td>连续命中 <code>key</code> 时，删除分支里错写了 <code>pre = p;</code>（删除时 <code>pre</code> 必须原地不动）</td></tr>
+        <tr><td><strong>链表改了但外面没变</strong></td><td>删/插了首结点却没 <code>return head;</code>，或调用方写了 <code>del(head, k);</code> 忘了 <code>head = del(head, k);</code></td></tr>
+        <tr><td><strong>输出奇怪的大整数/垃圾值</strong></td><td>局部 <code>auto</code> 变量未初始化；或指针 <code>p++</code> 扫描完忘了 <code>p = a;</code>；或返回了局部变量地址</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="chk-list" id="examChecklist">
+    <li><label><input type="checkbox" data-chk="c1"> 每个 <code>struct</code> / <code>union</code> / <code>enum</code> 右花括号后都加了分号 <code>;</code></label></li>
+    <li><label><input type="checkbox" data-chk="c2"> 函数写在 <code>main</code> 后面时，前面都写了带分号的函数声明</label></li>
+    <li><label><input type="checkbox" data-chk="c3"> 所有 <code>scanf</code> 普通变量带 <code>&amp;</code>，数组名/指针/字符串不带 <code>&amp;</code>，<code>%c</code> 前注意空白</label></li>
+    <li><label><input type="checkbox" data-chk="c4"> <code>malloc</code> 记得 <code>#include &lt;stdlib.h&gt;</code>，<code>strlen/strcpy/strcmp</code> 记得 <code>#include &lt;string.h&gt;</code></label></li>
+    <li><label><input type="checkbox" data-chk="c5"> 字符串操作末尾全部补 <code>'\0'</code>，输出行尾不多打空格、记得换行</label></li>
+    <li><label><input type="checkbox" data-chk="c6"> 交卷前已用 5 组边界自测：空、单元素、首位、末尾、不存在/连续重复</label></li>
+  </ul>
+
+  <h2><span class="sec-no">9.6</span> 随堂自测</h2>
+  <div class="quiz-slot" data-group="l9"></div>
+
+  <details class="fold">
+    <summary>我的本课笔记（自动保存）</summary>
+    <div class="fold-bd"><textarea class="note-area" data-note="l9" placeholder="记下你容易忘的点或错题..."></textarea></div>
+  </details>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l8" type="button">← 上一课：指针进阶</button>
+    <button class="foot-btn done-btn" data-done="l9" type="button">○ 标记本课已完成</button>
+    <button class="foot-btn primary" data-jump="final" type="button">进入综合自测（18 题） →</button>
+  </div>
+</article>
+
+<!-- ==================== FINAL QUIZ ==================== -->
+<article class="lesson" id="final" data-title="综合自测（18 题）">
+  <div class="lesson-head">
+    <div class="badges">
+      <span class="badge b-core">全 6–8 章综合检测</span>
+      <span class="badge b-muted">共 18 道单选题</span>
+      <span class="badge b-ok">即时判分与解析</span>
+    </div>
+    <h1>综合自测（18 题）</h1>
+    <p class="lesson-lead">每题对应一个第 6–8 章高频考点。答完后可用“只看错题”集中复盘；目标：<strong>15 / 18 及以上</strong>。</p>
+  </div>
+
+  <div class="q-bar">
+    <div>已答 <strong id="fqDone">0</strong> / 18 题 ｜ 答对 <strong id="fqRight" style="color:var(--ok);">0</strong> 题 ｜ 正确率 <strong id="fqRate">—</strong></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="ctrl-btn" id="fqWrongBtn" type="button" style="font-family:var(--sans);">只看错题</button>
+      <button class="ctrl-btn" id="fqResetBtn" type="button" style="font-family:var(--sans);">重做总测</button>
+    </div>
+  </div>
+
+  <div class="quiz-slot" data-group="final"></div>
+
+  <div class="lesson-foot">
+    <button class="foot-btn" data-jump="l9" type="button">← 返回第 9 课</button>
+    <button class="foot-btn primary" data-jump="intro" type="button">回到导读页</button>
+  </div>
+</article>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORE_KEY = "neu_c_ch6_8_tutorial_v1";
+  const LESSON_IDS = ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8", "l9"];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const s = JSON.parse(raw);
+        return {
+          theme: s.theme || "light",
+          fs: s.fs || "md",
+          active: s.active || "intro",
+          done: s.done || {},
+          ex: s.ex || {},
+          quiz: s.quiz || {},
+          notes: s.notes || {},
+          chk: s.chk || {}
+        };
+      }
+    } catch (e) {}
+    return { theme: "light", fs: "md", active: "intro", done: {}, ex: {}, quiz: {}, notes: {}, chk: {} };
+  }
+
+  const state = loadState();
+  try { const _st = localStorage.getItem("studyhub_theme_v1"); if (_st === "light" || _st === "eye" || _st === "dark") state.theme = _st; } catch (e) {}
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ---------- Countdown ----------
+  (function updateCountdown() {
+    const el = document.getElementById("countdownBadge");
+    const exam = new Date(2026, 11, 27); // 2026-12-27 local
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((exam - today) / 86400000);
+    if (diff > 0) el.textContent = "距二次机试 12/27 还有 " + diff + " 天";
+    else if (diff === 0) el.textContent = "今天 9:30 二次机试！加油";
+    else el.textContent = "二次机试已过 · 冲刺期末";
+  })();
+
+  // ---------- Theme & Font Size ----------
+  function applyPrefs() {
+    document.documentElement.dataset.theme = state.theme === "light" ? "" : state.theme;
+    document.documentElement.dataset.fs = state.fs;
+    document.querySelectorAll('[data-theme]').forEach(b => {
+      if (b.tagName === "BUTTON") b.classList.toggle("active", b.dataset.theme === state.theme);
+    });
+    document.querySelectorAll('[data-fs]').forEach(b => {
+      if (b.tagName === "BUTTON") b.classList.toggle("active", b.dataset.fs === state.fs);
+    });
+  }
+  document.querySelectorAll('button[data-theme]').forEach(b => {
+    b.addEventListener("click", () => { state.theme = b.dataset.theme; try { localStorage.setItem("studyhub_theme_v1", state.theme); } catch (e) {} applyPrefs(); saveState(); });
+  });
+  document.querySelectorAll('button[data-fs]').forEach(b => {
+    b.addEventListener("click", () => { state.fs = b.dataset.fs; applyPrefs(); saveState(); });
+  });
+  applyPrefs();
+
+  // ---------- C Syntax Highlighter (single-pass) ----------
+  const KW = new Set([
+    "if","else","for","while","do","switch","case","default","break","continue",
+    "return","goto","sizeof","typedef","struct","union","enum","const","static",
+    "extern","auto","register","volatile","NULL"
+  ]);
+  const TY = new Set([
+    "void","char","short","int","long","float","double","signed","unsigned","size_t",
+    "Stu","Date","Person","Node","Member"
+  ]);
+  const TOKEN_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#[ \t]*[a-zA-Z]+[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?[uUlLfF]*)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b(?=\s*\()|\b([A-Za-z_][A-Za-z0-9_]*)\b/gm;
+
+  function highlightC(raw) {
+    let out = "";
+    let last = 0;
+    raw.replace(TOKEN_RE, (m, com, pre, str, num, fn, id, idx) => {
+      out += esc(raw.slice(last, idx));
+      if (com) out += '<span class="tk-com">' + esc(com) + '</span>';
+      else if (pre) out += '<span class="tk-pre">' + esc(pre) + '</span>';
+      else if (str) out += '<span class="tk-str">' + esc(str) + '</span>';
+      else if (num) out += '<span class="tk-num">' + esc(num) + '</span>';
+      else if (fn) {
+        const cls = KW.has(fn) ? "tk-kw" : "tk-fn";
+        out += '<span class="' + cls + '">' + esc(fn) + '</span>';
+      } else if (id) {
+        if (KW.has(id)) out += '<span class="tk-kw">' + esc(id) + '</span>';
+        else if (TY.has(id)) out += '<span class="tk-ty">' + esc(id) + '</span>';
+        else out += esc(id);
+      }
+      last = idx + m.length;
+      return m;
+    });
+    out += esc(raw.slice(last));
+    return out;
+  }
+
+  function enhanceCodeBlocks(root) {
+    (root || document).querySelectorAll("pre.code > code").forEach(code => {
+      if (code.dataset.hl) return;
+      const raw = code.textContent;
+      code.dataset.raw = raw;
+      code.dataset.hl = "1";
+      code.innerHTML = highlightC(raw);
+    });
+  }
+  enhanceCodeBlocks(document);
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    const wrap = btn.closest(".code-wrap");
+    const code = wrap && wrap.querySelector("pre.code > code");
+    if (!code) return;
+    const text = code.dataset.raw || code.textContent;
+    const finish = () => {
+      const old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(finish);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+      finish();
+    }
+  });
+
+  // ---------- Build per-lesson TOC & Search Index ----------
+  const searchIndex = [];
+  document.querySelectorAll(".lesson").forEach(art => {
+    const id = art.id;
+    const title = art.dataset.title || id;
+    searchIndex.push({ target: id, anchor: null, label: title, sub: "整页" });
+    const navBtn = document.querySelector('.nav-btn[data-target="' + id + '"]');
+    const toc = navBtn ? navBtn.nextElementSibling : null;
+    art.querySelectorAll("h2").forEach((h2, i) => {
+      const aid = id + "-s" + (i + 1);
+      h2.id = aid;
+      const txt = h2.textContent.replace(/^\d+(?:\.\d+)?\s*/, "").trim();
+      searchIndex.push({ target: id, anchor: aid, label: txt, sub: title });
+      if (toc && toc.classList.contains("nav-toc")) {
+        const a = document.createElement("a");
+        a.href = "#" + aid;
+        a.textContent = txt;
+        a.addEventListener("click", ev => {
+          ev.preventDefault();
+          closeMobileMenu();
+          document.getElementById(aid).scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        toc.appendChild(a);
+      }
+    });
+  });
+
+  // ---------- Navigation ----------
+  const sidebar = document.getElementById("sidebar");
+  function closeMobileMenu() { sidebar.classList.remove("open"); }
+  document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+  function goTo(targetId, anchorId) {
+    const art = document.getElementById(targetId);
+    if (!art) return;
+    state.active = targetId;
+    saveState();
+    document.querySelectorAll(".lesson").forEach(a => a.classList.toggle("active", a.id === targetId));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
+    closeMobileMenu();
+    if (anchorId) {
+      const el = document.getElementById(anchorId);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    }
+    if (document.body.classList.contains("show-all")) {
+      art.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.addEventListener("click", () => goTo(b.dataset.target));
+  });
+  document.querySelectorAll("[data-jump]").forEach(b => {
+    b.addEventListener("click", () => goTo(b.dataset.jump));
+  });
+  document.getElementById("brandHome").addEventListener("click", () => goTo("intro"));
+
+  // Toggle show-all mode
+  const toggleAllBtn = document.getElementById("toggleAllBtn");
+  toggleAllBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("show-all");
+    toggleAllBtn.classList.toggle("active", on);
+    toggleAllBtn.textContent = on ? "单课模式" : "全部展开";
+  });
+
+  // Search
+  const searchInput = document.getElementById("searchInput");
+  const searchResults = document.getElementById("searchResults");
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) { searchResults.classList.remove("open"); searchResults.innerHTML = ""; return; }
+    const hits = searchIndex.filter(x => x.label.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)).slice(0, 10);
+    if (!hits.length) {
+      searchResults.innerHTML = '<div class="sr-item" style="color:var(--muted);">没有匹配的小节，试试切换“全部展开”后用 Ctrl+F</div>';
+    } else {
+      searchResults.innerHTML = hits.map((h, i) =>
+        '<button type="button" class="sr-item" data-hi="' + i + '">' + esc(h.label) + '<small>' + esc(h.sub) + '</small></button>'
+      ).join("");
+      searchResults.querySelectorAll(".sr-item[data-hi]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const h = hits[Number(btn.dataset.hi)];
+          searchResults.classList.remove("open");
+          searchInput.value = "";
+          goTo(h.target, h.anchor);
+        });
+      });
+    }
+    searchResults.classList.add("open");
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".search-box")) searchResults.classList.remove("open");
+  });
+
+  // ---------- Progress, Exercises, Notes, Checklist ----------
+  function refreshProgress() {
+    let cnt = 0;
+    LESSON_IDS.forEach(id => {
+      const done = !!state.done[id];
+      if (done) cnt++;
+      const nb = document.querySelector('.nav-btn[data-target="' + id + '"]');
+      if (nb) nb.classList.toggle("done", done);
+      const rc = document.querySelector('.rm-card[data-jump="' + id + '"]');
+      if (rc) rc.classList.toggle("done", done);
+      const db = document.querySelector('.done-btn[data-done="' + id + '"]');
+      if (db) {
+        db.classList.toggle("is-done", done);
+        db.textContent = done ? "✓ 已完成本课（点击取消）" : "○ 标记本课已完成";
+      }
+    });
+    document.getElementById("progTxt").textContent = cnt + " / 9 课";
+    document.getElementById("progFill").style.width = Math.round(cnt / 9 * 100) + "%";
+  }
+  document.querySelectorAll(".done-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      const id = b.dataset.done;
+      state.done[id] = !state.done[id];
+      refreshProgress();
+      saveState();
+    });
+  });
+
+  document.querySelectorAll(".ex-card").forEach(card => {
+    const id = card.dataset.ex;
+    const cb = card.querySelector("input[type=checkbox]");
+    if (!cb) return;
+    cb.checked = !!state.ex[id];
+    card.classList.toggle("done", cb.checked);
+    cb.addEventListener("change", () => {
+      state.ex[id] = cb.checked;
+      card.classList.toggle("done", cb.checked);
+      saveState();
+    });
+  });
+
+  document.querySelectorAll(".note-area").forEach(ta => {
+    const id = ta.dataset.note;
+    ta.value = state.notes[id] || "";
+    ta.addEventListener("input", () => { state.notes[id] = ta.value; saveState(); });
+  });
+
+  document.querySelectorAll("input[data-chk]").forEach(cb => {
+    const id = cb.dataset.chk;
+    cb.checked = !!state.chk[id];
+    cb.addEventListener("change", () => { state.chk[id] = cb.checked; saveState(); });
+  });
+
+  refreshProgress();
+  goTo(document.getElementById(state.active) ? state.active : "intro");
+
+  // ---------- Widget 1: 5 Versions of swap (Lesson 3) ----------
+  const SWAPS = [
+    {
+      label: "① 传值（❌）",
+      badge: "b-danger",
+      verdict: "输出：5, 9（失败）",
+      code:
+`void swap(int x, int y) {
+    int t = x; x = y; y = t;
+}
+// main 中调用：
+int a = 5, b = 9;
+swap(a, b);
+printf("%d, %d\\n", a, b);`,
+      mem: [
+        { title: "main（原件）", cells: [["0x100","5","a",""], ["0x104","9","b",""]] },
+        { title: "swap（复印件，用完销毁）", cells: [["0x200","5→9","x","hl-bad"], ["0x204","9→5","y","hl-bad"]] }
+      ],
+      why: "只把 5 和 9 拷贝给了 x、y。swap 交换的是自己的复印件，main 里的 a 和 b 丝毫未动。"
+    },
+    {
+      label: "② 正确指针版（✅）",
+      badge: "b-ok",
+      verdict: "输出：9, 5（成功！）",
+      code:
+`void swap(int *p1, int *p2) {
+    int t = *p1;    // 临时变量 t 是普通 int！
+    *p1 = *p2;      // 顺着地址直接改 main 的 a
+    *p2 = t;        // 顺着地址直接改 main 的 b
+}
+// main 中调用：
+int a = 5, b = 9;
+swap(&a, &b);       // 传地址！
+printf("%d, %d\\n", a, b);`,
+      mem: [
+        { title: "main（被直接修改！）", cells: [["0x100","5→9","a","hl-ok"], ["0x104","9→5","b","hl-ok"]] },
+        { title: "swap（拿着门牌号）", cells: [["0x200","0x100","p1","hl"], ["0x208","0x104","p2","hl"], ["0x210","5","t",""]] }
+      ],
+      why: "p1、p2 存的是 a、b 的真实地址。通过 *p1、*p2 解引用，直接读写了 0x100 和 0x104 两个柜子！"
+    },
+    {
+      label: "③ 野指针临时变量（❌）",
+      badge: "b-danger",
+      verdict: "危险！可能崩溃或结果错乱",
+      code:
+`void swap(int *p1, int *p2) {
+    int *p;         // ❌ 未初始化！p 是野指针！
+    *p = *p1;       // ❌ 往随机内存地址乱写！
+    *p1 = *p2;
+    *p2 = *p;
+}`,
+      mem: [
+        { title: "main", cells: [["0x100","5","a",""], ["0x104","9","b",""]] },
+        { title: "swap（p 指向未知垃圾地址）", cells: [["0x200","0x100","p1",""], ["0x208","0x104","p2",""], ["0x210","????","p (野指针)","hl-bad"]] }
+      ],
+      why: "我们只需要存一个 int 数值，用 int t 即可；这里写成了 int *p 且没让它指向任何合法变量，*p = *p1 会向随机地址写入导致崩溃。"
+    },
+    {
+      label: "④ 传解引用值（❌）",
+      badge: "b-danger",
+      verdict: "输出：5, 9（失败）",
+      code:
+`void swap(int x, int y) {
+    int t = x; x = y; y = t;
+}
+int a = 5, b = 9, *pa = &a, *pb = &b;
+swap(*pa, *pb);     // *pa 就是 5，*pb 就是 9！
+printf("%d, %d\\n", a, b);`,
+      mem: [
+        { title: "main", cells: [["0x100","5","a",""], ["0x104","9","b",""]] },
+        { title: "swap（依然收到的是数值）", cells: [["0x200","5→9","x","hl-bad"], ["0x204","9→5","y","hl-bad"]] }
+      ],
+      why: "虽然用了指针变量 pa、pb，但传参时加了 *，相当于把 5 和 9 传了进去，本质退回了①的值传递！"
+    },
+    {
+      label: "⑤ 只换形参指针（❌）",
+      badge: "b-danger",
+      verdict: "输出：5, 9（失败）",
+      code:
+`void swap(int *p1, int *p2) {
+    int *t = p1;    // 只交换了形参纸条 p1、p2！
+    p1 = p2;        // 没有动 *p1 和 *p2！
+    p2 = t;
+}
+int a = 5, b = 9, *pa = &a, *pb = &b;
+swap(pa, pb);
+printf("%d, %d\\n", *pa, *pb);`,
+      mem: [
+        { title: "main（pa、pb 没变！）", cells: [["0x100","5","a",""], ["0x104","9","b",""], ["0x108","0x100","pa",""], ["0x110","0x104","pb",""]] },
+        { title: "swap（纸条复印件互换）", cells: [["0x200","0x104","p1","hl-bad"], ["0x208","0x100","p2","hl-bad"]] }
+      ],
+      why: "指针变量本身传给函数时也是“值传递”！swap 只是交换了自己的两张门牌号复印件，main 的 pa、pb 没变，a、b 也没变。若真想换 pa、pb 的指向，需要第 8 课的二级指针 int **。"
+    }
+  ];
+
+  (function initSwapWidget() {
+    const tabs = document.getElementById("swapTabs");
+    const body = document.getElementById("swapBody");
+    if (!tabs || !body) return;
+    function render(idx) {
+      const s = SWAPS[idx];
+      tabs.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const frames = s.mem.map(f =>
+        '<div class="frame"><div class="frame-hd">' + esc(f.title) + '</div><div class="cells">' +
+        f.cells.map(c => '<div class="cell ' + c[3] + '"><div class="c-addr">' + esc(c[0]) + '</div><div class="c-val">' + esc(c[1]) + '</div><div class="c-name">' + esc(c[2]) + '</div></div>').join("") +
+        '</div></div>'
+      ).join('<div class="arrow-box"><span class="big">⇄</span></div>');
+      body.innerHTML =
+        '<div style="margin-bottom:8px;"><span class="badge ' + s.badge + '">' + esc(s.verdict) + '</span></div>' +
+        '<div class="code-wrap" style="margin:8px 0;"><pre class="code"><code>' + esc(s.code) + '</code></pre></div>' +
+        '<div class="diagram" style="margin:10px 0;"><div class="mem-row">' + frames + '</div></div>' +
+        '<p style="margin:6px 0 0;font-size:0.92em;"><strong>解析：</strong>' + esc(s.why) + '</p>';
+      enhanceCodeBlocks(body);
+    }
+    tabs.innerHTML = SWAPS.map((s, i) => '<button type="button" class="tab-btn" data-i="' + i + '">' + esc(s.label) + '</button>').join("");
+    tabs.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => render(Number(b.dataset.i))));
+    render(1);
+  })();
+
+  // ---------- Widget 2: Pointer & Array Sandbox (Lesson 4) ----------
+  (function initPtrWidget() {
+    const cellsEl = document.getElementById("ptrCells");
+    const statsEl = document.getElementById("ptrStats");
+    const logEl = document.getElementById("ptrLog");
+    if (!cellsEl) return;
+    let arr = [10, 20, 30, 40, 50];
+    let pos = 0;
+    let lastX = "—";
+    let msg = "初始状态：p 指向 a[0]（地址 0x1000），试试点击下方按钮！";
+    const BASE = 0x1000;
+
+    function hex(addr) { return "0x" + addr.toString(16).toUpperCase(); }
+    function render() {
+      let html = "";
+      for (let i = 0; i < arr.length; i++) {
+        const isP = pos === i;
+        html += '<div class="cell ' + (isP ? "hl" : "") + '" style="min-width:78px;">' +
+          '<div class="c-addr">' + hex(BASE + i * 4) + '</div>' +
+          '<div class="c-val">' + arr[i] + '</div>' +
+          '<div class="c-name">a[' + i + ']</div>' +
+          (isP ? '<div class="c-ptr">↑ p</div>' : '') +
+          '</div>';
+      }
+      // one-past-the-end slot
+      html += '<div class="cell ' + (pos === 5 ? "hl-bad" : "") + '" style="min-width:78px;border-style:dashed;opacity:0.75;">' +
+        '<div class="c-addr">' + hex(BASE + 20) + '</div>' +
+        '<div class="c-val">?</div>' +
+        '<div class="c-name">越界(a+5)</div>' +
+        (pos === 5 ? '<div class="c-ptr" style="background:var(--danger);">↑ p</div>' : '') +
+        '</div>';
+      cellsEl.innerHTML = html;
+      const valTxt = (pos >= 0 && pos < 5) ? arr[pos] : "禁止解引用!";
+      statsEl.innerHTML =
+        '<span>p = <strong>' + hex(BASE + pos * 4) + '</strong></span>' +
+        '<span>p - a = <strong>' + pos + '</strong></span>' +
+        '<span>*p = <strong>' + valTxt + '</strong></span>' +
+        '<span>上次表达式 x = <strong>' + lastX + '</strong></span>';
+      logEl.textContent = msg;
+    }
+
+    function guardDeref() {
+      if (pos < 0 || pos >= 5) {
+        msg = "⚠️ 拦截！当前 p 指向 a+5（越界位置），不能执行 *p 解引用，请先点 p-- 或 p = a！";
+        render();
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("ptrReset").addEventListener("click", () => {
+      arr = [10, 20, 30, 40, 50]; pos = 0; lastX = "—";
+      msg = "已重置数组和指针 p = a。";
+      render();
+    });
+
+    document.getElementById("ptrBtns").addEventListener("click", e => {
+      const btn = e.target.closest("[data-op]");
+      if (!btn) return;
+      const op = btn.dataset.op;
+      if (op === "reset_p") { pos = 0; msg = "执行 p = a：p 回到首元素 a[0]。"; }
+      else if (op === "inc_p") {
+        if (pos < 5) { pos++; msg = "执行 p++：地址 +4 字节，p 指向 a[" + pos + "]" + (pos === 5 ? "（尾后位置，仅可比较不可 *p）" : "") + "。"; }
+        else msg = "p 已经在尾后位置 a+5，不能再往后啦！";
+      } else if (op === "dec_p") {
+        if (pos > 0) { pos--; msg = "执行 p--：地址 -4 字节，p 指向 a[" + pos + "]。"; }
+        else msg = "p 已经在 a[0]，再往前就越界了！";
+      } else if (op === "add_val") {
+        if (!guardDeref()) return;
+        arr[pos] += 5; msg = "执行 *p += 5：a[" + pos + "] 变为 " + arr[pos] + "，p 不动。";
+      } else if (op === "star_p_inc") {
+        if (!guardDeref()) return;
+        const old = pos;
+        lastX = arr[pos];
+        pos++;
+        msg = "执行 x = *p++：先取出 a[" + old + "]=" + lastX + " 赋给 x，再让 p 后移到 " + (pos === 5 ? "a+5" : "a[" + pos + "]") + "（数组值未变！）。";
+      } else if (op === "inc_star_p_post") {
+        if (!guardDeref()) return;
+        lastX = arr[pos];
+        arr[pos]++;
+        msg = "执行 x = (*p)++：先取出 a[" + pos + "]=" + lastX + " 赋给 x，再把 a[" + pos + "] 加 1 变成 " + arr[pos] + "（p 不动！）。";
+      } else if (op === "star_inc_p") {
+        if (pos + 1 >= 5) { msg = "⚠️ 若先 ++p 会越界，无法解引用 *++p！请先点 p = a。"; render(); return; }
+        pos++;
+        lastX = arr[pos];
+        msg = "执行 x = *++p：先让 p 后移到 a[" + pos + "]，再取出新值 " + lastX + " 赋给 x。";
+      } else if (op === "inc_star_p_pre") {
+        if (!guardDeref()) return;
+        arr[pos]++;
+        lastX = arr[pos];
+        msg = "执行 x = ++*p：先把 a[" + pos + "] 加 1 变成 " + arr[pos] + "，再把新值赋给 x（p 不动！）。";
+      }
+      render();
+    });
+    render();
+  })();
+
+  // ---------- Widget 3: Linked List Visualizer (Lesson 7) ----------
+  (function initLLWidget() {
+    const track = document.getElementById("llTrack");
+    const explain = document.getElementById("llExplain");
+    const valInput = document.getElementById("llVal");
+    if (!track) return;
+    let mode = "bare"; // bare | dummy
+    let items = [10, 20, 30];
+    let hlIdx = -1;
+    let hlType = "";
+    let note = "当前链表：[10, 20, 30]。输入一个整数，点击“头插 / 尾插 / 按值删除”，观察两种模式下处理<strong>首结点</strong>的差别！";
+
+    function render() {
+      let html = "";
+      if (mode === "dummy") {
+        html += '<div class="ll-node dummy"><div class="ll-data">dummy</div><div class="ll-next">next</div></div><span class="ll-arrow">→</span>';
+      } else {
+        html += '<span class="ll-head-tag">head</span><span class="ll-arrow">→</span>';
+      }
+      items.forEach((v, i) => {
+        const cls = (i === hlIdx) ? hlType : "";
+        html += '<div class="ll-node ' + cls + '"><div class="ll-data">' + v + '</div><div class="ll-next">next</div></div><span class="ll-arrow">→</span>';
+      });
+      html += '<span class="ll-null">NULL</span>';
+      track.innerHTML = html;
+      explain.innerHTML = '<div class="box-title">本步核心语句（' + (mode === "dummy" ? "有虚拟头结点" : "无虚拟头结点") + '）</div><p>' + note + '</p>';
+    }
+
+    document.getElementById("llModeSeg").addEventListener("click", e => {
+      const b = e.target.closest("[data-mode]");
+      if (!b) return;
+      mode = b.dataset.mode;
+      document.querySelectorAll("#llModeSeg button").forEach(x => x.classList.toggle("active", x.dataset.mode === mode));
+      hlIdx = -1;
+      note = mode === "dummy"
+        ? "已切换为<strong>虚拟头结点（哨兵）</strong>：真正的第 1 个结点前面永远有一个 <code>dummy</code>，插入/删除首结点<strong>不需要</strong>写 <code>if (p == head)</code> 特判！"
+        : "已切换为<strong>无虚拟头结点（裸 head）</strong>：<code>head</code> 直接指向第 1 个数据结点（空表时为 <code>NULL</code>），改动首结点时必须更新并 <code>return head</code>！";
+      render();
+    });
+
+    document.querySelectorAll("#llWidget [data-act]").forEach(b => {
+      b.addEventListener("click", () => {
+        const act = b.dataset.act;
+        const v = parseInt(valInput.value, 10);
+        if (act === "reset") {
+          items = [10, 20, 30]; hlIdx = -1;
+          note = "已重置为 [10, 20, 30]。";
+          render(); return;
+        }
+        if (Number.isNaN(v)) { note = "请输入一个整数。"; render(); return; }
+        if (act === "push_front") {
+          if (items.length >= 8) { note = "演示区最多显示 8 个结点，请先删几个或重置。"; render(); return; }
+          items.unshift(v); hlIdx = 0; hlType = "new";
+          note = mode === "dummy"
+            ? "头插 " + v + "：<code>node-&gt;next = dummy.next;</code>（先连后面）→ <code>dummy.next = node;</code>（再断前面）。"
+            : "头插 " + v + "：<code>node-&gt;next = head;</code> → <code>head = node;</code>（必须更新 head！）。";
+        } else if (act === "push_back") {
+          if (items.length >= 8) { note = "演示区最多显示 8 个结点，请先删几个或重置。"; render(); return; }
+          const wasEmpty = items.length === 0;
+          items.push(v); hlIdx = items.length - 1; hlType = "new";
+          note = (mode === "bare" && wasEmpty)
+            ? "空表尾插 " + v + "：<code>head = tail = node;</code>（裸 head 空表必须特判！）。"
+            : "尾插 " + v + "：<code>node-&gt;next = NULL; tail-&gt;next = node; tail = node;</code>（保持输入顺序）。";
+        } else if (act === "del") {
+          const idx = items.indexOf(v);
+          if (idx === -1) {
+            hlIdx = -1;
+            note = "遍历到 <code>NULL</code> 仍未找到 <strong>" + v + "</strong>，链表不变。";
+          } else {
+            items.splice(idx, 1); hlIdx = -1;
+            if (mode === "dummy") {
+              note = "删除第一个 <strong>" + v + "</strong>（位于下标 " + idx + "）：统一执行 <code>pre-&gt;next = p-&gt;next; free(p);</code> — 哪怕删的是第 1 个结点也完全一样！";
+            } else if (idx === 0) {
+              note = "删除的是<strong>首结点 " + v + "</strong>！触发特判：<code>head = head-&gt;next; free(p); return head;</code>。";
+            } else {
+              note = "删除中间/尾结点 <strong>" + v + "</strong>：<code>pre-&gt;next = p-&gt;next; free(p);</code>（先跨过去，再释放）。";
+            }
+          }
+        }
+        render();
+      });
+    });
+    render();
+  })();
+
+  // ---------- Widget 4: Complex Declaration Reader (Lesson 8) ----------
+  const DECLS = [
+    {
+      code: "int *p[3];",
+      result: "指针数组：p 是含 3 个元素的数组，每个元素都是 int * 指针。",
+      steps: [
+        "找到变量名 p。",
+        "看右边：[3] 优先级高于左边的 * → 所以 p 先是一个「长度为 3 的数组」。",
+        "看左边：* → 数组里的每个元素都是「指针」。",
+        "看最左类型：int → 指针指向的是 int。"
+      ]
+    },
+    {
+      code: "int (*p)[4];",
+      result: "数组指针（行指针）：p 是一个指针，指向含 4 个 int 的一维数组。",
+      steps: [
+        "找到变量名 p。",
+        "有括号！先把 (*p) 当整体 → p 首先是一个「指针」。",
+        "跳出括号看右边：[4] → 它指向一个「长度为 4 的数组」。",
+        "看最左类型：int → 数组元素是 int（常用来指向 int a[3][4] 的一行）。"
+      ]
+    },
+    {
+      code: "int *p(int);",
+      result: "返回指针的函数（指针函数）：p 是函数，接收 int，返回 int *。",
+      steps: [
+        "找到名字 p。",
+        "看右边：(int) 优先级高于左边的 * → p 是一个「接收 int 参数的函数」。",
+        "看左边：* → 函数返回值是一个「指针」。",
+        "看最左类型：int → 返回的指针指向 int。"
+      ]
+    },
+    {
+      code: "int (*p)(int);",
+      result: "函数指针：p 是指针，指向一个“接收 int、返回 int”的函数。",
+      steps: [
+        "找到变量名 p。",
+        "先看括号 (*p) → p 首先是一个「指针」。",
+        "跳出括号看右边：(int) → 它指向一个「接收 int 参数的函数」。",
+        "看最左类型：int → 该函数返回 int。"
+      ]
+    },
+    {
+      code: "int *(*p)(int);",
+      result: "函数指针（返回指针）：p 是指针，指向“接收 int、返回 int *”的函数。",
+      steps: [
+        "先看括号 (*p) → p 是一个「指针」。",
+        "看右边 (int) → 指向「接收 int 参数的函数」。",
+        "看左边 int * → 该函数的返回值是 int *。"
+      ]
+    },
+    {
+      code: "int (*p[3])(int);",
+      result: "函数指针数组：p 是含 3 个元素的数组，每个元素都是指向“int (int)”函数的指针。",
+      steps: [
+        "先看括号里 *p[3]：[] 优先于 * → p 是「含 3 个指针的数组」。",
+        "跳出括号看右边 (int) → 每个指针都指向「接收 int 的函数」。",
+        "看最左类型 int → 这些函数都返回 int。"
+      ]
+    },
+    {
+      code: "int *(*p[3])(int);",
+      result: "函数指针数组：p 是含 3 个元素的数组，每个元素都是指向“int *(int)”函数的指针。",
+      steps: [
+        "先看括号里 *p[3] → p 是「含 3 个指针的数组」。",
+        "跳出括号看右边 (int) → 每个指针指向「接收 int 的函数」。",
+        "看左边 int * → 这些函数返回 int *。"
+      ]
+    }
+  ];
+
+  (function initDeclWidget() {
+    const tabs = document.getElementById("declTabs");
+    const body = document.getElementById("declBody");
+    if (!tabs) return;
+    function render(idx) {
+      const d = DECLS[idx];
+      tabs.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      body.innerHTML =
+        '<div style="font-family:var(--mono);font-size:19px;font-weight:700;padding:12px 16px;background:var(--code-bg);color:#ffa657;border-radius:9px;margin-bottom:10px;">' + esc(d.code) + '</div>' +
+        '<ol style="margin:6px 0 10px;padding-left:20px;font-size:0.93em;">' + d.steps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' +
+        '<div class="box box-ok" style="margin:0;"><strong>结论：</strong>' + esc(d.result) + '</div>';
+    }
+    tabs.innerHTML = DECLS.map((d, i) => '<button type="button" class="tab-btn" style="font-family:var(--mono);font-size:12px;" data-i="' + i + '">' + esc(d.code) + '</button>').join("");
+    tabs.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => render(Number(b.dataset.i))));
+    render(0);
+  })();
+
+  // ---------- Quiz Bank (27 lesson + 18 final = 45 MCQs) ----------
+  const QUIZZES = {
+    l1: [
+      {
+        id: "l1q1",
+        stem: "下面代码运行后输出什么？",
+        code: "void add_ten(int a) { a = a + 10; }\nint main(void) {\n    int a = 5;\n    add_ten(a);\n    printf(\"%d\\n\", a);\n    return 0;\n}",
+        opts: ["5", "15", "10", "编译报错（形参与实参重名）"],
+        ans: 0,
+        exp: "C 语言默认值传递。虽然形参和实参都叫 a，但它们处于不同函数的独立内存中，互不影响，所以输出 5。"
+      },
+      {
+        id: "l1q2",
+        stem: "在标准 C（C99）中，以下哪个函数定义是【错误】的？",
+        opts: ["int f(int x, int y) { return x + y; }", "int f(int x, y) { return x + y; }", "void g(void) { return; }", "double h(int a) { return a; }"],
+        ans: 1,
+        exp: "现代 C 要求每个形参都必须单独写出数据类型，不能把 int x, int y 简写成 int x, y。"
+      },
+      {
+        id: "l1q3",
+        stem: "若定义 int foo(void) { return 3.9; }，则调用 foo() 返回的值是？",
+        opts: ["3.9", "4", "3", "不确定"],
+        ans: 2,
+        exp: "返回值类型以函数头声明为准。3.9 转换为 int 时直接截断小数部分（不是四舍五入），得 3。"
+      }
+    ],
+    l2: [
+      {
+        id: "l2q1",
+        stem: "已知 int arr[10] = {1, 2, 3};，调用 void f(int a[]) { a[0] = 99; } 后，以下说法正确的是？",
+        opts: ["arr[0] 仍为 1，因为是值传递", "arr[0] 变为 99，且 f 内 sizeof(a) 是指针大小而非 40", "arr[0] 变为 99，且 f 内 sizeof(a) 等于 40", "编译错误，必须写 int a[10]"],
+        ans: 1,
+        exp: "数组名作实参是地址传递，会直接改原数组；同时形参 int a[] 会退化为 int *a，所以 sizeof(a) 只是指针大小。"
+      },
+      {
+        id: "l2q2",
+        stem: "要把 int mat[3][4] 传给函数，以下哪个形参写法【合法】？",
+        opts: ["void f(int x[][4])", "void f(int x[3][])", "void f(int x[][])", "void f(int *x)"],
+        ans: 0,
+        exp: "二维数组作形参时，第一维（行数）可省，第二维（列数）必须写明且与实参一致。"
+      },
+      {
+        id: "l2q3",
+        stem: "有函数 int cnt(void) { static int k = 1; k *= 2; return k; }，连续调用 3 次返回值依次为？",
+        opts: ["2, 2, 2", "1, 2, 4", "2, 4, 8", "0, 0, 0"],
+        ans: 2,
+        exp: "局部 static 变量只在程序第一次进入前初始化一次，后续调用保留上次的值：1→2、2→4、4→8。"
+      }
+    ],
+    l3: [
+      {
+        id: "l3q1",
+        stem: "语句 int *p1, p2; 定义了什么？",
+        opts: ["两个指向 int 的指针变量", "p1 是 int * 指针，p2 是普通 int 变量", "p1 是普通 int，p2 是指针", "语法错误"],
+        ans: 1,
+        exp: "* 只修饰紧跟它的变量名。要定义两个指针必须写 int *p1, *p2;。"
+      },
+      {
+        id: "l3q2",
+        stem: "设 int i = 5, *p = &i;，以下哪个表达式的值【不等于】5？",
+        opts: ["*p", "*(&i)", "&(*p)", "i"],
+        ans: 2,
+        exp: "&(*p) 先取 i 再取地址，结果是 &i（一个地址），而不是 5。"
+      },
+      {
+        id: "l3q3",
+        stem: "以下哪段代码存在严重的“野指针写入”错误？",
+        opts: ["int *p; *p = 10;", "int x, *p = &x; *p = 10;", "int *p = NULL; if (p) *p = 10;", "int x = 10, *p = &x, *q = p;"],
+        ans: 0,
+        exp: "p 未初始化，里面是随机地址，直接 *p = 10 会向未知内存写入导致未定义行为/崩溃。"
+      }
+    ],
+    l4: [
+      {
+        id: "l4q1",
+        stem: "设 int a[5] = {10, 20, 30, 40, 50}, *p = &a[1];，执行 int x = *p++; 后：",
+        opts: ["x = 20, *p = 30", "x = 20, *p = 21", "x = 30, *p = 30", "x = 21, *p = 21"],
+        ans: 0,
+        exp: "*p++ 等价于 *(p++)：先取出当前 *p（即 a[1]=20）赋给 x，再让指针 p 后移指向 a[2]=30。"
+      },
+      {
+        id: "l4q2",
+        stem: "（课件原题）设 int a[] = {5, 8, 7}, *p = &a[1];，执行 int y = (*--p)++; 后，y 和 a[0] 分别是？",
+        opts: ["y = 6, a[0] = 6", "y = 5, a[0] = 6", "y = 8, a[0] = 5", "y = 7, a[0] = 8"],
+        ans: 1,
+        exp: "先算括号内 --p（p 移到 &a[0]），*p 就是 a[0]=5；再做后缀 ++：先返回原值 5 给 y，再把 a[0] 加 1 变成 6。"
+      },
+      {
+        id: "l4q3",
+        stem: "设 int a[10], *p = a;，以下哪个表达式【非法】？",
+        opts: ["*(a + 2)", "&p[3]", "p++", "a++"],
+        ans: 3,
+        exp: "数组名 a 是地址常量，不能被自增或赋值；a + 2 不改变 a 所以合法，p 是指针变量所以 p++ 合法。"
+      }
+    ],
+    l5: [
+      {
+        id: "l5q1",
+        stem: "设 char s[10] = \"hi\"; const char *p = \"hi\";，以下说法正确的是？",
+        opts: ["s = \"ok\"; 合法，p = \"ok\"; 非法", "p = \"ok\"; 合法，s = \"ok\"; 非法", "两者都可以用 = 整体赋新串", "两者都不能修改"],
+        ans: 1,
+        exp: "p 是指针变量，可以改指向新字符串首地址；s 是数组名（地址常量），不能直接用 = 赋值，必须用 strcpy。"
+      },
+      {
+        id: "l5q2",
+        stem: "设 char s[] = \"I love C\";，执行 printf(\"%s\", s + 2); 输出？",
+        opts: ["I ", "love", "love C", "I love C"],
+        ans: 2,
+        exp: "s[0]='I', s[1]=' ', s[2]='l'。printf(\"%s\", ...) 从传入地址一路打印到 '\\0'，输出 love C。"
+      },
+      {
+        id: "l5q3",
+        stem: "char *cp; scanf(\"%s\", cp); 为什么是错的？",
+        opts: ["cp 没有指向已分配的存储空间（野指针）", "scanf 读字符串必须加 &cp", "scanf 不能和字符指针一起用", "应该写 scanf(\"%s\", *cp)"],
+        ans: 0,
+        exp: "cp 未初始化，没有合法缓冲区存放读入的字符。应先定义 char buf[50]; cp = buf; 再 scanf(\"%s\", cp);。"
+      }
+    ],
+    l6: [
+      {
+        id: "l6q1",
+        stem: "设 Stu s, *p = &s;，以下哪种写法【不能】访问成员 score？",
+        opts: ["s.score", "(*p).score", "*p.score", "p->score"],
+        ans: 2,
+        exp: ". 的优先级高于 *，*p.score 会被解析为 *(p.score) 导致编译错误，必须加括号 (*p).score。"
+      },
+      {
+        id: "l6q2",
+        stem: "设结构体指针 p 指向结点，p->n 当前为 5。执行 int x = p->n++; 后：",
+        opts: ["x = 5，p->n = 6，p 指向不变", "x = 6，p->n = 6，p 指向不变", "x = 5，p 后移一个结构体", "编译错误"],
+        ans: 0,
+        exp: "-> 优先级高于 ++，p->n++ 等价于 (p->n)++：先取成员 n 的值 5 给 x，再把成员 n 加 1，指针 p 不动。"
+      },
+      {
+        id: "l6q3",
+        stem: "要把一个很大的结构体传给函数，既不想拷贝又要在函数里修改它，形参应写为？",
+        opts: ["Stu s", "Stu *p", "const Stu *p", "Stu s[10]"],
+        ans: 1,
+        exp: "传结构体指针只拷贝一个地址（8字节），且能通过 p->... 修改原变量；加 const 则禁止修改。"
+      }
+    ],
+    l7: [
+      {
+        id: "l7q1",
+        stem: "在单链表结点 q 之后插入新结点 node，正确的语句顺序是？",
+        opts: ["q->next = node; node->next = q->next;", "node->next = q->next; q->next = node;", "q = node->next; node = q;", "顺序无所谓"],
+        ans: 1,
+        exp: "口诀“先连后面，再断前面”。若先改 q->next = node，原来的后继地址就丢失了，还会形成自己指自己的死循环！"
+      },
+      {
+        id: "l7q2",
+        stem: "释放整条单链表时，循环体里哪种写法是正确的？",
+        opts: ["free(p); p = p->next;", "p = p->next; free(p);", "Node *nxt = p->next; free(p); p = nxt;", "只需 free(head); 即可"],
+        ans: 2,
+        exp: "必须先保存 p->next 到临时指针 nxt，再 free(p)，否则 free 后读取 p->next 属于悬空指针（未定义行为）。"
+      },
+      {
+        id: "l7q3",
+        stem: "关于 malloc 和 calloc，以下说法正确的是？",
+        opts: ["calloc 会把分配的内存初始化为 0，malloc 不会", "malloc 会初始化为 0，calloc 不会", "两者分配的内存会在函数返回时自动释放", "两者都在 <stdio.h> 中声明"],
+        ans: 0,
+        exp: "calloc(n, size) 分配并清零，malloc(size) 不清零；两者都在 <stdlib.h> 中，且必须手动 free。"
+      }
+    ],
+    l8: [
+      {
+        id: "l8q1",
+        stem: "设 int a[3][4];，关于 a + 1 和 a[1]，正确的是？",
+        opts: ["地址值不同，类型相同", "地址值相同，类型不同（前者是行指针，后者是列指针）", "地址值不同，类型不同", "a[1] 是第 1 行第 0 列元素的值"],
+        ans: 1,
+        exp: "两者数值都是 &a[1][0]，但 a+1 是行指针（+1 跨 4 个 int），a[1] 是列指针（+1 跨 1 个 int）。"
+      },
+      {
+        id: "l8q2",
+        stem: "声明 int (*p)[4]; 表示 p 是？",
+        opts: ["含 4 个 int * 的指针数组", "返回数组指针的函数", "指向“含 4 个 int 的一维数组”的指针", "指向 int 的二级指针"],
+        ans: 2,
+        exp: "先看括号 (*p) 说明 p 是指针，再看右边 [4] 说明它指向含 4 个 int 的数组（即数组指针/行指针）。"
+      },
+      {
+        id: "l8q3",
+        stem: "int *bad(void) { int x = 10; return &x; } 错在哪里？",
+        opts: ["返回了局部变量 x 的地址，函数结束后该内存已失效", "不能用 & 取局部变量地址", "返回值类型不能是 int *", "x 必须是指针才能返回"],
+        ans: 0,
+        exp: "局部 auto 变量在栈上，函数返回即销毁，返回它的地址会得到悬空指针。"
+      }
+    ],
+    l9: [
+      {
+        id: "l9q1",
+        stem: "设 union U { int i; double d; } u;，依次执行 u.i = 10; u.d = 3.14; 后：",
+        opts: ["u.i 为 10 且 u.d 为 3.14，都有效", "只有 u.d 为 3.14 有效，u.i 已被覆盖", "只有 u.i 有效", "u 的大小为 sizeof(int)+sizeof(double)"],
+        ans: 1,
+        exp: "共用体所有成员共享同一段内存，同一时刻只有最后一次赋值的成员有效。"
+      },
+      {
+        id: "l9q2",
+        stem: "设 enum Day { sun = 7, mon = 1, tue, wed };，则 wed 的值为？",
+        opts: ["9", "2", "3", "0"],
+        ans: 2,
+        exp: "mon=1，后续未指定值的枚举常量依次加 1，故 tue=2，wed=3。"
+      },
+      {
+        id: "l9q3",
+        stem: "设 #define P int* 和 typedef int* Q;，执行 P a, b; Q c, d; 后，这 4 个变量中不是指针的是？",
+        opts: ["a", "c", "d", "b"],
+        ans: 3,
+        exp: "P a, b 文本展开为 int* a, b（b 是普通 int！）；Q c, d 中 Q 是完整指针类型别名，c、d 都是 int *。"
+      }
+    ],
+    final: [
+      {
+        id: "f1",
+        stem: "1. 以下关于 C 语言函数的说法，正确的是？",
+        opts: ["函数可以嵌套定义，也可以嵌套调用", "函数不能嵌套定义，但可以嵌套调用", "C 程序可以没有 main 函数", "主调函数必须写在被调函数后面"],
+        ans: 1,
+        exp: "函数必须平级定义（不能嵌套定义），但可以互相嵌套调用；若被调函数写在后面，前面加原型声明即可。"
+      },
+      {
+        id: "f2",
+        stem: "2. 下面代码输出什么？",
+        code: "int x = 10;\nvoid f(void) {\n    int x = 3;\n    x += 2;\n}\nint main(void) {\n    f();\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+        opts: ["5", "12", "10", "编译报错"],
+        ans: 2,
+        exp: "f 内部定义了同名局部变量 x，屏蔽了全局 x。f 修改的是自己的局部 x，全局 x 仍为 10。"
+      },
+      {
+        id: "f3",
+        stem: "3. 关于 extern 关键字，以下说法正确的是？",
+        opts: ["extern 声明会为变量分配新内存", "extern 可以把局部 auto 变量变成全局变量", "extern 用于声明已在别处（本文件后方或其他文件）定义的外部变量", "extern 声明的变量必须同时初始化"],
+        ans: 2,
+        exp: "extern 是外部变量声明，不分配内存，用于扩展外部变量的作用域。"
+      },
+      {
+        id: "f4",
+        stem: "4. 64 位系统下（int 4 字节，指针 8 字节），设 int a[10], *p = a;，则 sizeof(a) 和 sizeof(p) 分别是？",
+        opts: ["40 和 40", "8 和 8", "40 和 8", "10 和 8"],
+        ans: 2,
+        exp: "sizeof(数组名) 返回整个数组字节数 10×4=40；sizeof(指针) 返回指针变量本身大小 8。"
+      },
+      {
+        id: "f5",
+        stem: "5. 设 int a = 5, b = 9, *p = &a, *q = &b;，调用 void f(int *x, int *y){ int *t=x; x=y; y=t; } f(p, q); 后，*p 和 *q 分别为？",
+        opts: ["9, 5", "5, 9", "5, 5", "9, 9"],
+        ans: 1,
+        exp: "f 只交换了形参指针 x、y，没有通过 *x/*y 改值，也没有用二级指针改 p、q 的指向。"
+      },
+      {
+        id: "f6",
+        stem: "6. 若想在子函数 swap_ptr 中真正交换 main 里两个一级指针 p、q 的指向，形参应为？",
+        opts: ["int *r, int *s", "int r, int s", "int **r, int **s", "int &r, int &s"],
+        ans: 2,
+        exp: "修改一级指针变量本身，必须传它的地址 &p、&q，形参为二级指针 int **r, int **s，内部交换 *r 和 *s。（注：C 语言没有 C++ 的引用 &r。）"
+      },
+      {
+        id: "f7",
+        stem: "7. 设 double a[5] = {1,2,3,4,5}; double *p = &a[1], *q = &a[4];，则 q - p 的值是？",
+        opts: ["24", "12", "3", "4"],
+        ans: 2,
+        exp: "指向同一数组的两个指针相减，结果是它们之间相差的【元素个数】（不是字节数），4 - 1 = 3。"
+      },
+      {
+        id: "f8",
+        stem: "8. 设 int a[4] = {10, 20, 30, 40}, *p = a;，执行 (*p)++; 后，a[0]、a[1] 和 *p 分别是？",
+        opts: ["10, 20, 20", "11, 20, 11", "11, 20, 20", "10, 21, 21"],
+        ans: 1,
+        exp: "(*p)++ 修改的是 p 指向的元素 a[0]（10→11），指针 p 仍然指向 a[0]，所以 *p 为 11。"
+      },
+      {
+        id: "f9",
+        stem: "9. 以下哪个表达式【不能】正确表示 int a[5] 中 a[2] 的地址？",
+        opts: ["a + 2", "&a[2]", "&(a + 2)", "a + 1 + 1"],
+        ans: 2,
+        exp: "a + 2 本身就是一个临时计算出的地址值（右值），不能再对它使用取地址运算符 &。"
+      },
+      {
+        id: "f10",
+        stem: "10. 设 char s[] = \"abc\\0def\";，则 strlen(s) 和 sizeof(s) 分别是？",
+        opts: ["3 和 8", "7 和 8", "3 和 4", "6 和 7"],
+        ans: 0,
+        exp: "strlen 遇到第一个 '\\0' 就停止，故为 3；sizeof 算整个数组（a,b,c,'\\0',d,e,f,末尾'\\0'），共 8 字节。"
+      },
+      {
+        id: "f11",
+        stem: "11. 现代 C 中，以下哪句代码会在运行时导致未定义行为（通常崩溃）？",
+        opts: ["char s[] = \"abc\"; s[0] = 'A';", "char *p = \"abc\"; p = \"xyz\";", "char *p = \"abc\"; p[0] = 'A';", "const char *p = \"abc\"; printf(\"%c\", p[0]);"],
+        ans: 2,
+        exp: "字符串字面量存放在只读常量区，通过指针 p[0] = 'A' 试图修改它会触发段错误。"
+      },
+      {
+        id: "f12",
+        stem: "12. 设 int a[3][4] = {{1,2,3,4},{5,6,7,8},{9,10,11,12}};，则 *(*(a + 2) + 1) 的值是？",
+        opts: ["7", "10", "6", "9"],
+        ans: 1,
+        exp: "*(*(a + 2) + 1) 等价于 a[2][1]，即第 2 行第 1 列（从 0 计数），值为 10。"
+      },
+      {
+        id: "f13",
+        stem: "13. 声明 int (*f)(int, int); 中，f 是？",
+        opts: ["返回 int * 的函数", "指向“接收两个 int、返回 int”的函数的指针", "含两个 int 指针的数组", "二维数组指针"],
+        ans: 1,
+        exp: "先看括号 (*f) 是指针，再看右边 (int, int) 是函数，最左 int 是函数返回类型。"
+      },
+      {
+        id: "f14",
+        stem: "14. 命令行运行 ./app foo bar baz 时，main(int argc, char *argv[]) 中 argc 和 argv[1] 分别是？",
+        opts: ["3 和 \"foo\"", "4 和 \"foo\"", "4 和 \"bar\"", "3 和 \"bar\""],
+        ans: 1,
+        exp: "argc 包含程序名本身（共 4 个）：argv[0]=\"./app\"，argv[1]=\"foo\"，argv[2]=\"bar\"，argv[3]=\"baz\"。"
+      },
+      {
+        id: "f15",
+        stem: "15. 设 struct S { int n; } arr[2] = {{10}, {20}}, *p = arr;，执行 int k = (p++)->n; 后：",
+        opts: ["k = 10, p->n = 20", "k = 20, p->n = 20", "k = 11, p->n = 11", "k = 10, p->n = 11"],
+        ans: 0,
+        exp: "(p++)->n 先用 p 当前指向的 arr[0] 取出 n=10 给 k，再让 p 后移指向 arr[1]（故之后 p->n 为 20）。"
+      },
+      {
+        id: "f16",
+        stem: "16. 定义单链表结点 typedef struct Node { int v; ______ } Node;，横线处必须填？",
+        opts: ["Node *next;", "struct Node *next;", "struct Node next;", "Node next;"],
+        ans: 1,
+        exp: "结构体内部时 typedef 别名 Node 尚未定义完成，必须写 struct Node *next;（且必须是指针，不能包含自身实体）。"
+      },
+      {
+        id: "f17",
+        stem: "17. 删除单链表中【所有】等于 key 的结点，当 p->v == key 并执行 pre->next = p->next; free(p); p = pre->next; 后，pre 应该？",
+        opts: ["pre = p;", "pre = pre->next;", "保持不变", "pre = NULL;"],
+        ans: 2,
+        exp: "删除 p 后，新的 p 紧跟在原 pre 后面，pre 仍是新 p 的直接前驱；若把 pre 后移会漏删连续重复的 key！"
+      },
+      {
+        id: "f18",
+        stem: "18. 下面关于 typedef 与结构体/枚举的说法，【错误】的是？",
+        opts: ["typedef 在编译阶段由编译器处理", "typedef 可以给结构体起别名，但不会创建全新的数据类型", "枚举元素是常量，不能在程序里写成 mon = 5;", "结构体变量可以直接用 == 比较两个结构体是否所有成员相等"],
+        ans: 3,
+        exp: "C 语言不允许用 == 直接比较两个结构体变量（因为可能存在未初始化的对齐填充字节），必须逐成员比较。"
+      }
+    ]
+  };
+
+  let onlyWrong = false;
+  function updateFinalBar() {
+    const list = QUIZZES.final;
+    let done = 0, right = 0;
+    list.forEach(q => {
+      if (state.quiz[q.id] !== undefined) {
+        done++;
+        if (state.quiz[q.id] === q.ans) right++;
+      }
+    });
+    document.getElementById("fqDone").textContent = done;
+    document.getElementById("fqRight").textContent = right;
+    document.getElementById("fqRate").textContent = done ? Math.round(right / done * 100) + "%" : "—";
+    document.getElementById("finalScoreTag").textContent = right + "/18";
+  }
+
+  function renderQuizGroup(slot) {
+    const group = slot.dataset.group;
+    const list = QUIZZES[group] || [];
+    const letters = ["A", "B", "C", "D"];
+    slot.innerHTML = list.map((q, qi) => {
+      const picked = state.quiz[q.id];
+      const answered = picked !== undefined;
+      const isRight = answered && picked === q.ans;
+      if (group === "final" && onlyWrong && (!answered || isRight)) return "";
+      const cardCls = answered ? ("answered " + (isRight ? "is-right" : "is-wrong")) : "";
+      const prefix = group === "final" ? "" : ("小测 " + (qi + 1) + "：");
+      return '<div class="q-card ' + cardCls + '" data-qid="' + q.id + '">' +
+        '<div class="q-stem">' + esc(prefix + q.stem) + (q.code ? '<pre>' + esc(q.code) + '</pre>' : '') + '</div>' +
+        '<div class="q-opts">' + q.opts.map((opt, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "correct";
+            else if (oi === picked) cls = "wrong";
+          }
+          return '<button type="button" class="q-opt ' + cls + '" data-oi="' + oi + '" ' + (answered ? "disabled" : "") + '><strong>' + letters[oi] + '.</strong><span>' + esc(opt) + '</span></button>';
+        }).join("") + '</div>' +
+        '<div class="q-exp"><strong>' + (isRight ? "✓ 回答正确：" : "✗ 正确答案 " + letters[q.ans] + "：") + '</strong>' + esc(q.exp) + '</div>' +
+        '</div>';
+    }).join("") || '<p style="color:var(--muted);text-align:center;padding:20px;">目前没有错题！</p>';
+
+    slot.querySelectorAll(".q-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".q-card");
+        const qid = card.dataset.qid;
+        if (state.quiz[qid] !== undefined) return;
+        state.quiz[qid] = Number(btn.dataset.oi);
+        saveState();
+        renderQuizGroup(slot);
+        if (group === "final") updateFinalBar();
+      });
+    });
+  }
+
+  document.querySelectorAll(".quiz-slot").forEach(renderQuizGroup);
+  updateFinalBar();
+
+  const finalSlot = document.querySelector('.quiz-slot[data-group="final"]');
+  const fqWrongBtn = document.getElementById("fqWrongBtn");
+  fqWrongBtn.addEventListener("click", () => {
+    onlyWrong = !onlyWrong;
+    fqWrongBtn.classList.toggle("primary", onlyWrong);
+    fqWrongBtn.textContent = onlyWrong ? "显示全部" : "只看错题";
+    renderQuizGroup(finalSlot);
+  });
+  document.getElementById("fqResetBtn").addEventListener("click", () => {
+    QUIZZES.final.forEach(q => { delete state.quiz[q.id]; });
+    onlyWrong = false;
+    fqWrongBtn.classList.remove("primary");
+    fqWrongBtn.textContent = "只看错题";
+    saveState();
+    renderQuizGroup(finalSlot);
+    updateFinalBar();
+  });
+})();
+</script>
+</body>
+</html>

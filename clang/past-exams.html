@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C语言期末历年真题汇编 · 105题精排精解</title>
+<style>
+  :root {
+    /* Claude Warm Oat Parchment */
+    --bg: #F4F2EC;
+    --bg-translucent: rgba(244, 242, 236, 0.86);
+    --surface: #FAF9F5;
+    --surface-2: #ECE9E0;
+    --surface-hover: #E5E1D6;
+    --text: #22201D;
+    --text-body: #33302B;
+    --muted: #736E65;
+    --border: #DFDBD0;
+    --border-strong: #CEC8BA;
+
+    /* Terracotta Clay Accent */
+    --accent: #C96442;
+    --accent-hover: #B45333;
+    --accent-soft: #F3E5DE;
+    --accent-ring: rgba(201, 100, 66, 0.20);
+
+    /* Semantic States */
+    --warn: #8E5B17;
+    --warn-bg: #FBF3E1;
+    --warn-border: #E8D5AE;
+    --danger: #AE3E30;
+    --danger-bg: #F8E5E2;
+    --ok: #2D6A4F;
+    --ok-bg: #E6F0EA;
+    --ok-border: #B9D4C4;
+
+    /* Warm Charcoal Code Block */
+    --code-bg: #23211E;
+    --code-text: #EAE5DC;
+
+    /* Elevation & Typography */
+    --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
+    --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
+    --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+
+  [data-theme="eye"] {
+    /* 护眼: Warm Botanical Sage */
+    --bg: #E6EDE3;
+    --bg-translucent: rgba(230, 237, 227, 0.88);
+    --surface: #F1F6EF;
+    --surface-2: #DCE6D8;
+    --surface-hover: #D2DFCD;
+    --text: #1F2B21;
+    --text-body: #2D3B30;
+    --muted: #5A6D5E;
+    --border: #C7D5C3;
+    --border-strong: #B3C5AE;
+    --accent: #316B4B;
+    --accent-hover: #25563B;
+    --accent-soft: #D7E8DC;
+    --accent-ring: rgba(49, 107, 75, 0.20);
+    --warn: #855814;
+    --warn-bg: #F3EBD1;
+    --warn-border: #DECFA3;
+    --danger: #A63B32;
+    --danger-bg: #F3DDDD;
+    --ok: #256442;
+    --ok-bg: #D5EAD9;
+    --ok-border: #A8CEB4;
+    --code-bg: #1B231D;
+    --code-text: #E2EBE2;
+  }
+
+  [data-theme="dark"] {
+    /* 深褐: Claude Warm Obsidian Dark */
+    --bg: #1A1917;
+    --bg-translucent: rgba(26, 25, 23, 0.88);
+    --surface: #23221F;
+    --surface-2: #2C2A26;
+    --surface-hover: #35322D;
+    --text: #EDEAE3;
+    --text-body: #D6D1C7;
+    --muted: #989286;
+    --border: #35332E;
+    --border-strong: #47443D;
+    --accent: #D97757;
+    --accent-hover: #E58667;
+    --accent-soft: rgba(217, 119, 87, 0.15);
+    --accent-ring: rgba(217, 119, 87, 0.28);
+    --warn: #E0A952;
+    --warn-bg: rgba(224, 169, 82, 0.11);
+    --warn-border: rgba(224, 169, 82, 0.26);
+    --danger: #E57A6D;
+    --danger-bg: rgba(229, 122, 109, 0.14);
+    --ok: #6BC490;
+    --ok-bg: rgba(107, 196, 144, 0.13);
+    --ok-border: rgba(107, 196, 144, 0.30);
+    --code-bg: #141311;
+    --code-text: #E9E4DB;
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* Sticky Translucent Editorial Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 58px;
+    background: var(--bg-translucent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--font-serif);
+    font-weight: 700; font-size: 16.5px; letter-spacing: .3px;
+    color: var(--text); white-space: nowrap;
+  }
+  .brand-mark {
+    color: var(--accent); font-size: 18px; line-height: 1;
+    display: inline-block; transform: translateY(-1px);
+  }
+
+  .mode-tabs {
+    display: inline-flex; gap: 3px;
+    background: var(--surface-2);
+    padding: 3px; border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .mtab {
+    border: none; background: transparent; color: var(--muted);
+    padding: 4px 13px; border-radius: 6px; font-size: 13px; cursor: pointer;
+    font-weight: 500; transition: all .16s ease; white-space: nowrap;
+  }
+  .mtab:hover { color: var(--text); }
+  .mtab.active {
+    background: var(--surface); color: var(--text); font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .prog-pill {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .prog-bar {
+    width: 82px; height: 6px; background: var(--surface-2);
+    border-radius: 99px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width .3s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .theme-group {
+    display: inline-flex; gap: 2px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px;
+  }
+  .tbtn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 3px 9px; font-size: 12px; border-radius: 6px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tbtn:hover { color: var(--text); }
+  .tbtn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+  /* Mode 1: Practice Workspace */
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 282px 1fr;
+    gap: 28px;
+    padding: 26px 24px 68px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky; top: 82px;
+    max-height: calc(100vh - 106px);
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .search-wrap {
+    padding: 10px 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12.8px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+  }
+
+  .filter-strip {
+    padding: 8px 8px 7px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 3px;
+    background: var(--surface);
+  }
+  .ftab {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 3px 6px; border-radius: 6px; font-size: 11.4px; cursor: pointer;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .ftab:hover { background: var(--surface-2); color: var(--text); }
+  .ftab.active {
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+
+  .subfilter-row {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg);
+  }
+  .topic-select {
+    flex: 1; min-width: 0;
+    padding: 4px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-body);
+    font-size: 11.8px;
+    font-family: var(--font-sans);
+    outline: none;
+    cursor: pointer;
+  }
+  .mini-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 3.5px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .mini-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+  .mini-toggle.active {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn);
+    font-weight: 600;
+  }
+
+  .plist {
+    overflow-y: auto;
+    padding: 7px;
+    flex: 1;
+  }
+  .plist-empty {
+    padding: 28px 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pitem {
+    width: 100%;
+    border: none; background: transparent; color: var(--text-body);
+    display: flex; align-items: center; gap: 7px;
+    padding: 6.5px 9px; border-radius: 8px; cursor: pointer;
+    font-size: 12.8px; text-align: left;
+    transition: background .14s ease, color .14s ease;
+  }
+  .pitem:hover { background: var(--surface-2); color: var(--text); }
+  .pitem.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pitem.done .pitem-name {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--border-strong);
+  }
+  .pitem-chk {
+    width: 14px; text-align: center; font-size: 12px;
+    color: var(--border-strong); flex-shrink: 0;
+  }
+  .pitem.done .pitem-chk { color: var(--ok); font-weight: 700; }
+  .pitem-num {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    opacity: .88; flex-shrink: 0; width: 28px;
+  }
+  .pitem.active .pitem-num { color: var(--accent); }
+  .pitem-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pitem-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--warn); flex-shrink: 0; opacity: .85;
+  }
+  .pitem-star { color: var(--accent); font-size: 10px; flex-shrink: 0; opacity: .85; }
+
+  /* Single-Problem Paper Sheet */
+  .stage { max-width: 840px; width: 100%; min-width: 0; }
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 34px 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .p-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .p-title-box { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+  .p-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .p-idx {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    color: var(--accent); letter-spacing: .4px;
+  }
+  .meta-dot { color: var(--border-strong); }
+  .tag {
+    background: var(--surface-2);
+    padding: 2px 9px; border-radius: 99px; font-size: 11.8px; color: var(--muted);
+  }
+  .tag.core {
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+  .tag.errata {
+    background: var(--warn-bg); color: var(--warn);
+    border: 1px solid var(--warn-border); font-weight: 600;
+  }
+  .paper-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 23.5px; font-weight: 700; line-height: 1.35; letter-spacing: .2px;
+    color: var(--text);
+  }
+
+  .done-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px; border-radius: 9px; font-size: 13px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    user-select: none; transition: all .15s ease; flex-shrink: 0;
+  }
+  .done-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .done-btn.checked {
+    background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 600;
+  }
+
+  .desc-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15.2px;
+    line-height: 1.85;
+    color: var(--text-body);
+    margin: 0 0 20px;
+  }
+
+  .format-strip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+    color: var(--text-body);
+  }
+  .format-label {
+    font-size: 11.8px; font-weight: 600; color: var(--accent);
+    letter-spacing: .4px; margin-right: 8px;
+  }
+  .format-val { font-family: var(--font-mono); font-size: 13px; }
+
+  /* Collapsible Editorial Drawers */
+  .drawer {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 11px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color .16s ease;
+  }
+  .drawer:hover, .drawer[open] { border-color: var(--border-strong); }
+  .drawer summary {
+    list-style: none; cursor: pointer;
+    padding: 12px 16px; font-size: 14px; font-weight: 600;
+    background: var(--bg);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+    user-select: none; transition: background .14s ease;
+  }
+  .drawer summary::-webkit-details-marker { display: none; }
+  .drawer summary:hover { background: var(--surface-2); }
+  .sum-left { display: inline-flex; align-items: center; gap: 8px; }
+  .sum-glyph { color: var(--accent); font-size: 13px; }
+  .sum-arrow { color: var(--muted); font-size: 12px; transition: transform .18s ease; }
+  .drawer[open] .sum-arrow { transform: rotate(180deg); }
+  .drawer-body { padding: 18px 20px; border-top: 1px solid var(--border); }
+
+  .idea-text {
+    white-space: pre-wrap;
+    font-size: 14.4px;
+    line-height: 1.85;
+    color: var(--text-body);
+    margin: 0;
+  }
+
+  .errata-box {
+    margin-top: 14px;
+    padding: 11px 15px;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .errata-box strong { font-weight: 700; }
+
+  /* Code Block Header & Warm Syntax Tokens */
+  .code-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--code-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px; color: #9D968B; font-family: var(--font-mono);
+  }
+  .copy-btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #E3DDD3;
+    padding: 3px 10px; border-radius: 6px;
+    font-size: 11.8px; cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .15s ease;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.14); color: #FAF9F5; }
+  .copy-btn.copied {
+    background: rgba(107, 196, 144, 0.2);
+    border-color: rgba(107, 196, 144, 0.45);
+    color: #9CE0B6;
+  }
+  .code-pre {
+    margin: 0; padding: 16px 18px;
+    background: var(--code-bg); color: var(--code-text);
+    overflow-x: auto; font-family: var(--font-mono);
+    font-size: 13.2px; line-height: 1.65;
+    tab-size: 4;
+  }
+  .tok-cm { color: #8F897E; font-style: italic; }
+  .tok-pp { color: #C5A3D6; }
+  .tok-kw { color: #E08764; font-weight: 600; }
+  .tok-st { color: #9CC294; }
+  .tok-nm { color: #E3BD74; }
+
+  /* Card Footer Nav */
+  .card-nav {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .kbd-hint { font-size: 12px; color: var(--muted); }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
+    padding: 8.5px 17px; border-radius: 10px; font-size: 13.5px; cursor: pointer;
+    font-weight: 500; box-shadow: var(--shadow-sm); transition: all .16s ease;
+    font-family: var(--font-sans);
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+  .btn:disabled { opacity: .42; cursor: not-allowed; }
+  .btn.primary {
+    background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600;
+  }
+  .btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+  /* Mode 2 & Mode 3 Single-Column Editorial Container */
+  .doc-container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+  }
+  .doc-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 32px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 22px;
+  }
+  .doc-hero h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 25px; line-height: 1.3;
+  }
+  .doc-hero p { margin: 0; color: var(--muted); font-size: 14.2px; }
+  .doc-toolbar {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    padding: 5px 12px; border-radius: 99px; font-size: 12.6px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .pill-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .pill-btn.active {
+    background: var(--accent-soft); border-color: var(--accent);
+    color: var(--accent); font-weight: 600;
+  }
+
+  .vol-section { margin-bottom: 30px; }
+  .vol-header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 0 4px 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--border-strong);
+  }
+  .vol-header h2 {
+    margin: 0; font-family: var(--font-serif); font-size: 20px; color: var(--text);
+  }
+  .vol-header span { font-size: 12.8px; color: var(--muted); }
+
+  .all-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px 24px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .all-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .all-card-title {
+    margin: 0; font-family: var(--font-serif); font-size: 17px; color: var(--text);
+  }
+  .jump-link {
+    border: none; background: transparent; color: var(--accent);
+    font-size: 12.5px; cursor: pointer; padding: 2px 6px; border-radius: 5px;
+  }
+  .jump-link:hover { background: var(--accent-soft); }
+
+  /* Mode 3: Guide, Stats, Errata Table, Templates */
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 32px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+  }
+  .guide-card h2 {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 48px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+  .stat-track {
+    height: 9px; border-radius: 99px; background: var(--surface-2); overflow: hidden;
+  }
+  .stat-bar {
+    height: 100%; border-radius: 99px; background: var(--accent);
+  }
+  .stat-num {
+    text-align: right; font-family: var(--font-mono); color: var(--muted); font-size: 12.5px;
+  }
+
+  .slot-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px;
+  }
+  .slot-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .slot-box h3 {
+    margin: 0 0 6px; font-family: var(--font-serif); font-size: 15.5px; color: var(--accent);
+  }
+  .slot-box p { margin: 0; font-size: 13.2px; color: var(--text-body); line-height: 1.7; }
+
+  .errata-table {
+    width: 100%; border-collapse: collapse; font-size: 13.4px;
+  }
+  .errata-table th, .errata-table td {
+    text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .errata-table th {
+    font-weight: 600; color: var(--muted); font-size: 12.4px; background: var(--bg);
+  }
+  .errata-id-btn {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: none; border-radius: 6px; padding: 2px 8px; cursor: pointer;
+  }
+  .errata-id-btn:hover { background: var(--accent); color: #FAF9F5; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .topbar { padding: 0 14px; gap: 10px; }
+    .prog-pill { display: none; }
+    .app { grid-template-columns: 1fr; padding: 16px 14px 48px; }
+    .sidebar { position: static; max-height: 320px; }
+    .paper-card { padding: 22px 20px; }
+    .slot-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .topbar, .sidebar, .card-nav, .doc-toolbar, .copy-btn, .jump-link { display: none !important; }
+    .doc-container { max-width: 100%; padding: 0; }
+    .all-card, .doc-hero, .paper-card {
+      box-shadow: none !important; border-color: #ccc !important;
+      break-inside: avoid;
+    }
+    .code-pre { background: #f6f6f6 !important; color: #111 !important; border: 1px solid #ddd; }
+    .tok-cm, .tok-pp, .tok-kw, .tok-st, .tok-nm { color: #222 !important; }
+  }
+</style>
+<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted,var(--text-muted,var(--text-2,#666)));text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--border,#DFDBD0);background:var(--surface,var(--card,#FAF9F5));transition:all .15s ease;white-space:nowrap;flex-shrink:0;line-height:1.4;}.home-back:hover{color:var(--accent,var(--primary,#C96442));border-color:var(--accent,var(--primary,#C96442));background:var(--accent-soft,var(--primary-soft,rgba(201,100,66,.12)));}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+  <div class="brand">
+    <span class="brand-mark">✦</span>
+    <span>C语言期末真题汇编</span>
+  </div>
+
+  <nav class="mode-tabs" role="tablist">
+    <button class="mtab active" data-mode="practice">逐题精刷</button>
+    <button class="mtab" data-mode="overview">全卷总览</button>
+    <button class="mtab" data-mode="guide">考点与勘误</button>
+  </nav>
+
+  <div class="top-right">
+    <div class="prog-pill" title="已掌握题目进度">
+      <span id="progText">已掌握 0 / 105</span>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+    <div class="theme-group" role="group" aria-label="主题切换">
+      <button class="tbtn active" data-theme-val="light">米白</button>
+      <button class="tbtn" data-theme-val="eye">护眼</button>
+      <button class="tbtn" data-theme-val="dark">深褐</button>
+    </div>
+  </div>
+</header>
+
+<!-- Mode 1: Single-Problem Focused Practice -->
+<main id="viewPractice" class="app">
+  <aside class="sidebar">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="搜索题号、关键词或函数名…" autocomplete="off">
+    </div>
+    <div class="filter-strip" id="volTabs">
+      <button class="ftab active" data-vol="all">全部</button>
+      <button class="ftab" data-vol="v1">近两年</button>
+      <button class="ftab" data-vol="v2">机考30</button>
+      <button class="ftab" data-vol="v3">往年34</button>
+      <button class="ftab" data-vol="v4">题库35</button>
+    </div>
+    <div class="subfilter-row">
+      <select id="topicSelect" class="topic-select" aria-label="按知识点筛选">
+        <option value="all">全部知识点</option>
+        <option value="顺序与分支">顺序与分支</option>
+        <option value="循环与数论">循环与数论</option>
+        <option value="数组与矩阵">数组与矩阵</option>
+        <option value="字符串处理">字符串处理</option>
+        <option value="函数与指针">函数与指针</option>
+        <option value="递归与结构体">递归与结构体</option>
+      </select>
+      <button id="toggleUndone" class="mini-toggle" title="只看未掌握">未刷</button>
+      <button id="toggleErrata" class="mini-toggle" title="只看含原卷勘误的题目">勘误</button>
+    </div>
+    <div class="plist" id="problemList"></div>
+  </aside>
+
+  <section class="stage" id="problemStage"></section>
+</main>
+
+<!-- Mode 2: Full Re-Typeset Reader & Print View -->
+<main id="viewOverview" class="doc-container hidden">
+  <div class="doc-hero">
+    <h1>C语言程序设计 · 期末历年真题全卷汇编（105 题）</h1>
+    <p>整合近两年实拍期末真题试卷、东北大学机考按题位分类 30 题、往年主观题 34 题及期末题库精选 35 题。全部 105 份标准 C 参考代码均已通过 GCC (C99) 语法校验并修正原卷已知笔误。</p>
+    <div class="doc-toolbar">
+      <div class="pill-row" id="ovVolPills">
+        <button class="pill-btn active" data-ov="all">全部四卷</button>
+        <button class="pill-btn" data-ov="v1">分卷一 · 近两年真题</button>
+        <button class="pill-btn" data-ov="v2">分卷二 · 机考 30 题</button>
+        <button class="pill-btn" data-ov="v3">分卷三 · 往年主观 34 题</button>
+        <button class="pill-btn" data-ov="v4">分卷四 · 期末题库 35 题</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btnToggleAllAns">展开全部参考代码</button>
+        <button class="btn primary" id="btnPrintAll">打印 / 存 PDF</button>
+      </div>
+    </div>
+  </div>
+  <div id="overviewBody"></div>
+</main>
+
+<!-- Mode 3: Exam Patterns, Errata & Core Templates -->
+<main id="viewGuide" class="doc-container hidden">
+  <div class="guide-card">
+    <h2><span class="sum-glyph">✦</span> 历年期末真题结构与考点分布</h2>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">统计四份原始真题材料（共 105 题）的知识模块占比与机考三道大题的经典配比规律：</p>
+    <div id="topicStats"></div>
+    <div class="slot-grid">
+      <div class="slot-box">
+        <h3>第 1 题位 · 稳拿基础分</h3>
+        <p>分段函数 / 阶梯税率电费、数位拆解（学号/回文/水仙花）、经典循环（完数/素数/级数逼近）。重点防<strong>边界等号遗漏</strong>与<strong>整型除法截断</strong>。</p>
+      </div>
+      <div class="slot-box">
+        <h3>第 2 题位 · 数组与矩阵</h3>
+        <p>一维数组极值对调/过滤、二维数组每行最值/鞍点/三角和、基础字符串统计与加密。重点防<strong>初值错设为 0</strong>、<strong>下标越界</strong>与<strong>未补 '\0'</strong>。</p>
+      </div>
+      <div class="slot-box">
+        <h3>第 3 题位 · 函数指针综合</h3>
+        <p>按要求签名编写函数：有序插入、原地删除过滤、子串查找/截取/拼接、矩阵换列、结构体排序。重点保<strong>函数原型完全一致</strong>与<strong>边界完备</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <h2><span class="sum-glyph">◇</span> 原卷与题库参考代码勘误总表</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">逐题审核原始试卷与题库后，共整理出以下重要勘误与审题陷阱（点击题号可直达精刷页）：</p>
+    <div style="overflow-x:auto;">
+      <table class="errata-table">
+        <thead>
+          <tr><th style="width:74px;">题号</th><th style="width:210px;">题目名称</th><th>原卷问题与修正说明</th></tr>
+        </thead>
+        <tbody id="errataTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <h2><span class="sum-glyph">◇</span> 期末机考五大高频手写骨架</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">默认折叠，点击展开复习核心模板，考场 30 秒内可直接默写：</p>
+    <div id="templateDrawers"></div>
+  </div>
+</main>
+
+<script>
+const QUESTIONS = [{"id":"E01","vol":"v1","sub":"2021-2022 第二学期 · 第 1 题","title":"模拟经营所得税分段计算","topic":"顺序与分支","core":true,"desc":"某模拟所得税（经营所得）适用标准如下：\n(1) 全年所得额在 [15000, 150000] 之间，税率 5.0%\n(2) 全年所得额在 (150000, 255000] 之间，税率 7.0%\n(3) 全年所得额超过 255000，税率 14.0%\n(4) 全年所得额在 15000 以下，不交税\n\n请输入全年所得额，并计算所得税。要求输出结果小数点保留 2 位。","format":"输出保留两位小数（%.2f）","idea":"• 典型的四段式阶梯分支题，使用 if - else if - else 逐段判断区间边界，避免遗漏等号或重复命中。\n• 本题为全额比例税率（直接用全年所得额乘以对应税率），与“超额累进税率”区分开，审题要看清。\n• 建议使用 double 类型存储所得额与税额，既兼容小数收入又避免 float 精度损失。","errata":"原书参考答案用 int 读取 income、用 float 存 tax，遇到含小数的所得额会截断。此处改为 double 以兼顾整数与小数输入。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double income, tax;\n    printf(\"请输入全年所得额：\");\n    scanf(\"%lf\", &income);\n\n    if (income \u003c 15000) {\n        tax = 0.0;\n    } else if (income \u003c= 150000) {\n        tax = income * 0.05;\n    } else if (income \u003c= 255000) {\n        tax = income * 0.07;\n    } else {\n        tax = income * 0.14;\n    }\n\n    printf(\"%.2f\\n\", tax);\n    return 0;\n}"},{"id":"E02","vol":"v1","sub":"2021-2022 第二学期 · 第 2 题","title":"4×4 数组按学号末位算子运算","topic":"数组与矩阵","core":true,"desc":"编写程序：任意选取 0~255 之间的 16 个数初始化一个 4×4 整型数组，用本人学号末位对应的整数 s 作为算子，令数组每个元素 a[i][j] = a[i][j] / (s + 1)；如果运算后 a[i][j] 小于 32，则令 a[i][j] = 0，统计运算后值为 0 的元素数量。（注：本人学号末位不用求，可直接用）。\n\n要求：在 main 函数初始化该数组，输出本人学号，输出原始数组及处理后的数组，并换行输出符合条件的元素个数。\n示例：该数组的某一行是 {2, 8, 8, 11}，学号 20220031 的末位对应的整数是 1，除 (s+1) 运算后该行是 {1, 4, 4, 5}（因均小于 32，最终置 0）。","format":"先输出学号，再输出原始数组、处理后数组，最后换行输出值为 0 的元素个数","idea":"• 题干要求 0~255 初始化 4×4 数组，既可直接静态初始化，也可用 rand() % 256 生成（注意是 % 256 而非 % 255）。\n• 遍历矩阵执行整数除法 a[i][j] = a[i][j] / (s + 1)，紧接着判断是否 \u003c 32，若成立则置 0 并使计数器 counter++。\n• 使用 %4d 或 %d\\t 格式化对齐输出矩阵，每行结束后打印换行符。","errata":"原书参考答案使用 rand() % 255，实际生成范围为 0~254，漏掉了 255；若用随机数应写 rand() % 256。本代码采用清晰的静态初始化（与题干示例一致），并标注替换为自己学号及末位 s 的位置。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    /* 将学号和末位 s 替换为本人实际学号 */\n    const char *stu_id = \"20220031\";\n    int s = 1;\n    int a[4][4] = {\n        {2,   8,   8,   11},\n        {64,  128, 200, 255},\n        {30,  90,  150, 180},\n        {12,  70,  100, 240}\n    };\n    int i, j, counter = 0;\n\n    printf(\"学号：%s\\n\", stu_id);\n\n    printf(\"原始数组：\\n\");\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            printf(\"%4d\", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            a[i][j] = a[i][j] / (s + 1);\n            if (a[i][j] \u003c 32) {\n                a[i][j] = 0;\n                counter++;\n            }\n        }\n    }\n\n    printf(\"处理后的数组：\\n\");\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            printf(\"%4d\", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n\n    printf(\"值为0的元素个数：%d\\n\", counter);\n    return 0;\n}"},{"id":"E03","vol":"v1","sub":"2021-2022 第二学期 · 第 3 题","title":"删除字符串中 ASCII 为偶数的字符","topic":"函数与指针","core":true,"desc":"编写函数 void strnew(char *s, char *t)，其功能是将字符串 s 中 ASCII 值为偶数的字符删除，将结果保存在 t 中。\n\n要求：在主函数中初始化一个由数字和英文字母组成的字符串 s 并输出该字符串 s，调用 strnew 函数，输出字符串 t。\n例如：字符串 s 为 \"abcbb23\"，字符串 t 为 \"ac3\"。","format":"依次输出原字符串 s 和处理后的字符串 t","idea":"• “删除 ASCII 为偶数的字符”等价于“只保留 ASCII 为奇数的字符”，即判断 s[i] % 2 != 0。\n• 用游标 k（或指针偏移）把满足条件的字符依次写入目标数组 t。\n• 循环结束后务必手动补上字符串结束符 t[k] = '\\0'，否则输出 t 会产生乱码！","errata":"原书参考答案有明显笔误：在调用 strnew(s, t) 之前误写了 printf(\"%s\\n\", t);（此时 t 未初始化），应改为输出原串 s：printf(\"%s\\n\", s);。","code":"#include \u003cstdio.h\u003e\n\nvoid strnew(char *s, char *t) {\n    int i, k = 0;\n    for (i = 0; s[i] != '\\0'; i++) {\n        if ((unsigned char)s[i] % 2 != 0) {\n            t[k++] = s[i];\n        }\n    }\n    t[k] = '\\0';\n}\n\nint main(void) {\n    char s[50] = \"abcbb23\";\n    char t[50];\n\n    printf(\"原字符串：%s\\n\", s);\n    strnew(s, t);\n    printf(\"处理后字符串：%s\\n\", t);\n    return 0;\n}"},{"id":"E04","vol":"v1","sub":"2020-2021 第二学期 · 第 1 题","title":"学号数位拆解与和值比较","topic":"顺序与分支","core":true,"desc":"键盘输入学号，计算个位和万位之和，计算十位和百位之和，并判断二者之和是否相等。如相等，则输出“相等”，否则，输出“不相等”。","format":"输出“相等”或“不相等”","idea":"• 学号一般为 8~10 位整数，务必使用 long long（%lld）防止 32 位 int 溢出。\n• 拆解任意指定数位最不易出错的写法是直接除权取余：\n  个位 = num % 10\n  十位 = (num / 10) % 10\n  百位 = (num / 100) % 10\n  万位 = (num / 10000) % 10\n• 分别求 sum1 = 个位 + 万位、sum2 = 十位 + 百位，用 if (sum1 == sum2) 比较输出。","errata":"原书参考答案存在严重逻辑错误！原代码写 b = num % 10; num /= 100; c = num % 10;，多除了一次 10，导致直接跳过了百位、把千位当成了百位！改用除权取余法彻底杜绝位次错乱。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    long long num;\n    int ge, shi, bai, wan;\n    int sum1, sum2;\n\n    printf(\"请输入学号：\");\n    scanf(\"%lld\", &num);\n    if (num \u003c 0) num = -num;\n\n    ge  = (int)(num % 10);          /* 个位 */\n    shi = (int)((num / 10) % 10);   /* 十位 */\n    bai = (int)((num / 100) % 10);  /* 百位 */\n    wan = (int)((num / 10000) % 10);/* 万位 */\n\n    sum1 = ge + wan;\n    sum2 = shi + bai;\n\n    if (sum1 == sum2) {\n        printf(\"相等\\n\");\n    } else {\n        printf(\"不相等\\n\");\n    }\n    return 0;\n}"},{"id":"E05","vol":"v1","sub":"2020-2021 第二学期 · 第 2 题","title":"二维数组各行最小值组成一维数组","topic":"数组与矩阵","core":true,"desc":"在二维数组 a 中选出各行最小的元素组成一个一维数组 b，分别输出数组 a 和数组 b。初始化二维数组 a 为：\n 5   18   87\n 9   32   11\n10   35   12\n56  102   47","format":"先按行列输出二维数组 a，再输出各行最小值组成的一维数组 b（本例为 5 9 10 47）","idea":"• 4 行 3 列矩阵：外层循环 i 遍历行（0~3），每行开始时令 minVal = a[i][0]（不要初始化为 0 或魔数）。\n• 内层循环 j 从 1 到 2，若 a[i][j] \u003c minVal 则更新 minVal；行遍历结束把 minVal 存入 b[i]。\n• 分别循环输出矩阵 a 与数组 b。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[4][3] = {\n        { 5,  18, 87},\n        { 9,  32, 11},\n        {10,  35, 12},\n        {56, 102, 47}\n    };\n    int b[4];\n    int i, j;\n\n    for (i = 0; i \u003c 4; i++) {\n        int minVal = a[i][0];\n        for (j = 1; j \u003c 3; j++) {\n            if (a[i][j] \u003c minVal) {\n                minVal = a[i][j];\n            }\n        }\n        b[i] = minVal;\n    }\n\n    printf(\"二维数组 a：\\n\");\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 3; j++) {\n            printf(\"%4d\", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n\n    printf(\"各行最小值数组 b：\\n\");\n    for (i = 0; i \u003c 4; i++) {\n        printf(\"%d \", b[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"E06","vol":"v1","sub":"2020-2021 第二学期 · 第 3 题","title":"字母重排（先小写后大写）并统计非字母数","topic":"函数与指针","core":true,"desc":"编写函数 int trans(char *old, char *new)，其功能是将字符串 old 中的字母存放到字符串 new 中，new 中的字符次序是先小写字母、再大写字母，不包含其它字符。同时，统计并返回其他字符个数。\n\n要求：在主函数中初始化字符串，输出原字符串及处理后的字符串。\n例如：初始化字符串 old 为 \"Hello&012World!\"，则处理后的字符串 new 为 \"elloorldHW\"，其他字符个数为 5。","format":"输出原字符串 old、处理后的字符串 new 及其他字符个数","idea":"• 分两趟扫描 old：第一趟把所有小写字母 ('a'~'z') 依次拷入结果串；第二趟把所有大写字母 ('A'~'Z') 依次拷入；并在其中一趟顺便统计非字母字符个数 other。\n• 两趟完成后切记写入字符串结束符 '\\0'，最后 return other。\n• 相比原书先 strcpy 到 temp[500] 再三次调用 strlen，直接按 '\\0' 遍历原串既省内存又高效。","errata":"提示：参数名 new 在纯 C（.c 文件）下合法，但若在 Dev-C++ 中误建为 .cpp 文件，new 是 C++ 关键字会报语法错误，考试时请确认保存为 .c 文件（或按需命名形参）。","code":"#include \u003cstdio.h\u003e\n\nint trans(char *old, char *new) {\n    int i, k = 0, other = 0;\n\n    for (i = 0; old[i] != '\\0'; i++) {\n        if (old[i] \u003e= 'a' && old[i] \u003c= 'z') {\n            new[k++] = old[i];\n        } else if (!(old[i] \u003e= 'A' && old[i] \u003c= 'Z')) {\n            other++;\n        }\n    }\n    for (i = 0; old[i] != '\\0'; i++) {\n        if (old[i] \u003e= 'A' && old[i] \u003c= 'Z') {\n            new[k++] = old[i];\n        }\n    }\n    new[k] = '\\0';\n    return other;\n}\n\nint main(void) {\n    char old[] = \"Hello&012World!\";\n    char res[50];\n    int ans = trans(old, res);\n\n    printf(\"原字符串：%s\\n\", old);\n    printf(\"处理后字符串：%s\\n\", res);\n    printf(\"其他字符个数：%d\\n\", ans);\n    return 0;\n}"},{"id":"D01","vol":"v2","sub":"机考第 1 题位 · #01","title":"水果店 POS 算账与找零","topic":"顺序与分支","core":false,"desc":"编写一个售货机（POS）计算程序，用于水果店售货员算账。苹果每千克 3.2 元，梨每千克 1.96 元，香蕉每千克 3 元，樱桃每千克 24 元。某顾客购买 1.5 斤苹果，2 斤梨，3 斤香蕉，1.5 斤樱桃，付给售货员 100 元。\n\n要求规范输出这位顾客购买各类水果的名称、对应的重量和应付价钱，显示顾客所付款项，输出应找回的款项。","format":"列表对齐输出品名、重量、单价、小计，以及总计、实付、找零（保留 2 位小数）","idea":"• 审题大坑：单价是“每千克”，购买量是“斤”！必须按 1 斤 = 0.5 千克换算后再乘以单价。\n• 核对金额：苹果 0.75×3.2=2.40，梨 1.0×1.96=1.96，香蕉 1.5×3=4.50，樱桃 0.75×24=18.00，合计 26.86 元，找零 73.14 元。\n• 用 printf 宽度控制对齐账单表头与各项金额。","errata":"审题高频陷阱：切勿直接用斤数乘以每千克单价！1 斤 = 0.5 千克。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    /* 1 斤 = 0.5 千克 */\n    double w_apple = 1.5, w_pear = 2.0, w_banana = 3.0, w_cherry = 1.5;\n    double c_apple  = w_apple  * 0.5 * 3.2;\n    double c_pear   = w_pear   * 0.5 * 1.96;\n    double c_banana = w_banana * 0.5 * 3.0;\n    double c_cherry = w_cherry * 0.5 * 24.0;\n\n    double total = c_apple + c_pear + c_banana + c_cherry;\n    double paid = 100.0;\n    double change = paid - total;\n\n    printf(\"水果名称\\t重量(斤)\\t应付(元)\\n\");\n    printf(\"----------------------------------------\\n\");\n    printf(\"苹果\\t\\t%.2f\\t\\t%.2f\\n\", w_apple,  c_apple);\n    printf(\"梨\\t\\t%.2f\\t\\t%.2f\\n\",   w_pear,   c_pear);\n    printf(\"香蕉\\t\\t%.2f\\t\\t%.2f\\n\", w_banana, c_banana);\n    printf(\"樱桃\\t\\t%.2f\\t\\t%.2f\\n\", w_cherry, c_cherry);\n    printf(\"----------------------------------------\\n\");\n    printf(\"应付总额：%.2f 元\\n\", total);\n    printf(\"顾客付款：%.2f 元\\n\", paid);\n    printf(\"应找零钱：%.2f 元\\n\", change);\n    return 0;\n}"},{"id":"D02","vol":"v2","sub":"机考第 1 题位 · #02","title":"统计正整数与负整数个数（0 结束）","topic":"循环与数论","core":false,"desc":"编写一个程序，对输入的一组整数，分别统计其中正整数和负整数的个数（0 作为结束标志）。","idea":"• 使用 while (scanf(\"%d\", &x) == 1 && x != 0) 读入未知长度的数据流，遇到 0 立即退出循环。\n• x \u003e 0 时 pos++，x \u003c 0 时 neg++，0 不计入任何一类。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int x, pos = 0, neg = 0;\n\n    printf(\"请输入一组整数（输入 0 结束）：\\n\");\n    while (scanf(\"%d\", &x) == 1 && x != 0) {\n        if (x \u003e 0) {\n            pos++;\n        } else {\n            neg++;\n        }\n    }\n\n    printf(\"正整数个数：%d\\n负整数个数：%d\\n\", pos, neg);\n    return 0;\n}"},{"id":"D03","vol":"v2","sub":"机考第 1 题位 · #03","title":"100~500 之间各位数字之和为 9 的三位数","topic":"循环与数论","core":false,"desc":"统计 100~500 之间各个数字之和为 9 的三位数，输出这些三位数。例如 351 的各个数字之和为 9。","idea":"• 循环枚举 n 从 100 到 500。\n• 拆解百位 a = n / 100、十位 b = (n / 10) % 10、个位 c = n % 10。\n• 若 a + b + c == 9，则输出 n 并累加计数器 count。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, a, b, c, count = 0;\n\n    for (n = 100; n \u003c= 500; n++) {\n        a = n / 100;\n        b = (n / 10) % 10;\n        c = n % 10;\n        if (a + b + c == 9) {\n            printf(\"%d \", n);\n            count++;\n        }\n    }\n    printf(\"\\n共有 %d 个满足条件的三位数。\\n\", count);\n    return 0;\n}"},{"id":"D04","vol":"v2","sub":"机考第 1 题位 · #04","title":"求 1~1000 之间的所有完数","topic":"循环与数论","core":true,"desc":"编程求 1~1000 之间的所有完数（完数定义：一个数恰好等于它的除自身外的所有因子之和）。","idea":"• 外层循环枚举 n 从 2 到 1000（1 没有真因子，不是完数）。\n• 内层循环 j 从 1 到 n / 2，若 n % j == 0 则累加到 sum。\n• 若 sum == n，则 n 为完数（1000 以内仅有 6、28、496 三个）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, j, sum;\n\n    printf(\"1~1000 之间的完数有：\");\n    for (n = 2; n \u003c= 1000; n++) {\n        sum = 0;\n        for (j = 1; j \u003c= n / 2; j++) {\n            if (n % j == 0) {\n                sum += j;\n            }\n        }\n        if (sum == n) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"D05","vol":"v2","sub":"机考第 1 题位 · #05","title":"银行整存整取利息与本息和计算","topic":"顺序与分支","core":false,"desc":"已知银行整存整取存款不同期限的利率分别为：\n• 半年（0.5 年）：年利率 3.30%\n• 一年：年利率 3.50%\n• 二年：年利率 4.40%\n• 三年：年利率 5.00%\n• 五年：年利率 5.50%\n到期利息税为 5%。要求输入存取的本金和期限，求到期能从银行得到的利息、本金及总和。","idea":"• 期限可能为 0.5（半年）或整数 1/2/3/5，用 double 读取期限（或菜单编号）更灵活。\n• 税前利息 = 本金 × 年利率 × 期限（年），税后实得利息 = 税前利息 × (1 - 0.05)，本息总和 = 本金 + 税后利息。\n• 对非法期限给出错误提示。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    double principal, years, rate = 0.0;\n    double interest, total;\n\n    printf(\"请输入本金和期限（0.5 / 1 / 2 / 3 / 5 年）：\");\n    scanf(\"%lf %lf\", &principal, &years);\n\n    if (fabs(years - 0.5) \u003c 1e-6)      rate = 0.033;\n    else if (fabs(years - 1.0) \u003c 1e-6) rate = 0.035;\n    else if (fabs(years - 2.0) \u003c 1e-6) rate = 0.044;\n    else if (fabs(years - 3.0) \u003c 1e-6) rate = 0.050;\n    else if (fabs(years - 5.0) \u003c 1e-6) rate = 0.055;\n    else {\n        printf(\"输入的存款期限无效！\\n\");\n        return 0;\n    }\n\n    interest = principal * rate * years * (1.0 - 0.05);\n    total = principal + interest;\n\n    printf(\"本金：%.2f\\n税后利息：%.2f\\n本息总和：%.2f\\n\", principal, interest, total);\n    return 0;\n}"},{"id":"D06","vol":"v2","sub":"机考第 1 题位 · #06","title":"判断是否为直角三角形","topic":"顺序与分支","core":false,"desc":"输入三角形的三边长，判断这个三角形是否是直角三角形。","idea":"• 首先必须检验三边均大于 0 且满足三角形两边之和大于第三边。\n• 再检验勾股定理的三种可能：a²+b²=c²、a²+c²=b² 或 b²+c²=a²。\n• 若支持实数边长，用 fabs(a*a + b*b - c*c) \u003c 1e-6 代替直接 == 比较。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    double a, b, c;\n    const double EPS = 1e-6;\n\n    printf(\"请输入三角形的三条边长：\");\n    scanf(\"%lf %lf %lf\", &a, &b, &c);\n\n    if (a \u003c= 0 || b \u003c= 0 || c \u003c= 0 || a + b \u003c= c || a + c \u003c= b || b + c \u003c= a) {\n        printf(\"不能构成三角形\\n\");\n    } else if (fabs(a * a + b * b - c * c) \u003c EPS ||\n               fabs(a * a + c * c - b * b) \u003c EPS ||\n               fabs(b * b + c * c - a * a) \u003c EPS) {\n        printf(\"是直角三角形\\n\");\n    } else {\n        printf(\"不是直角三角形\\n\");\n    }\n    return 0;\n}"},{"id":"D07","vol":"v2","sub":"机考第 1 题位 · #07","title":"统计输入字符串各类字符个数","topic":"字符串处理","core":true,"desc":"输入一串字符（以回车键结束），统计其中数字、大写字母、小写字母以及其他字符的个数。","idea":"• 题干强调“以回车键结束”，最简洁稳妥的方式是用 while ((ch = getchar()) != '\\n' && ch != EOF) 逐字符读取。\n• 用四个互斥分支依次分类：'0'~'9'、'A'~'Z'、'a'~'z' 及 else（其他字符，含空格与标点）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int ch;\n    int digit = 0, upper = 0, lower = 0, other = 0;\n\n    printf(\"请输入一串字符（回车结束）：\\n\");\n    while ((ch = getchar()) != '\\n' && ch != EOF) {\n        if (ch \u003e= '0' && ch \u003c= '9') {\n            digit++;\n        } else if (ch \u003e= 'A' && ch \u003c= 'Z') {\n            upper++;\n        } else if (ch \u003e= 'a' && ch \u003c= 'z') {\n            lower++;\n        } else {\n            other++;\n        }\n    }\n\n    printf(\"数字：%d\\n大写字母：%d\\n小写字母：%d\\n其他字符：%d\\n\",\n           digit, upper, lower, other);\n    return 0;\n}"},{"id":"D08","vol":"v2","sub":"机考第 1 题位 · #08","title":"查找十位为 1 且个位为 3 或 7 的数","topic":"循环与数论","core":false,"desc":"编写程序：找出不超过 1000 的十位数字为 1，个位数字为 3 或 7 的所有数。例如：13、17、113、317 等。","idea":"• 枚举 n 从 10 到 1000（至少两位数才有十位为 1）。\n• 十位：(n / 10) % 10 == 1；个位：n % 10 == 3 || n % 10 == 7。\n• 两者同时满足即输出（注意 && 与 || 优先级，必须给 || 加括号）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, count = 0;\n\n    for (n = 10; n \u003c= 1000; n++) {\n        if ((n / 10) % 10 == 1 && (n % 10 == 3 || n % 10 == 7)) {\n            printf(\"%4d\", n);\n            if (++count % 10 == 0) printf(\"\\n\");\n        }\n    }\n    if (count % 10 != 0) printf(\"\\n\");\n    return 0;\n}"},{"id":"D09","vol":"v2","sub":"机考第 1 题位 · #09","title":"企业利润超额累进提成计算","topic":"顺序与分支","core":true,"desc":"某企业利润提成的规则如下：\n(1) 利润低于或等于 10 万元的，可提成奖金 10%；\n(2) 利润高于 10 万元、低于等于 20 万元时，低于 10 万元的部分按 10% 提成，另外部分按 7.5% 提成；\n(3) 利润高于 20 万元、低于等于 40 万元的，其中 20 万元按前面的方法发放，另外部分按 5% 提成；\n(4) 利润高于 40 万元的，40 万元按前面的方法提成，高于部分按 3% 提成。\n\n从键盘输入利润（单位：万元），输出应发的提成。","idea":"• 与第 E01 题不同，本题是经典的“超额累进”计算！\n• 预先算出各档封顶基数：10 万封顶提成 1.0 万；20 万封顶提成 1.0 + 10×0.075 = 1.75 万；40 万封顶提成 1.75 + 20×0.05 = 2.75 万。\n• 这样每个分支公式都极简且不易算错。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double profit, bonus;\n\n    printf(\"请输入企业利润（万元）：\");\n    scanf(\"%lf\", &profit);\n\n    if (profit \u003c 0) {\n        printf(\"利润不能为负数！\\n\");\n        return 0;\n    } else if (profit \u003c= 10) {\n        bonus = profit * 0.10;\n    } else if (profit \u003c= 20) {\n        bonus = 10 * 0.10 + (profit - 10) * 0.075;\n    } else if (profit \u003c= 40) {\n        bonus = 10 * 0.10 + 10 * 0.075 + (profit - 20) * 0.05;\n    } else {\n        bonus = 10 * 0.10 + 10 * 0.075 + 20 * 0.05 + (profit - 40) * 0.03;\n    }\n\n    printf(\"应发提成：%.4f 万元\\n\", bonus);\n    return 0;\n}"},{"id":"D10","vol":"v2","sub":"机考第 1 题位 · #10","title":"级数逼近求自然常数 e（误差 \u003c 10⁻⁵）","topic":"循环与数论","core":true,"desc":"利用公式 e = 1 + 1/1! + 1/2! + 1/3! + … + 1/n! 计算 e 的值并输出（要求：误差小于 10⁻⁵）。","idea":"• 用递推维护当前项 term = 1.0 / n!，每轮只需 term /= n，避免直接计算大阶乘导致整数溢出。\n• 当某一项 term \u003c 1e-5 时终止循环（或先加上该项再判断）。","errata":"原题干印作“e=1/1!+1/2!+1/3!+…+1/n!”（漏印了首项 1）。自然常数 e ≈ 2.71828 需从 1.0 开始累加；若题面严格不含首项 1，将 e 初值改为 0.0 即可（结果为 1.71828）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double e = 1.0;      /* 自然常数 e 含首项 1 */\n    double term = 1.0;\n    int n = 1;\n\n    while (term \u003e= 1e-5) {\n        term /= n;\n        e += term;\n        n++;\n    }\n\n    printf(\"e = %.6f\\n\", e);\n    return 0;\n}"},{"id":"D11","vol":"v2","sub":"机考第 2 题位 · #11","title":"统计字符串中大写字母 A/B/C/D 出现次数","topic":"字符串处理","core":false,"desc":"从键盘输入一个字符串 str，统计其中大写英文字母 A、B、C、D 出现的次数。要求输出原始字符串，以及统计的结果。","idea":"• 用计数数组 cnt[4] = {0} 分别对应 A、B、C、D，利用下标 str[i] - 'A' 直接计数，比 4 个独立变量更简洁。\n• 用 fgets 读入整行并去掉换行符，兼容含空格字符串。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nint main(void) {\n    char str[200];\n    int cnt[4] = {0};\n    int i;\n\n    printf(\"请输入字符串：\");\n    fgets(str, sizeof(str), stdin);\n    str[strcspn(str, \"\\n\")] = '\\0';\n\n    for (i = 0; str[i] != '\\0'; i++) {\n        if (str[i] \u003e= 'A' && str[i] \u003c= 'D') {\n            cnt[str[i] - 'A']++;\n        }\n    }\n\n    printf(\"原始字符串：%s\\n\", str);\n    printf(\"A:%d  B:%d  C:%d  D:%d\\n\", cnt[0], cnt[1], cnt[2], cnt[3]);\n    return 0;\n}"},{"id":"D12","vol":"v2","sub":"机考第 2 题位 · #12","title":"字符串加 3 加密与解密","topic":"字符串处理","core":false,"desc":"将字符串 a 中的每个字符用加 3 的方法加密并存入数组 b 中，再对 b 中的字符串解密存入数组 c。要求：初始化字符串 a，依次输出字符串 a、b、c。","idea":"• 遍历 a[i] != '\\0'，令 b[i] = a[i] + 3；再遍历 b[i] != '\\0'，令 c[i] = b[i] - 3。\n• 切记给数组 b 和数组 c 的末尾分别补上 '\\0'。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char a[100] = \"Hello C Language!\";\n    char b[100], c[100];\n    int i;\n\n    for (i = 0; a[i] != '\\0'; i++) {\n        b[i] = (char)(a[i] + 3);\n    }\n    b[i] = '\\0';\n\n    for (i = 0; b[i] != '\\0'; i++) {\n        c[i] = (char)(b[i] - 3);\n    }\n    c[i] = '\\0';\n\n    printf(\"原字符串 a：%s\\n\", a);\n    printf(\"加密后   b：%s\\n\", b);\n    printf(\"解密后   c：%s\\n\", c);\n    return 0;\n}"},{"id":"D13","vol":"v2","sub":"机考第 2 题位 · #13","title":"查找子串 str2 在 str1 中出现的位置","topic":"字符串处理","core":true,"desc":"输入两个字符串 str1 和 str2，计算并输出 str2 在 str1 中出现的位置（提示：从位置 0 开始计算，例如 str1 为 \"howareyou\"，str2 为 \"are\"，则位置结果为 3）。\n\n要求：初始化字符串 str1 和 str2，输出原始字符串 str1 和 str2，以及位置结果值。","idea":"• 经典朴素模式匹配：外层枚举起始位置 i，内层逐字符比对 str1[i + j] == str2[j]。\n• 若 str2[j] == '\\0' 说明完全匹配，此时 i 即为首次出现下标；若找不到返回 -1。\n• 也可使用库函数 strstr(str1, str2)，返回非空指针 p 时位置为 p - str1。手写双循环更稳妥（不依赖库函数）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char str1[100] = \"howareyou\";\n    char str2[50]  = \"are\";\n    int i, j, pos = -1;\n\n    for (i = 0; str1[i] != '\\0'; i++) {\n        j = 0;\n        while (str2[j] != '\\0' && str1[i + j] == str2[j]) {\n            j++;\n        }\n        if (str2[j] == '\\0') {\n            pos = i;\n            break;\n        }\n    }\n\n    printf(\"str1：%s\\nstr2：%s\\n\", str1, str2);\n    if (pos != -1) {\n        printf(\"出现位置：%d\\n\", pos);\n    } else {\n        printf(\"未找到子串\\n\");\n    }\n    return 0;\n}"},{"id":"D14","vol":"v2","sub":"机考第 2 题位 · #14","title":"删除字符串中与指定字符相同的所有字符","topic":"字符串处理","core":true,"desc":"从键盘输入一个字符串 str 和一个字符 ch，删除字符串 str 中和输入字符 ch 相同的所有字符，输出原始字符串 str 以及删除字符 ch 后的字符串 str。","idea":"• 先输出（或备份）原字符串，再执行原地双指针压缩：读指针 i 遍历整个串，凡 str[i] != ch 就写到 str[k++]。\n• 最后写入 str[k] = '\\0'。注意输入字符 ch 前使用 \" %c\" 或先用 fgets 读完一整行，避免残留回车被当作 ch。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nint main(void) {\n    char str[200], ch;\n    int i, k = 0;\n\n    printf(\"请输入字符串：\");\n    fgets(str, sizeof(str), stdin);\n    str[strcspn(str, \"\\n\")] = '\\0';\n\n    printf(\"请输入要删除的字符：\");\n    scanf(\"%c\", &ch);\n\n    printf(\"原始字符串：%s\\n\", str);\n\n    for (i = 0; str[i] != '\\0'; i++) {\n        if (str[i] != ch) {\n            str[k++] = str[i];\n        }\n    }\n    str[k] = '\\0';\n\n    printf(\"删除后的字符串：%s\\n\", str);\n    return 0;\n}"},{"id":"D15","vol":"v2","sub":"机考第 2 题位 · #15","title":"一维数组最小值与首元素对调","topic":"数组与矩阵","core":false,"desc":"从具有 10 个元素的一维整型数组中查找最小值的元素，然后与数组的第一个元素对调。要求：初始化一维数组，输出该数组以及对调元素的数组。","idea":"• 用 minIdx = 0 记录最小值下标，遍历 i = 1..9，遇到 a[i] \u003c a[minIdx] 即更新 minIdx = i。\n• 循环结束后交换 a[0] 与 a[minIdx]。注意是对调元素，不要只覆盖 a[0]。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10] = {25, 14, 38, 7, 19, 42, 3, 55, 11, 29};\n    int i, minIdx = 0, temp;\n\n    printf(\"原始数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n\n    for (i = 1; i \u003c 10; i++) {\n        if (a[i] \u003c a[minIdx]) {\n            minIdx = i;\n        }\n    }\n    temp = a[0];\n    a[0] = a[minIdx];\n    a[minIdx] = temp;\n\n    printf(\"对调后数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"D16","vol":"v2","sub":"机考第 2 题位 · #16","title":"删除一维整型数组中所有奇数元素","topic":"数组与矩阵","core":true,"desc":"在一个具有 10 个元素的整型数组 a 中，删除数组元素值为奇数的所有数组元素。要求：初始化数组 a，输出原始数组以及删除数据后的数组。","idea":"• 用双指针压缩法最清晰：只保留偶数（a[i] % 2 == 0）依次存回 a[k++]，循环结束后 k 就是删除后的有效长度。\n• 注意：判断奇数用 a[i] % 2 != 0（不要写 == 1，因为负奇数 % 2 为 -1）；判断偶数写 a[i] % 2 == 0 无论正负都正确！","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10] = {12, 7, -3, 8, 15, 20, 9, 4, 11, 6};\n    int i, k = 0;\n\n    printf(\"原始数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n\n    for (i = 0; i \u003c 10; i++) {\n        if (a[i] % 2 == 0) {\n            a[k++] = a[i];\n        }\n    }\n\n    printf(\"删除奇数后：\");\n    for (i = 0; i \u003c k; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"D17","vol":"v2","sub":"机考第 2 题位 · #17","title":"删除数组中指定的第 n 个元素","topic":"数组与矩阵","core":false,"desc":"将 10 个整数存入数组，删除数组中指定的第 n 个元素。（要求：数组初始化定义）","idea":"• 按日常习惯第 n 个元素对应下标 n - 1（1 \u003c= n \u003c= 10）。\n• 从下标 i = n - 1 开始，令 a[i] = a[i + 1] 一直移到 i \u003c 9，最后输出前 9 个元素。\n• 先校验 n 是否在 [1, 10] 范围内。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};\n    int n, i;\n\n    printf(\"原始数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n请输入要删除第几个元素（1~10）：\");\n    scanf(\"%d\", &n);\n\n    if (n \u003c 1 || n \u003e 10) {\n        printf(\"位置无效！\\n\");\n        return 0;\n    }\n\n    for (i = n - 1; i \u003c 9; i++) {\n        a[i] = a[i + 1];\n    }\n\n    printf(\"删除后数组：\");\n    for (i = 0; i \u003c 9; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"D18","vol":"v2","sub":"机考第 2 题位 · #18","title":"4×5 矩阵最大与最小元素对调","topic":"数组与矩阵","core":true,"desc":"初始化一个 4×5 的矩阵，求其中最大元素和最小元素所在的行号、列号，对调最大最小元素，输出行号、列号以及对调后的矩阵。","idea":"• 分别用 (maxR, maxC) 和 (minR, minC) 记录最大值和最小值的行列下标，初值均设为 (0, 0)。\n• 双层循环遍历 4×5 矩阵同步更新两组坐标，结束后直接交换 a[maxR][maxC] 与 a[minR][minC]。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[4][5] = {\n        {12,  5, 33, 18,  9},\n        {27, 41,  2, 16, 20},\n        { 8, 19, 64, 11,  4},\n        {30, 15,  7, 22, 48}\n    };\n    int i, j, maxR = 0, maxC = 0, minR = 0, minC = 0, temp;\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 5; j++) {\n            if (a[i][j] \u003e a[maxR][maxC]) { maxR = i; maxC = j; }\n            if (a[i][j] \u003c a[minR][minC]) { minR = i; minC = j; }\n        }\n    }\n\n    printf(\"最大值 %d 位于：第 %d 行 第 %d 列（下标从 0 起）\\n\", a[maxR][maxC], maxR, maxC);\n    printf(\"最小值 %d 位于：第 %d 行 第 %d 列（下标从 0 起）\\n\", a[minR][minC], minR, minC);\n\n    temp = a[maxR][maxC];\n    a[maxR][maxC] = a[minR][minC];\n    a[minR][minC] = temp;\n\n    printf(\"对调后的矩阵：\\n\");\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 5; j++) {\n            printf(\"%4d\", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}"},{"id":"D19","vol":"v2","sub":"机考第 2 题位 · #19","title":"函数判定十位为 1 且个位为 3 或 7 的数","topic":"函数与指针","core":false,"desc":"编写函数 int fun(int n)，判定 n 是否为十位数字为 1、个位数字为 3 或 7 的数。若是，函数返回 1，否则返回 0。（提示：例如 13、17、113、317 都是这样的数。）\n\n要求：在主函数中调用 fun 函数，并输出 1000 以内的所有满足条件的数。","idea":"• 将 D08 的条件封装成独立的判定函数 int fun(int n)，满足返回 1，否则返回 0。\n• 主函数中从 1 到 1000 遍历调用 fun(i)，返回值为真则打印。","code":"#include \u003cstdio.h\u003e\n\nint fun(int n) {\n    int shi = (n / 10) % 10;\n    int ge  = n % 10;\n    if (shi == 1 && (ge == 3 || ge == 7)) {\n        return 1;\n    }\n    return 0;\n}\n\nint main(void) {\n    int i, count = 0;\n\n    for (i = 1; i \u003c= 1000; i++) {\n        if (fun(i)) {\n            printf(\"%4d\", i);\n            if (++count % 10 == 0) printf(\"\\n\");\n        }\n    }\n    if (count % 10 != 0) printf(\"\\n\");\n    return 0;\n}"},{"id":"D20","vol":"v2","sub":"机考第 2 题位 · #20","title":"10 名学生成绩综合统计","topic":"数组与矩阵","core":false,"desc":"初始化数组为 10 个学生的某门课成绩，求出其中最高成绩、最低成绩及平均值，统计成绩低于 60 分的人数、高于平均值的人数和低于平均值的人数。\n\n要求：输出原始成绩、最高成绩、最低成绩、平均成绩、低于 60 分的人数、高于平均值的人数、低于平均值的人数。","idea":"• 第一趟遍历求总分 sum、最高分 maxScore、最低分 minScore 及不及格人数 failCnt，算得平均值 avg = sum / 10.0。\n• 第二趟遍历将每个成绩与 avg 比较，分别统计 aboveAvg（\u003e avg）与 belowAvg（\u003c avg）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double score[10] = {78, 92, 55, 64, 88, 49, 73, 81, 60, 95};\n    double maxS = score[0], minS = score[0], sum = 0.0, avg;\n    int i, failCnt = 0, aboveCnt = 0, belowCnt = 0;\n\n    printf(\"原始成绩：\");\n    for (i = 0; i \u003c 10; i++) {\n        printf(\"%.1f \", score[i]);\n        sum += score[i];\n        if (score[i] \u003e maxS) maxS = score[i];\n        if (score[i] \u003c minS) minS = score[i];\n        if (score[i] \u003c 60)   failCnt++;\n    }\n    avg = sum / 10.0;\n\n    for (i = 0; i \u003c 10; i++) {\n        if (score[i] \u003e avg)      aboveCnt++;\n        else if (score[i] \u003c avg) belowCnt++;\n    }\n\n    printf(\"\\n最高成绩：%.1f\\n最低成绩：%.1f\\n平均成绩：%.2f\\n\", maxS, minS, avg);\n    printf(\"低于60分人数：%d\\n高于平均分人数：%d\\n低于平均分人数：%d\\n\",\n           failCnt, aboveCnt, belowCnt);\n    return 0;\n}"},{"id":"D21","vol":"v2","sub":"机考第 3 题位 · #21","title":"交换 4×4 矩阵最大与次大元素所在列","topic":"函数与指针","core":true,"desc":"已知矩阵 a[4][4]，交换矩阵中最大元素所在的列与次大元素所在的列。\n\n要求：\n(1) 编写函数 void change(int a[4][4]) 交换最大元素所在的列与次大元素所在的列；\n(2) 在主函数中初始化原始矩阵，输出原始矩阵以及交换发生后的矩阵。","idea":"• 第一趟扫描找出最大元素的行列坐标 (maxR, maxC)。\n• 第二趟扫描跳过 (maxR, maxC) 这一位置，找出剩余 15 个元素中的最大值（即次大元素）及其列号 secC。\n• 若 maxC != secC，则循环 i = 0..3 交换 a[i][maxC] 与 a[i][secC]。","errata":"原《C真题.doc》中本题示例矩阵后两行被截断缺失，此处在主函数中补齐完整的 4×4 示例矩阵（最大 16 在第 3 列，次大 15 在第 2 列，验证整列交换）。","code":"#include \u003cstdio.h\u003e\n\nvoid change(int a[4][4]) {\n    int i, j, maxR = 0, maxC = 0, secC = 0;\n    int hasSec = 0, secVal = 0;\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            if (a[i][j] \u003e a[maxR][maxC]) {\n                maxR = i;\n                maxC = j;\n            }\n        }\n    }\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            if (i == maxR && j == maxC) continue;\n            if (!hasSec || a[i][j] \u003e secVal) {\n                secVal = a[i][j];\n                secC = j;\n                hasSec = 1;\n            }\n        }\n    }\n\n    if (maxC != secC) {\n        for (i = 0; i \u003c 4; i++) {\n            int tmp = a[i][maxC];\n            a[i][maxC] = a[i][secC];\n            a[i][secC] = tmp;\n        }\n    }\n}\n\nvoid printMat(int a[4][4]) {\n    int i, j;\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) printf(\"%4d\", a[i][j]);\n        printf(\"\\n\");\n    }\n}\n\nint main(void) {\n    int a[4][4] = {\n        { 1,  4,  5,  8},\n        { 3,  2,  6,  7},\n        { 9, 10, 15, 12},\n        {11, 13, 14, 16}\n    };\n\n    printf(\"原始矩阵：\\n\");\n    printMat(a);\n\n    change(a);\n\n    printf(\"交换后矩阵：\\n\");\n    printMat(a);\n    return 0;\n}"},{"id":"D22","vol":"v2","sub":"机考第 3 题位 · #22","title":"函数删除字符串中所有指定字符","topic":"函数与指针","core":true,"desc":"编写函数 void fun(char str[30], char a)，删除字符串 str 中所有 a 代表的字符，被删除后的字符依次向前移动。\n\n要求：在主函数中初始化字符数组，并输入字符 a，输出原字符数组及删除结果。\n例如：初始化字符数组 str[30] = \"This is a test of C language.\"，输入字符 a = 't'，则删除之后的结果为 \"This is a es of C language.\"。","idea":"• 原地双下标（快慢指针）法只需一次遍历即可完成“删除并前移”：遇到不等于 a 的字符就写入 str[k++]。\n• 结束后补 str[k] = '\\0'。注意示例串长度正好 29 字节 + '\\0' = 30 字节，声明 char str[30] 恰好装下。","code":"#include \u003cstdio.h\u003e\n\nvoid fun(char str[30], char a) {\n    int i, k = 0;\n    for (i = 0; str[i] != '\\0'; i++) {\n        if (str[i] != a) {\n            str[k++] = str[i];\n        }\n    }\n    str[k] = '\\0';\n}\n\nint main(void) {\n    char str[30] = \"This is a test of C language.\";\n    char a;\n\n    printf(\"原字符串：%s\\n\", str);\n    printf(\"请输入要删除的字符：\");\n    scanf(\"%c\", &a);\n\n    fun(str, a);\n    printf(\"删除后结果：%s\\n\", str);\n    return 0;\n}"},{"id":"D23","vol":"v2","sub":"机考第 3 题位 · #23","title":"统计子串 str2 在 str1 中出现的次数","topic":"函数与指针","core":true,"desc":"编写函数 int StrCount(char *str1, char *str2)。str1 和 str2 为两个字符串，函数统计 str2 在 str1 中出现的次数并返回该数值。\n\n要求：在主函数 main 中初始化 str1 和 str2，调用函数 StrCount(str1, str2) 后输出结果。\n例如：str1 为 \"howareyouareGGGare\"，str2 为 \"are\"，调用后返回 3。","idea":"• 先处理 str2 为空串的边界情况（直接返回 0）。\n• 每次从位置 i 逐字符比对 str2；若完全匹配，count++ 且 i 前进 len2（不重叠计数；若允许重叠则 i++）。","code":"#include \u003cstdio.h\u003e\n\nint StrCount(char *str1, char *str2) {\n    int count = 0, i = 0, j;\n    if (str2[0] == '\\0') return 0;\n\n    while (str1[i] != '\\0') {\n        j = 0;\n        while (str2[j] != '\\0' && str1[i + j] == str2[j]) {\n            j++;\n        }\n        if (str2[j] == '\\0') {\n            count++;\n            i += j;   /* 跳过已匹配子串（不重叠计数） */\n        } else {\n            i++;\n        }\n    }\n    return count;\n}\n\nint main(void) {\n    char str1[] = \"howareyouareGGGare\";\n    char str2[] = \"are\";\n\n    printf(\"str1：%s\\nstr2：%s\\n\", str1, str2);\n    printf(\"出现次数：%d\\n\", StrCount(str1, str2));\n    return 0;\n}"},{"id":"D24","vol":"v2","sub":"机考第 3 题位 · #24","title":"截取字符串从第 m 位开始的 n 个字符","topic":"函数与指针","core":true,"desc":"编写函数 void StrMid(char *str1, int m, int n, char *str2)。str1 为输入的字符串，函数把 str1 从第 m 个字符开始的 n 个字符拷贝到 str2 中（m 从 0 开始计数），函数没有返回值。\n\n要求：在主函数 main 中读入 str1，调用 StrMid(str1, m, n, str2) 后输出 str2 的结果。\n例如：输入 str1 为 \"goodmorning\"，m = 1，n = 3，调用后 str2 为 \"ood\"。","idea":"• 先求 str1 长度 len，防止 m 越界或超过字符串末尾。\n• 从 str1[m] 开始最多拷贝 n 个字符（同时判断 str1[m + i] != '\\0'），最后给 str2 补 '\\0'。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid StrMid(char *str1, int m, int n, char *str2) {\n    int i, len = (int)strlen(str1);\n    if (m \u003c 0 || m \u003e= len || n \u003c= 0) {\n        str2[0] = '\\0';\n        return;\n    }\n    for (i = 0; i \u003c n && str1[m + i] != '\\0'; i++) {\n        str2[i] = str1[m + i];\n    }\n    str2[i] = '\\0';\n}\n\nint main(void) {\n    char str1[100], str2[100];\n    int m, n;\n\n    printf(\"请输入字符串 str1：\");\n    scanf(\"%99s\", str1);\n    printf(\"请输入起始下标 m 和截取长度 n：\");\n    scanf(\"%d %d\", &m, &n);\n\n    StrMid(str1, m, n, str2);\n    printf(\"截取结果：%s\\n\", str2);\n    return 0;\n}"},{"id":"D25","vol":"v2","sub":"机考第 3 题位 · #25","title":"手写字符串连接 catStr 与求长 lenStr","topic":"函数与指针","core":true,"desc":"编写函数 catStr(char str1[], char str2[]) 用于进行两个字符串的连接，编写函数 lenStr(char str[]) 用于统计一个字符串的长度，并在主函数中调用。\n\n要求：不允许使用 strcat() 和 strlen() 字符处理库函数，在主函数以直接初始化的方式输入两个字符串 str1 和 str2。\n例如：str1 为 \"howareyou\"，str2 为 \"me\"，调用 catStr 后 str1 为 \"howareyoume\"，调用 lenStr 后输出 11。","idea":"• lenStr：循环累加 i 直到 str[i] == '\\0'，返回 i。\n• catStr：先找到 str1 末尾下标 i，再把 str2[j] 逐一复制到 str1[i++]，最后补 '\\0'。\n• 注意主函数中 str1 数组必须预留足够空间（如 char str1[100]），防止连接后越界。","code":"#include \u003cstdio.h\u003e\n\nint lenStr(char str[]) {\n    int len = 0;\n    while (str[len] != '\\0') {\n        len++;\n    }\n    return len;\n}\n\nvoid catStr(char str1[], char str2[]) {\n    int i = lenStr(str1);\n    int j = 0;\n    while (str2[j] != '\\0') {\n        str1[i++] = str2[j++];\n    }\n    str1[i] = '\\0';\n}\n\nint main(void) {\n    char str1[100] = \"howareyou\";\n    char str2[50]  = \"me\";\n\n    catStr(str1, str2);\n    printf(\"连接后 str1：%s\\n\", str1);\n    printf(\"字符串长度：%d\\n\", lenStr(str1));\n    return 0;\n}"},{"id":"D26","vol":"v2","sub":"机考第 3 题位 · #26","title":"函数替换字符串中所有指定字符","topic":"函数与指针","core":false,"desc":"编写函数 void fun(char *t, char a, char b)，将字符串 t 中所有 a 代表的字符用 b 所代表的字符替换。\n\n要求：在主函数中初始化字符数组，并输入字符 a 和 b，输出原字符数组及替换结果。\n例如：str[30] = \"This is a test of C language.\"，输入 a = 't'，b = 'T'，替换结果为 \"This is a TesT of C language.\"。","idea":"• 用指针遍历 *t != '\\0'，每遇到 *t == a 就改为 *t = b，指针后移 t++。\n• 输入两个字符时用 scanf(\" %c %c\", &a, &b) 自动跳过空白符。","code":"#include \u003cstdio.h\u003e\n\nvoid fun(char *t, char a, char b) {\n    while (*t != '\\0') {\n        if (*t == a) {\n            *t = b;\n        }\n        t++;\n    }\n}\n\nint main(void) {\n    char str[30] = \"This is a test of C language.\";\n    char a, b;\n\n    printf(\"原字符串：%s\\n\", str);\n    printf(\"请输入被替换字符 a 和新字符 b（空格隔开）：\");\n    scanf(\" %c %c\", &a, &b);\n\n    fun(str, a, b);\n    printf(\"替换结果：%s\\n\", str);\n    return 0;\n}"},{"id":"D27","vol":"v2","sub":"机考第 3 题位 · #27","title":"函数统计字符串中指定字符的个数","topic":"函数与指针","core":false,"desc":"编写函数 int fun(char *t, char a)，统计字符串 t 中有多少个变量 a 代表的字符。\n\n要求：在主函数中初始化字符数组，并输入字符 a，输出原字符数组及统计结果。\n例如：str[30] = \"This is a test of C language.\"，输入 a = 's'，统计结果为 3。","idea":"• 指针遍历 *t != '\\0'，每当 *t == a 时计数器 cnt++，遍历完毕返回 cnt。","code":"#include \u003cstdio.h\u003e\n\nint fun(char *t, char a) {\n    int cnt = 0;\n    while (*t != '\\0') {\n        if (*t == a) cnt++;\n        t++;\n    }\n    return cnt;\n}\n\nint main(void) {\n    char str[30] = \"This is a test of C language.\";\n    char a;\n\n    printf(\"原字符串：%s\\n\", str);\n    printf(\"请输入要统计的字符：\");\n    scanf(\" %c\", &a);\n\n    printf(\"字符 '%c' 出现次数：%d\\n\", a, fun(str, a));\n    return 0;\n}"},{"id":"D28","vol":"v2","sub":"机考第 3 题位 · #28","title":"一维数组前段元素向左移动一位","topic":"函数与指针","core":true,"desc":"编写函数 void fun(int *p, int n)，对于一个存放任意 10 个整数的一维数组，从第 n（0 \u003c= n \u003c= 9）个数据之前的元素依次向左移动一个位置。\n\n要求：在主函数中初始化数组，输入 n 值，输出原始数组和移动后的数组。\n例如：初始化数组为 6 10 2 9 8 7 17 18 23 45，如果 n = 6，移动后的数组为：10 2 9 8 7 7 17 18 23 45。","idea":"• 仔细对照示例最关键！原下标 0~5 是 6, 10, 2, 9, 8, 7，下标 6 是 17。\n• n = 6 时结果为 10, 2, 9, 8, 7, 7, 17, 18, 23, 45 —— 可见是把 p[1]..p[n-1] 依次左移一位覆盖到 p[0]..p[n-2]，而 p[n-1] 及后面的元素保持原值！\n• 循环只需写 for (i = 0; i \u003c n - 1; i++) p[i] = p[i + 1];，必须从左往右移避免覆盖丢失。","errata":"审题务必核对示例：n=6 时下标 6 的元素 17 并没有动，而是下标 0~5 这 6 个数整体左移一位（p[5] 保持为 7）。","code":"#include \u003cstdio.h\u003e\n\nvoid fun(int *p, int n) {\n    int i;\n    if (n \u003c= 1 || n \u003e 9) return;\n    for (i = 0; i \u003c n - 1; i++) {\n        p[i] = p[i + 1];\n    }\n}\n\nint main(void) {\n    int a[10] = {6, 10, 2, 9, 8, 7, 17, 18, 23, 45};\n    int i, n;\n\n    printf(\"原始数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n请输入 n（0~9）：\");\n    scanf(\"%d\", &n);\n\n    fun(a, n);\n\n    printf(\"移动后数组：\");\n    for (i = 0; i \u003c 10; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"D29","vol":"v2","sub":"机考第 3 题位 · #29","title":"函数删除字符串中所有大写字母存入新串","topic":"函数与指针","core":false,"desc":"编写函数 void newcopy(char *new, char *old)，其功能是删除 old 所指向字符串中的所有大写字母，并将删除后的字符串存入 new 中。\n\n要求：在主函数中输入一个字符串并输出原始字符串，调用上述函数后，输出删除后的结果字符串。（本题不允许使用字符处理库函数）","idea":"• 禁用库函数（如 isupper/strcpy），直接用 ASCII 区间 !(*old \u003e= 'A' && *old \u003c= 'Z') 判断非大写字母。\n• 将非大写字符逐一写入 *new++，结束后写入 *new = '\\0'。","errata":"原《C真题.doc》题干前半句写“删除所有大写字母”，末尾误写成“输出删除了小写字母后的字符串”。按函数功能定义，此处以删除大写字母为准；另在纯 C（.c）下形参名 new 合法。","code":"#include \u003cstdio.h\u003e\n\nvoid newcopy(char *new, char *old) {\n    while (*old != '\\0') {\n        if (!(*old \u003e= 'A' && *old \u003c= 'Z')) {\n            *new = *old;\n            new++;\n        }\n        old++;\n    }\n    *new = '\\0';\n}\n\nint main(void) {\n    char s[100], res[100];\n    int i = 0, ch;\n\n    printf(\"请输入字符串：\");\n    while ((ch = getchar()) != '\\n' && ch != EOF && i \u003c 99) {\n        s[i++] = (char)ch;\n    }\n    s[i] = '\\0';\n\n    printf(\"原始字符串：%s\\n\", s);\n    newcopy(res, s);\n    printf(\"删除大写字母后：%s\\n\", res);\n    return 0;\n}"},{"id":"D30","vol":"v2","sub":"机考第 3 题位 · #30","title":"函数删除字符串中所有数字字符","topic":"函数与指针","core":false,"desc":"编写函数 void dele(char *s, char *p)，其功能是删除字符串 p 中的所有数字字符，并将结果保存于字符串 s 中（例如原字符串为 \"abc12ef5ghij8yz\"，处理后的字符串为 \"abcefghijyz\"）。\n\n要求：在 main() 函数中初始化原始字符串并输出，调用上述函数后输出处理后的新字符串 s。（本题不允许使用字符处理库函数）","idea":"• 注意形参顺序：第一个参数 s 是目标串，第二个参数 p 是源串！\n• 遍历 *p != '\\0'，只拷贝非数字字符 !(*p \u003e= '0' && *p \u003c= '9') 到 *s++，结尾补 *s = '\\0'。","errata":"原题干最后一句“初始化字符串 s 并输出原字符串 s”存在变量名笔误（按函数原型 p 为源串、s 为结果串）。若需原地操作也可传同一地址 dele(s, s)，双指针从左到右写入依然安全。","code":"#include \u003cstdio.h\u003e\n\nvoid dele(char *s, char *p) {\n    while (*p != '\\0') {\n        if (!(*p \u003e= '0' && *p \u003c= '9')) {\n            *s = *p;\n            s++;\n        }\n        p++;\n    }\n    *s = '\\0';\n}\n\nint main(void) {\n    char p[100] = \"abc12ef5ghij8yz\";\n    char s[100];\n\n    printf(\"原字符串：%s\\n\", p);\n    dele(s, p);\n    printf(\"删除数字后：%s\\n\", s);\n    return 0;\n}"},{"id":"P01","vol":"v3","sub":"往年主观题 PDF · #01","title":"成绩等级（A~E）转百分制分数","topic":"顺序与分支","core":false,"desc":"输入用单个字母表示的成绩信息，转换为百分制分数。说明：输入 A，输出 95；输入 B，输出 85；输入 C，输出 75；输入 D，输出 65；输入 E，输出 65。","idea":"• 使用 switch(grade) 分支匹配各字符常量，每个 case 后切记加 break 防止穿透。\n• 增加 default 分支处理非法等级字符。","errata":"原 PDF 题干与参考代码均将 E 写为 65 分，此处忠实按题面保留（实际考试若 E 为 55 或“不及格”，改动该行即可）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char grade;\n    printf(\"请输入考查课成绩等级（A, B, C, D, E）：\");\n    scanf(\" %c\", &grade);\n\n    switch (grade) {\n        case 'A': printf(\"该同学的成绩为 95 分\\n\"); break;\n        case 'B': printf(\"该同学的成绩为 85 分\\n\"); break;\n        case 'C': printf(\"该同学的成绩为 75 分\\n\"); break;\n        case 'D': printf(\"该同学的成绩为 65 分\\n\"); break;\n        case 'E': printf(\"该同学的成绩为 65 分\\n\"); break;\n        default:  printf(\"ERROR!\\n\");\n    }\n    return 0;\n}"},{"id":"P02","vol":"v3","sub":"往年主观题 PDF · #02","title":"分段函数求值（sin / cos）","topic":"顺序与分支","core":false,"desc":"根据下面的函数关系，输入 x，计算 y，要求输出结果保留两位小数。\n(1) 当 x \u003c 5 时，y = 0\n(2) 当 5 \u003c x \u003c= 10 时，y = sin(x)\n(3) 当 x \u003e 10 时，y = cos(x) + sin(x)","format":"保留两位小数输出 y（%.2f）","idea":"• 使用三角函数 sin()、cos() 必须引入头文件 \u003cmath.h\u003e。\n• 推荐用 if - else if - else 互斥结构，避免多个独立 if 反复判断。","errata":"原 PDF 题干与代码未定义 x == 5 时的取值（若输入 5 会输出未初始化垃圾值），此处将首段写为 x \u003c= 5 以防未定义行为。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    double x, y;\n    printf(\"请输入 x 的值：\");\n    scanf(\"%lf\", &x);\n\n    if (x \u003c= 5) {\n        y = 0;\n    } else if (x \u003c= 10) {\n        y = sin(x);\n    } else {\n        y = cos(x) + sin(x);\n    }\n\n    printf(\"y = %.2f\\n\", y);\n    return 0;\n}"},{"id":"P03","vol":"v3","sub":"往年主观题 PDF · #03","title":"分段函数求值（二次项与 sin）","topic":"顺序与分支","core":false,"desc":"根据下面的函数关系，输入 x，计算 y，要求输出结果保留两位小数。\n(1) 当 x \u003c 6 时，y = 1 + x\n(2) 当 6 \u003c= x \u003c 10 时，y = (x - 2)² + 1\n(3) 当 x \u003e= 10 时，y = sin(x) + 2x","format":"保留两位小数输出 y（%.2f）","idea":"• 平方直接写 (x - 2) * (x - 2)，比 pow(x - 2, 2) 更简洁且无浮点开销。\n• 切记 2x 在 C 语言中必须写成 2 * x，不可漏掉乘号。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    double x, y;\n    printf(\"请输入 x 的值：\");\n    scanf(\"%lf\", &x);\n\n    if (x \u003c 6) {\n        y = 1 + x;\n    } else if (x \u003c 10) {\n        y = (x - 2) * (x - 2) + 1;\n    } else {\n        y = sin(x) + 2 * x;\n    }\n\n    printf(\"y = %.2f\\n\", y);\n    return 0;\n}"},{"id":"P04","vol":"v3","sub":"往年主观题 PDF · #04","title":"三整数求最大值和最小值","topic":"顺序与分支","core":false,"desc":"从键盘输入三个整数，找出其最大和最小的数，并输出。","idea":"• 先假定 maxVal = minVal = a，再分别与 b、c 比较更新，只需 4 次简单判断，逻辑最清晰。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a, b, c, maxVal, minVal;\n    printf(\"请输入三个整数：\");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    maxVal = minVal = a;\n    if (b \u003e maxVal) maxVal = b;\n    if (c \u003e maxVal) maxVal = c;\n    if (b \u003c minVal) minVal = b;\n    if (c \u003c minVal) minVal = c;\n\n    printf(\"最大值：%d，最小值：%d\\n\", maxVal, minVal);\n    return 0;\n}"},{"id":"P05","vol":"v3","sub":"往年主观题 PDF · #05","title":"判定 3 位正整数是否为回文数","topic":"顺序与分支","core":false,"desc":"输入一个 3 位的正整数，判定该正整数是否为一个回文数。（所谓回文数是指正读和反读都相同的数，例如 131）。","idea":"• 对于 3 位正整数，只要百位（n / 100）等于个位（n % 10）即为回文数。\n• 先检查范围 100 \u003c= n && n \u003c= 999 增强健壮性。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n;\n    printf(\"请输入一个 3 位正整数：\");\n    scanf(\"%d\", &n);\n\n    if (n \u003c 100 || n \u003e 999) {\n        printf(\"输入的不是 3 位正整数\\n\");\n    } else if (n / 100 == n % 10) {\n        printf(\"%d 是回文数\\n\", n);\n    } else {\n        printf(\"%d 不是回文数\\n\", n);\n    }\n    return 0;\n}"},{"id":"P06","vol":"v3","sub":"往年主观题 PDF · #06","title":"输入三个整数输出最大值","topic":"顺序与分支","core":false,"desc":"从键盘输入三个整数 a、b、c，输出其中最大的数。","idea":"• 用打擂台法（max = a 后依次与 b、c 比较）或三目运算符求最大值。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a, b, c, maxVal;\n    printf(\"请输入三个整数 a、b、c：\");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    maxVal = a;\n    if (b \u003e maxVal) maxVal = b;\n    if (c \u003e maxVal) maxVal = c;\n\n    printf(\"最大的数是：%d\\n\", maxVal);\n    return 0;\n}"},{"id":"P07","vol":"v3","sub":"往年主观题 PDF · #07","title":"字母大小写互换（其他字符不变）","topic":"顺序与分支","core":false,"desc":"从键盘输入任意一个字符，如果其为大写字母，则转为小写字母；如果其为小写字母，则转换为大写字母；其他情况保持不变，计算并输出。","idea":"• 利用 ASCII 差值 32（或 'a' - 'A'）：大写转小写加 32，小写转大写减 32。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char ch;\n    printf(\"请输入一个字符：\");\n    scanf(\"%c\", &ch);\n\n    if (ch \u003e= 'A' && ch \u003c= 'Z') {\n        ch = (char)(ch + ('a' - 'A'));\n    } else if (ch \u003e= 'a' && ch \u003c= 'z') {\n        ch = (char)(ch - ('a' - 'A'));\n    }\n\n    printf(\"转换结果：%c\\n\", ch);\n    return 0;\n}"},{"id":"P08","vol":"v3","sub":"往年主观题 PDF · #08","title":"实数四舍五入精确到小数点后两位","topic":"顺序与分支","core":true,"desc":"从键盘读入一个实数，对其进行四舍五入处理，要求精确到小数点后两位。例如输入 12.345，其结果为 12.35；输入 12.341，其结果为 12.34。","idea":"• 经典放缩取整法：先乘以 100，正数加 0.5（负数减 0.5），强转为整数截断小数部分，再除以 100.0。\n• 用 double 与 long long 避免大实数溢出及 float 表示误差（如 12.345 在 float 下略小于 12.345）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double x, res;\n    printf(\"请输入一个实数：\");\n    scanf(\"%lf\", &x);\n\n    if (x \u003e= 0) {\n        res = (long long)(x * 100.0 + 0.5) / 100.0;\n    } else {\n        res = (long long)(x * 100.0 - 0.5) / 100.0;\n    }\n\n    printf(\"四舍五入结果：%.2f\\n\", res);\n    return 0;\n}"},{"id":"P09","vol":"v3","sub":"往年主观题 PDF · #09","title":"三位整数的百位上下边界","topic":"顺序与分支","core":false,"desc":"从键盘输入一个三位整数，计算其上下边界。例如输入 123，其下边界为 100，上边界为 199，依此类推。","idea":"• 整数除法 x / 100 直接取百位数字，乘以 100 得到下界 minVal，再加 99 得到上界 maxVal。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int x, low, high;\n    printf(\"请输入三位正整数 x：\");\n    scanf(\"%d\", &x);\n\n    low  = (x / 100) * 100;\n    high = low + 99;\n\n    printf(\"下界为 %d，上界为 %d\\n\", low, high);\n    return 0;\n}"},{"id":"P10","vol":"v3","sub":"往年主观题 PDF · #10","title":"三位纯小数的十分位上下边界","topic":"顺序与分支","core":false,"desc":"从键盘输入一个三位纯小数，计算其上下边界。例如输入 0.123，其下边界为 0.100，上边界为 0.199，依此类推。","idea":"• 先提取十分位数字 d = (int)(x * 10 + 1e-9)（加极小量防浮点表示误差，例如 0.3*10 变为 2.9999999）。\n• 下界为 d * 0.1，上界为 d * 0.1 + 0.099，用 %.3f 输出三位小数。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double x, low, high;\n    int d;\n\n    printf(\"请输入一个三位纯小数（如 0.123）：\");\n    scanf(\"%lf\", &x);\n\n    d = (int)(x * 10 + 1e-9);\n    low  = d / 10.0;\n    high = low + 0.099;\n\n    printf(\"下界为 %.3f，上界为 %.3f\\n\", low, high);\n    return 0;\n}"},{"id":"P11","vol":"v3","sub":"往年主观题 PDF · #11","title":"分段函数求值（cos / sin / sqrt）","topic":"顺序与分支","core":false,"desc":"根据下面的函数关系，对输入的每个 x 值，计算出相应的 y 值并输出结果。\n(1) 当 x \u003c 1 时，y = 2 + cos(x)\n(2) 当 1 \u003c= x \u003c 2 时，y = x² + sin(x)\n(3) 当 x \u003e= 2 时，y = √(x - 2)\n\n要求：按格式输出 x 和 y 的值，小数点后保留 2 位。","format":"保留两位小数输出 x 和 y（x=%.2f, y=%.2f）","idea":"• 需包含 \u003cmath.h\u003e 使用 cos、sin、sqrt。\n• 第 (3) 段已保证 x \u003e= 2，因此 sqrt(x - 2) 不会对负数开方。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    double x, y;\n    printf(\"请输入 x 的值：\");\n    scanf(\"%lf\", &x);\n\n    if (x \u003c 1) {\n        y = 2 + cos(x);\n    } else if (x \u003c 2) {\n        y = x * x + sin(x);\n    } else {\n        y = sqrt(x - 2);\n    }\n\n    printf(\"x = %.2f, y = %.2f\\n\", x, y);\n    return 0;\n}"},{"id":"P12","vol":"v3","sub":"往年主观题 PDF · #12","title":"国际货币（美元/欧元）转人民币","topic":"顺序与分支","core":false,"desc":"从键盘输入国际货币表示的商品价格，请转换为人民币。要求：仅考虑美元（$）和欧元（E），汇率分别为 6 和 8。\n例如：输入 $100，输出 600；输入 E100，输出 800。","idea":"• 利用 scanf(\" %c%lf\", &unit, &amount) 一次拆分货币符号和金额数字。\n• 根据 unit 是 '$' 还是 'E'（兼容小写 'e'）分别乘以 6 或 8。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char unit;\n    double amount;\n\n    printf(\"请输入货币价格（如 $100 或 E100）：\");\n    scanf(\" %c%lf\", &unit, &amount);\n\n    if (unit == '$') {\n        printf(\"人民币：%.2f\\n\", amount * 6.0);\n    } else if (unit == 'E' || unit == 'e') {\n        printf(\"人民币：%.2f\\n\", amount * 8.0);\n    } else {\n        printf(\"不支持的货币符号！\\n\");\n    }\n    return 0;\n}"},{"id":"P13","vol":"v3","sub":"往年主观题 PDF · #13","title":"判断自然数是否为素数","topic":"循环与数论","core":true,"desc":"从键盘读入一个自然数，判定其是否为素数。如果是，输出 Yes，否则输出 No。","format":"输出 Yes 或 No","idea":"• 边界条件最易漏：0 和 1 都不是素数，必须直接判定为 No！\n• 对 n \u003e= 2，只需试除 i = 2 到 i * i \u003c= n；若存在整除则非素数。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, i, isPrime = 1;\n    scanf(\"%d\", &n);\n\n    if (n \u003c 2) {\n        isPrime = 0;\n    } else {\n        for (i = 2; i * i \u003c= n; i++) {\n            if (n % i == 0) {\n                isPrime = 0;\n                break;\n            }\n        }\n    }\n\n    printf(\"%s\\n\", isPrime ? \"Yes\" : \"No\");\n    return 0;\n}"},{"id":"P14","vol":"v3","sub":"往年主观题 PDF · #14","title":"统计公元 1000 至今的闰年数量","topic":"循环与数论","core":false,"desc":"输出公元 1000 至今的所有闰年的数量。","idea":"• 闰年判定口诀：四年一闰，百年不闰，四百年再闰，即 (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0)。\n• 枚举 y 从 1000 到当前年份（如 2026），满足则计数器加 1。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int y, endYear = 2026, count = 0;\n\n    for (y = 1000; y \u003c= endYear; y++) {\n        if ((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0)) {\n            count++;\n        }\n    }\n\n    printf(\"公元 1000 至 %d 年共有 %d 个闰年。\\n\", endYear, count);\n    return 0;\n}"},{"id":"P15","vol":"v3","sub":"往年主观题 PDF · #15","title":"交错调和级数 1 - 1/2 + 1/3 - ... ± 1/n 求和","topic":"循环与数论","core":false,"desc":"计算 1 - 1/2 + 1/3 - 1/4 + … + (-1)^(n-1)/n 的和，在主函数输入 n，计算并输出结果。","idea":"• 使用符号变量 sign = 1，每轮累加 sign * 1.0 / i 后翻转 sign = -sign。\n• 分子务必写 1.0 而非 1，防止整数除法恒得 0。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, i, sign = 1;\n    double sum = 0.0;\n\n    printf(\"请输入正整数 n：\");\n    scanf(\"%d\", &n);\n\n    for (i = 1; i \u003c= n; i++) {\n        sum += sign * 1.0 / i;\n        sign = -sign;\n    }\n\n    printf(\"sum = %.6f\\n\", sum);\n    return 0;\n}"},{"id":"P16","vol":"v3","sub":"往年主观题 PDF · #16","title":"判断自然数是否为完数","topic":"循环与数论","core":false,"desc":"从键盘输入一个自然数，判定其是否为完数。如果是，输出 Yes，否则输出 No。完数是指一个整数的所有真因子之和等于其自身的数，例如 6 = 1 + 2 + 3。","format":"输出 Yes 或 No","idea":"• 特判 n \u003c= 1 直接输出 No（避免 n=0 时误判 sum==0==n）。\n• 循环累加 1 ~ n/2 中能整除 n 的因子，最后判断 sum == n。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, i, sum = 0;\n    scanf(\"%d\", &n);\n\n    if (n \u003c= 1) {\n        printf(\"No\\n\");\n        return 0;\n    }\n\n    for (i = 1; i \u003c= n / 2; i++) {\n        if (n % i == 0) sum += i;\n    }\n\n    printf(\"%s\\n\", (sum == n) ? \"Yes\" : \"No\");\n    return 0;\n}"},{"id":"P17","vol":"v3","sub":"往年主观题 PDF · #17","title":"交错斐波那契分数序列前 10 项求和","topic":"循环与数论","core":true,"desc":"计算分数序列：2/1，-3/2，5/3，-8/5，13/8，-21/13，… 的前 10 项之和并输出。","idea":"• 规律观察：分子 a 从 2 起，分母 b 从 1 起；下一项新分子 = a + b，新分母 = 原分子 a。\n• 正负交替：用 sign = 1，每轮取反 sign = -sign。\n• 迭代更新时记得先保存旧分子 next = a + b; b = a; a = next;。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double a = 2.0, b = 1.0, sum = 0.0;\n    int i, sign = 1;\n\n    for (i = 1; i \u003c= 10; i++) {\n        sum += sign * (a / b);\n        double next = a + b;\n        b = a;\n        a = next;\n        sign = -sign;\n    }\n\n    printf(\"前 10 项和 = %.6f\\n\", sum);\n    return 0;\n}"},{"id":"P18","vol":"v3","sub":"往年主观题 PDF · #18","title":"计算 Fibonacci 数列前 5 项之和","topic":"循环与数论","core":false,"desc":"计算 Fibonacci 数列中前 5 项的和。提示：Fibonacci 数列 F(n) 的定义为：F(0) = 0，F(1) = 1，F(n) = F(n - 1) + F(n - 2)。","idea":"• 按题干从 F(0) 起算，前 5 项为 F(0)=0, F(1)=1, F(2)=1, F(3)=2, F(4)=3，总和为 7。\n• 若理解为前 5 个正项 F(1)~F(5)，总和为 1+1+2+3+5=12（代码中已用注释标明）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int f[5] = {0, 1};\n    int i, sum = f[0] + f[1];\n\n    /* 前 5 项为 F(0)~F(4): 0, 1, 1, 2, 3，和为 7 */\n    for (i = 2; i \u003c 5; i++) {\n        f[i] = f[i - 1] + f[i - 2];\n        sum += f[i];\n    }\n\n    printf(\"Fibonacci 前 5 项和 = %d\\n\", sum);\n    return 0;\n}"},{"id":"P19","vol":"v3","sub":"往年主观题 PDF · #19","title":"计算全部水仙花数的和","topic":"循环与数论","core":true,"desc":"计算全部水仙花数的和。（提示：“水仙花数”是指一个三位数，其各位数字的立方和等于该数本身，例如：153）。","idea":"• 枚举 100~999，拆出百位 a、十位 b、个位 c，判断 a³ + b³ + c³ == n。\n• 全部水仙花数为 153、370、371、407，总和为 1301。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, a, b, c, sum = 0;\n\n    for (n = 100; n \u003c= 999; n++) {\n        a = n / 100;\n        b = (n / 10) % 10;\n        c = n % 10;\n        if (a * a * a + b * b * b + c * c * c == n) {\n            sum += n;\n        }\n    }\n\n    printf(\"全部水仙花数之和 = %d\\n\", sum);\n    return 0;\n}"},{"id":"P20","vol":"v3","sub":"往年主观题 PDF · #20","title":"交错平方倒数和 S = 1 - 1/2² + 1/3² - ... - 1/10²","topic":"循环与数论","core":false,"desc":"计算 S = 1 - 1/2² + 1/3² - 1/4² + … - 1/10² 的值，并输出。","idea":"• 分母为 i * i（i 从 1 到 10），符号正负交替（奇数项为正，偶数项为负）。\n• 使用 sign = 1，每轮累加 sign * 1.0 / (i * i) 后 sign = -sign。","errata":"原 PDF 丢掉了上标格式，将分母平方误排成了“S=1-1/12+1/12-1/12+1/12……-1/102”。结合末项“-1/10²”及交替正负规律，正确原式为交错平方倒数和 1 - 1/2² + 1/3² - … - 1/10²。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int i, sign = 1;\n    double s = 0.0;\n\n    for (i = 1; i \u003c= 10; i++) {\n        s += sign * 1.0 / (i * i);\n        sign = -sign;\n    }\n\n    printf(\"S = %.6f\\n\", s);\n    return 0;\n}"},{"id":"P21","vol":"v3","sub":"往年主观题 PDF · #21","title":"三角数倒数之和 1/1 + 1/(1+2) + ... + 1/(1+2+...+n)","topic":"循环与数论","core":false,"desc":"计算 1/1 + 1/(1+2) + 1/(1+2+3) + … + 1/(1+2+…+n) 的值，要求小数点后保留 6 位。","format":"保留 6 位小数输出（%.6f）","idea":"• 用部分和变量 denom += i 维护分母 1+2+...+i，每轮累加 1.0 / denom，比每次套用 i*(i+1)/2 更直观。\n• 数学上该级数有精确解析式 2n/(n+1)，可用来快速心算验算（n=10 时为 20/11 ≈ 1.818182）。","errata":"原 PDF 参考代码把上限写死为 10，未从键盘读入 n。此处改为输入 n。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, i;\n    double denom = 0.0, sum = 0.0;\n\n    printf(\"请输入正整数 n：\");\n    scanf(\"%d\", &n);\n\n    for (i = 1; i \u003c= n; i++) {\n        denom += i;\n        sum += 1.0 / denom;\n    }\n\n    printf(\"值为 %.6f\\n\", sum);\n    return 0;\n}"},{"id":"P22","vol":"v3","sub":"往年主观题 PDF · #22","title":"两位数数字方程 xy + yx = 102 求解","topic":"循环与数论","core":false,"desc":"由 x、y 二个数字组成二位数 xy 和 yx（原卷误印为 yz），且 xy + yx = 102。如果有解，输出所有解，否则输出“无解”。","idea":"• 两位数要求十位数字非 0，因此枚举 x = 1..9、y = 1..9，判断 (10*x + y) + (10*y + x) == 102。\n• 设标志变量 found = 0；若循环结束仍为 0，则输出“无解”（本题 11(x+y)=102 无整数解，正好触发“无解”分支）。","errata":"原 PDF 题干写“由 x, y 二个数字组成二位数 xy 和 yz”，字母 z 显然是 x 的印刷误植（因只有 x, y 两个未知数字）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int x, y, found = 0;\n\n    for (x = 1; x \u003c= 9; x++) {\n        for (y = 1; y \u003c= 9; y++) {\n            if ((10 * x + y) + (10 * y + x) == 102) {\n                printf(\"x = %d, y = %d\\n\", x, y);\n                found = 1;\n            }\n        }\n    }\n    if (!found) {\n        printf(\"无解\\n\");\n    }\n    return 0;\n}"},{"id":"P23","vol":"v3","sub":"往年主观题 PDF · #23","title":"两位数数字方程 xy + yx = 124 求解","topic":"循环与数论","core":false,"desc":"由 x、y 二个数字组成二位数 xy 和 yx（原卷误印为 xx 和 yz），且 xy + yx = 124。如果有解，输出所有解，否则输出“无解”。","idea":"• 与 P22 同属枚举数字方程题型，检查 1 \u003c= x \u003c= 9, 1 \u003c= y \u003c= 9。\n• 因 124 不能被 11 整除，程序将输出“无解”；若考场上题干确为 xx + yx = 124（即 11x + 10y + x = 124），也可轻松改写条件。","errata":"原 PDF 题干同 P22 存在排版误印（“二位数 xx 和 yz，且 xy+yz=124”），本代码按 xy + yx = 124 编写，并在注释提醒考场审题细节。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int x, y, found = 0;\n\n    for (x = 1; x \u003c= 9; x++) {\n        for (y = 1; y \u003c= 9; y++) {\n            if ((10 * x + y) + (10 * y + x) == 124) {\n                printf(\"x = %d, y = %d\\n\", x, y);\n                found = 1;\n            }\n        }\n    }\n    if (!found) {\n        printf(\"无解\\n\");\n    }\n    return 0;\n}"},{"id":"P24","vol":"v3","sub":"往年主观题 PDF · #24","title":"分数序列 1/2, 2/3, 3/5, 5/8... 前 10 项和","topic":"循环与数论","core":false,"desc":"计算 1/2，2/3，3/5，5/8，8/13，13/21，…… 的前 10 项和，并输出结果。","idea":"• 分子 a 初值 1，分母 b 初值 2；递推关系：下一项新分子 = 原分母 b，新分母 = a + b。\n• 累加 10 项后保留 6 位小数输出。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double a = 1.0, b = 2.0, sum = 0.0;\n    int i;\n\n    for (i = 1; i \u003c= 10; i++) {\n        sum += a / b;\n        double nextB = a + b;\n        a = b;\n        b = nextB;\n    }\n\n    printf(\"前 10 项和 = %.6f\\n\", sum);\n    return 0;\n}"},{"id":"P25","vol":"v3","sub":"往年主观题 PDF · #25","title":"将 s 中全部大写字母连接到 t 尾部（astrcat）","topic":"函数与指针","core":true,"desc":"编写函数 astrcat(char *t, char *s)，将字符串 s 中的全部大写字符连接到字符串 t 的尾部。要求在主函数中定义数组存储字符串信息，调用函数实现连接后，输出结果。","idea":"• 先用 while (*t) t++; 把指针 t 移动到目标串末尾的 '\\0' 处。\n• 再遍历 *s != '\\0'，遇到 'A' \u003c= *s && *s \u003c= 'Z' 就赋值给 *t++。\n• 最后补上结束符 *t = '\\0'。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid astrcat(char *t, char *s) {\n    while (*t != '\\0') {\n        t++;\n    }\n    while (*s != '\\0') {\n        if (*s \u003e= 'A' && *s \u003c= 'Z') {\n            *t = *s;\n            t++;\n        }\n        s++;\n    }\n    *t = '\\0';\n}\n\nint main(void) {\n    char t[100], s[100];\n\n    printf(\"请输入目标字符串 t：\");\n    fgets(t, sizeof(t), stdin);\n    t[strcspn(t, \"\\n\")] = '\\0';\n\n    printf(\"请输入源字符串 s：\");\n    fgets(s, sizeof(s), stdin);\n    s[strcspn(s, \"\\n\")] = '\\0';\n\n    astrcat(t, s);\n    printf(\"连接后结果：%s\\n\", t);\n    return 0;\n}"},{"id":"P26","vol":"v3","sub":"往年主观题 PDF · #26","title":"向升序数组插入整数（insert 函数）","topic":"函数与指针","core":true,"desc":"已知一有序序列 1, 2, 4, 6, 12, 14，要求从键盘输入一个整数，将此整数插入到此有序序列中。要求输出原始数组和插入之后的数组。要求编制函数 insert(int *p, int d) 实现此功能，在主函数调用此函数。","idea":"• 最稳健的“从后往前边移边找”模板（永不漏掉插在最前、插在最后或相等元素！）：\n  令 i = 5（当前末元素下标），只要 i \u003e= 0 && p[i] \u003e d，就把 p[i] 右移到 p[i + 1]，然后 i--；\n  循环结束后直接令 p[i + 1] = d 即可！","errata":"原 PDF 参考代码存在严重边界缺陷：用 if(d\u003e*p && d\u003c*(p+1)) 仅能插入中间不相等的值，若输入 \u003c= 1（插最前）、\u003e= 14（插最后）或与已有元素相等都会出错！此处改为标准后移模板，全边界 100% 正确。","code":"#include \u003cstdio.h\u003e\n\nvoid insert(int *p, int d) {\n    int i = 5;   /* 原有序数组共有 6 个元素，末下标为 5 */\n    while (i \u003e= 0 && p[i] \u003e d) {\n        p[i + 1] = p[i];\n        i--;\n    }\n    p[i + 1] = d;\n}\n\nint main(void) {\n    int a[100] = {1, 2, 4, 6, 12, 14};\n    int d, i;\n\n    printf(\"原始数组：\");\n    for (i = 0; i \u003c 6; i++) printf(\"%5d\", a[i]);\n    printf(\"\\n请输入要插入的整数 d：\");\n    scanf(\"%d\", &d);\n\n    insert(a, d);\n\n    printf(\"插入后数组：\");\n    for (i = 0; i \u003c 7; i++) printf(\"%5d\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"P27","vol":"v3","sub":"往年主观题 PDF · #27","title":"从数组中查找并删除指定数字（_remove）","topic":"函数与指针","core":true,"desc":"从键盘读入一整数，判断其在数组 {3, 23, -7, 8, 9, 10} 中是否存在（假设数组中无重复数字）。若存在，则删除此数；否则，提示此数不存在。\n\n要求：编制函数（原题名 remove，因与 \u003cstdio.h\u003e 标准库重名，改为 _remove）实现数据清理工作，并输出原始数据和删除后的数据。","idea":"• 注意 C 标准库 \u003cstdio.h\u003e 已声明 int remove(const char *filename)（删除文件），因此自定义函数应命名为 _remove 或 remove_num 避免编译报错！\n• 让函数返回是否找到（1 找到 / 0 未找到），主函数据此决定输出 N-1 个还是原样 N 个元素。","errata":"原 PDF 参考代码有两个问题：① 返回 void 导致未找到时主函数仍强行少打印最后一个元素；② 自定义 remove 与 \u003cstdio.h\u003e 冲突（原答案已改为 _remove）。此处补全返回值修复输出 bug。","code":"#include \u003cstdio.h\u003e\n#define N 6\n\nint _remove(double *p, double d) {\n    int i, j;\n    for (i = 0; i \u003c N; i++) {\n        if (p[i] == d) break;\n    }\n    if (i \u003e= N) {\n        printf(\"%.0f 不在数组中\\n\", d);\n        return 0;\n    }\n    for (j = i; j \u003c N - 1; j++) {\n        p[j] = p[j + 1];\n    }\n    return 1;\n}\n\nint main(void) {\n    double a[N] = {3, 23, -7, 8, 9, 10};\n    double num;\n    int i, len = N;\n\n    printf(\"删除前数组：\");\n    for (i = 0; i \u003c N; i++) printf(\"%5.0f\", a[i]);\n    printf(\"\\n请输入要删除的数：\");\n    scanf(\"%lf\", &num);\n\n    if (_remove(a, num)) {\n        len = N - 1;\n    }\n\n    printf(\"处理后数组：\");\n    for (i = 0; i \u003c len; i++) printf(\"%5.0f\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"P28","vol":"v3","sub":"往年主观题 PDF · #28","title":"从字符串 \"English\" 中查找并删除字符（del）","topic":"函数与指针","core":true,"desc":"从键盘读入一字符 c，判断其在字符串 \"English\" 中是否存在（假设无重复字符）。若存在，则删除此字符；否则，提示此字符不存在。\n\n要求：编制函数 del(char *p, char c) 实现数据的清理工作，并输出原始数据和删除后的数据。","idea":"• 用双指针写指针 t 与读指针 p 同步遍历，同时设标志位 found 记录是否命中字符 c。\n• 循环结束后先写 *t = '\\0' 封口，再根据 !found 提示“该字符不存在！”。","errata":"原 PDF 参考代码存在严重错误：循环结束后 p 已指向末尾 '\\0'，且还未写 *t = 0，原代码却写 if (strlen(t) == strlen(p))，不仅漏了 \u003cstring.h\u003e，且逻辑完全错误！改用 found 标志位彻底修复。","code":"#include \u003cstdio.h\u003e\n\nvoid del(char *p, char c) {\n    char *t = p;\n    int found = 0;\n\n    while (*p != '\\0') {\n        if (*p != c) {\n            *t = *p;\n            t++;\n        } else {\n            found = 1;\n        }\n        p++;\n    }\n    *t = '\\0';\n\n    if (!found) {\n        printf(\"该字符不存在！\\n\");\n    }\n}\n\nint main(void) {\n    char s[100] = \"English\";\n    char c;\n\n    printf(\"原始字符串：%s\\n\", s);\n    printf(\"请输入要删除的字符：\");\n    scanf(\" %c\", &c);\n\n    del(s, c);\n    printf(\"处理后结果：%s\\n\", s);\n    return 0;\n}"},{"id":"P29","vol":"v3","sub":"往年主观题 PDF · #29","title":"整数转字符串函数 itoa(int n, char *p)","topic":"函数与指针","core":true,"desc":"编写函数 itoa(int n, char *p)，实现将整数 n 转换为字符串存储到 p 中。要求在主函数中输入整数 n，调用 itoa 函数，并将结果输出。","idea":"• 特殊情况：n == 0 时直接写入 \"0\"。\n• 负数处理：记录负号标志，用 unsigned int 或 long long 取绝对值（避免 INT_MIN 取负溢出）。\n• 不断 % 10 + '0' 存入字符数组（此时得到的是逆序数字），再双指针首尾反转，最后补 '\\0'。","errata":"提示：部分 Windows MinGW 环境的 \u003cstdlib.h\u003e 内置了非标准 itoa() 声明，为避免同名冲突，本程序不引入 \u003cstdlib.h\u003e 直接实现题干要求的 void itoa(int n, char *p)。","code":"#include \u003cstdio.h\u003e\n\nvoid itoa(int n, char *p) {\n    int i = 0, left, right;\n    long long num = n;\n\n    if (num == 0) {\n        p[0] = '0';\n        p[1] = '\\0';\n        return;\n    }\n    if (num \u003c 0) {\n        p[i++] = '-';\n        num = -num;\n    }\n\n    left = i;\n    while (num \u003e 0) {\n        p[i++] = (char)('0' + num % 10);\n        num /= 10;\n    }\n    p[i] = '\\0';\n\n    /* 反转数字部分 */\n    right = i - 1;\n    while (left \u003c right) {\n        char tmp = p[left];\n        p[left] = p[right];\n        p[right] = tmp;\n        left++;\n        right--;\n    }\n}\n\nint main(void) {\n    int n;\n    char buf[50];\n\n    printf(\"请输入整数 n：\");\n    scanf(\"%d\", &n);\n\n    itoa(n, buf);\n    printf(\"转换后的字符串：%s\\n\", buf);\n    return 0;\n}"},{"id":"P30","vol":"v3","sub":"往年主观题 PDF · #30","title":"从第 m 个字符开始复制字符串（mstrcpy）","topic":"函数与指针","core":true,"desc":"编写函数 mstrcpy(char *t, char *s, int m)，将字符串 s 中从第 m 个字符开始的全部字符复制成另一个字符串 t。\n\n要求：在主函数中初始化字符串 s，从键盘读入 m 的值，输出字符串 s 和复制的字符串 t。","idea":"• “第 m 个字符”（从 1 开始计数）对应数组下标 m - 1，即起始指针为 s + m - 1。\n• 必须检查 m 的合法性（1 \u003c= m \u003c= strlen(s)），若越界则令 *t = '\\0'。\n• 逐字符拷贝直至 '\\0'，结尾补 *t = '\\0'。","errata":"原 PDF 代码写 s = s + m（实际是从第 m+1 个字符开始），旁注红框也特别提示了应移动 m - 1 步。此处按正确的第 m 个字符（s + m - 1）实现并加上越界保护。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid mstrcpy(char *t, char *s, int m) {\n    int len = (int)strlen(s);\n    if (m \u003c 1 || m \u003e len) {\n        *t = '\\0';\n        return;\n    }\n    s = s + (m - 1);\n    while (*s != '\\0') {\n        *t = *s;\n        t++;\n        s++;\n    }\n    *t = '\\0';\n}\n\nint main(void) {\n    char s1[100] = \"Hello!TONGJIAXING\";\n    char t1[100];\n    int m;\n\n    printf(\"原字符串 s：%s\\n\", s1);\n    printf(\"请输入 m 的值（从 1 开始）：\");\n    scanf(\"%d\", &m);\n\n    mstrcpy(t1, s1, m);\n    printf(\"复制的字符串 t：%s\\n\", t1);\n    return 0;\n}"},{"id":"P31","vol":"v3","sub":"往年主观题 PDF · #31 ★","title":"★ 删除字符串中全部英文字母（clear）","topic":"函数与指针","core":true,"desc":"★ 编写函数 clear(char *s)，将字符串 s 中的全部英文字母删除。要求在主函数中定义数组存储字符串信息，调用函数处理后，输出结果。","idea":"• 原地快慢指针过滤：只保留非英文字母，即 !((*s \u003e= 'a' && *s \u003c= 'z') || (*s \u003e= 'A' && *s \u003c= 'Z'))。\n• 结束后封口 *p = '\\0'。","errata":"原 PDF 存在张冠李戴的重大错误！题干明确要求 clear(char *s) 删除全部英文字母，但原 PDF 所附代码函数名叫 clean 且删的是数字字符（48~57）！此处已修正为严格按题干删除英文字母。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid clear(char *s) {\n    char *p = s;\n    while (*s != '\\0') {\n        if (!((*s \u003e= 'a' && *s \u003c= 'z') || (*s \u003e= 'A' && *s \u003c= 'Z'))) {\n            *p = *s;\n            p++;\n        }\n        s++;\n    }\n    *p = '\\0';\n}\n\nint main(void) {\n    char s1[100];\n    printf(\"请输入字符串 s：\");\n    fgets(s1, sizeof(s1), stdin);\n    s1[strcspn(s1, \"\\n\")] = '\\0';\n\n    clear(s1);\n    printf(\"执行 clear 后的结果：%s\\n\", s1);\n    return 0;\n}"},{"id":"P32","vol":"v3","sub":"往年主观题 PDF · #32","title":"清理物理实验无效数据（cleandata）","topic":"函数与指针","core":true,"desc":"在物理实验中，获得 5 个数据 {0.89, 0.78, 0.0009, 0.67, 0.56}，其中有一个数据小于 0.001，此数据无效，将此无效数据删除。\n\n要求：编制函数 cleandata(double *p) 实现数据的清理工作，并在主函数输出删除之前的数组和删除之后的数组。","idea":"• 遍历 5 个元素，把 \u003e= 0.001 的有效数据依次前移到 p[k++]，返回有效元素个数 k（本例为 4）。\n• 主函数据此输出清理后的前 k 个数据。","code":"#include \u003cstdio.h\u003e\n#define N 5\n\nint cleandata(double *p) {\n    int i, k = 0;\n    for (i = 0; i \u003c N; i++) {\n        if (p[i] \u003e= 0.001) {\n            p[k++] = p[i];\n        }\n    }\n    return k;\n}\n\nint main(void) {\n    double data[N] = {0.89, 0.78, 0.0009, 0.67, 0.56};\n    int i, newLen;\n\n    printf(\"删除前的数组：\");\n    for (i = 0; i \u003c N; i++) printf(\"%.4f \", data[i]);\n    printf(\"\\n\");\n\n    newLen = cleandata(data);\n\n    printf(\"删除后的数组：\");\n    for (i = 0; i \u003c newLen; i++) printf(\"%.4f \", data[i]);\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"P33","vol":"v3","sub":"往年主观题 PDF · #33 ★","title":"★ 将 s 中全部数字字符连接到 t 尾部（nstrcat）","topic":"函数与指针","core":true,"desc":"★ 编写函数 nstrcat(char *t, char *s)，将字符串 s 中的全部数字字符连接到字符串 t 的尾部。","idea":"• 先将 t 移至尾部 '\\0'，再扫描 s，遇到 '0' \u003c= *s && *s \u003c= '9' 时拷入 *t++，最后补 '\\0'。\n• 与 P25（astrcat 连接大写字母）属同一高频模板，务必要求 30 秒内默写无误！","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid nstrcat(char *t, char *s) {\n    while (*t != '\\0') {\n        t++;\n    }\n    while (*s != '\\0') {\n        if (*s \u003e= '0' && *s \u003c= '9') {\n            *t = *s;\n            t++;\n        }\n        s++;\n    }\n    *t = '\\0';\n}\n\nint main(void) {\n    char s1[100], t1[100];\n\n    printf(\"请输入字符串 t：\");\n    fgets(t1, sizeof(t1), stdin);\n    t1[strcspn(t1, \"\\n\")] = '\\0';\n\n    printf(\"请输入字符串 s：\");\n    fgets(s1, sizeof(s1), stdin);\n    s1[strcspn(s1, \"\\n\")] = '\\0';\n\n    nstrcat(t1, s1);\n    printf(\"连接后的结果：%s\\n\", t1);\n    return 0;\n}"},{"id":"P34","vol":"v3","sub":"往年主观题 PDF · #34（附代码勘误）","title":"有序数组 {1,5,10,15,20} 插入元素（原卷末页修正）","topic":"数组与矩阵","core":false,"desc":"已知升序数组 a[6] = {1, 5, 10, 15, 20}（有效元素 5 个），从键盘输入一个整数 x，将其插入有序数组中使数组仍保持升序，并输出插入后的全部 6 个元素。（原 PDF 第 9~10 页所附无题干示例代码）","idea":"• 先将插入位置 j 初始化为 5（默认插在末尾），顺序查找第一个满足 x \u003c a[i] 的位置记为 j。\n• 从最后一个有效元素 i = 4（不是 5！）开始逆序后移到 j：a[i + 1] = a[i]，最后令 a[j] = x。","errata":"原 PDF 末页代码存在两处致命 bug：① j 未初始化，当输入 x \u003e= 20 时 j 为随机垃圾值；② 移位循环写 for (i = 5; i \u003e= j; i--) a[i+1] = a[i]，第一轮就越界写入 a[6]！此处已完整修复。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[6] = {1, 5, 10, 15, 20};\n    int i, j = 5, x;\n\n    printf(\"请输入要插入的整数 x：\");\n    scanf(\"%d\", &x);\n\n    for (i = 0; i \u003c 5; i++) {\n        if (x \u003c a[i]) {\n            j = i;\n            break;\n        }\n    }\n    for (i = 4; i \u003e= j; i--) {\n        a[i + 1] = a[i];\n    }\n    a[j] = x;\n\n    for (i = 0; i \u003c 6; i++) {\n        printf(\"%d \", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B01","vol":"v4","sub":"期末题库 · #01","title":"学生结构体按成绩升序/降序排序","topic":"递归与结构体","core":true,"desc":"定义学生结构体，初始化 5 名学生的学号、姓名及成绩：\nstruct stu s[5] = {{201,\"Zhang\",78}, {202,\"Li\",85}, {203,\"Wang\",60}, {204,\"Wang\",75}, {205,\"Xue\",80}};\n\n编写程序根据用户输入的 n 值，输出升序或降序排列的学生信息：输入 1，输出降序排列的学生信息；输入 2，输出升序排列的学生信息。","format":"\"%d\\t%s\\t%d\\n\"","idea":"• 定义结构体 struct stu { int id; char name[50]; int grade; };。\n• 使用冒泡排序比较 s[j].grade 与 s[j+1].grade，直接用同类型临时变量 struct stu temp 整体交换两个结构体！","code":"#include \u003cstdio.h\u003e\n\nstruct stu {\n    int id;\n    char name[50];\n    int grade;\n};\n\nint main(void) {\n    struct stu s[5] = {\n        {201, \"Zhang\", 78},\n        {202, \"Li\",    85},\n        {203, \"Wang\",  60},\n        {204, \"Wang\",  75},\n        {205, \"Xue\",   80}\n    };\n    struct stu temp;\n    int n, i, j;\n\n    scanf(\"%d\", &n);\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4 - i; j++) {\n            int needSwap = (n == 1) ? (s[j].grade \u003c s[j + 1].grade)\n                                    : (n == 2 && s[j].grade \u003e s[j + 1].grade);\n            if (needSwap) {\n                temp = s[j];\n                s[j] = s[j + 1];\n                s[j + 1] = temp;\n            }\n        }\n    }\n\n    for (i = 0; i \u003c 5; i++) {\n        printf(\"%d\\t%s\\t%d\\n\", s[i].id, s[i].name, s[i].grade);\n    }\n    return 0;\n}"},{"id":"B02","vol":"v4","sub":"期末题库 · #02","title":"日期结构体求某日是本年第几天","topic":"递归与结构体","core":true,"desc":"定义一个日期结构体类型（包括年、月、日），编写程序，要求输入年月日，输出该日在本年中第几天。","format":"\"是%d年第%d天\"","idea":"• 用数组 int mdays[12] = {31,28,31,30,31,30,31,31,30,31,30,31}; 替代冗长的 12 个 case，代码更简短且零算错风险。\n• 若为闰年且月份 \u003e 2，总天数再加 1。","code":"#include \u003cstdio.h\u003e\n\nstruct Date {\n    int year;\n    int month;\n    int day;\n};\n\nint main(void) {\n    struct Date d;\n    int mdays[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};\n    int i, total = 0;\n\n    scanf(\"%d %d %d\", &d.year, &d.month, &d.day);\n\n    for (i = 0; i \u003c d.month - 1; i++) {\n        total += mdays[i];\n    }\n    total += d.day;\n\n    if (d.month \u003e 2 && ((d.year % 4 == 0 && d.year % 100 != 0) || d.year % 400 == 0)) {\n        total++;\n    }\n\n    printf(\"是%d年第%d天\\n\", d.year, total);\n    return 0;\n}"},{"id":"B03","vol":"v4","sub":"期末题库 · #03","title":"降序数组插入元素保持降序（指针函数）","topic":"函数与指针","core":true,"desc":"定义函数 void fun(int *p, int num)，将数据 num 插入在指针 p 所指向的数组中。主函数中定义并初始化一个降序排列的数组 a[10] = {86, 81, 78, 68, 45, 35}，输入整数 num，调用函数完成插入操作，输出插入数据后的数组（要求仍按降序排列）。","format":"\"%d \"","idea":"• 降序插入模板：从当前末元素 i = 5 往前扫，只要 i \u003e= 0 && *(p + i) \u003c num，就右移 *(p + i + 1) = *(p + i)，结束把 num 写入 *(p + i + 1)。","errata":"原题库代码有边界 bug：当输入 num == 35（等于末元素）时，原代码既不进 num \u003e *(p+i) 也不进 num \u003c *(p+5)，导致 a[6] 仍为 0！此处改用标准后移法彻底修复。","code":"#include \u003cstdio.h\u003e\n\nvoid fun(int *p, int num) {\n    int i = 5;\n    while (i \u003e= 0 && *(p + i) \u003c num) {\n        *(p + i + 1) = *(p + i);\n        i--;\n    }\n    *(p + i + 1) = num;\n}\n\nint main(void) {\n    int a[10] = {86, 81, 78, 68, 45, 35};\n    int num, j;\n\n    scanf(\"%d\", &num);\n    fun(a, num);\n\n    for (j = 0; j \u003c 7; j++) {\n        printf(\"%d \", a[j]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B04","vol":"v4","sub":"期末题库 · #04","title":"分离字符串中的数字串与字母串","topic":"函数与指针","core":true,"desc":"编写函数 void fun(char *s, char *s1, char *s2)，将 s 所指向的字符串中的数字提取为数字串存放在 s1 所指向区域，字母字符提取为字符串存放在 s2 所指向的区域。主函数中输入字符串，调用函数后输出转换后结果。","idea":"• 一次遍历 *s != '\\0'：数字存入 *s1++，英文字母（大小写都要判断！）存入 *s2++。\n• 遍历结束分别给 *s1 和 *s2 补 '\\0'。","errata":"原题库代码只判断了小写字母 (*s \u003e= 'a' && *s \u003c= 'z')，漏掉了大写字母 A~Z！此处已补全大写字母判断。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid fun(char *s, char *s1, char *s2) {\n    while (*s != '\\0') {\n        if (*s \u003e= '0' && *s \u003c= '9') {\n            *s1++ = *s;\n        } else if ((*s \u003e= 'a' && *s \u003c= 'z') || (*s \u003e= 'A' && *s \u003c= 'Z')) {\n            *s2++ = *s;\n        }\n        s++;\n    }\n    *s1 = '\\0';\n    *s2 = '\\0';\n}\n\nint main(void) {\n    char a[100], b[100], c[100];\n\n    fgets(a, sizeof(a), stdin);\n    a[strcspn(a, \"\\n\")] = '\\0';\n\n    fun(a, b, c);\n    printf(\"%s\\n%s\\n\", b, c);\n    return 0;\n}"},{"id":"B05","vol":"v4","sub":"期末题库 · #05","title":"在字符串第 n 个位置插入指定字符（insertc）","topic":"函数与指针","core":true,"desc":"编写函数 void insertc(char *str, char c, int n)，将字符 c 插入在 str 所指字符串的第 n 个位置（1-based，若示例在第 4 个位置后/第 4 位，见下例）。\n\n要求：在主函数中输入字符串、字符及插入位置，调用函数后输出插入结果。\n例如：在 \"abcdedg\" 的第 4 个位置（下标 4 前/后）插入 'm'，原代码从下标 n-1 起右移（若 n=5 得到 \"abcdmedg\"，若 n=4 得到 \"abcmdedg\"，详见注释）。","idea":"• 先求长度 len = strlen(str)，将从下标 len（包含 '\\0'）到插入位置 pos 的字符统一向后挪一位，再令 *(str + pos) = c。\n• 切记必须连同结尾 '\\0' 一起后移，否则字符串丢失结束符。","errata":"审题提示：原题库题干示例写“在 abcdedg 第 4 个位置插入 m 得 abcdmedg”（此处把第 4 个字符 d 视为下标 0 起第 4 个位置即下标 4，或 1 起第 4 个字符之后）；而原题库代码写入的是 *(str + n - 1)（1-based 第 n 位）。考试时注意确认位置从 0 还是 1 计数。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nvoid insertc(char *str, char c, int n) {\n    int len = (int)strlen(str);\n    int pos = n - 1;  /* 按 1-based 第 n 个位置（下标 n-1）；若 0-based 则 pos = n */\n    int i;\n    if (pos \u003c 0) pos = 0;\n    if (pos \u003e len) pos = len;\n\n    for (i = len; i \u003e= pos; i--) {\n        *(str + i + 1) = *(str + i);\n    }\n    *(str + pos) = c;\n}\n\nint main(void) {\n    char s[100], c;\n    int n;\n\n    fgets(s, sizeof(s), stdin);\n    s[strcspn(s, \"\\n\")] = '\\0';\n    scanf(\" %c %d\", &c, &n);\n\n    insertc(s, c, n);\n    printf(\"%s\\n\", s);\n    return 0;\n}"},{"id":"B06","vol":"v4","sub":"期末题库 · #06","title":"利用指针输出 4×4 二维数组每行最大值","topic":"函数与指针","core":true,"desc":"定义二维数组 a[4][4]，输入数组各元素，利用指针输出每行最大值。","idea":"• 定义行指针 int (*p)[4] = a;（或直接用 *(*(a + i) + j)），每行以首元素 maxVal = *(*(p + i) + 0) 为初值，遍历该行所有列更新最大值。","errata":"原题库代码存在两处问题：① 初值 k = 0，若整行全是负数会误输出 0；② 代码完全没用到指针！此处改用行指针并正确以首元素初始化。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[4][4], i, j;\n    int (*p)[4] = a;\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            scanf(\"%d\", *(p + i) + j);\n        }\n    }\n\n    for (i = 0; i \u003c 4; i++) {\n        int maxVal = *(*(p + i) + 0);\n        for (j = 1; j \u003c 4; j++) {\n            if (*(*(p + i) + j) \u003e maxVal) {\n                maxVal = *(*(p + i) + j);\n            }\n        }\n        printf(\"%d \", maxVal);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B07","vol":"v4","sub":"期末题库 · #07","title":"指针参数返回 a 的 b 次幂","topic":"函数与指针","core":false,"desc":"编写函数 void fun(int a, int b, float *p)，其功能是求 a 的 b 次幂，结果保存在指针 p 指向的变量中。在主函数中输入 a 和 b，调用函数后输出结果。","format":"%d的%d次幂：%.0f","idea":"• 通过指针参数 float *p 把计算结果 *p = (float)pow(a, b) 带回主调函数（按地址传递）。","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nvoid fun(int a, int b, float *p) {\n    *p = (float)pow(a, b);\n}\n\nint main(void) {\n    int a, b;\n    float s;\n\n    scanf(\"%d %d\", &a, &b);\n    fun(a, b, &s);\n    printf(\"%d的%d次幂：%.0f\\n\", a, b, s);\n    return 0;\n}"},{"id":"B08","vol":"v4","sub":"期末题库 · #08","title":"利用指针求一组数据的均方差（标准差）","topic":"函数与指针","core":true,"desc":"利用指针求一组数据的均方差。定义数组 a[10]，输入数组长度 n 及 n 个数组元素，定义指针 p 指向数组 a，利用指针 p 求这组数据的均方差并输出。","format":"%.2f","idea":"• 均方差公式：σ = √[ (1/n) · Σ(xᵢ - x̄)² ]。\n• 每次通过 p++ 遍历完数组后，务必将 p 重新复位到首地址 p = a，再进行下一趟遍历！","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    int a[10], *p, i, n;\n    double sum = 0.0, ave, var = 0.0;\n\n    scanf(\"%d\", &n);\n    for (p = a, i = 0; i \u003c n; i++, p++) {\n        scanf(\"%d\", p);\n        sum += *p;\n    }\n\n    ave = sum / n;\n    for (p = a, i = 0; i \u003c n; i++, p++) {\n        var += (*p - ave) * (*p - ave);\n    }\n\n    printf(\"%.2f\\n\", sqrt(var / n));\n    return 0;\n}"},{"id":"B09","vol":"v4","sub":"期末题库 · #09","title":"统计字符串中的单词个数（words 函数）","topic":"函数与指针","core":true,"desc":"编写函数 int words(char s[]) 统计字符串 s 中的单词个数，main 函数输入字符串，调用 words 函数后输出单词个数。","idea":"• 经典状态机思想：设标志 inWord = 0 表示当前处于空格中。\n• 遇到空格时置 inWord = 0；遇到非空格且 inWord == 0 时，说明进入了一个新单词，count++ 且置 inWord = 1。\n• 能正确处理开头空格、末尾空格及连续多个空格。","errata":"原题库代码把 words 定义在 main 之后却未加函数前置声明，在严格 C99/C11 下会报隐式声明错误。此处将 words 定义于 main 之前（或补前置声明）。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nint words(char s[]) {\n    int count = 0, inWord = 0;\n    char *p = s;\n\n    while (*p != '\\0') {\n        if (*p == ' ' || *p == '\\t') {\n            inWord = 0;\n        } else if (inWord == 0) {\n            count++;\n            inWord = 1;\n        }\n        p++;\n    }\n    return count;\n}\n\nint main(void) {\n    char s[200];\n    fgets(s, sizeof(s), stdin);\n    s[strcspn(s, \"\\n\")] = '\\0';\n\n    printf(\"%d\\n\", words(s));\n    return 0;\n}"},{"id":"B10","vol":"v4","sub":"期末题库 · #10","title":"递归解决汉诺塔问题","topic":"递归与结构体","core":true,"desc":"定义函数解决汉诺塔问题：将 A 柱上的盘子通过 B 柱移动到 C 柱，在 main 函数中输入汉诺塔盘子数 n，输出移动路径。","format":"%c-\u003e%c\\n","idea":"• 递归三步走（将 n 个盘从 from 借 aux 移至 to）：\n  1. 递归把上面 n-1 个盘从 from 借 to 移到 aux；\n  2. 把最底下的第 n 个盘直接从 from 移到 to（输出 from-\u003eto）；\n  3. 递归把刚才那 n-1 个盘从 aux 借 from 移到 to。\n• 递归出口：n == 1 时直接打印 from-\u003eto。","code":"#include \u003cstdio.h\u003e\n\nvoid hanoi(int n, char from, char aux, char to) {\n    if (n == 1) {\n        printf(\"%c-\u003e%c\\n\", from, to);\n        return;\n    }\n    hanoi(n - 1, from, to, aux);\n    printf(\"%c-\u003e%c\\n\", from, to);\n    hanoi(n - 1, aux, from, to);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    hanoi(n, 'A', 'B', 'C');\n    return 0;\n}"},{"id":"B11","vol":"v4","sub":"期末题库 · #11","title":"递归函数计算分段递推公式 f(n)","topic":"递归与结构体","core":true,"desc":"编写递归函数 int f(int n)，计算如下公式：\n        ⎧ 1,               n = 0, 1\nf(n) =  ⎨\n        ⎩ f(n-1) + f(n-2), n \u003e 1\n\n定义 main 函数输入 n，调用 f 函数进行计算，并在 main 函数中输出计算结果。","idea":"• 递归出口：n == 0 || n == 1 返回 1。\n• 递归式：返回 f(n - 1) + f(n - 2)。","errata":"原题库代码误把逻辑或 || 写成了按位或 |（if(n==0|n==1)），虽巧合成立但属典型语法隐患，应改为逻辑或 ||。","code":"#include \u003cstdio.h\u003e\n\nint f(int n) {\n    if (n == 0 || n == 1) {\n        return 1;\n    }\n    return f(n - 1) + f(n - 2);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", f(n));\n    return 0;\n}"},{"id":"B12","vol":"v4","sub":"期末题库 · #12","title":"函数打印等腰星号三角形（prn）","topic":"循环与数论","core":false,"desc":"编写 void prn(int n) 函数打印如下等腰三角形（以 n = 4 为例），定义 main 函数输入 n，调用 prn 函数输出：\n   *\n  * *\n * * *\n* * * *","idea":"• 第 i 行（0 \u003c= i \u003c n）：先打印 n - 1 - i 个前导空格，再打印 i + 1 个 \"* \"（或末尾无多余空格的星号）。\n• 除最后一行外输出换行符。","code":"#include \u003cstdio.h\u003e\n\nvoid prn(int n) {\n    int i, j;\n    for (i = 0; i \u003c n; i++) {\n        for (j = 0; j \u003c n - 1 - i; j++) {\n            printf(\" \");\n        }\n        for (j = 0; j \u003c= i; j++) {\n            printf(\"* \");\n        }\n        if (i \u003c n - 1) {\n            printf(\"\\n\");\n        }\n    }\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    prn(n);\n    return 0;\n}"},{"id":"B13","vol":"v4","sub":"期末题库 · #13","title":"4 个英文人名按字典序排序输出","topic":"字符串处理","core":true,"desc":"输入 4 个英文人名，对人名进行排序（正序）输出。","idea":"• 用二维字符数组 char s[4][100] 存储 4 个名字。\n• 字符串不能直接用 \u003e 比较或 = 赋值！必须用 strcmp(s[j], s[j+1]) \u003e 0 比较，并用 strcpy 通过临时数组 t 完成交换。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nint main(void) {\n    int i, j;\n    char s[4][100], t[100];\n\n    for (i = 0; i \u003c 4; i++) {\n        scanf(\"%99s\", s[i]);\n    }\n    for (i = 0; i \u003c 3; i++) {\n        for (j = 0; j \u003c 3 - i; j++) {\n            if (strcmp(s[j], s[j + 1]) \u003e 0) {\n                strcpy(t, s[j]);\n                strcpy(s[j], s[j + 1]);\n                strcpy(s[j + 1], t);\n            }\n        }\n    }\n    for (i = 0; i \u003c 4; i++) {\n        printf(\"%s\\n\", s[i]);\n    }\n    return 0;\n}"},{"id":"B14","vol":"v4","sub":"期末题库 · #14","title":"求 4 组字符串中最长字符串的长度","topic":"字符串处理","core":false,"desc":"定义数组 s[4][50]，输入 4 组字符串，输出最长字符串的长度。","idea":"• 依次读入 4 个字符串，调用 strlen(s[i]) 求长度并打擂台维护 maxLen。","code":"#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\nint main(void) {\n    char s[4][50];\n    int i, len, maxLen = 0;\n\n    for (i = 0; i \u003c 4; i++) {\n        scanf(\"%49s\", s[i]);\n        len = (int)strlen(s[i]);\n        if (len \u003e maxLen) {\n            maxLen = len;\n        }\n    }\n\n    printf(\"%d\\n\", maxLen);\n    return 0;\n}"},{"id":"B15","vol":"v4","sub":"期末题库 · #15","title":"输出 0~n 的加法口诀表","topic":"循环与数论","core":false,"desc":"输入 n，输出 n×n（0~n）的加法口诀表，输出格式 \"%3d\"。","format":"\"%3d\"","idea":"• 双层循环 i = 0..n、j = 0..n，打印 i + j，每行结束换行。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n\n    for (i = 0; i \u003c= n; i++) {\n        for (j = 0; j \u003c= n; j++) {\n            printf(\"%3d\", i + j);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}"},{"id":"B16","vol":"v4","sub":"期末题库 · #16","title":"求 3×4 二维数组的“鞍点”","topic":"数组与矩阵","core":true,"desc":"输入一个 3×4 二维数组，求其“鞍点”，即该位置上的元素在该行上最大，在该列上最小；如果没有鞍点，输出 \"no saddlepoint\"。","format":"saddlepoint: %d, col: %d, row: %d 或 no saddlepoint","idea":"• 逐行处理第 i 行：先找出该行最大值的列号 maxCol（初值必须设为 0！）。\n• 再检查第 maxCol 列的所有行 m = 0..2：是否所有 s[m][maxCol] \u003e= s[i][maxCol]（即 s[i][maxCol] 为该列最小）。\n• 若满足则输出鞍点并标记 found = 1；全矩阵扫描完若 found == 0 则输出 \"no saddlepoint\"。","errata":"原题库代码存在严重未初始化 bug！原代码每行未把列号 z 初始化为 0、未把行号 n 初始化为 i，只要某行最大值在第 0 列或最小值在第 0 行，z/n 就是随机垃圾值，极易崩溃或误判！此处已彻底修复。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int s[3][4], i, j, m, found = 0;\n\n    for (i = 0; i \u003c 3; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            scanf(\"%d\", &s[i][j]);\n        }\n    }\n\n    for (i = 0; i \u003c 3; i++) {\n        int maxCol = 0;\n        for (j = 1; j \u003c 4; j++) {\n            if (s[i][j] \u003e s[i][maxCol]) {\n                maxCol = j;\n            }\n        }\n        int isColMin = 1;\n        for (m = 0; m \u003c 3; m++) {\n            if (s[m][maxCol] \u003c s[i][maxCol]) {\n                isColMin = 0;\n                break;\n            }\n        }\n        if (isColMin) {\n            printf(\"saddlepoint: %d, col: %d, row: %d\\n\", s[i][maxCol], maxCol, i);\n            found = 1;\n        }\n    }\n\n    if (!found) {\n        printf(\"no saddlepoint\\n\");\n    }\n    return 0;\n}"},{"id":"B17","vol":"v4","sub":"期末题库 · #17","title":"4×4 二维数组右上三角元素之和","topic":"数组与矩阵","core":false,"desc":"输入一个 4×4 二维数组，输出其右上三角（含主对角线）的元素之和。","format":"sum: %d","idea":"• 右上三角（含主对角线）的下标特征是 j \u003e= i，内层循环直接从 j = i 开始累加到 3 即可。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[4][4], i, j, sum = 0;\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = 0; j \u003c 4; j++) {\n            scanf(\"%d\", &a[i][j]);\n        }\n    }\n\n    for (i = 0; i \u003c 4; i++) {\n        for (j = i; j \u003c 4; j++) {\n            sum += a[i][j];\n        }\n    }\n\n    printf(\"sum: %d\\n\", sum);\n    return 0;\n}"},{"id":"B18","vol":"v4","sub":"期末题库 · #18","title":"Rabnud 博士社交圈与邓巴数（150）","topic":"循环与数论","core":false,"desc":"Rabnud 博士加入了一个社交圈，起初他有 5 个朋友。第 1 周少了 1 个朋友，剩下的朋友数量翻倍；第 2 周少了 2 个朋友，剩下的朋友数量翻倍；一般而言，第 N 周少 N 个朋友，剩下的朋友数量翻倍。\n\n编写程序计算并显示 Rabnud 博士每周的朋友数量，直到超过邓巴数（150）。","idea":"• 迭代公式：friends = (friends - week) * 2，每周末输出当前周数与朋友数，直到 friends \u003e 150 结束循环。\n• 第 1~5 周依次为 8, 12, 18, 28, 46, 第 6 周 80, 第 7 周 146, 第 8 周 276（超过 150）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int week = 0, friends = 5;\n\n    while (friends \u003c= 150) {\n        week++;\n        friends = (friends - week) * 2;\n        printf(\"第 %d 周：%d 个朋友\\n\", week, friends);\n    }\n\n    printf(\"%d 周后 Rabnud 有 %d 个朋友，已经超过 150 个了。\\n\", week, friends);\n    return 0;\n}"},{"id":"B19","vol":"v4","sub":"期末题库 · #19","title":"升序一维数组插入整数保持升序","topic":"数组与矩阵","core":false,"desc":"初始化一维数组中的 9 个元素 a[10] = {2, 5, 6, 8, 11, 15, 17, 20, 25}（已按升序排列），从键盘输入一个整数 num，并将其插入到数组 a 中，要求插入完成后仍按升序排列。","idea":"• 标准升序插入法：从末有效元素下标 i = 8 往前移，比 num 大的元素全部右移一位，最后写入 a[i + 1] = num，时间复杂度 O(n)（比把 num 放末尾再重排更规范）。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10] = {2, 5, 6, 8, 11, 15, 17, 20, 25};\n    int num, i = 8;\n\n    scanf(\"%d\", &num);\n    while (i \u003e= 0 && a[i] \u003e num) {\n        a[i + 1] = a[i];\n        i--;\n    }\n    a[i + 1] = num;\n\n    for (i = 0; i \u003c 10; i++) {\n        printf(\"%d \", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B20","vol":"v4","sub":"期末题库 · #20","title":"读入 10 个整数降序排列输出","topic":"数组与矩阵","core":false,"desc":"从键盘读取 10 个整数存入数组，对这 10 个数据进行降序排列后输出。","idea":"• 使用选择排序（或冒泡排序）：每轮找到剩余区间的最大元素交换到前端位置 i。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10], i, j, maxIdx, tmp;\n\n    for (i = 0; i \u003c 10; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n    for (i = 0; i \u003c 9; i++) {\n        maxIdx = i;\n        for (j = i + 1; j \u003c 10; j++) {\n            if (a[j] \u003e a[maxIdx]) maxIdx = j;\n        }\n        if (maxIdx != i) {\n            tmp = a[i];\n            a[i] = a[maxIdx];\n            a[maxIdx] = tmp;\n        }\n    }\n    for (i = 0; i \u003c 10; i++) {\n        printf(\"%d \", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B21","vol":"v4","sub":"期末题库 · #21","title":"一维数组 a[10] 首尾折半交换（逆置）","topic":"数组与矩阵","core":false,"desc":"输入一维数组 a[10]，对其中的元素进行折半交换（首尾对称逆序），并输出。","idea":"• 只需循环前半段 j = 0..4（n/2 次），将 a[j] 与 a[9 - j] 对调；切忌循环到 9 否则又换回原样！","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a[10], i, tmp;\n\n    for (i = 0; i \u003c 10; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n    for (i = 0; i \u003c 5; i++) {\n        tmp = a[i];\n        a[i] = a[9 - i];\n        a[9 - i] = tmp;\n    }\n    for (i = 0; i \u003c 10; i++) {\n        printf(\"%d \", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B22","vol":"v4","sub":"期末题库 · #22","title":"求 m 以内非平凡因子之和等于 n 的所有数","topic":"循环与数论","core":false,"desc":"在屏幕上输出 m 以内所有满足要求的数。要求：该数除了 1 和本身之外所有因子之和为 n；如果没有满足条件的数，则输出 \"no such numbers\"。","format":"满足条件的数空格隔开，或 no such numbers","idea":"• 枚举 i = 1..m，内层循环 j 从 2 到 i - 1（不含 1 和自身）累加因子和 sum。\n• 若 sum == n 则打印并使计数器 found++；若最终 found == 0 输出 \"no such numbers\"。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int m, n, i, j, sum, found = 0;\n\n    scanf(\"%d %d\", &m, &n);\n    for (i = 1; i \u003c= m; i++) {\n        sum = 0;\n        for (j = 2; j \u003c i; j++) {\n            if (i % j == 0) sum += j;\n        }\n        if (sum == n) {\n            printf(\"%d \", i);\n            found = 1;\n        }\n    }\n\n    if (!found) {\n        printf(\"no such numbers\");\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B23","vol":"v4","sub":"期末题库 · #23","title":"输出区间 [m, n] 之间的所有素数","topic":"循环与数论","core":true,"desc":"输出 m~n 之间的素数（包括 m 和 n，注意 m 和 n 的大小关系）。","idea":"• 若 m \u003e n 先交换两者。\n• 起点若小于 2，直接从 2 开始判断（0、1、负数均非素数），对每个数用试除法 i * i \u003c= x 判定。","errata":"原题库代码有死循环 bug：当输入 m \u003c= 1（例如 1 20）时，while (1 % i != 0) i++ 永远成立导致死循环！此处增加 x \u003c 2 跳过逻辑彻底避免死循环。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int m, n, x, i, tmp;\n    scanf(\"%d %d\", &m, &n);\n\n    if (m \u003e n) {\n        tmp = m; m = n; n = tmp;\n    }\n\n    for (x = (m \u003c 2 ? 2 : m); x \u003c= n; x++) {\n        int isPrime = 1;\n        for (i = 2; i * i \u003c= x; i++) {\n            if (x % i == 0) {\n                isPrime = 0;\n                break;\n            }\n        }\n        if (isPrime) {\n            printf(\"%d \", x);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}"},{"id":"B24","vol":"v4","sub":"期末题库 · #24","title":"逆序输出正整数各位数字并求位数","topic":"循环与数论","core":false,"desc":"输入一个不多于 9 位的正整数，要求：一、逆序输出各位数字；二、输出它是几位数。","format":"第一行逆序各位数字，第二行 %d digit number","idea":"• 反复取末位 a % 10 输出，再整数除以 10（a /= 10，不要写 / 10.0）并累加位数计数 cnt，直到 a == 0。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a, cnt = 0;\n    scanf(\"%d\", &a);\n\n    while (a \u003e 0) {\n        printf(\"%d \", a % 10);\n        a /= 10;\n        cnt++;\n    }\n    printf(\"\\n%d digit number\\n\", cnt);\n    return 0;\n}"},{"id":"B25","vol":"v4","sub":"期末题库 · #25","title":"正整数分解质因数","topic":"循环与数论","core":true,"desc":"编写程序，输入一个大于 1 的正整数，分解出其质因数。例如：输入 90，输出 2*3*3*5。","idea":"• 从 i = 2 开始试除，循环条件必须写 i * i \u003c= k（含等号！），每整除一次就打印 i* 并令 k /= i。\n• 循环结束时若剩余 k \u003e 1，它本身必为最后一个质因数，直接打印 k。","errata":"原题库代码存在边界漏解 bug！原代码写 for(i=2; i\u003csqrt(k); i++)，遇到质数的平方（如 4、9、25）时循环条件直接不成立，导致输入 4 输出 4、输入 9 输出 9！改为 i * i \u003c= k 完美解决。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int k, i;\n    scanf(\"%d\", &k);\n\n    for (i = 2; i * i \u003c= k; i++) {\n        while (k % i == 0 && k != i) {\n            printf(\"%d*\", i);\n            k /= i;\n        }\n    }\n    printf(\"%d\\n\", k);\n    return 0;\n}"},{"id":"B26","vol":"v4","sub":"期末题库 · #26","title":"辗转相除法求最大公约数与最小公倍数","topic":"循环与数论","core":true,"desc":"输入两个整数 m 和 n，用辗转相除法求两个数的最大公约数和最小公倍数。","format":"the greatest common divisor:%d\\nthe minimum common multiple:%d\\n","idea":"• 辗转相除法（欧几里得算法）：只要 b != 0，令 r = a % b; a = b; b = r;，结束时 a 即为最大公约数 gcd。\n• 最小公倍数 lcm = (m / gcd) * n（先除后乘防溢出）。","errata":"原题库题干明确要求“用辗转相除法”，但原代码却用了暴力枚举递减法！此处改写为真正的辗转相除法。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int m, n, a, b, r, gcd, lcm;\n    scanf(\"%d %d\", &m, &n);\n\n    a = m;\n    b = n;\n    while (b != 0) {\n        r = a % b;\n        a = b;\n        b = r;\n    }\n    gcd = a;\n    lcm = (m / gcd) * n;\n\n    printf(\"the greatest common divisor:%d\\n\", gcd);\n    printf(\"the minimum common multiple:%d\\n\", lcm);\n    return 0;\n}"},{"id":"B27","vol":"v4","sub":"期末题库 · #27","title":"按项数 n 计算自然常数 e 的近似值","topic":"循环与数论","core":false,"desc":"计算 e 的近似值（e ≈ 2.718281828459……），计算公式为 e = 1 + 1/1! + 1/2! + 1/3! + … + 1/n!。输入正整数 n，若 n \u003c= 0 输出 \"input error!\"。","format":"\"%.12lf\" 或 \"input error!\"","idea":"• 阶乘增长极快，13! 即超出 32 位 int 范围！必须用 double 存阶乘 s（或直接维护当前项 term /= i）。","errata":"原题库代码使用 int s 存储阶乘，当 n \u003e= 13 时发生整型溢出导致结果出错！改为 double 后可精确计算至 12 位小数。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int i, n;\n    double e = 1.0, fact = 1.0;\n\n    scanf(\"%d\", &n);\n    if (n \u003e 0) {\n        for (i = 1; i \u003c= n; i++) {\n            fact *= i;\n            e += 1.0 / fact;\n        }\n        printf(\"%.12f\\n\", e);\n    } else {\n        printf(\"input error!\\n\");\n    }\n    return 0;\n}"},{"id":"B28","vol":"v4","sub":"期末题库 · #28","title":"四则运算简单计算器","topic":"顺序与分支","core":true,"desc":"简单计算器程序。用户输入运算数和四则运算符（+、-、*、/），输出计算结果；若除数为 0 或运算符非法，输出 \"input error!\"。","format":"\"%.2f%c%.2f=%.2f\" 或 \"input error!\"","idea":"• 使用 scanf(\"%lf %c %lf\", &x, &op, &y) 读取两个实数及运算符（加空格可兼容输入含空格如 12 + 3，也兼容 12+3）。\n• 用 switch(op) 分别计算四种运算，除法分支必须先判除数 y == 0。","errata":"原题库代码存在致命笔误：把格式串写成了 scanf(\"%1f%c%1f\", ...)（数字 1 而非字母 l），导致只读 1 个字符宽度，输入任何两位数（如 12+3）都会报错！此处已修正为 %lf。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    double x, y;\n    char op;\n\n    scanf(\"%lf %c %lf\", &x, &op, &y);\n    switch (op) {\n        case '+': printf(\"%.2f%c%.2f=%.2f\\n\", x, op, y, x + y); break;\n        case '-': printf(\"%.2f%c%.2f=%.2f\\n\", x, op, y, x - y); break;\n        case '*': printf(\"%.2f%c%.2f=%.2f\\n\", x, op, y, x * y); break;\n        case '/':\n            if (y == 0) printf(\"input error!\\n\");\n            else        printf(\"%.2f%c%.2f=%.2f\\n\", x, op, y, x / y);\n            break;\n        default:\n            printf(\"input error!\\n\");\n    }\n    return 0;\n}"},{"id":"B29","vol":"v4","sub":"期末题库 · #29","title":"阶梯式用电收费计算","topic":"顺序与分支","core":true,"desc":"阶梯式用电收费计算标准如下：\n• 0~200 度：x × 0.5 元\n• 201~400 度：100 + (x - 200) × 0.65 元\n• 401~600 度：230 + (x - 400) × 0.8 元\n• 601 度以上：390 + (x - 600) × 1.0 元\n\n编写程序，对于输入的用电数量 x，计算用户的缴费额；若 x \u003c 0，输出 \"input error!\"。","format":"\"charge:%.2f\" 或 \"input error!\"","idea":"• 使用互斥的 if - else if - else 阶梯判断，先处理非法负数 x \u003c 0，其余按 200、400、600 分界依次计算。","errata":"原题库代码把前四段写成了四个独立的 if，结构松散且 else 仅挂在最后一个 if 上；改为标准 if - else if 链清晰可靠。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int x;\n    double charge;\n\n    scanf(\"%d\", &x);\n    if (x \u003c 0) {\n        printf(\"input error!\\n\");\n    } else if (x \u003c= 200) {\n        charge = x * 0.5;\n        printf(\"charge:%.2f\\n\", charge);\n    } else if (x \u003c= 400) {\n        charge = 100.0 + (x - 200) * 0.65;\n        printf(\"charge:%.2f\\n\", charge);\n    } else if (x \u003c= 600) {\n        charge = 230.0 + (x - 400) * 0.8;\n        printf(\"charge:%.2f\\n\", charge);\n    } else {\n        charge = 390.0 + (x - 600) * 1.0;\n        printf(\"charge:%.2f\\n\", charge);\n    }\n    return 0;\n}"},{"id":"B30","vol":"v4","sub":"期末题库 · #30","title":"整数奇偶判断并翻倍或折半","topic":"顺序与分支","core":false,"desc":"编写程序，从键盘读取任意一个整数 n，如果是奇数，则乘 2 输出；如果是偶数，则除以 2 输出。","idea":"• 使用 n % 2 == 0 判定偶数（正负偶数均成立），否则为奇数。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    if (n % 2 == 0) {\n        n = n / 2;\n    } else {\n        n = n * 2;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}"},{"id":"B31","vol":"v4","sub":"期末题库 · #31","title":"海伦公式求三角形面积和周长","topic":"顺序与分支","core":false,"desc":"根据输入的三角形三条边 a、b、c，判断能否构成三角形并计算输出面积和周长。\n提示：三角形面积海伦公式 area = √[s(s-a)(s-b)(s-c)]，其中 s = (a+b+c)/2。","format":"area=%.2f,perimeter=%.2f 或 error input","idea":"• 构成三角形充要条件：三边均大于 0 且任意两边之和大于第三边。\n• 半周长 s 务必除以 2.0（浮点除法），不要写成整数 / 2！","code":"#include \u003cstdio.h\u003e\n#include \u003cmath.h\u003e\n\nint main(void) {\n    int a, b, c;\n    double s, area, perimeter;\n\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a \u003e 0 && b \u003e 0 && c \u003e 0 && a + b \u003e c && a + c \u003e b && b + c \u003e a) {\n        s = (a + b + c) / 2.0;\n        perimeter = a + b + c;\n        area = sqrt(s * (s - a) * (s - b) * (s - c));\n        printf(\"area=%.2f,perimeter=%.2f\\n\", area, perimeter);\n    } else {\n        printf(\"error input\\n\");\n    }\n    return 0;\n}"},{"id":"B32","vol":"v4","sub":"期末题库 · #32","title":"华氏温度转摄氏温度（整型）","topic":"顺序与分支","core":false,"desc":"计算华氏温度 F 对应的摄氏温度。计算公式：C = 5 × (F - 32) / 9。要求输入华氏温度，输出摄氏温度，输入输出数据要求为整型数据。","format":"fahr=%d,celsius=%d","idea":"• 关键细节：必须先乘 5 再除以 9，写成 5 * (f - 32) / 9！如果写成 (5 / 9) * (f - 32)，整除 5/9 直接变 0！","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int fahr, celsius;\n    scanf(\"%d\", &fahr);\n\n    celsius = 5 * (fahr - 32) / 9;\n    printf(\"fahr=%d,celsius=%d\\n\", fahr, celsius);\n    return 0;\n}"},{"id":"B33","vol":"v4","sub":"期末题库 · #33","title":"求 5 门课程的平均成绩（保留整数）","topic":"顺序与分支","core":false,"desc":"定义任一学生 5 门课程的成绩，从键盘读取这 5 门课程的成绩，计算并输出该学生的平均成绩（结果保留整数）。","idea":"• 读入 5 个整数累加求和后整除 5 输出即可。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a, b, c, d, e, avg;\n    scanf(\"%d %d %d %d %d\", &a, &b, &c, &d, &e);\n\n    avg = (a + b + c + d + e) / 5;\n    printf(\"%d\\n\", avg);\n    return 0;\n}"},{"id":"B34","vol":"v4","sub":"期末题库 · #34","title":"多类型数据 scanf 输入与 printf 格式化输出","topic":"顺序与分支","core":false,"desc":"用 scanf 函数输入数据：a=3, b=7, x=8.2, y=123.22, c1='A', c2='a'，用 printf 函数按格式进行输出。","idea":"• 混合读入数字与字符时，%c 前面务必加一个空格（\" %c\"），以吞掉缓冲区残留的空格或回车，避免读入错误字符！","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    int a, b;\n    float x, y;\n    char c1, c2;\n\n    scanf(\"%d %d %f %f %c %c\", &a, &b, &x, &y, &c1, &c2);\n    printf(\"%d\\n%d\\n%.1f\\n%.2f\\n%c\\n%c\\n\", a, b, x, y, c1, c2);\n    return 0;\n}"},{"id":"B35","vol":"v4","sub":"期末题库 · #35","title":"输出输入字母的 ASCII 码值","topic":"顺序与分支","core":false,"desc":"已知字符 'a' 的 ASCII 值是 97，从键盘输入一个字母，计算出该输入字母的 ASCII 值并输出。","idea":"• C 语言中 char 本质上就是整数，直接用 %d 格式输出字符变量（或写 97 + (ch - 'a')）即可得到对应 ASCII 码值。","code":"#include \u003cstdio.h\u003e\n\nint main(void) {\n    char ch;\n    scanf(\"%c\", &ch);\n    printf(\"%d\\n\", ch);\n    return 0;\n}"}];
+
+const VOL_META = {
+  v1: { title: '分卷一 · 近两年期末考试真题试卷', source: '来源：2021–2022 & 2020–2021 第二学期期末试卷实拍（6 题）' },
+  v2: { title: '分卷二 · 东北大学机考按题位分类真题', source: '来源：《C真题.doc》第 1 / 2 / 3 题位（30 题 · 全补标准答案）' },
+  v3: { title: '分卷三 · 东北大学往年主观题汇编', source: '来源：《C语言程序设计往年试题 (1).pdf》（34 题 · 补全并勘误）' },
+  v4: { title: '分卷四 · 期末题库精选编程题', source: '来源：《C语言期末题库.docx》（35 题 · 全面排查修复 11 处隐患）' }
+};
+
+const CORE_TEMPLATES = [
+  {
+    name: '模板 1 · 有序数组插入（从后往前移位，全边界无 Bug）',
+    code: `/* 向升序数组 a（当前有效长度 len）中插入 x */
+int i = len - 1;
+while (i >= 0 && a[i] > x) {   /* 降序只需把 > 改为 < */
+    a[i + 1] = a[i];
+    i--;
+}
+a[i + 1] = x;
+len++;`
+  },
+  {
+    name: '模板 2 · 双指针原地删除 / 过滤字符或数组元素',
+    code: `/* 字符串原地过滤（保留满足 cond 的字符） */
+char *dst = s;
+for (char *src = s; *src != '\\0'; src++) {
+    if (/* 保留条件，例如 *src != target */) {
+        *dst++ = *src;
+    }
+}
+*dst = '\\0';   /* 绝对不能漏写结束符！ */`
+  },
+  {
+    name: '模板 3 · 字符串条件追加到目标串尾部（astrcat / nstrcat）',
+    code: `void append_filter(char *t, const char *s) {
+    while (*t != '\\0') t++;        /* 先定位到 t 尾部 */
+    while (*s != '\\0') {
+        if (*s >= '0' && *s <= '9') /* 按题要求换条件 */
+            *t++ = *s;
+        s++;
+    }
+    *t = '\\0';
+}`
+  },
+  {
+    name: '模板 4 · 二维数组每行最值与鞍点检查',
+    code: `for (int i = 0; i < R; i++) {
+    int maxC = 0;                   /* 每行必须重新初始化为 0！ */
+    for (int j = 1; j < C; j++)
+        if (a[i][j] > a[i][maxC]) maxC = j;
+    int ok = 1;
+    for (int r = 0; r < R; r++)
+        if (a[r][maxC] < a[i][maxC]) { ok = 0; break; }
+    if (ok) printf("saddlepoint: %d (%d,%d)\\n", a[i][maxC], i, maxC);
+}`
+  },
+  {
+    name: '模板 5 · 数论高频三件套（素数 / 闰年 / 辗转相除）',
+    code: `/* 1. 素数判定 */
+int is_prime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+/* 2. 闰年判定 */
+int is_leap(int y) {
+    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+}
+/* 3. 辗转相除法求最大公约数 */
+int gcd(int a, int b) {
+    while (b != 0) { int r = a % b; a = b; b = r; }
+    return a;
+}`
+  }
+];
+
+const STORE_KEY = 'c_final_past_exams_v1';
+let state = {
+  theme: 'light',
+  mode: 'practice',
+  activeId: QUESTIONS[0].id,
+  vol: 'all',
+  topic: 'all',
+  search: '',
+  onlyUndone: false,
+  onlyErrata: false,
+  ovVol: 'all',
+  ovExpanded: false,
+  done: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      if (!QUESTIONS.some(q => q.id === state.activeId)) state.activeId = QUESTIONS[0].id;
+    }
+    const sharedTheme = localStorage.getItem('studyhub_theme_v1');
+    if (sharedTheme === 'light' || sharedTheme === 'eye' || sharedTheme === 'dark') state.theme = sharedTheme;
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      theme: state.theme,
+      activeId: state.activeId,
+      done: state.done
+    }));
+  } catch (e) {}
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+// Single-pass C syntax highlighter (never double-processes HTML tags)
+const C_TOKEN_RE = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(^\s*#[a-zA-Z]+[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)\b|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFlLuU]*)\b/gm;
+
+function highlightC(code) {
+  return escHtml(code).replace(C_TOKEN_RE, function(m, cm, pp, st, kw, nm) {
+    if (cm) return '<span class="tok-cm">' + cm + '</span>';
+    if (pp) return '<span class="tok-pp">' + pp + '</span>';
+    if (st) return '<span class="tok-st">' + st + '</span>';
+    if (kw) return '<span class="tok-kw">' + kw + '</span>';
+    if (nm) return '<span class="tok-nm">' + nm + '</span>';
+    return m;
+  });
+}
+
+function applyTheme(t) {
+  state.theme = t;
+  try { localStorage.setItem('studyhub_theme_v1', t); } catch (e) {}
+  if (t === 'light') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.tbtn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeVal === t);
+  });
+  saveState();
+}
+
+function updateProgress() {
+  const total = QUESTIONS.length;
+  const doneCnt = QUESTIONS.reduce((acc, q) => acc + (state.done[q.id] ? 1 : 0), 0);
+  document.getElementById('progText').textContent = '已掌握 ' + doneCnt + ' / ' + total;
+  document.getElementById('progFill').style.width = (doneCnt / total * 100).toFixed(1) + '%';
+}
+
+function getFilteredList() {
+  const kw = state.search.trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (state.vol !== 'all' && q.vol !== state.vol) return false;
+    if (state.topic !== 'all' && q.topic !== state.topic) return false;
+    if (state.onlyUndone && state.done[q.id]) return false;
+    if (state.onlyErrata && !q.errata) return false;
+    if (kw) {
+      const hay = (q.id + ' ' + q.title + ' ' + q.sub + ' ' + q.desc + ' ' + q.topic).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderSidebar() {
+  const list = getFilteredList();
+  const box = document.getElementById('problemList');
+  if (!list.length) {
+    box.innerHTML = '<div class="plist-empty">当前筛选条件下暂无匹配题目</div>';
+    return;
+  }
+  box.innerHTML = list.map(q => {
+    const isActive = q.id === state.activeId;
+    const isDone = !!state.done[q.id];
+    return '<button class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '">' +
+      '<span class="pitem-chk">' + (isDone ? '✓' : '○') + '</span>' +
+      '<span class="pitem-num">' + q.id + '</span>' +
+      '<span class="pitem-name">' + escHtml(q.title) + '</span>' +
+      (q.errata ? '<span class="pitem-dot" title="含原卷勘误"></span>' : '') +
+      (q.core ? '<span class="pitem-star" title="高频重点">✦</span>' : '') +
+    '</button>';
+  }).join('');
+
+  box.querySelectorAll('.pitem').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeId = btn.dataset.id;
+      saveState();
+      renderSidebar();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const activeEl = box.querySelector('.pitem.active');
+  if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+}
+
+function buildCodeBlock(code, label) {
+  return '<div class="code-wrap">' +
+    '<div class="code-bar"><span>' + escHtml(label || 'C99 · GCC 已验证') + '</span>' +
+    '<button class="copy-btn" type="button">复制代码</button></div>' +
+    '<pre class="code-pre"><code>' + highlightC(code) + '</code></pre>' +
+  '</div>';
+}
+
+function bindCopyButtons(root) {
+  root.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const codeEl = btn.closest('.code-wrap').querySelector('code');
+      const text = codeEl ? codeEl.textContent : '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => markCopied(btn)).catch(() => fallbackCopy(text, btn));
+      } else {
+        fallbackCopy(text, btn);
+      }
+    });
+  });
+}
+
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); markCopied(btn); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function markCopied(btn) {
+  btn.textContent = '已复制 ✓';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500);
+}
+
+function renderStage() {
+  const stage = document.getElementById('problemStage');
+  const q = QUESTIONS.find(x => x.id === state.activeId) || QUESTIONS[0];
+  const filtered = getFilteredList();
+  const idxInFiltered = filtered.findIndex(x => x.id === q.id);
+  const navList = idxInFiltered !== -1 ? filtered : QUESTIONS;
+  const curIdx = navList.findIndex(x => x.id === q.id);
+  const prevQ = curIdx > 0 ? navList[curIdx - 1] : null;
+  const nextQ = curIdx < navList.length - 1 ? navList[curIdx + 1] : null;
+  const isDone = !!state.done[q.id];
+
+  stage.innerHTML =
+    '<article class="paper-card">' +
+      '<div class="p-head">' +
+        '<div class="p-title-box">' +
+          '<div class="p-meta">' +
+            '<span class="p-idx">' + q.id + '</span>' +
+            '<span class="meta-dot">·</span>' +
+            '<span>' + escHtml(q.sub) + '</span>' +
+            '<span class="tag">' + escHtml(q.topic) + '</span>' +
+            (q.core ? '<span class="tag core">✦ 高频重点</span>' : '') +
+            (q.errata ? '<span class="tag errata">原卷勘误</span>' : '') +
+          '</div>' +
+          '<h1 class="paper-title">' + escHtml(q.title) + '</h1>' +
+        '</div>' +
+        '<button type="button" id="btnDoneToggle" class="done-btn' + (isDone ? ' checked' : '') + '">' +
+          '<span>' + (isDone ? '✓ 已掌握' : '○ 标记掌握') + '</span>' +
+        '</button>' +
+      '</div>' +
+
+      '<div class="desc-body">' + escHtml(q.desc) + '</div>' +
+
+      (q.format ? (
+        '<div class="format-strip"><span class="format-label">输出格式</span><span class="format-val">' + escHtml(q.format) + '</span></div>'
+      ) : '') +
+
+      '<details class="drawer">' +
+        '<summary><span class="sum-left"><span class="sum-glyph">◇</span>解题思路与审题要点</span><span class="sum-arrow">▾</span></summary>' +
+        '<div class="drawer-body">' +
+          '<p class="idea-text">' + escHtml(q.idea) + '</p>' +
+          (q.errata ? '<div class="errata-box"><strong>原卷勘误 / 避坑提示：</strong>' + escHtml(q.errata) + '</div>' : '') +
+        '</div>' +
+      '</details>' +
+
+      '<details class="drawer">' +
+        '<summary><span class="sum-left"><span class="sum-glyph">◇</span>标准 C 参考代码</span><span class="sum-arrow">▾</span></summary>' +
+        '<div class="drawer-body">' +
+          (q.errata ? '<div class="errata-box" style="margin-top:0;margin-bottom:14px;"><strong>已修正原卷问题：</strong>' + escHtml(q.errata) + '</div>' : '') +
+          buildCodeBlock(q.code, q.id + '.c · C99 标准参考实现') +
+        '</div>' +
+      '</details>' +
+
+      '<div class="card-nav">' +
+        '<button type="button" class="btn" id="btnPrev" ' + (prevQ ? '' : 'disabled') + '>← 上一题</button>' +
+        '<span class="kbd-hint">第 ' + (curIdx + 1) + ' / ' + navList.length + ' 题 · 支持 ← / → 键切换</span>' +
+        '<button type="button" class="btn primary" id="btnNext" ' + (nextQ ? '' : 'disabled') + '>下一题 →</button>' +
+      '</div>' +
+    '</article>';
+
+  document.getElementById('btnDoneToggle').addEventListener('click', () => {
+    state.done[q.id] = !state.done[q.id];
+    if (!state.done[q.id]) delete state.done[q.id];
+    saveState();
+    updateProgress();
+    renderSidebar();
+    renderStage();
+  });
+
+  if (prevQ) {
+    document.getElementById('btnPrev').addEventListener('click', () => goQuestion(prevQ.id));
+  }
+  if (nextQ) {
+    document.getElementById('btnNext').addEventListener('click', () => goQuestion(nextQ.id));
+  }
+  bindCopyButtons(stage);
+}
+
+function goQuestion(id) {
+  state.activeId = id;
+  saveState();
+  renderSidebar();
+  renderStage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderOverview() {
+  const body = document.getElementById('overviewBody');
+  const vols = state.ovVol === 'all' ? ['v1', 'v2', 'v3', 'v4'] : [state.ovVol];
+  const openAttr = state.ovExpanded ? ' open' : '';
+
+  body.innerHTML = vols.map(vKey => {
+    const meta = VOL_META[vKey];
+    const items = QUESTIONS.filter(q => q.vol === vKey);
+    return '<section class="vol-section">' +
+      '<div class="vol-header"><h2>' + escHtml(meta.title) + '</h2><span>' + escHtml(meta.source) + '</span></div>' +
+      items.map(q =>
+        '<div class="all-card">' +
+          '<div class="all-card-head">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="p-idx">' + q.id + '</span>' +
+              '<h3 class="all-card-title">' + escHtml(q.title) + '</h3>' +
+              '<span class="tag">' + escHtml(q.topic) + '</span>' +
+              (q.errata ? '<span class="tag errata">已勘误</span>' : '') +
+            '</div>' +
+            '<button type="button" class="jump-link" data-jump="' + q.id + '">单题精刷 →</button>' +
+          '</div>' +
+          '<div class="desc-body" style="margin-bottom:12px;font-size:14.4px;">' + escHtml(q.desc) + '</div>' +
+          (q.format ? '<div class="format-strip" style="margin-bottom:12px;padding:7px 12px;"><span class="format-label">输出格式</span><span class="format-val">' + escHtml(q.format) + '</span></div>' : '') +
+          '<details class="drawer" style="margin-bottom:0;"' + openAttr + '>' +
+            '<summary style="padding:9px 14px;font-size:13.2px;"><span class="sum-left"><span class="sum-glyph">◇</span>查看思路与标准参考代码</span><span class="sum-arrow">▾</span></summary>' +
+            '<div class="drawer-body" style="padding:14px 16px;">' +
+              '<p class="idea-text" style="font-size:13.8px;margin-bottom:12px;">' + escHtml(q.idea) + '</p>' +
+              (q.errata ? '<div class="errata-box" style="margin-top:0;margin-bottom:12px;"><strong>原卷勘误：</strong>' + escHtml(q.errata) + '</div>' : '') +
+              buildCodeBlock(q.code, q.id + '.c') +
+            '</div>' +
+          '</details>' +
+        '</div>'
+      ).join('') +
+    '</section>';
+  }).join('');
+
+  body.querySelectorAll('.jump-link').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchMode('practice');
+      goQuestion(btn.dataset.jump);
+    });
+  });
+  bindCopyButtons(body);
+}
+
+function renderGuide() {
+  // 1. Topic distribution bars
+  const counts = {};
+  QUESTIONS.forEach(q => { counts[q.topic] = (counts[q.topic] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const maxV = sorted[0][1];
+  document.getElementById('topicStats').innerHTML = sorted.map(([t, c]) =>
+    '<div class="stat-row">' +
+      '<span>' + escHtml(t) + '</span>' +
+      '<div class="stat-track"><div class="stat-bar" style="width:' + (c / maxV * 100).toFixed(1) + '%"></div></div>' +
+      '<span class="stat-num">' + c + ' 题</span>' +
+    '</div>'
+  ).join('');
+
+  // 2. Errata summary table
+  const errItems = QUESTIONS.filter(q => q.errata);
+  document.getElementById('errataTbody').innerHTML = errItems.map(q =>
+    '<tr>' +
+      '<td><button type="button" class="errata-id-btn" data-jump="' + q.id + '">' + q.id + '</button></td>' +
+      '<td><strong>' + escHtml(q.title) + '</strong><div style="font-size:11.8px;color:var(--muted);">' + escHtml(q.sub) + '</div></td>' +
+      '<td>' + escHtml(q.errata) + '</td>' +
+    '</tr>'
+  ).join('');
+  document.getElementById('errataTbody').querySelectorAll('.errata-id-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchMode('practice');
+      goQuestion(btn.dataset.jump);
+    });
+  });
+
+  // 3. Core templates
+  const tplBox = document.getElementById('templateDrawers');
+  tplBox.innerHTML = CORE_TEMPLATES.map(tpl =>
+    '<details class="drawer">' +
+      '<summary><span class="sum-left"><span class="sum-glyph">◇</span>' + escHtml(tpl.name) + '</span><span class="sum-arrow">▾</span></summary>' +
+      '<div class="drawer-body">' + buildCodeBlock(tpl.code, 'C 核心模板') + '</div>' +
+    '</details>'
+  ).join('');
+  bindCopyButtons(tplBox);
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mtab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  document.getElementById('viewPractice').classList.toggle('hidden', mode !== 'practice');
+  document.getElementById('viewOverview').classList.toggle('hidden', mode !== 'overview');
+  document.getElementById('viewGuide').classList.toggle('hidden', mode !== 'guide');
+  if (mode === 'overview') renderOverview();
+  if (mode === 'guide') renderGuide();
+  window.scrollTo({ top: 0 });
+}
+
+function init() {
+  loadState();
+  applyTheme(state.theme);
+  updateProgress();
+  renderSidebar();
+  renderStage();
+
+  // Top mode tabs
+  document.querySelectorAll('.mtab').forEach(btn => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+
+  // Theme buttons
+  document.querySelectorAll('.tbtn').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
+  });
+
+  // Volume filter tabs
+  document.querySelectorAll('#volTabs .ftab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.vol = btn.dataset.vol;
+      document.querySelectorAll('#volTabs .ftab').forEach(b => b.classList.toggle('active', b === btn));
+      const list = getFilteredList();
+      if (list.length && !list.some(q => q.id === state.activeId)) state.activeId = list[0].id;
+      renderSidebar();
+      renderStage();
+    });
+  });
+
+  // Topic select & mini toggles & search
+  document.getElementById('topicSelect').addEventListener('change', e => {
+    state.topic = e.target.value;
+    const list = getFilteredList();
+    if (list.length && !list.some(q => q.id === state.activeId)) state.activeId = list[0].id;
+    renderSidebar();
+    renderStage();
+  });
+  document.getElementById('toggleUndone').addEventListener('click', e => {
+    state.onlyUndone = !state.onlyUndone;
+    e.currentTarget.classList.toggle('active', state.onlyUndone);
+    renderSidebar();
+  });
+  document.getElementById('toggleErrata').addEventListener('click', e => {
+    state.onlyErrata = !state.onlyErrata;
+    e.currentTarget.classList.toggle('active', state.onlyErrata);
+    renderSidebar();
+  });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    state.search = e.target.value;
+    renderSidebar();
+  });
+
+  // Overview controls
+  document.querySelectorAll('#ovVolPills .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.ovVol = btn.dataset.ov;
+      document.querySelectorAll('#ovVolPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderOverview();
+    });
+  });
+  document.getElementById('btnToggleAllAns').addEventListener('click', e => {
+    state.ovExpanded = !state.ovExpanded;
+    e.currentTarget.textContent = state.ovExpanded ? '收起全部参考代码' : '展开全部参考代码';
+    renderOverview();
+  });
+  document.getElementById('btnPrintAll').addEventListener('click', () => {
+    state.ovExpanded = true;
+    document.getElementById('btnToggleAllAns').textContent = '收起全部参考代码';
+    renderOverview();
+    setTimeout(() => window.print(), 120);
+  });
+
+  // Keyboard navigation in Practice mode
+  document.addEventListener('keydown', e => {
+    if (state.mode !== 'practice') return;
+    if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft') {
+      const btn = document.getElementById('btnPrev');
+      if (btn && !btn.disabled) btn.click();
+    } else if (e.key === 'ArrowRight') {
+      const btn = document.getElementById('btnNext');
+      if (btn && !btn.disabled) btn.click();
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>

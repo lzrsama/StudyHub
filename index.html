@@ -686,17 +686,20 @@ const MATERIAL_TYPES = {
   formula: { label: '公式手册', glyph: '✦', tone: 'terracotta' },
   course:  { label: '系统微课', glyph: '◇', tone: 'sage' },
   quiz:    { label: '自测题库', glyph: '◈', tone: 'ochre' },
-  notes:   { label: '考点精讲', glyph: '❖', tone: 'ink' }
+  vocab:   { label: '词汇速记', glyph: '❖', tone: 'ink' }
 };
 
 // 学科目录（有对应 MATERIALS 时会自动出现在顶部筛选栏；暂无资料时自动归入路线图）
 const SUBJECTS = [
-  { id: 'gaoshu',  name: '高等数学', en: 'Calculus',               note: '极限、导数、积分与级数' },
-  { id: 'xiandai', name: '线性代数', en: 'Linear Algebra',         note: '矩阵、向量空间与特征值' },
-  { id: 'gailv',   name: '概率统计', en: 'Probability & Stats',    note: '分布函数与参数估计' },
-  { id: 'dawu',    name: '大学物理', en: 'College Physics',        note: '力学、电磁学与光学' },
-  { id: 'major',   name: '专业课',   en: 'Major Courses',          note: '核心专业课速记与专题' },
-  { id: 'english', name: '英语',     en: 'English',                note: '高频词根与写作框架' }
+  { id: 'gaoshu',           name: '高等数学', en: 'Calculus',            note: '公式速记、级数精讲与历届期末真题' },
+  { id: 'clang',            name: 'C语言',    en: 'C Programming',       note: '数组指针结构体微课与期末历年真题' },
+  { id: 'xigai',            name: '习概',     en: 'Xi Thought',          note: '728 题智能排雷、红蓝押题与帽子对比' },
+  { id: 'academic-english', name: '学术英语', en: 'Academic English',    note: '新时代大学生学术英语 904 词精背' },
+  { id: 'cet4',             name: '四级',     en: 'CET-4',               note: '考前核心词表、易混词与冲刺训练' },
+  { id: 'xiandai',          name: '线性代数', en: 'Linear Algebra',      note: '矩阵、向量空间与特征值' },
+  { id: 'gailv',            name: '概率统计', en: 'Probability & Stats', note: '分布函数与参数估计' },
+  { id: 'dawu',             name: '大学物理', en: 'College Physics',     note: '力学、电磁学与光学' },
+  { id: 'major',            name: '专业课',   en: 'Major Courses',       note: '核心专业课速记与专题' }
 ];
 
 // 资料清单（每份资料使用独立的 localStorage 键，互不串数据）
@@ -714,6 +717,7 @@ const MATERIALS = [
     tags: ['74 组高频公式', '一键遮盖默背', '闪卡抽背', '33 题自测 + 错题本'],
     keywords: '高等数学 高数 公式 极限 导数 微分 积分 不定积分 定积分 广义积分 交错级数 莱布尼茨 幂级数 泰勒 速记 默背 闪卡 自测 错题本',
     progress: {
+      mode: 'array',
       key: 'gaoshu_claude_mastered_v1',
       total: 74,
       unit: '组',
@@ -735,17 +739,162 @@ const MATERIALS = [
     tags: ['9 节直觉精讲', '3 个 Canvas 实验', '随堂小测', '18 题过关自测'],
     keywords: '高等数学 高数 幂级数 收敛半径 收敛域 泰勒级数 麦克劳林 傅里叶级数 周期延拓 狄利克雷 谐波 Canvas 实验 微课 真题 过关自测',
     progress: {
+      mode: 'array',
       key: 'series_course_done_v1',
       total: 9,
       unit: '课',
       verb: '已学',
       wrongKey: 'series_course_wrong_v1'
     }
+  },
+  {
+    id: 'gaoshu-past-exams',
+    subject: 'gaoshu',
+    type: 'quiz',
+    title: '东北大学高数历届期末真题刷题库',
+    subtitle: '2003—2026 历年全卷 · 555 题离线刷题',
+    description: '完整收录 2003—2026 年历届高等数学期末真题与详尽解析，支持按学年/学期筛选、重点与错题集中复盘、总览与勘误对照，离线公式排版清晰。',
+    href: './gaoshu/past-exams.html',
+    cta: '进入历届真题库',
+    updatedAt: '2026-12-21',
+    tags: ['555 道历届真题', '2003–2026 全卷', '重点与错题本', '总览与勘误'],
+    keywords: '高等数学 高数 东北大学 期末 真题 试卷 历届 刷题 错题 勘误 极限 积分 微分方程 级数',
+    progress: {
+      mode: 'object_truthy',
+      key: 'neu-calc-editorial-progress-v1',
+      donePath: 'done',
+      wrongPath: 'flagged',
+      wrongLabel: '重点',
+      total: 555,
+      unit: '题',
+      verb: '已掌握'
+    }
+  },
+  {
+    id: 'clang-ch6-8-tutorial',
+    subject: 'clang',
+    type: 'course',
+    title: 'C语言第 6–8 章系统学习教程',
+    subtitle: '现代 C99 · 全 9 课交互式精讲',
+    description: '围绕数组、指针、字符串、结构体、动态内存与单链表系统拆解 9 节核心课，内置指针步长可视化、随堂自测、手写笔记与字号/护眼调节。',
+    href: './clang/ch6-8-tutorial.html',
+    cta: '进入系统教程',
+    updatedAt: '2026-12-17',
+    tags: ['全 9 课精讲', '现代 C99', '随堂练习 + 笔记', '指针与链表专题'],
+    keywords: 'C语言 clang C99 第6章 第7章 第8章 数组 指针 字符串 结构体 动态内存 malloc 链表 教程 微课',
+    progress: {
+      mode: 'object_truthy',
+      key: 'neu_c_ch6_8_tutorial_v1',
+      donePath: 'done',
+      total: 9,
+      unit: '课',
+      verb: '已学'
+    }
+  },
+  {
+    id: 'clang-past-exams',
+    subject: 'clang',
+    type: 'quiz',
+    title: 'C语言期末历年真题汇编',
+    subtitle: '105 题精排精解 · 逐题精刷与勘误',
+    description: '精选汇编 105 道 C 语言期末历年真题，内置语法高亮、按卷/考点过滤、逐题精刷与全卷总览双模式，并标注易错陷阱与原题勘误。',
+    href: './clang/past-exams.html',
+    cta: '进入真题汇编',
+    updatedAt: '2026-12-21',
+    tags: ['105 道历年真题', '逐题精刷', '全卷总览', '考点与勘误'],
+    keywords: 'C语言 clang 期末 历年 真题 汇编 刷题 指针 数组 结构体 递归 文件 勘误',
+    progress: {
+      mode: 'object_truthy',
+      key: 'c_final_past_exams_v1',
+      donePath: 'done',
+      total: 105,
+      unit: '题',
+      verb: '已掌握'
+    }
+  },
+  {
+    id: 'xigai-quiz-728',
+    subject: 'xigai',
+    type: 'quiz',
+    title: '习概 728 题离线刷题神器',
+    subtitle: '智能排雷版 · 5 大模块 18 份分章题库',
+    description: '覆盖习概全 728 道核心题，支持单选/多选/乱序/仅刷未掌握筛选，配套自动错题本、红蓝押题挖空默背、高频“帽子”提法对比与进度导出备份。',
+    href: './xigai/quiz728.html',
+    cta: '进入习概刷题库',
+    updatedAt: '2026-12-18',
+    tags: ['728 道全库刷题', '红蓝押题挖空', '帽子对比表', '错题与收藏本'],
+    keywords: '习概 思政 刷题 728 题库 选择题 押题 红蓝押题 帽子 错题本 排雷',
+    progress: {
+      mode: 'object_field',
+      key: 'xigai_728_study_v1',
+      mapPath: 'progress',
+      matchField: 'mastered',
+      matchValue: true,
+      wrongPath: 'wrongIds',
+      wrongLabel: '错题',
+      total: 728,
+      unit: '题',
+      verb: '已掌握'
+    }
+  },
+  {
+    id: 'academic-english-vocab',
+    subject: 'academic-english',
+    type: 'vocab',
+    title: '新时代大学生学术英语 · 高效复习工作台',
+    subtitle: '904 词精排 · SM-2 记忆曲线与词族防混',
+    description: '按课文与目标等级梳理全书 904 个学术词汇，支持极速初筛、英/美音朗读、SM-2 间隔重复闪卡、易混词族辨析、模拟测验与每日打卡目标。',
+    href: './academic-english/vocab.html',
+    cta: '进入学术英语工作台',
+    updatedAt: '2026-12-20',
+    tags: ['904 核心词', 'SM-2 遗忘曲线', '英美双语朗读', '词族与易混辨析'],
+    keywords: '学术英语 新时代大学生学术英语 单词 词汇 AWL 词族 防混 闪卡 SM-2 速筛 听写 测验',
+    progress: {
+      mode: 'object_field',
+      key: 'ns_acad_eng_progress_v1',
+      matchField: 's',
+      matchValue: 'known',
+      wrongField: 's',
+      wrongValue: 'hard',
+      wrongLabel: '难词',
+      total: 904,
+      unit: '词',
+      verb: '已掌握'
+    }
+  },
+  {
+    id: 'cet4-sprint',
+    subject: 'cet4',
+    type: 'vocab',
+    title: 'CET-4 考前终极一体机',
+    subtitle: '大学英语四级 · 122 高频核心词与冲刺工具',
+    description: '聚焦四级考前高频核心词、手写笔记词与形近易混词，提供 15/30 词极速刷词测验、错词强化本、翻译表达清单与考前冲刺规划。',
+    href: './cet4/sprint.html',
+    cta: '进入四级一体机',
+    updatedAt: '2026-12-11',
+    tags: ['122 高频核心词', '形近易混辨析', '翻译高频表达', '错词强化本'],
+    keywords: '四级 CET4 CET-4 英语 考前 冲刺 词汇 刷词 形近词 翻译 作文 错词本',
+    progress: {
+      mode: 'object_array',
+      key: 'cet4_aio_v1',
+      donePath: 'masteredWords',
+      wrongPath: 'wrongWords',
+      wrongLabel: '错词',
+      total: 122,
+      unit: '词',
+      verb: '已掌握'
+    }
   }
 ];
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-22',
+    version: 'v2.1',
+    subject: '全站扩充',
+    summary: '批量上线 6 份新资料并按学科独立分栏：新增高数 2003–2026 历届真题库（555 题）、C语言第 6–8 章系统教程与 105 题期末真题汇编、习概 728 题刷题神器，并将英语细分为「学术英语（904 词）」与「四级（CET-4）」两大专栏。'
+  },
   {
     date: '2026-12-22',
     version: 'v2.0',
@@ -767,10 +916,14 @@ const CHANGELOG = [
 ];
 
 /* ==========================================================================
-   2. 主题同步（全站统一米白 / 护眼 / 深褐，并同步兼容高数子页面键名）
+   2. 主题同步（全站统一米白 / 护眼 / 深褐，并同步兼容子页面键名）
    ========================================================================== */
 const THEME_KEY = 'studyhub_theme_v1';
-const LEGACY_THEME_KEYS = ['gaoshu_claude_theme_v1', 'series_course_theme_v1'];
+const LEGACY_THEME_KEYS = [
+  'gaoshu_claude_theme_v1',
+  'series_course_theme_v1',
+  'neu-calc-editorial-theme-v1'
+];
 
 function getSavedTheme() {
   const keys = [THEME_KEY, ...LEGACY_THEME_KEYS];
@@ -803,26 +956,70 @@ function applyTheme(theme, persist = true) {
 /* ==========================================================================
    3. 本地进度读取（严格按各资料独立 localStorage 键隔离）
    ========================================================================== */
-function readJsonArray(key) {
-  if (!key) return [];
+function readJson(key, fallback) {
+  if (!key) return fallback;
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return [];
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return parsed !== null && parsed !== undefined ? parsed : fallback;
   } catch (_) {
-    return [];
+    return fallback;
   }
+}
+
+function countTruthyEntries(obj) {
+  if (!obj || typeof obj !== 'object') return 0;
+  return Object.values(obj).reduce((acc, v) => acc + (v ? 1 : 0), 0);
 }
 
 function readMaterialProgress(material) {
   const p = material.progress;
   if (!p) return null;
-  const doneArr = readJsonArray(p.key);
-  const customArr = p.customKey ? readJsonArray(p.customKey) : [];
-  const wrongArr = p.wrongKey ? readJsonArray(p.wrongKey) : [];
-  const total = Math.max(1, (Number(p.total) || 0) + customArr.length);
-  const done = Math.min(doneArr.length, total);
+
+  const mode = p.mode || 'array';
+  let done = 0;
+  let total = Math.max(1, Number(p.total) || 1);
+  let wrongCount = 0;
+
+  if (mode === 'array') {
+    const doneArr = readJson(p.key, []);
+    const customArr = p.customKey ? readJson(p.customKey, []) : [];
+    const wrongArr = p.wrongKey ? readJson(p.wrongKey, []) : [];
+    total = Math.max(1, (Number(p.total) || 0) + (Array.isArray(customArr) ? customArr.length : 0));
+    done = Array.isArray(doneArr) ? doneArr.length : 0;
+    wrongCount = Array.isArray(wrongArr) ? wrongArr.length : 0;
+  } else if (mode === 'object_truthy') {
+    const obj = readJson(p.key, {});
+    const doneMap = p.donePath ? obj[p.donePath] : obj;
+    done = countTruthyEntries(doneMap);
+    if (p.wrongPath && obj && obj[p.wrongPath]) {
+      const w = obj[p.wrongPath];
+      wrongCount = Array.isArray(w) ? w.length : countTruthyEntries(w);
+    }
+  } else if (mode === 'object_field') {
+    const obj = readJson(p.key, {});
+    const map = p.mapPath ? (obj && obj[p.mapPath]) : obj;
+    if (map && typeof map === 'object') {
+      for (const item of Object.values(map)) {
+        if (item && typeof item === 'object') {
+          if (item[p.matchField] === p.matchValue) done++;
+          if (p.wrongField && item[p.wrongField] === p.wrongValue) wrongCount++;
+        }
+      }
+    }
+    if (p.wrongPath && obj && Array.isArray(obj[p.wrongPath])) {
+      wrongCount = obj[p.wrongPath].length;
+    }
+  } else if (mode === 'object_array') {
+    const obj = readJson(p.key, {});
+    const doneArr = p.donePath && obj ? obj[p.donePath] : [];
+    const wrongArr = p.wrongPath && obj ? obj[p.wrongPath] : [];
+    done = Array.isArray(doneArr) ? doneArr.length : 0;
+    wrongCount = Array.isArray(wrongArr) ? wrongArr.length : 0;
+  }
+
+  done = Math.min(done, total);
   const pct = Math.round((done / total) * 100);
   return {
     done,
@@ -830,7 +1027,8 @@ function readMaterialProgress(material) {
     pct,
     unit: p.unit || '项',
     verb: p.verb || '已完成',
-    wrongCount: wrongArr.length
+    wrongCount,
+    wrongLabel: p.wrongLabel || '错题'
   };
 }
 
@@ -1005,7 +1203,7 @@ function renderCards() {
         <div class="progress-head">
           <span class="progress-label">${escHtml(prog.verb)} ${prog.done} / ${prog.total} ${escHtml(prog.unit)}</span>
           <span class="progress-extras">
-            ${prog.wrongCount > 0 ? `<span class="wrong-tag">错题 ${prog.wrongCount}</span>` : ''}
+            ${prog.wrongCount > 0 ? `<span class="wrong-tag">${escHtml(prog.wrongLabel)} ${prog.wrongCount}</span>` : ''}
             <span>${prog.pct}%</span>
           </span>
         </div>

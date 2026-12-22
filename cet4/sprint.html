@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CET-4一体机" />
+  <title>CET-4 考前终极一体机</title>
+  <style>
+    /* ================= 1. DESIGN TOKENS & THEME ================= */
+    :root {
+      --bg: #F2F4F8;
+      --card: #FFFFFF;
+      --card-sub: #F8FAFC;
+      --text: #0F172A;
+      --text-sec: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --glass: rgba(255, 255, 255, 0.88);
+
+      --primary: #1B365D;
+      --primary-light: #2563EB;
+      --primary-soft: rgba(27, 54, 93, 0.1);
+      --blue-soft: rgba(37, 99, 235, 0.12);
+
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --success: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.14);
+      --purple: #7C3AED;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+
+      --seg-bg: #E2E8F0;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --card: #162033;
+      --card-sub: #1E293B;
+      --text: #F1F5F9;
+      --text-sec: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #283548;
+      --glass: rgba(22, 32, 51, 0.88);
+
+      --primary: #60A5FA;
+      --primary-light: #3B82F6;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --blue-soft: rgba(59, 130, 246, 0.2);
+
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.16);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+
+      --seg-bg: #1E293B;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= 2. TOP BAR ================= */
+    .top-bar {
+      flex-shrink: 0;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+      z-index: 30;
+    }
+
+    .top-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: #1B365D;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      background: #2563EB;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-pill-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ================= 3. MAIN SCROLL VIEWPORT ================= */
+    .viewport {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 24px;
+    }
+
+    .pane {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pane.hidden {
+      display: none !important;
+    }
+
+    /* ================= 4. BOTTOM GLASS TAB BAR ================= */
+    .tab-bar {
+      flex-shrink: 0;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .tab-bar-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .tab-item {
+      min-height: 48px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .tab-item .t-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .tab-item .t-label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tab-item.active {
+      color: var(--primary-light);
+      background: var(--blue-soft);
+    }
+
+    /* ================= 5. SHARED COMPONENTS ================= */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--seg-bg);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 9px;
+      transition: all 0.16s;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .pill.active {
+      color: #0B1120;
+    }
+
+    .tag-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tag-handwritten { background: var(--amber-soft); color: var(--amber); }
+    .tag-core { background: var(--blue-soft); color: var(--primary-light); }
+    .tag-confusable { background: var(--purple-soft); color: var(--purple); }
+
+    .switch {
+      width: 42px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
+    }
+
+    .switch.on { background: var(--success); }
+    .switch.on::after { transform: translateX(18px); }
+
+    .btn-full {
+      min-height: 48px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-primary:disabled { opacity: 0.45; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
+    .btn-outline { background: var(--card-sub); border: 1px solid var(--border); color: var(--text); }
+
+    .btn-speak {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-light);
+      transition: width 0.25s ease;
+    }
+
+    /* ================= 6. TAB 1: VOCAB QUIZ ================= */
+    .quiz-stats-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-main-word {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .q-main-word.zh { font-size: 21px; line-height: 1.4; }
+
+    .pos-chip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-light);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 52px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--card-sub);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+    .opt-btn.dimmed { opacity: 0.55; }
+
+    .tip-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-sec);
+    }
+
+    .tip-box.ok { border-left-color: var(--success); }
+    .tip-box.err { border-left-color: var(--danger); }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* 3D Flashcard */
+    .fc-scene { perspective: 1000px; }
+    .fc-card {
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-back { transform: rotateY(180deg); border-color: var(--primary-light); }
+
+    /* ================= 7. TAB 2: TRANSLATION ================= */
+    .trans-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trans-item.done {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .trans-zh {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .trans-en {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: var(--primary-light);
+      font-weight: 600;
+      margin-top: 4px;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+
+    .trans-en.masked {
+      background: var(--border);
+      color: transparent;
+      border-radius: 6px;
+      padding: 0 8px;
+      user-select: none;
+    }
+
+    .check-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .check-circle.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .grammar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .grammar-card h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .grammar-card p {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.6;
+    }
+
+    /* ================= 8. TAB 3: ESSAY TEMPLATES ================= */
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-sec);
+    }
+
+    .rule-row {
+      background: var(--card-sub);
+      padding: 9px 12px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .tpl-paper {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--text);
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .tpl-paper p + p { margin-top: 12px; }
+    .kw { color: var(--primary-light); font-weight: 700; }
+
+    .upgrade-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .upgrade-table th, .upgrade-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .upgrade-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* ================= 9. TAB 4: CRAM CHECKLIST ================= */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .timer-digits {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-light);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .check-row.done {
+      opacity: 0.65;
+    }
+
+    .check-row.done .cr-title {
+      text-decoration: line-through;
+    }
+
+    .cr-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-row.done .cr-box {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-light);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .acc-head {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .acc-body {
+      padding: 0 14px 14px;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .acc-body ul { padding-left: 18px; }
+    .acc-body li { margin-bottom: 6px; }
+
+    .danger-alert {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--danger);
+      font-size: 13.5px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .timeline-row {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .timeline-row:last-child { border-bottom: none; }
+    .tl-time { font-weight: 800; color: var(--primary-light); width: 90px; flex-shrink: 0; }
+
+    /* ================= 10. BOTTOM SHEET (VOCAB LIST) ================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 600px;
+      height: 84dvh;
+      background: var(--bg);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow: hidden;
+    }
+
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+
+    .sheet-handle {
+      width: 38px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      margin: 10px auto 6px;
+      flex-shrink: 0;
+    }
+
+    .sheet-head {
+      padding: 4px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      font-size: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+
+    .sheet-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vr-zh.masked {
+      background: var(--border);
+      color: transparent;
+      border-radius: 6px;
+      padding: 0 8px;
+      display: inline-block;
+      user-select: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Prevent iOS sticky hover */
+    @media (hover: hover) {
+      .opt-btn:not(:disabled):hover { border-color: var(--primary-light); }
+      .pill:not(.active):hover { border-color: var(--primary-light); }
+      .tab-item:not(.active):hover { color: var(--text); }
+    }
+  </style>
+<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted,var(--text-muted,var(--text-2,#666)));text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--border,#DFDBD0);background:var(--surface,var(--card,#FAF9F5));transition:all .15s ease;white-space:nowrap;flex-shrink:0;line-height:1.4;}.home-back:hover{color:var(--accent,var(--primary,#C96442));border-color:var(--accent,var(--primary,#C96442));background:var(--accent-soft,var(--primary-soft,rgba(201,100,66,.12)));}</style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <div class="top-inner">
+      <div style="display:inline-flex;align-items:center;gap:10px;min-width:0;"><a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a><div class="brand">
+        <span class="brand-badge">CET-4</span>
+        <span class="brand-title" id="header-title">考前终极一体机</span>
+      </div></div>
+      <div class="top-actions">
+        <button class="top-pill-btn" id="btn-open-sheet" onclick="openSheet()">📚 词表</button>
+        <button class="theme-btn" id="btn-theme" onclick="toggleTheme()">🌙 夜间</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Viewport -->
+  <main class="viewport" id="viewport">
+
+    <!-- ==================== TAB 1: 刷词测验 ==================== -->
+    <section class="pane" id="pane-vocab">
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" id="vmode-en2zh" onclick="setVocabMode('en2zh')">英选汉</button>
+        <button class="seg-btn" id="vmode-zh2en" onclick="setVocabMode('zh2en')">汉选英</button>
+        <button class="seg-btn" id="vmode-flashcard" onclick="setVocabMode('flashcard')">3D闪卡</button>
+      </div>
+
+      <div class="pill-row">
+        <button class="pill active" data-vfilter="all" onclick="setVocabFilter('all')">全部高频</button>
+        <button class="pill" data-vfilter="handwritten" onclick="setVocabFilter('handwritten')">手写笔记</button>
+        <button class="pill" data-vfilter="confusable" onclick="setVocabFilter('confusable')">形近易混</button>
+        <button class="pill" data-vfilter="wrong" id="pill-vwrong" onclick="setVocabFilter('wrong')">错题本(0)</button>
+        <button class="pill" id="btn-vcount" onclick="cycleVocabCount()" style="color:var(--primary-light);">15词极速 ▾</button>
+      </div>
+
+      <div class="quiz-stats-strip">
+        <span id="v-progress-text">第 1 / 15 题</span>
+        <span>正确率 <strong id="v-acc">0%</strong> · 🔥 <strong id="v-streak">0</strong></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="v-progress-bar"></div></div>
+
+      <div id="vocab-stage" style="display:flex;flex-direction:column;gap:11px;"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 翻译急救 ==================== -->
+    <section class="pane hidden" id="pane-trans">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;">
+        <div>
+          <div style="font-size:15px;font-weight:800;">翻译 30 大急救词</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">已掌握 <strong id="trans-mastered-count" style="color:var(--success);">0</strong> / 30（点词条揭示英文）</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="toggleTransMask()">
+          <span style="font-size:12.5px;font-weight:700;color:var(--text-sec);">隐藏英文</span>
+          <div class="switch" id="trans-mask-switch"></div>
+        </div>
+      </div>
+
+      <div id="trans-list-container" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+      <div class="section-title" style="margin-top:6px;margin-bottom:2px;">🆘 3 条考场救命语法与万能句型</div>
+      <div class="grammar-card">
+        <h4>招式 1：中文无主句 → 被动语态 / There be</h4>
+        <p>例：“近年来修建了许多城市公园。”<br/>→ <em style="font-family:var(--serif);color:var(--text);">In recent years, many urban parks <strong>have been built</strong>.</em><br/>→ <em style="font-family:var(--serif);color:var(--text);"><strong>There have been</strong> many newly built urban parks...</em></p>
+      </div>
+      <div class="grammar-card">
+        <h4>招式 2：超长定语 → which / that 定语从句或后置 with</h4>
+        <p>例：“拥有两千多年历史的著名古城”<br/>→ <em style="font-family:var(--serif);color:var(--text);">a famous ancient city <strong>with a history of over 2,000 years</strong></em>（或 <em style="font-family:var(--serif);color:var(--text);">which boasts a history of...</em>）</p>
+      </div>
+      <div class="grammar-card">
+        <h4>招式 3：死活不会拼 → 降维意译，绝不留空/写拼音</h4>
+        <p>用上位词或简单解释绕路替代：忘了“竹子”写 <strong style="font-family:var(--serif);">a kind of green plant</strong>；忘了“高铁”写 <strong style="font-family:var(--serif);">fast modern trains</strong>。</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 作文模板 ==================== -->
+    <section class="pane hidden" id="pane-essay">
+      <div class="card">
+        <div class="section-title">⚡ 10 秒判题定位口诀</div>
+        <div class="rule-list">
+          <div class="rule-row">见 <strong style="color:var(--primary-light);">whether / agree / opinion / necessity</strong> → <strong>模板一：观点论证型</strong></div>
+          <div class="rule-row">见 <strong style="color:var(--success);">proposal / suggestions / write a letter / problems &amp; solutions</strong> → <strong>模板二：建议型 / 建议信</strong></div>
+          <div class="rule-row">见 <strong style="color:var(--amber);">development / impact / technology / AI / phenomenon</strong> → <strong>模板三：现象展望型</strong></div>
+          <div class="rule-row">见 <strong style="color:var(--purple);">A and B 双维度</strong>（如 ways and benefits）→ <strong>二合一拼装</strong>（第二段写 A，第三段写 B）</div>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" id="tbtn-0" onclick="selectTemplate(0)">观点论证型</button>
+        <button class="seg-btn" id="tbtn-1" onclick="selectTemplate(1)">建议/建议信</button>
+        <button class="seg-btn" id="tbtn-2" onclick="selectTemplate(2)">现象展望型</button>
+      </div>
+
+      <div class="card" id="template-card"></div>
+
+      <div class="card">
+        <div class="section-title">✨ 6 组作文高分替换速查表</div>
+        <table class="upgrade-table">
+          <thead>
+            <tr><th>原基础词</th><th>高分升级词</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>important</td><td><strong class="kw">crucial / pivotal</strong></td></tr>
+            <tr><td>problem / bad</td><td><strong class="kw">pressing issue / drawback / detrimental</strong></td></tr>
+            <tr><td>solve</td><td><strong class="kw">address / tackle / resolve</strong></td></tr>
+            <tr><td>use / take</td><td><strong class="kw">utilize / adopt</strong></td></tr>
+            <tr><td>practical / good</td><td><strong class="kw">feasible / substantial / sustainable</strong></td></tr>
+            <tr><td>view / get</td><td><strong class="kw">perspective / reap</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 冲刺清单 ==================== -->
+    <section class="pane hidden" id="pane-cram">
+      <!-- 60-Min Timer & Roadmap -->
+      <div class="card">
+        <div class="section-title">
+          <span>⏱️ 考前 1 小时极速冲刺规划</span>
+          <span id="plan-progress-badge" style="font-size:12px;color:var(--primary-light);">0 / 5</span>
+        </div>
+        <div class="timer-box" style="margin-bottom:12px;">
+          <div>
+            <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;">60 分钟专注倒计时</div>
+            <div class="timer-digits" id="cram-timer">60:00</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="top-pill-btn" id="btn-timer-toggle" onclick="toggleCramTimer()">▶ 开始</button>
+            <button class="theme-btn" onclick="resetCramTimer()">↺ 重置</button>
+          </div>
+        </div>
+        <div id="plan-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- 3 Accordions -->
+      <div class="accordion">
+        <button class="acc-head" onclick="toggleAcc('acc-read')">
+          <span>📖 仔细阅读（142分 · 14.2分/题）保命法则</span>
+          <span id="arrow-acc-read">▼</span>
+        </button>
+        <div class="acc-body hidden" id="acc-read">
+          <ul>
+            <li><strong>① 题文同序</strong>：第 1 题通常在前两段，第 5 题通常在尾段或考主旨。</li>
+            <li><strong>② 定位精读</strong>：划题干关键词回原文定位，精读<strong>定位句及前后各一句</strong>。</li>
+            <li><strong>③ 同义替换</strong>：正确答案几乎都是原文核心词的同义替换。</li>
+            <li><strong>④ 排除绝对词</strong>：选项含 <code>only, all, must, never, completely</code> 大概率错。</li>
+            <li><strong>⑤ 优选委婉词</strong>：选项含 <code>may, might, tend to, likely, partly</code> 大概率对。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <button class="acc-head" onclick="toggleAcc('acc-match')">
+          <span>🔥 段落匹配四式“焚决”（12–15分钟）</span>
+          <span id="arrow-acc-match">▼</span>
+        </button>
+        <div class="acc-body hidden" id="acc-match">
+          <ul>
+            <li><strong>① 先题后文划靶子</strong>：划 T0 黄金词（数字/年份/大写专名/连字符）和 T1 具象实词，<strong>绝不划大标题主题词</strong>。</li>
+            <li><strong>② 逐段清剿</strong>：按 A → B → C 逐段扫读，盯紧<strong>首尾句与转折词（but/however）</strong>后。</li>
+            <li><strong>③ 双词命中才算稳</strong>：至少 2 个核心概念（原词或同义替换）同时命中，警惕反义坑。</li>
+            <li><strong>④ 查漏铁律</strong>：优先看未选段；<strong>长段落最易被选 2 次</strong>；首尾段 90% 各出 1 题。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <button class="acc-head" onclick="toggleAcc('acc-listen')">
+          <span>🎧 听力考场抓词口诀（248.5分）</span>
+          <span id="arrow-acc-listen">▼</span>
+        </button>
+        <div class="acc-body hidden" id="acc-listen">
+          <ul>
+            <li><strong>① 听前划差异实词</strong>：剔除 4 个选项重复的主题词，只划不同动词/宾语/专名。</li>
+            <li><strong>② 视听一致原则</strong>：音频连续读出某选项多个原词或近义词，优先选它。</li>
+            <li><strong>③ 新闻首句定主旨</strong>：导语第一句直接交代“谁 + 干了啥”，紧扣首句选主旨。</li>
+            <li><strong>④ 盯紧逻辑词</strong>：<code>but, however, yet, because, as a result</code> 之后必出考点。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Exam Timeline & Red Alert -->
+      <div class="card">
+        <div class="section-title">🗓️ 明早考场保命时间轴</div>
+        <div class="danger-alert" style="margin-bottom:12px;">
+          🚨 10:05 致命提醒：听力一结束立刻收答题卡 1（作文+听力）！务必边听边直接涂卡，绝不留到最后抄！
+        </div>
+        <div class="timeline-row"><span class="tl-time">9:10–9:40</span><span><strong>作文（30m）</strong>：写完若剩 2–3 分钟，立刻翻卷抢看听力前几题选项！</span></div>
+        <div class="timeline-row"><span class="tl-time">9:40–10:05</span><span><strong>听力（25m）</strong>：边听边涂卡，漏听果断放手看下一题。</span></div>
+        <div class="timeline-row"><span class="tl-time">10:10–11:20</span><span><strong>阅读 + 翻译（70m）</strong>：推荐顺序 → <strong>仔细阅读(20m) → 段落匹配(15m) → 段落翻译(25m) → 十五选十垫底(10m)</strong>。</span></div>
+      </div>
+
+      <!-- Packing Checklist -->
+      <div class="card">
+        <div class="section-title">
+          <span>🎒 明早考场备品勾选（装进透明袋）</span>
+          <span id="pack-progress-badge" style="font-size:12px;color:var(--success);">0 / 7</span>
+        </div>
+        <div id="pack-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Glass Tab Bar -->
+  <nav class="tab-bar" role="tablist">
+    <div class="tab-bar-inner">
+      <button class="tab-item active" id="nav-vocab" onclick="switchMainTab('vocab')">
+        <span class="t-icon">🧠</span>
+        <span class="t-label">刷词测验</span>
+      </button>
+      <button class="tab-item" id="nav-trans" onclick="switchMainTab('trans')">
+        <span class="t-icon">🌐</span>
+        <span class="t-label">翻译急救</span>
+      </button>
+      <button class="tab-item" id="nav-essay" onclick="switchMainTab('essay')">
+        <span class="t-icon">✍️</span>
+        <span class="t-label">作文模板</span>
+      </button>
+      <button class="tab-item" id="nav-cram" onclick="switchMainTab('cram')">
+        <span class="t-icon">✅</span>
+        <span class="t-label">冲刺清单</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Sheet: Vocab & Wrong Book -->
+  <div class="sheet-backdrop" id="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:16.5px;">词表与错题本 <span id="sheet-today" style="font-size:12px;color:var(--text-muted);font-weight:600;"></span></strong>
+          <button style="color:var(--primary-light);font-weight:700;font-size:14.5px;padding:4px 8px;" onclick="closeSheet()">完成</button>
+        </div>
+        <input type="search" id="sheet-search" class="search-input" placeholder="搜索英文、中文或高频搭配..." oninput="renderSheetList()" />
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;">
+            <button class="pill active" id="stab-all" onclick="setSheetTab('all')">全部</button>
+            <button class="pill" id="stab-handwritten" onclick="setSheetTab('handwritten')">手写</button>
+            <button class="pill" id="stab-wrong" onclick="setSheetTab('wrong')">错题</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;cursor:pointer;" onclick="toggleSheetMask()">
+            <span style="font-size:12.5px;font-weight:700;color:var(--text-sec);">遮盖中文</span>
+            <div class="switch" id="sheet-mask-switch"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-list" id="sheet-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ================= 1. DATA: VOCABULARY (116 WORDS) ================= */
+    const VOCAB = [
+      // Handwritten Notes (64 words)
+      { word: "compensate", pos: "v.", zh: "弥补，赔偿", tag: "handwritten", tip: "compensate for" },
+      { word: "persist", pos: "v.", zh: "坚持，持续", tag: "handwritten", tip: "persist in" },
+      { word: "endure", pos: "v.", zh: "忍受，持久", tag: "handwritten", tip: "endure hardship" },
+      { word: "reinforce", pos: "v.", zh: "加强，巩固", tag: "handwritten", tip: "reinforce the idea" },
+      { word: "manipulate", pos: "v.", zh: "操纵，控制", tag: "handwritten", tip: "manipulate opinion" },
+      { word: "overtake", pos: "v.", zh: "赶上，超过", tag: "handwritten", tip: "overtake rivals" },
+      { word: "confront", pos: "v.", zh: "面临，对抗", tag: "handwritten", tip: "confront the issue" },
+      { word: "negotiate", pos: "v.", zh: "谈判，协商", tag: "handwritten", tip: "negotiate a deal" },
+      { word: "renovate", pos: "v.", zh: "翻新，整修", tag: "handwritten", tip: "renovate old rooms" },
+      { word: "inherit", pos: "v.", zh: "继承", tag: "handwritten", tip: "inherit traditions" },
+      { word: "span", pos: "v./n.", zh: "跨越，持续时间", tag: "handwritten", tip: "span decades" },
+      { word: "trigger", pos: "v.", zh: "引发，触发", tag: "handwritten", tip: "trigger drawbacks" },
+      { word: "vanish", pos: "v.", zh: "消失", tag: "handwritten", tip: "vanish completely" },
+      { word: "emit", pos: "v.", zh: "排放，发出", tag: "handwritten", tip: "emit carbon gases" },
+      { word: "drift", pos: "v.", zh: "漂流，偏离", tag: "handwritten", tip: "drift apart" },
+      { word: "infect", pos: "v.", zh: "感染，影响", tag: "handwritten", tip: "be infected with" },
+      { word: "dictate", pos: "v.", zh: "决定，命令，听写", tag: "handwritten", tip: "dictate terms" },
+      { word: "compel", pos: "v.", zh: "强迫，迫使", tag: "handwritten", tip: "be compelled to" },
+      { word: "deteriorate", pos: "v.", zh: "恶化，退化", tag: "handwritten", tip: "focus deteriorates" },
+      { word: "soar", pos: "v.", zh: "激增，高飞", tag: "handwritten", tip: "prices soar" },
+      { word: "spoil", pos: "v.", zh: "破坏，溺爱，变质", tag: "handwritten", tip: "spoil the fun" },
+      { word: "flee", pos: "v.", zh: "逃离", tag: "handwritten", tip: "flee the scene" },
+      { word: "pledge", pos: "v./n.", zh: "保证，发誓", tag: "handwritten", tip: "pledge to support" },
+      { word: "cultivate", pos: "v.", zh: "培养，耕作", tag: "handwritten", tip: "cultivate habits" },
+      { word: "hinder", pos: "v.", zh: "阻碍，妨碍", tag: "handwritten", tip: "hinder growth" },
+      { word: "cope", pos: "v.", zh: "应付，处理", tag: "handwritten", tip: "cope with stress" },
+      { word: "prompt", pos: "v./adj.", zh: "促使；迅速的", tag: "handwritten", tip: "prompt action" },
+      { word: "combat", pos: "v.", zh: "打击，对抗", tag: "handwritten", tip: "combat pollution" },
+      { word: "derive", pos: "v.", zh: "源于，获得", tag: "handwritten", tip: "derive from" },
+      { word: "induce", pos: "v.", zh: "引起，诱导", tag: "handwritten", tip: "induce stress" },
+      { word: "thrive", pos: "v.", zh: "繁荣，茁壮成长", tag: "handwritten", tip: "thrive in market" },
+      { word: "strive", pos: "v.", zh: "努力，奋斗", tag: "handwritten", tip: "strive for excellence" },
+      { word: "eliminate", pos: "v.", zh: "消除，淘汰", tag: "handwritten", tip: "eliminate poverty" },
+      { word: "recruit", pos: "v.", zh: "招聘，招募", tag: "handwritten", tip: "recruit volunteers" },
+      { word: "reap", pos: "v.", zh: "收获，获得", tag: "handwritten", tip: "reap lasting benefits" },
+      { word: "nightmare", pos: "n.", zh: "噩梦", tag: "handwritten", tip: "a living nightmare" },
+      { word: "destruction", pos: "n.", zh: "破坏，毁灭", tag: "handwritten", tip: "environmental destruction" },
+      { word: "therapy", pos: "n.", zh: "治疗，疗法", tag: "handwritten", tip: "mental therapy" },
+      { word: "fatigue", pos: "n.", zh: "疲劳，疲倦", tag: "handwritten", tip: "mental fatigue" },
+      { word: "consensus", pos: "n.", zh: "共识，一致意见", tag: "handwritten", tip: "reach a consensus" },
+      { word: "infrastructure", pos: "n.", zh: "基础设施", tag: "handwritten", tip: "public infrastructure" },
+      { word: "rival", pos: "n.", zh: "对手，竞争者", tag: "handwritten", tip: "business rival" },
+      { word: "hazard", pos: "n.", zh: "危险，隐患", tag: "handwritten", tip: "health hazard" },
+      { word: "commodity", pos: "n.", zh: "商品，日用品", tag: "handwritten", tip: "daily commodities" },
+      { word: "retail", pos: "n.", zh: "零售", tag: "handwritten", tip: "retail sales" },
+      { word: "particle", pos: "n.", zh: "微粒，颗粒", tag: "handwritten", tip: "dust particles" },
+      { word: "approval", pos: "n.", zh: "批准，赞成", tag: "handwritten", tip: "win public approval" },
+      { word: "notion", pos: "n.", zh: "概念，观念", tag: "handwritten", tip: "traditional notion" },
+      { word: "session", pos: "n.", zh: "会议，一段时间", tag: "handwritten", tip: "study session" },
+      { word: "complaint", pos: "n.", zh: "抱怨，投诉", tag: "handwritten", tip: "file a complaint" },
+      { word: "manufacturer", pos: "n.", zh: "制造商", tag: "handwritten", tip: "car manufacturer" },
+      { word: "reputation", pos: "n.", zh: "声誉，名声", tag: "handwritten", tip: "good reputation" },
+      { word: "recession", pos: "n.", zh: "经济衰退", tag: "handwritten", tip: "economic recession" },
+      { word: "intimate", pos: "adj.", zh: "亲密的，熟悉的", tag: "handwritten", tip: "intimate ties" },
+      { word: "cognitive", pos: "adj.", zh: "认知的", tag: "handwritten", tip: "cognitive ability" },
+      { word: "compulsory", pos: "adj.", zh: "必修的，强制的", tag: "handwritten", tip: "compulsory course" },
+      { word: "sophisticated", pos: "adj.", zh: "精密的，老练的", tag: "handwritten", tip: "sophisticated tech" },
+      { word: "liberal", pos: "adj.", zh: "自由的，开明的", tag: "handwritten", tip: "liberal attitude" },
+      { word: "deliberate", pos: "adj.", zh: "故意的，慎重的", tag: "handwritten", tip: "deliberate attempt" },
+      { word: "superficial", pos: "adj.", zh: "肤浅的，表面的", tag: "handwritten", tip: "superficial view" },
+      { word: "adequate", pos: "adj.", zh: "充足的，足够的", tag: "handwritten", tip: "adequate funding" },
+      { word: "inadequate", pos: "adj.", zh: "不充足的，欠缺的", tag: "handwritten", tip: "inadequate prep" },
+      { word: "immune", pos: "adj.", zh: "免疫的，免除的", tag: "handwritten", tip: "be immune to" },
+      { word: "satisfactory", pos: "adj.", zh: "令人满意的", tag: "handwritten", tip: "satisfactory result" },
+      { word: "prominent", pos: "adj.", zh: "杰出的，显著的", tag: "handwritten", tip: "prominent role" },
+      { word: "obese", pos: "adj.", zh: "肥胖的", tag: "handwritten", tip: "obese children" },
+      { word: "military", pos: "adj.", zh: "军事的", tag: "handwritten", tip: "military service" },
+      { word: "keen", pos: "adj.", zh: "热衷的，敏锐的", tag: "handwritten", tip: "be keen on" },
+      { word: "radical", pos: "adj.", zh: "激进的，根本的", tag: "handwritten", tip: "radical reform" },
+      { word: "virtually", pos: "adv.", zh: "几乎，实际上", tag: "handwritten", tip: "virtually impossible" },
+      { word: "indeed", pos: "adv.", zh: "确实，真正地", tag: "handwritten", tip: "indeed crucial" },
+      { word: "vulnerable", pos: "adj.", zh: "脆弱的，易受影响的", tag: "handwritten", tip: "be vulnerable to" },
+
+      // System Core (38 words)
+      { word: "address", pos: "v.", zh: "处理，解决；演讲", tag: "core", tip: "address the issue" },
+      { word: "account for", pos: "phr.", zh: "解释；占…比例", tag: "core", tip: "account for 30%" },
+      { word: "adopt", pos: "v.", zh: "采纳，采用；收养", tag: "confusable", tip: "adopt a measure；易混 adapt", confusableWith: "adapt" },
+      { word: "attribute", pos: "v.", zh: "把…归因于", tag: "core", tip: "attribute A to B" },
+      { word: "run out of", pos: "phr.", zh: "用完，耗尽", tag: "core", tip: "主语为人：run out of time" },
+      { word: "take on", pos: "phr.", zh: "承担，呈现", tag: "core", tip: "take on duties" },
+      { word: "take over", pos: "phr.", zh: "接管，接收", tag: "core", tip: "take over the firm" },
+      { word: "turn down", pos: "phr.", zh: "拒绝，调低", tag: "core", tip: "turn down an offer" },
+      { word: "turn out", pos: "phr.", zh: "结果是，证明是", tag: "core", tip: "It turns out that..." },
+      { word: "tackle", pos: "v.", zh: "处理，应对", tag: "core", tip: "tackle the problem" },
+      { word: "resolve", pos: "v.", zh: "解决分歧，决心", tag: "core", tip: "resolve conflicts" },
+      { word: "surge", pos: "v.", zh: "激增，飙升", tag: "core", tip: "同义 increase" },
+      { word: "escalate", pos: "v.", zh: "升级，恶化", tag: "core", tip: "conflicts escalate" },
+      { word: "boost", pos: "v.", zh: "促进，提高", tag: "core", tip: "boost efficiency" },
+      { word: "decline", pos: "v./n.", zh: "下降，婉拒", tag: "core", tip: "sharp decline" },
+      { word: "diminish", pos: "v.", zh: "减少，削弱", tag: "core", tip: "diminish impact" },
+      { word: "shrink", pos: "v.", zh: "缩小，缩水", tag: "core", tip: "market shrinks" },
+      { word: "initiative", pos: "n.", zh: "倡议，主动性", tag: "core", tip: "take the initiative" },
+      { word: "consequence", pos: "n.", zh: "后果，影响", tag: "core", tip: "detrimental consequence" },
+      { word: "constraint", pos: "n.", zh: "限制，制约", tag: "core", tip: "financial constraint" },
+      { word: "perspective", pos: "n.", zh: "视角，看法", tag: "core", tip: "from my perspective" },
+      { word: "phenomenon", pos: "n.", zh: "现象", tag: "core", tip: "widespread phenomenon" },
+      { word: "crucial", pos: "adj.", zh: "至关重要的", tag: "core", tip: "替换 important" },
+      { word: "pivotal", pos: "adj.", zh: "关键的，核心的", tag: "core", tip: "play a pivotal role" },
+      { word: "vital", pos: "adj.", zh: "极其重要的", tag: "core", tip: "vital to success" },
+      { word: "feasible", pos: "adj.", zh: "可行的", tag: "core", tip: "highly feasible" },
+      { word: "ambiguous", pos: "adj.", zh: "模棱两可的", tag: "core", tip: "ambiguous answer" },
+      { word: "sustainable", pos: "adj.", zh: "可持续的", tag: "core", tip: "sustainable future" },
+      { word: "detrimental", pos: "adj.", zh: "有害的", tag: "core", tip: "detrimental impact" },
+      { word: "abundant", pos: "adj.", zh: "丰富的，充裕的", tag: "core", tip: "abundant resources" },
+      { word: "scarce", pos: "adj.", zh: "稀缺的，缺乏的", tag: "core", tip: "scarce water" },
+      { word: "trivial", pos: "adj.", zh: "微不足道的", tag: "core", tip: "反义 crucial" },
+      { word: "negligible", pos: "adj.", zh: "可忽略的", tag: "core", tip: "negligible effect" },
+      { word: "aggravate", pos: "v.", zh: "加剧，恶化", tag: "core", tip: "aggravate the issue" },
+      { word: "merit", pos: "n.", zh: "优点，价值", tag: "core", tip: "merits and drawbacks" },
+      { word: "drawback", pos: "n.", zh: "弊端，缺点", tag: "core", tip: "trigger drawbacks" },
+      { word: "flaw", pos: "n.", zh: "缺陷，瑕疵", tag: "core", tip: "fatal flaw" },
+
+      // Confusable Pairs (13 additional + adopt above = 14 paired words)
+      { word: "adapt", pos: "v.", zh: "适应，改编", tag: "confusable", tip: "adapt to；易混 adopt(采纳)", confusableWith: "adopt" },
+      { word: "principle", pos: "n.", zh: "原则，原理", tag: "confusable", tip: "stick to principles；易混 principal", confusableWith: "principal" },
+      { word: "principal", pos: "n./adj.", zh: "校长；首要的；本金", tag: "confusable", tip: "school principal；易混 principle", confusableWith: "principle" },
+      { word: "prospect", pos: "n.", zh: "前景，预期", tag: "confusable", tip: "career prospects；易混 aspect", confusableWith: "aspect" },
+      { word: "aspect", pos: "n.", zh: "方面", tag: "confusable", tip: "every aspect；易混 prospect", confusableWith: "prospect" },
+      { word: "adaptability", pos: "n.", zh: "适应性", tag: "confusable", tip: "strong adaptability；易混 availability", confusableWith: "availability" },
+      { word: "availability", pos: "n.", zh: "可用性，有空", tag: "confusable", tip: "resource availability；易混 adaptability", confusableWith: "adaptability" },
+      { word: "considerable", pos: "adj.", zh: "相当多的，可观的", tag: "confusable", tip: "considerable convenience；易混 considerate", confusableWith: "considerate" },
+      { word: "considerate", pos: "adj.", zh: "体贴的，周到的", tag: "confusable", tip: "be considerate of；易混 considerable", confusableWith: "considerable" },
+      { word: "economic", pos: "adj.", zh: "经济的，经济学的", tag: "confusable", tip: "economic growth；易混 economical", confusableWith: "economical" },
+      { word: "economical", pos: "adj.", zh: "节约的，省钱的", tag: "confusable", tip: "an economical car；易混 economic", confusableWith: "economic" },
+      { word: "industrial", pos: "adj.", zh: "工业的", tag: "confusable", tip: "industrial revolution；易混 industrious", confusableWith: "industrious" },
+      { word: "industrious", pos: "adj.", zh: "勤奋的", tag: "confusable", tip: "an industrious student；易混 industrial", confusableWith: "industrial" }
+    ];
+
+    /* ================= 2. DATA: TRANSLATION 30 TERMS ================= */
+    const TRANS_GROUPS = [
+      {
+        title: "🏮 传统文化（8个）",
+        items: [
+          { id: "t1", zh: "传统文化", en: "traditional Chinese culture" },
+          { id: "t2", zh: "非物质文化遗产", en: "intangible cultural heritage" },
+          { id: "t3", zh: "悠久的历史", en: "a long history / date back to..." },
+          { id: "t4", zh: "农历新年 / 节气", en: "the Lunar New Year / solar terms" },
+          { id: "t5", zh: "丝绸之路", en: "the Silk Road" },
+          { id: "t6", zh: "书法 / 剪纸", en: "calligraphy / paper-cutting" },
+          { id: "t7", zh: "继承与弘扬", en: "inherit and carry forward" },
+          { id: "t8", zh: "文化自信", en: "cultural confidence" }
+        ]
+      },
+      {
+        title: "🚀 科技与现代生活（8个）",
+        items: [
+          { id: "t9", zh: "人工智能", en: "Artificial Intelligence (AI)" },
+          { id: "t10", zh: "移动支付", en: "mobile payment" },
+          { id: "t11", zh: "高铁", en: "high-speed rail / railway" },
+          { id: "t12", zh: "电子商务 / 网购", en: "e-commerce / online shopping" },
+          { id: "t13", zh: "自主创新", en: "independent innovation" },
+          { id: "t14", zh: "数字化转型", en: "digital transformation" },
+          { id: "t15", zh: "智能手机普及", en: "the popularity of smartphones" },
+          { id: "t16", zh: "极大便利生活", en: "bring great convenience to people's lives" }
+        ]
+      },
+      {
+        title: "📈 经济与社会发展（7个）",
+        items: [
+          { id: "t17", zh: "改革开放", en: "reform and opening-up" },
+          { id: "t18", zh: "乡村振兴", en: "rural revitalization" },
+          { id: "t19", zh: "共同富裕", en: "common prosperity" },
+          { id: "t20", zh: "脱贫攻坚 / 减贫", en: "poverty alleviation" },
+          { id: "t21", zh: "基础设施建设", en: "infrastructure construction" },
+          { id: "t22", zh: "综合国力", en: "comprehensive national strength" },
+          { id: "t23", zh: "提高生活水平", en: "improve people's living standards" }
+        ]
+      },
+      {
+        title: "🌿 生态与可持续发展（7个）",
+        items: [
+          { id: "t24", zh: "可持续发展", en: "sustainable development" },
+          { id: "t25", zh: "新能源汽车", en: "new energy vehicles (NEVs)" },
+          { id: "t26", zh: "碳排放 / 碳中和", en: "carbon emissions / carbon neutrality" },
+          { id: "t27", zh: "生态文明", en: "ecological civilization" },
+          { id: "t28", zh: "绿水青山", en: "lucid waters and lush mountains" },
+          { id: "t29", zh: "节能减排", en: "energy conservation and emission reduction" },
+          { id: "t30", zh: "环保意识", en: "environmental awareness" }
+        ]
+      }
+    ];
+
+    /* ================= 3. DATA: ESSAY TEMPLATES ================= */
+    const TEMPLATES = [
+      {
+        title: "模板一：观点论证型（升级版）",
+        note: "适用：校园生活、社会热点、观点二选一。保留倒装加分句。",
+        paras: [
+          "Nowadays, __________ has become a **heated issue** in modern society. Different people hold **varying perspectives** on this **phenomenon**, and from my **perspective**, __________.",
+          "There are several **compelling** reasons for my stance. To begin with, __________. It not only helps us __________, but also enables us to __________. In addition, __________. Only in this way can we __________. However, we should also notice that __________. Therefore, we should **adopt a rational attitude** towards it.",
+          "In conclusion, __________. Only by **utilizing** it properly can we **reap lasting benefits**."
+        ]
+      },
+      {
+        title: "模板二：建议型（提案 / 建议信升级版）",
+        note: "⚠️ 醒目提示：仅考建议信时保留 Dear Sir/Madam, 和 Yours sincerely, Li Ming，普通议论文删去。",
+        paras: [
+          "Dear Sir/Madam,",
+          "Recently, we have **confronted** the **pressing issue** that __________. As a student, I would like to put forward some **feasible** suggestions to **address** it.",
+          "First of all, it is **crucial** to __________. Besides, we should also **take the initiative** to __________. Last but not least, it is **advisable** to __________, which will help **tackle** the root cause of the problem.",
+          "I firmly believe these measures will make a **substantial** difference. I would genuinely appreciate it if my suggestions could be taken into consideration.",
+          "Yours sincerely, Li Ming"
+        ]
+      },
+      {
+        title: "模板三：现象展望型（科技 / 未来升级版）",
+        note: "适用：AI、短视频、网课、快递、绿色科技等。已扩充细节填空位，字数稳达 130–160 词。",
+        paras: [
+          "With the rapid development of society and technology, __________ is playing an increasingly **pivotal** role in our daily life.",
+          "On the one hand, it brings us **considerable** convenience and significantly **boosts** our efficiency. For instance, __________. On the other hand, it may also **trigger** some **drawbacks**, such as __________, which could have a **detrimental impact** on __________.",
+          "From my **perspective**, we should **adopt feasible measures** to __________. In conclusion, if **utilized** properly, __________ will surely pave the way for a brighter and more **sustainable** future."
+        ]
+      }
+    ];
+
+    /* ================= 4. DATA: CRAM PLAN & PACKING ================= */
+    const PLAN_ITEMS = [
+      { id: 0, time: "第 1–25 分钟", text: "急救段落翻译：刷完 30 个高频词 + 3 条救命句型", jumpTab: "trans", jumpLabel: "去背翻译 →" },
+      { id: 1, time: "第 25–35 分钟", text: "速记下方「仔细阅读」与「段落匹配」保命法则" },
+      { id: 2, time: "第 35–45 分钟", text: "听力热耳 5 分钟 + 牢记明早 10:05 收卡时间轴" },
+      { id: 3, time: "第 45–55 分钟", text: "睡前锁记忆：过一遍作文骨架 + 闪卡速刷手写生词", jumpTab: "essay", jumpLabel: "看作文模板 →" },
+      { id: 4, time: "第 55–60 分钟", text: "核对下方考场备品清单，11:30 准点关灯睡觉" }
+    ];
+
+    const PACKING_ITEMS = [
+      "身份证原件",
+      "纸质准考证",
+      "学生证 / 校园卡",
+      "调频耳机 + 新电池（今晚试一下开关有电！）",
+      "2B 涂卡铅笔 + 橡皮",
+      "2 支 0.5mm 黑色签字笔",
+      "指针机械手表（严禁智能手表/手环）"
+    ];
+
+    /* ================= 5. STORAGE & STATE ================= */
+    const STORE_KEY = "cet4_aio_v1";
+    const TAG_META = {
+      handwritten: { label: "手写笔记", cls: "tag-handwritten" },
+      core: { label: "系统核心", cls: "tag-core" },
+      confusable: { label: "形近易混", cls: "tag-confusable" }
+    };
+    const COUNT_OPTS = [
+      { val: 15, label: "15词极速" },
+      { val: 30, label: "30词冲刺" },
+      { val: 999, label: "全部刷完" }
+    ];
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        const def = {
+          theme: "light",
+          wrongWords: [],
+          masteredWords: [],
+          autoNext: true,
+          todayDate: todayStr(),
+          todayCount: 0,
+          transMastered: [],
+          planChecked: [],
+          packChecked: []
+        };
+        if (!raw) return def;
+        const p = Object.assign(def, JSON.parse(raw));
+        if (p.todayDate !== todayStr()) { p.todayDate = todayStr(); p.todayCount = 0; }
+        return p;
+      } catch (e) {
+        return { theme: "light", wrongWords: [], masteredWords: [], autoNext: true, todayDate: todayStr(), todayCount: 0, transMastered: [], planChecked: [], packChecked: [] };
+      }
+    }
+
+    let store = loadStore();
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    // Runtime state
+    let currentTab = "vocab";
+    let vMode = "en2zh";
+    let vFilter = "all";
+    let vCountIdx = 0;
+    let vSession = [];
+    let vIdx = 0;
+    let vOpts = [];
+    let vAnswered = false;
+    let vSelected = -1;
+    let vFcFlipped = false;
+    let vCorrect = 0;
+    let vTotalAns = 0;
+    let vStreak = 0;
+    let vReport = false;
+    let vAutoTimer = null;
+
+    let transMasked = false;
+    let activeTplIdx = 0;
+    let sheetTab = "all";
+    let sheetMasked = false;
+
+    // 60-min Timer
+    let cramSec = 3600;
+    let cramTimerId = null;
+    let cramRunning = false;
+
+    /* ================= 6. UTILITIES ================= */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speakText(text, e) {
+      if (e) e.stopPropagation();
+      try {
+        if (!("speechSynthesis" in window)) { showToast("当前浏览器不支持语音朗读"); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, "").split("/")[0].trim());
+        u.lang = "en-US";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (err) {}
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ 已复制到剪贴板！");
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("✅ 已复制到剪贴板！"));
+        } else {
+          showToast("复制失败，请手动长按复制");
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ================= 7. THEME & TAB NAVIGATION ================= */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", store.theme);
+      document.getElementById("btn-theme").textContent = store.theme === "dark" ? "☀️ 日间" : "🌙 夜间";
+    }
+
+    function toggleTheme() {
+      store.theme = store.theme === "dark" ? "light" : "dark";
+      saveStore();
+      applyTheme();
+    }
+
+    function switchMainTab(tab) {
+      currentTab = tab;
+      const titles = { vocab: "考前终极一体机", trans: "段落翻译急救", essay: "三大高分作文模板", cram: "考前 1 小时冲刺" };
+      document.getElementById("header-title").textContent = titles[tab];
+      document.getElementById("btn-open-sheet").classList.toggle("hidden", tab !== "vocab");
+
+      ["vocab", "trans", "essay", "cram"].forEach(t => {
+        document.getElementById(`pane-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      document.getElementById("viewport").scrollTop = 0;
+    }
+
+    /* ================= 8. TAB 1: VOCAB QUIZ LOGIC ================= */
+    function startVocabSession(customList = null) {
+      clearTimeout(vAutoTimer);
+      let pool = customList;
+      if (!pool) {
+        if (vFilter === "all") pool = VOCAB;
+        else if (vFilter === "wrong") pool = VOCAB.filter(v => store.wrongWords.includes(v.word));
+        else pool = VOCAB.filter(v => v.tag === vFilter);
+      }
+      const limit = COUNT_OPTS[vCountIdx].val;
+      const shuf = shuffle(pool);
+      vSession = customList ? shuf : shuf.slice(0, Math.min(limit, shuf.length));
+      vIdx = 0; vAnswered = false; vSelected = -1; vFcFlipped = false;
+      vCorrect = 0; vTotalAns = 0; vStreak = 0; vReport = false;
+
+      if (vSession.length > 0 && vMode !== "flashcard") buildVocabOptions();
+      renderVocab();
+    }
+
+    function buildVocabOptions() {
+      const target = vSession[vIdx];
+      const dist = [];
+      if (target.confusableWith) {
+        const pair = VOCAB.find(v => v.word === target.confusableWith);
+        if (pair) dist.push(pair);
+      }
+      const pool = shuffle(VOCAB.filter(v => v.word !== target.word && !dist.some(d => d.word === v.word)));
+      const samePos = pool.filter(v => v.pos === target.pos);
+      const others = pool.filter(v => v.pos !== target.pos);
+      for (const c of [...samePos, ...others]) {
+        if (dist.length >= 3) break;
+        dist.push(c);
+      }
+      vOpts = shuffle([target, ...dist]);
+    }
+
+    function setVocabMode(m) {
+      vMode = m;
+      ["en2zh", "zh2en", "flashcard"].forEach(x => document.getElementById(`vmode-${x}`).classList.toggle("active", x === m));
+      startVocabSession();
+    }
+
+    function setVocabFilter(f) {
+      vFilter = f;
+      document.querySelectorAll("[data-vfilter]").forEach(el => el.classList.toggle("active", el.dataset.vfilter === f));
+      startVocabSession();
+    }
+
+    function cycleVocabCount() {
+      vCountIdx = (vCountIdx + 1) % COUNT_OPTS.length;
+      document.getElementById("btn-vcount").textContent = `${COUNT_OPTS[vCountIdx].label} ▾`;
+      startVocabSession();
+    }
+
+    function selectVocabOption(idx) {
+      if (vAnswered) return;
+      vAnswered = true;
+      vSelected = idx;
+      const target = vSession[vIdx];
+      const isRight = vOpts[idx].word === target.word;
+      vTotalAns++;
+      store.todayCount++;
+      if (isRight) {
+        vCorrect++;
+        vStreak++;
+      } else {
+        vStreak = 0;
+        if (!store.wrongWords.includes(target.word)) store.wrongWords.unshift(target.word);
+      }
+      saveStore();
+      renderVocab();
+
+      if (isRight && store.autoNext) {
+        vAutoTimer = setTimeout(nextVocab, 650);
+      }
+    }
+
+    function nextVocab() {
+      clearTimeout(vAutoTimer);
+      if (vIdx < vSession.length - 1) {
+        vIdx++;
+        vAnswered = false; vSelected = -1; vFcFlipped = false;
+        if (vMode !== "flashcard") buildVocabOptions();
+        renderVocab();
+      } else {
+        vReport = true;
+        renderVocab();
+      }
+    }
+
+    function handleFlashcard(known) {
+      const target = vSession[vIdx];
+      vTotalAns++;
+      store.todayCount++;
+      if (known) {
+        vCorrect++; vStreak++;
+      } else {
+        vStreak = 0;
+        if (!store.wrongWords.includes(target.word)) store.wrongWords.unshift(target.word);
+        showToast(`已加入错题本：${target.word}`);
+      }
+      saveStore();
+      nextVocab();
+    }
+
+    function toggleAutoNext() {
+      store.autoNext = !store.autoNext;
+      saveStore();
+      renderVocab();
+    }
+
+    function renderVocab() {
+      document.getElementById("pill-vwrong").textContent = `错题本(${store.wrongWords.length})`;
+      const acc = vTotalAns === 0 ? 0 : Math.round((vCorrect / vTotalAns) * 100);
+      document.getElementById("v-acc").textContent = `${acc}%`;
+      document.getElementById("v-streak").textContent = vStreak;
+
+      const total = vSession.length;
+      document.getElementById("v-progress-text").textContent = total === 0 ? "0 / 0" : (vReport ? `已完成 ${total} 词` : `第 ${vIdx + 1} / ${total} 题`);
+      document.getElementById("v-progress-bar").style.width = total === 0 ? "0%" : `${vReport ? 100 : Math.round((vIdx / total) * 100)}%`;
+
+      const stage = document.getElementById("vocab-stage");
+
+      if (total === 0) {
+        stage.innerHTML = `
+          <div class="card" style="text-align:center;padding:36px 16px;">
+            <div style="font-size:38px;margin-bottom:8px;">🎉</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">当前分类暂无单词</div>
+            <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">${vFilter === "wrong" ? "错题本是空的，继续保持！" : "切换其他分类开始刷词吧。"}</div>
+            <button class="btn-full btn-primary" onclick="setVocabFilter('all')">切回全部高频</button>
+          </div>`;
+        return;
+      }
+
+      if (vReport) {
+        const pct = Math.round((vCorrect / total) * 100);
+        stage.innerHTML = `
+          <div class="card" style="text-align:center;padding:24px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-muted);">本轮测验完成</div>
+            <div style="font-size:40px;font-weight:800;color:var(--primary-light);margin:8px 0;">${pct}%</div>
+            <div style="font-size:14px;color:var(--text-sec);margin-bottom:18px;">答对 ${vCorrect} / ${total} 词 · 今日累计刷词 ${store.todayCount} 个</div>
+            <div style="display:flex;gap:10px;">
+              ${store.wrongWords.length > 0 ? `<button class="btn-full btn-danger-soft" style="flex:1;" onclick="setVocabFilter('wrong')">刷错题本(${store.wrongWords.length})</button>` : ""}
+              <button class="btn-full btn-primary" style="flex:1;" onclick="startVocabSession()">再来一轮 ↻</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const item = vSession[vIdx];
+      const meta = TAG_META[item.tag];
+
+      if (vMode === "flashcard") {
+        stage.innerHTML = `
+          <div class="fc-scene">
+            <div class="fc-card ${vFcFlipped ? "flipped" : ""}" id="fc-card" onclick="vFcFlipped=!vFcFlipped;this.classList.toggle('flipped',vFcFlipped)">
+              <div class="fc-face">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12px;font-weight:700;color:var(--text-muted);">点击翻转看释义</span>
+                  <span class="tag-badge ${meta.cls}">${meta.label}</span>
+                </div>
+                <div style="text-align:center;margin:auto 0;">
+                  <div class="q-main-word" style="font-size:32px;">${item.word}</div>
+                  <span class="pos-chip">${item.pos}</span>
+                  <div style="margin-top:12px;display:flex;justify-content:center;">
+                    <button class="btn-speak" onclick="speakText('${item.word.replace(/'/g,"\\'")}', event)">🔊</button>
+                  </div>
+                </div>
+                <div style="text-align:center;font-size:12px;color:var(--text-muted);">左滑不认识 · 右滑认识</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:13px;font-weight:700;color:var(--text-muted);">${item.word} (${item.pos})</span>
+                  <span class="tag-badge ${meta.cls}">${meta.label}</span>
+                </div>
+                <div style="text-align:center;margin:auto 0;">
+                  <div style="font-size:23px;font-weight:800;color:var(--primary-light);margin-bottom:12px;">${item.zh}</div>
+                  <div style="background:var(--card-sub);padding:11px 14px;border-radius:12px;font-size:13.5px;color:var(--text-sec);text-align:left;">
+                    <strong>高频搭配 / 辨析：</strong>${item.tip}
+                  </div>
+                </div>
+                <div style="text-align:center;font-size:12px;color:var(--text-muted);">点击翻回正面</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <button class="btn-full btn-danger-soft" style="flex:1;" onclick="handleFlashcard(false)">不认识 · 入错题</button>
+            <button class="btn-full btn-success" style="flex:1;" onclick="handleFlashcard(true)">认识 · 下一个</button>
+          </div>`;
+        bindSwipe();
+        return;
+      }
+
+      // Multiple Choice (en2zh / zh2en)
+      const isEn = vMode === "en2zh";
+      const letters = ["A", "B", "C", "D"];
+      const qHtml = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="pos-chip" style="margin-top:0;">${item.pos}</span>
+            <span class="tag-badge ${meta.cls}">${meta.label}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="q-main-word ${isEn ? "" : "zh"}">${isEn ? item.word : item.zh}</div>
+            ${isEn ? `<button class="btn-speak" onclick="speakText('${item.word.replace(/'/g,"\\'")}', event)">🔊</button>` : ""}
+          </div>
+        </div>`;
+
+      const optsHtml = vOpts.map((o, i) => {
+        let cls = "opt-btn";
+        let icon = "";
+        if (vAnswered) {
+          if (o.word === item.word) { cls += " correct"; icon = `<span style="color:var(--success);font-weight:800;">✓</span>`; }
+          else if (i === vSelected) { cls += " wrong"; icon = `<span style="color:var(--danger);font-weight:800;">✗</span>`; }
+          else cls += " dimmed";
+        }
+        return `
+          <button class="${cls}" ${vAnswered ? "disabled" : ""} onclick="selectVocabOption(${i})">
+            <div class="opt-left">
+              <span class="opt-letter">${letters[i]}</span>
+              <span class="opt-text">${isEn ? o.zh : o.word}</span>
+            </div>
+            ${icon}
+          </button>`;
+      }).join("");
+
+      const tipHtml = vAnswered ? `
+        <div class="tip-box ${vOpts[vSelected].word === item.word ? "ok" : "err"}">
+          <div style="font-weight:800;color:var(--text);display:flex;justify-content:space-between;margin-bottom:3px;">
+            <span>${vOpts[vSelected].word === item.word ? "✅ 答对了" : `❌ 正确：${item.word} (${item.zh})`}</span>
+            <button style="color:var(--primary-light);font-weight:700;" onclick="speakText('${item.word.replace(/'/g,"\\'")}', event)">🔊 朗读</button>
+          </div>
+          <div>📌 ${item.tip}</div>
+        </div>` : "";
+
+      stage.innerHTML = `
+        ${qHtml}
+        <div class="opt-list">${optsHtml}</div>
+        ${tipHtml}
+        <div class="action-row">
+          <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="toggleAutoNext()">
+            <div class="switch ${store.autoNext ? "on" : ""}"></div>
+            <span style="font-size:13px;font-weight:700;color:var(--text-sec);">答对自动跳</span>
+          </div>
+          <button class="btn-full btn-primary" style="min-width:130px;" ${!vAnswered ? "disabled" : ""} onclick="nextVocab()">
+            ${vIdx >= total - 1 ? "看战报 →" : "下一题 →"}
+          </button>
+        </div>`;
+    }
+
+    function bindSwipe() {
+      const card = document.getElementById("fc-card");
+      if (!card) return;
+      let sx = 0, sy = 0;
+      card.addEventListener("touchstart", e => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+      card.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          handleFlashcard(dx > 0);
+        }
+      }, { passive: true });
+    }
+
+    /* ================= 9. TAB 2: TRANSLATION LOGIC ================= */
+    function toggleTransMask() {
+      transMasked = !transMasked;
+      document.getElementById("trans-mask-switch").classList.toggle("on", transMasked);
+      renderTranslation();
+    }
+
+    function toggleTransMastered(id, e) {
+      e.stopPropagation();
+      if (store.transMastered.includes(id)) {
+        store.transMastered = store.transMastered.filter(x => x !== id);
+      } else {
+        store.transMastered.push(id);
+      }
+      saveStore();
+      renderTranslation();
+    }
+
+    function renderTranslation() {
+      document.getElementById("trans-mastered-count").textContent = store.transMastered.length;
+      const container = document.getElementById("trans-list-container");
+      container.innerHTML = TRANS_GROUPS.map(g => `
+        <div>
+          <div class="section-title" style="margin-bottom:8px;">${g.title}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${g.items.map(it => {
+              const done = store.transMastered.includes(it.id);
+              return `
+                <div class="trans-item ${done ? "done" : ""}" onclick="const el=this.querySelector('.trans-en');el.classList.remove('masked');">
+                  <div style="min-width:0;flex:1;">
+                    <div class="trans-zh">${it.zh}</div>
+                    <div class="trans-en ${transMasked ? "masked" : ""}">${it.en}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                    <button class="btn-speak" style="width:36px;height:36px;font-size:15px;" onclick="speakText('${it.en.replace(/'/g,"\\'")}', event)">🔊</button>
+                    <button class="check-circle ${done ? "checked" : ""}" onclick="toggleTransMastered('${it.id}', event)" aria-label="标已背">✓</button>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ================= 10. TAB 3: ESSAY TEMPLATES LOGIC ================= */
+    function selectTemplate(idx) {
+      activeTplIdx = idx;
+      [0, 1, 2].forEach(i => document.getElementById(`tbtn-${i}`).classList.toggle("active", i === idx));
+      renderTemplate();
+    }
+
+    function renderTemplate() {
+      const t = TEMPLATES[activeTplIdx];
+      const parasHtml = t.paras.map(p => `<p>${p.replace(/\*\*(.*?)\*\*/g, '<span class="kw">$1</span>')}</p>`).join("");
+      document.getElementById("template-card").innerHTML = `
+        <div class="section-title">
+          <span>${t.title}</span>
+          <button class="top-pill-btn" onclick="copyTemplate()">📋 一键复制</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--amber);font-weight:700;margin-bottom:10px;">${t.note}</div>
+        <div class="tpl-paper">${parasHtml}</div>
+      `;
+    }
+
+    function copyTemplate() {
+      const t = TEMPLATES[activeTplIdx];
+      const plain = t.paras.map(p => p.replace(/\*\*(.*?)\*\*/g, "$1")).join("\n\n");
+      copyText(plain);
+    }
+
+    /* ================= 11. TAB 4: CRAM CHECKLIST LOGIC ================= */
+    function renderCram() {
+      document.getElementById("plan-progress-badge").textContent = `${store.planChecked.length} / ${PLAN_ITEMS.length}`;
+      document.getElementById("plan-list").innerHTML = PLAN_ITEMS.map(p => {
+        const done = store.planChecked.includes(p.id);
+        return `
+          <div class="check-row ${done ? "done" : ""}" onclick="togglePlan(${p.id})">
+            <div class="cr-box">✓</div>
+            <div style="flex:1;">
+              <div class="cr-title" style="font-size:13.5px;font-weight:700;">${p.time} · ${p.text}</div>
+              ${p.jumpTab ? `<button class="jump-chip" onclick="event.stopPropagation();switchMainTab('${p.jumpTab}')">${p.jumpLabel}</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("pack-progress-badge").textContent = `${store.packChecked.length} / ${PACKING_ITEMS.length}`;
+      document.getElementById("pack-list").innerHTML = PACKING_ITEMS.map((label, idx) => {
+        const done = store.packChecked.includes(idx);
+        return `
+          <div class="check-row ${done ? "done" : ""}" onclick="togglePack(${idx})">
+            <div class="cr-box">✓</div>
+            <div class="cr-title" style="font-size:14px;font-weight:600;">${label}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function togglePlan(id) {
+      if (store.planChecked.includes(id)) store.planChecked = store.planChecked.filter(x => x !== id);
+      else store.planChecked.push(id);
+      saveStore();
+      renderCram();
+    }
+
+    function togglePack(idx) {
+      if (store.packChecked.includes(idx)) {
+        store.packChecked = store.packChecked.filter(x => x !== idx);
+      } else {
+        store.packChecked.push(idx);
+        if (store.packChecked.length === PACKING_ITEMS.length) {
+          showToast("🎉 装备齐全，今晚安心睡觉，明天四级必过！");
+        }
+      }
+      saveStore();
+      renderCram();
+    }
+
+    function toggleAcc(id) {
+      const body = document.getElementById(id);
+      const arrow = document.getElementById(`arrow-${id}`);
+      const isHidden = body.classList.toggle("hidden");
+      arrow.textContent = isHidden ? "▼" : "▲";
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(cramSec / 60);
+      const s = cramSec % 60;
+      document.getElementById("cram-timer").textContent = `${m < 10 ? "0" : ""}${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function toggleCramTimer() {
+      if (cramRunning) {
+        cramRunning = false;
+        clearInterval(cramTimerId);
+        document.getElementById("btn-timer-toggle").textContent = "▶ 继续";
+      } else {
+        cramRunning = true;
+        document.getElementById("btn-timer-toggle").textContent = "⏸ 暂停";
+        cramTimerId = setInterval(() => {
+          if (cramSec > 0) { cramSec--; updateTimerUI(); }
+          else {
+            cramRunning = false;
+            clearInterval(cramTimerId);
+            document.getElementById("btn-timer-toggle").textContent = "▶ 开始";
+            showToast("⏰ 60 分钟突击结束，快关灯睡觉吧！");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetCramTimer() {
+      cramRunning = false;
+      clearInterval(cramTimerId);
+      cramSec = 3600;
+      updateTimerUI();
+      document.getElementById("btn-timer-toggle").textContent = "▶ 开始";
+    }
+
+    /* ================= 12. BOTTOM SHEET (VOCAB LIST) ================= */
+    function openSheet() {
+      document.getElementById("sheet-today").textContent = `今日已刷 ${store.todayCount} 词`;
+      document.getElementById("sheet-backdrop").classList.add("open");
+      renderSheetList();
+    }
+
+    function closeSheet() {
+      document.getElementById("sheet-backdrop").classList.remove("open");
+    }
+
+    function setSheetTab(t) {
+      sheetTab = t;
+      ["all", "handwritten", "wrong"].forEach(x => document.getElementById(`stab-${x}`).classList.toggle("active", x === t));
+      renderSheetList();
+    }
+
+    function toggleSheetMask() {
+      sheetMasked = !sheetMasked;
+      document.getElementById("sheet-mask-switch").classList.toggle("on", sheetMasked);
+      renderSheetList();
+    }
+
+    function renderSheetList() {
+      const q = (document.getElementById("sheet-search").value || "").trim().toLowerCase();
+      let list = VOCAB;
+      if (sheetTab === "handwritten") list = list.filter(v => v.tag === "handwritten");
+      else if (sheetTab === "wrong") list = list.filter(v => store.wrongWords.includes(v.word));
+      if (q) list = list.filter(v => v.word.toLowerCase().includes(q) || v.zh.includes(q) || v.tip.toLowerCase().includes(q));
+
+      const box = document.getElementById("sheet-list");
+      if (list.length === 0) {
+        box.innerHTML = `<div style="text-align:center;padding:36px;color:var(--text-muted);font-size:14px;">没有匹配的单词</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(v => {
+        const meta = TAG_META[v.tag];
+        const isWrong = store.wrongWords.includes(v.word);
+        return `
+          <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;" onclick="const z=this.querySelector('.vr-zh');if(z)z.classList.remove('masked');">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:15.5px;">${v.word}</strong>
+                <span style="font-size:12px;color:var(--text-muted);">${v.pos}</span>
+                <span class="tag-badge ${meta.cls}" style="font-size:10px;padding:1px 6px;">${meta.label}</span>
+              </div>
+              <div class="vr-zh ${sheetMasked ? "masked" : ""}" style="font-size:13.5px;color:var(--text-sec);margin-top:3px;">${v.zh}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${v.tip}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="btn-speak" style="width:34px;height:34px;font-size:14px;" onclick="speakText('${v.word.replace(/'/g,"\\'")}', event)">🔊</button>
+              ${isWrong ? `<button class="theme-btn" style="color:var(--danger);padding:0 9px;" onclick="event.stopPropagation();store.wrongWords=store.wrongWords.filter(w=>w!=='${v.word.replace(/'/g,"\\'")}');saveStore();renderSheetList();renderVocab();">✕</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    /* ================= 13. INIT ================= */
+    window.onload = function () {
+      applyTheme();
+      startVocabSession();
+      renderTranslation();
+      renderTemplate();
+      renderCram();
+      updateTimerUI();
+    };
+  </script>
+</body>
+</html>
