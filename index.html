@@ -107,7 +107,7 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 [data-theme=dark] .hero::before { background:linear-gradient(90deg,#201f1c 0%,#23211dea 22%,#231f1959 62%,#211e1a40); }
 [data-theme=dark] .terrain { filter:brightness(.68) saturate(.85); }
 [data-theme=dark] .hero::after { background-image:radial-gradient(circle,#fff6 .75px,transparent .9px); }
-.hero-inner { position:relative; height:clamp(305px,24vw,392px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.hero-inner { position:relative; min-height:clamp(320px,25vw,405px); height:auto; padding:26px 0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
 .hero-eyebrow { display:flex; align-items:center; gap:12px; font:700 12px/1.2 var(--mono); letter-spacing:2.6px; }
 .hero-eyebrow::before {
   content:''; width:36px; height:13px; transform:skew(-29deg); margin-left:4px;
@@ -121,9 +121,44 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .summary i { width:1px; height:13px; background:currentColor; opacity:.36; margin:0 16px; transform:skew(-15deg); }
 .save-state { gap:7px; }
 .save-state .ic { width:16px; height:16px; }
+.live-metrics {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  margin-top:12px;
+}
+.live-chip {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 12px;
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  border:1px solid var(--border-strong);
+  font-size:12.5px; line-height:1.2; color:var(--text-body);
+  font-variant-numeric:tabular-nums;
+}
+.live-chip--online { border-left:3px solid var(--ok); }
+.live-chip--reg { border-left:3px solid var(--signal); }
+.live-chip .ic { width:14px; height:14px; color:var(--muted); }
+.live-dot {
+  width:7px; height:7px; border-radius:999px; flex:none;
+  background:var(--muted); opacity:.65;
+}
+.live-metrics[data-live-state="live"] .live-dot {
+  background:var(--ok); opacity:1;
+  box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 48%, transparent);
+  animation:livePulse 2.2s ease-out infinite;
+}
+@keyframes livePulse {
+  0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 48%, transparent); }
+  70% { box-shadow:0 0 0 6px transparent; }
+  100% { box-shadow:0 0 0 0 transparent; }
+}
+.live-num {
+  color:var(--text); font:700 15px/1 var(--mono);
+  min-width:1.1ch; text-align:center;
+}
+.live-unit { color:var(--muted); font-size:11.5px; }
+.live-metrics[data-live-state="offline"] .live-chip { opacity:.78; }
 .search-wrap {
   display:flex; align-items:center; background:var(--surface);
-  margin-top:30px; width:min(480px,46%); height:52px; color:var(--text);
+  margin-top:22px; width:min(480px,46%); height:52px; color:var(--text);
   box-shadow:0 4px 16px #12181d0e,0 0 0 1px #363a400f;
 }
 .search-wrap:focus-within { box-shadow:0 0 0 2px var(--text), 0 6px 18px #1013171c; }
@@ -316,7 +351,26 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .roadmap-status,.roadmap-note { color:var(--muted); font-size:12px; }
 .roadmap-status { white-space:nowrap; }
 .roadmap-status.live { color:var(--ok); }
-footer { color:var(--muted); text-align:center; padding:26px 0 36px; font-size:12px; }
+footer.site-footer {
+  color:var(--muted); padding:26px 0 36px; font-size:12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px;
+  text-align:center;
+}
+.footer-admin-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:4px 10px; border:1px solid var(--border-strong);
+  background:var(--surface); color:var(--muted);
+  font-size:11.5px; font-weight:600; line-height:1.3;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.footer-admin-btn .ic { width:13px; height:13px; }
+.footer-admin-btn:hover {
+  border-color:var(--text); color:var(--text); background:var(--surface-2);
+}
+.admin-shortcut-btn {
+  margin-top:10px; border-style:dashed; color:var(--text-body);
+}
+.admin-shortcut-btn:hover { border-style:solid; border-color:var(--text); }
 .btn { font-size:13px; font-weight:600; padding:10px 16px; min-height:40px; color:var(--text); border:1px solid var(--border-strong); background:var(--surface); }
 .btn:hover { background:var(--surface-2); }
 html:has(dialog[open]) { overflow:hidden; }
@@ -501,6 +555,143 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .btn.primary:hover { background:#f4c800; color:#111; border-color:#f4c800; }
 #account-btn.first-visit .ic { stroke-width:2.2; }
 
+/* Admin login & dashboard modal */
+#admin-modal { width:min(470px,calc(100% - 28px)); }
+#admin-modal.is-dashboard { width:min(880px,calc(100% - 28px)); }
+#admin-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
+.admin-eyebrow {
+  font:700 10.5px/1.2 var(--mono); letter-spacing:2px; color:var(--muted);
+  margin-bottom:4px;
+}
+.admin-toolbar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+  padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--border);
+}
+.admin-identity-wrap {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:12.5px; color:var(--muted);
+}
+.admin-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--ink); color:var(--signal);
+  font:700 12px/1 var(--mono); padding:5px 9px;
+}
+.admin-badge::before {
+  content:''; width:6px; height:6px; background:var(--signal);
+}
+.admin-toolbar-actions { display:flex; align-items:center; gap:8px; }
+.admin-btn-sm {
+  min-height:34px; padding:0 12px; font-size:12.5px;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.admin-btn-sm .ic { width:14px; height:14px; }
+.admin-kpi-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
+  margin-bottom:16px;
+}
+.admin-kpi {
+  background:var(--bg); border:1px solid var(--border);
+  border-top:2px solid var(--border-strong);
+  padding:12px 13px;
+}
+.admin-kpi--online { border-top-color:var(--ok); }
+.admin-kpi--total { border-top-color:var(--signal); }
+.admin-kpi-label {
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; color:var(--muted); margin-bottom:6px;
+}
+.admin-kpi-dot {
+  width:7px; height:7px; border-radius:999px; background:var(--ok); flex:none;
+}
+.admin-kpi-val {
+  font:700 26px/1.1 var(--mono); color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.admin-kpi-sub {
+  margin-top:5px; font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums;
+}
+.admin-section { margin-top:16px; }
+.admin-section-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:9px;
+}
+.admin-section-title {
+  font-size:13px; font-weight:750; color:var(--text);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.admin-section-title::before {
+  content:''; width:4px; height:12px; background:var(--signal);
+}
+.admin-pages-strip {
+  display:flex; flex-wrap:wrap; gap:7px;
+}
+.admin-page-chip {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 10px; font-size:12px;
+  background:var(--bg); border:1px solid var(--border); color:var(--text-body);
+}
+.admin-page-chip b {
+  font:700 12px/1 var(--mono); color:var(--ok);
+}
+.admin-empty-hint {
+  font-size:12px; color:var(--muted); padding:8px 10px;
+  background:var(--bg); border:1px dashed var(--border-strong);
+}
+.admin-filters {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  margin-bottom:10px;
+}
+.admin-search {
+  flex:1 1 200px; min-width:0; height:36px;
+  padding:0 11px; font-size:13px;
+  background:var(--bg); border:1px solid var(--border); color:var(--text);
+}
+.admin-search:focus { outline:none; background:var(--surface); border-color:var(--text); }
+.admin-toggle {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; color:var(--text-body); cursor:pointer; white-space:nowrap;
+}
+.admin-toggle input { accent-color:var(--text); }
+.admin-count {
+  font:600 12px var(--mono); color:var(--muted); margin-left:auto; white-space:nowrap;
+}
+.admin-table-wrap {
+  border:1px solid var(--border); overflow-x:auto; max-height:330px; overflow-y:auto;
+  background:var(--surface);
+}
+.admin-table {
+  width:100%; border-collapse:collapse; font-size:12.5px; min-width:600px;
+  font-variant-numeric:tabular-nums;
+}
+.admin-table th {
+  position:sticky; top:0; z-index:1;
+  background:var(--surface-2); color:var(--muted);
+  font-size:11.5px; font-weight:700; text-align:left;
+  padding:8px 10px; border-bottom:1px solid var(--border-strong);
+  white-space:nowrap;
+}
+.admin-table td {
+  padding:9px 10px; border-bottom:1px solid var(--border);
+  vertical-align:middle; color:var(--text-body);
+}
+.admin-table tr:last-child td { border-bottom:none; }
+.admin-table tbody tr:hover td { background:var(--bg); }
+.adm-user-cell { display:flex; align-items:center; gap:7px; color:var(--text); font-weight:650; }
+.adm-status-dot { width:7px; height:7px; border-radius:999px; background:var(--border-strong); flex:none; }
+.adm-status-dot.online { background:var(--ok); }
+.adm-tag {
+  font:700 10.5px/1 var(--sans); padding:3px 5px;
+  border:1px solid var(--border-strong); color:var(--muted); white-space:nowrap;
+}
+.adm-tag--admin { background:var(--signal); color:var(--ink); border-color:var(--signal); }
+.adm-tag--test { background:var(--surface-2); color:var(--muted); }
+.adm-state-online { color:var(--ok); font-weight:650; }
+.adm-muted { color:var(--muted); font-size:11.5px; }
+.adm-mono { font-family:var(--mono); font-size:11.8px; }
+.admin-privacy-foot { margin-top:12px; }
+@media (max-width:700px) {
+  .admin-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
 @media (max-width:1240px) {
   :root { --gutter:4.6vw; }
 }
@@ -508,8 +699,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   :root { --gutter:3.5vw; --bar-height:62px; }
   .main-nav { margin-left:35px; gap:24px; }
   .topbar-right { gap:14px; }
-  .hero-inner { height:288px; }
-  .search-wrap { width:44%; margin-top:24px; height:48px; }
+  .hero-inner { min-height:298px; height:auto; padding:24px 0; }
+  .search-wrap { width:44%; margin-top:18px; height:48px; }
   .terrain { object-position:57% 50%; }
   .hero::before { background:linear-gradient(90deg,#f8f7f4ec 8%,#f8f7f4c2 32%,transparent 63%); }
   .brand { font-size:21px; gap:7px; }
@@ -538,13 +729,13 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .account-btn { padding:0 10px; height:33px; gap:6px; font-size:12px; }
   .account-btn .ic { width:17px; height:17px; }
   #account-btn-text { max-width:96px; }
-  .hero-inner { height:262px; }
+  .hero-inner { min-height:274px; height:auto; padding:22px 0; }
   .hero h1 { font-size:44px; margin:10px 0 14px -2px; }
   .hero-eyebrow { font-size:10px; gap:8px; letter-spacing:2px; }
   .hero-eyebrow::before { height:11px; width:28px; background:repeating-linear-gradient(90deg,var(--signal) 0 7px, transparent 7px 10px); }
   .terrain { object-position:61% center; }
   .hero::before { background:linear-gradient(90deg,#f6f5f2f5 6%,#f6f5f2b3 36%,transparent 70%); }
-  .search-wrap { width:min(80%,380px); height:46px; margin-top:25px; }
+  .search-wrap { width:min(80%,380px); height:46px; margin-top:18px; }
   .search-go { width:52px; }
   .search-wrap kbd,.telemetry { display:none; }
   .modal-sheet { padding:18px; }
@@ -553,14 +744,17 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 }
 @media (max-width:640px) {
   :root { --gutter:16px; }
-  .hero-inner { height:238px; }
+  .hero-inner { min-height:256px; height:auto; padding:20px 0; }
   .hero h1 { font-size:clamp(32px,8.9vw,44px); }
   .terrain { object-position:64% center; }
   .hero::before { background:linear-gradient(90deg,#faf8f4f5 4%,#faf8f4bd 35%,transparent 66%); }
   .save-state,#top-summary-val i:last-child { display:none; }
   .summary { font-size:12px; }
   .summary b { font-size:16px; }
-  .search-wrap { width:100%; margin-top:26px; }
+  .live-metrics { gap:7px; margin-top:10px; }
+  .live-chip { padding:5px 9px; font-size:11.5px; }
+  .live-num { font-size:14px; }
+  .search-wrap { width:100%; margin-top:18px; }
   .search-wrap > .ic { margin:0 11px 0 14px; width:18px; height:18px; }
   #search-input { font-size:13px; }
   .drawer-body { gap:25px; }
@@ -588,6 +782,10 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .account-btn .ic { display:none; }
   .progress-head { font-size:11px; }
   .progress-extras { gap:4px; }
+  .live-metrics { gap:6px; }
+  .live-chip { padding:5px 7px; gap:4px; font-size:11px; }
+  .live-num { font-size:13px; }
+  .live-unit { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none !important; animation:none !important; }
@@ -612,6 +810,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3zM7 3v7h9V3M7 21v-7h10v7"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 7.5a3 3 0 0 1 0 5.8M18 14.2a5.2 5.2 0 0 1 3.5 5.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7"/></symbol>
 </svg>
 
 <header class="topbar">
@@ -647,6 +848,20 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       <div class="summary" id="top-summary">
         <span id="top-summary-val"></span>
         <span class="save-state"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span id="save-label">进度自动保存在本地</span></span>
+      </div>
+      <div class="live-metrics" id="live-metrics" data-live-state="loading" aria-label="站点实时数据">
+        <div class="live-chip live-chip--online" id="live-online-chip" title="近 2 分钟内全站任意页面正在复习的人数（含访客与登录用户）">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-label">现在正在学习</span>
+          <b class="live-num" id="stat-online-now">--</b>
+          <span class="live-unit">人</span>
+        </div>
+        <div class="live-chip live-chip--reg" id="live-reg-chip" title="StudyHub 累计注册云端账号总数">
+          <svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>
+          <span class="live-label">累计注册</span>
+          <b class="live-num" id="stat-registered-users">--</b>
+          <span class="live-unit">人</span>
+        </div>
       </div>
       <form class="search-wrap" id="search-wrap" role="search">
         <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -696,7 +911,13 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
     </details>
   </div>
 </main>
-<footer class="wrap" id="site-footer"></footer>
+<footer class="wrap site-footer" id="site-footer">
+  <span class="footer-note" id="site-footer-text"></span>
+  <button type="button" class="footer-admin-btn" id="admin-entry-btn" aria-haspopup="dialog" title="站点管理员登录入口">
+    <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+    <span>管理员入口</span>
+  </button>
+</footer>
 
 <dialog id="progress-modal" class="modal-backdrop" aria-labelledby="progress-title">
   <div class="modal-sheet">
@@ -790,6 +1011,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <button type="button" class="btn" id="btn-logout">退出登录</button>
         </div>
 
+        <button type="button" class="btn btn-full admin-shortcut-btn" id="btn-account-open-admin" hidden>进入站点管理控制台</button>
+
         <label class="check-line">
           <input type="checkbox" id="logout-clear-local" />
           <span>退出时同时清空本机浏览器进度（在公共电脑 / 图书馆电脑上建议勾选）</span>
@@ -825,6 +1048,121 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <button type="button" class="btn" id="btn-gen-code">生成并复制口令</button>
           <button type="button" class="btn primary" id="btn-apply-code">导入上方口令</button>
         </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Admin Login & Dashboard Modal -->
+<dialog class="modal-backdrop" id="admin-modal" aria-labelledby="admin-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="admin-eyebrow">ADMIN CONSOLE</div>
+        <h2 class="modal-title" id="admin-modal-title">管理员登录</h2>
+      </div>
+      <button type="button" class="modal-close" id="admin-close-btn" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-msg" id="admin-msg" role="status"></div>
+
+    <div id="admin-login-view">
+      <div class="modal-tip">
+        此入口仅限站点管理员查看注册人数、在线学习人数与同步概况。校验通过服务端 Supabase Auth 与管理员白名单完成，<strong>不会覆盖你当前浏览器的本地学习进度</strong>。
+      </div>
+      <form id="admin-login-form" autocomplete="on">
+        <div class="field">
+          <label for="admin-username">管理员用户名</label>
+          <input id="admin-username" type="text" required minlength="3" maxlength="24" placeholder="请输入管理员用户名" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="admin-password">管理员密码</label>
+          <input id="admin-password" type="password" required minlength="6" placeholder="请输入管理员密码" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn primary btn-full" id="admin-login-submit">验证并进入控制台</button>
+      </form>
+    </div>
+
+    <div id="admin-dashboard-view" hidden>
+      <div class="admin-toolbar">
+        <div class="admin-identity-wrap">
+          <span class="admin-badge" id="admin-identity">ADMIN</span>
+          <span id="admin-updated-at">刚刚更新</span>
+        </div>
+        <div class="admin-toolbar-actions">
+          <button type="button" class="btn admin-btn-sm" id="admin-refresh-btn">
+            <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span>刷新</span>
+          </button>
+          <button type="button" class="btn admin-btn-sm" id="admin-logout-btn">退出管理</button>
+        </div>
+      </div>
+
+      <div class="admin-kpi-grid" aria-label="核心统计指标">
+        <div class="admin-kpi admin-kpi--total">
+          <div class="admin-kpi-label">累计注册人数</div>
+          <div class="admin-kpi-val" id="adm-kpi-total">0</div>
+          <div class="admin-kpi-sub" id="adm-kpi-total-sub">真实账号 0</div>
+        </div>
+        <div class="admin-kpi admin-kpi--online">
+          <div class="admin-kpi-label"><span class="admin-kpi-dot" aria-hidden="true"></span>现在正在学习</div>
+          <div class="admin-kpi-val" id="adm-kpi-online">0</div>
+          <div class="admin-kpi-sub" id="adm-kpi-online-sub">登录 0 · 访客 0</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="admin-kpi-label">近 24 小时活跃</div>
+          <div class="admin-kpi-val" id="adm-kpi-24h">0</div>
+          <div class="admin-kpi-sub" id="adm-kpi-7d-sub">近 7 日活跃 0</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="admin-kpi-label">已云端同步账号</div>
+          <div class="admin-kpi-val" id="adm-kpi-synced">0</div>
+          <div class="admin-kpi-sub" id="adm-kpi-synced-sub">含有效存档数据</div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-head">
+          <div class="admin-section-title">实时在学页面分布</div>
+          <span class="adm-muted">统计近 2 分钟心跳</span>
+        </div>
+        <div class="admin-pages-strip" id="admin-pages-box"></div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-head">
+          <div class="admin-section-title">注册用户明细</div>
+        </div>
+        <div class="admin-filters">
+          <input type="search" class="admin-search" id="admin-user-search" placeholder="搜索用户名或当前页面…" aria-label="搜索注册用户" />
+          <label class="admin-toggle">
+            <input type="checkbox" id="admin-hide-test" checked />
+            <span>隐藏测试号</span>
+          </label>
+          <span class="admin-count" id="admin-user-count">共 0 位</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>用户名</th>
+                <th>状态 / 当前页面</th>
+                <th>云端存档</th>
+                <th>最近登录</th>
+                <th>注册时间</th>
+              </tr>
+            </thead>
+            <tbody id="admin-user-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="privacy-note admin-privacy-foot" role="note">
+        <div class="privacy-title">
+          <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span>隐私边界说明</span>
+        </div>
+        <p>控制台仅展示账号统计、活跃时间与存档键数量，<strong>不保存也不返回任何用户密码、哈希、邮箱或个人学习笔记</strong>。</p>
       </div>
     </div>
   </div>
@@ -1053,6 +1391,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-23',
+    version: 'v3.3',
+    subject: '管理与统计',
+    summary: '首页新增「现在正在学习人数」与「累计注册人数」两项实时数据（覆盖总站与全部 8 份复习子页，离线自动降级）；页脚新增受服务端管理员白名单保护的「管理员入口」，可实时查看活跃分布与注册用户概况，不暴露任何用户密码。'
+  },
   {
     date: '2026-12-23',
     version: 'v3.2',
@@ -1510,6 +1854,10 @@ function bindLibrary() {
       openAccountModal('cloud');
       return;
     }
+    if (location.hash === '#admin') {
+      openAdminModal();
+      return;
+    }
     if (!location.hash.startsWith('#subject/') && !e.oldURL.includes('#subject/')) return;
     showLibraryFromHash();
     if (uiState.subject !== 'all') {
@@ -1603,7 +1951,7 @@ function initSite() {
   bindLibrary();
   document.getElementById('hero-eyebrow').textContent = SITE_CONFIG.eyebrow;
   document.getElementById('hero-title').textContent = SITE_CONFIG.title;
-  document.getElementById('site-footer').textContent = SITE_CONFIG.footer;
+  document.getElementById('site-footer-text').textContent = SITE_CONFIG.footer;
 
   applyTheme(getSavedTheme(), false);
   document.querySelectorAll('.theme-btn').forEach(btn => {
@@ -1748,6 +2096,7 @@ function refreshAccountUi() {
     outBox.style.display = 'block';
     inBox.style.display = 'none';
   }
+  refreshAdminShortcut(session);
 }
 
 function openAccountModal(defaultTab) {
@@ -1965,14 +2314,376 @@ function initAccountCenter() {
     sync.syncNow();
   }
 
-  // Support #account deep link from subpage status chip, or auto-open on first visit when signed out
-  if (location.hash === '#account') {
+  // Support #admin / #account deep links, or auto-open login modal on first visit when signed out
+  initLiveStats();
+  initAdminConsole();
+
+  if (location.hash === '#admin') {
+    openAdminModal();
+  } else if (location.hash === '#account') {
     openAccountModal('cloud');
   } else if (!sync.getSession()) {
     let dismissed = false;
     try { dismissed = sessionStorage.getItem(GUEST_DISMISSED_KEY) === '1'; } catch (_) {}
     if (!dismissed) openAccountModal('cloud');
   }
+}
+
+/* ==========================================================================
+   7. 实时数据统计与站点管理员控制台
+   ========================================================================== */
+const PAGE_LABELS = {
+  'index.html': '资料库首页',
+  'gaoshu/formulas.html': '高数 · 公式手册',
+  'gaoshu/series-course.html': '高数 · 级数系统课',
+  'gaoshu/past-exams.html': '高数 · 历届真题',
+  'clang/ch6-8-tutorial.html': 'C语言 · 6-8章教程',
+  'clang/past-exams.html': 'C语言 · 历届真题',
+  'xigai/quiz728.html': '习概 · 728题库',
+  'academic-english/vocab.html': '学术英语 · 904词',
+  'cet4/sprint.html': '四级 · 冲刺手册'
+};
+
+let adminCheckCache = { userId: null, isAdmin: false };
+let adminCheckInFlight = null;
+let adminDashboardData = null;
+
+function formatPageLabel(slug) {
+  if (!slug) return '—';
+  return PAGE_LABELS[slug] || slug;
+}
+
+function formatDateTimeShort(iso) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  } catch (_) {
+    return '—';
+  }
+}
+
+function formatRelativeTime(iso) {
+  if (!iso) return '从未';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    const sec = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000));
+    if (sec < 60) return '刚刚';
+    if (sec < 3600) return `${Math.floor(sec / 60)} 分钟前`;
+    if (sec < 86400) return `${Math.floor(sec / 3600)} 小时前`;
+    if (sec < 86400 * 7) return `${Math.floor(sec / 86400)} 天前`;
+    return formatDateTimeShort(iso);
+  } catch (_) {
+    return '—';
+  }
+}
+
+function renderLiveStats(stats) {
+  const wrap = document.getElementById('live-metrics');
+  const onlineEl = document.getElementById('stat-online-now');
+  const regEl = document.getElementById('stat-registered-users');
+  if (!wrap || !onlineEl || !regEl) return;
+
+  if (!stats || typeof stats.registered_users !== 'number' || typeof stats.online_now !== 'number') {
+    wrap.dataset.liveState = 'offline';
+    if (onlineEl.textContent === '--') onlineEl.textContent = '—';
+    if (regEl.textContent === '--') regEl.textContent = '—';
+    return;
+  }
+
+  wrap.dataset.liveState = 'live';
+  onlineEl.textContent = String(stats.online_now);
+  regEl.textContent = String(stats.registered_users);
+}
+
+function initLiveStats() {
+  const sync = window.StudyHubSync;
+  if (!sync || typeof sync.fetchPublicStats !== 'function') {
+    renderLiveStats(null);
+    return;
+  }
+
+  const cached = sync.getLastPublicStats && sync.getLastPublicStats();
+  if (cached) renderLiveStats(cached);
+
+  sync.subscribe((ev) => {
+    if (ev && ev.event === 'stats') renderLiveStats(ev.detail);
+  });
+
+  const pollStats = async () => {
+    if (document.hidden) return;
+    const res = await sync.fetchPublicStats();
+    if (!res && (!sync.getLastPublicStats || !sync.getLastPublicStats())) {
+      renderLiveStats(null);
+    }
+  };
+
+  setTimeout(() => {
+    if (!sync.getLastPublicStats || !sync.getLastPublicStats()) pollStats();
+  }, 600);
+
+  setInterval(pollStats, 30000);
+  window.addEventListener('focus', pollStats);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pollStats();
+  });
+}
+
+function refreshAdminShortcut(session) {
+  const btn = document.getElementById('btn-account-open-admin');
+  const sync = window.StudyHubSync;
+  if (!btn || !sync || typeof sync.checkIsAdmin !== 'function') return;
+
+  if (!session || !session.user_id) {
+    adminCheckCache = { userId: null, isAdmin: false };
+    btn.hidden = true;
+    return;
+  }
+  if (adminCheckCache.userId === session.user_id) {
+    btn.hidden = !adminCheckCache.isAdmin;
+    return;
+  }
+  if (adminCheckInFlight === session.user_id) return;
+  adminCheckInFlight = session.user_id;
+  sync.checkIsAdmin().then((isAdmin) => {
+    adminCheckCache = { userId: session.user_id, isAdmin: Boolean(isAdmin) };
+    const current = sync.getSession();
+    btn.hidden = !(current && current.user_id === session.user_id && isAdmin);
+  }).finally(() => {
+    adminCheckInFlight = null;
+  });
+}
+
+function showAdminMsg(text, kind) {
+  const el = document.getElementById('admin-msg');
+  if (!el) return;
+  if (!text) {
+    el.className = 'modal-msg';
+    el.textContent = '';
+    return;
+  }
+  el.textContent = text;
+  el.className = `modal-msg show ${kind === 'err' ? 'err' : 'ok'}`;
+}
+
+function setAdminView(mode) {
+  const modal = document.getElementById('admin-modal');
+  const title = document.getElementById('admin-modal-title');
+  const loginView = document.getElementById('admin-login-view');
+  const dashView = document.getElementById('admin-dashboard-view');
+  const isDash = mode === 'dashboard';
+  modal.classList.toggle('is-dashboard', isDash);
+  loginView.hidden = isDash;
+  dashView.hidden = !isDash;
+  title.textContent = isDash ? '站点管理控制台' : '管理员登录';
+}
+
+function renderAdminUsersTable() {
+  const tbody = document.getElementById('admin-user-tbody');
+  const countEl = document.getElementById('admin-user-count');
+  if (!tbody || !countEl) return;
+
+  const query = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+  const hideTest = Boolean(document.getElementById('admin-hide-test')?.checked);
+  const allUsers = (adminDashboardData && Array.isArray(adminDashboardData.users)) ? adminDashboardData.users : [];
+
+  const filtered = allUsers.filter((u) => {
+    if (hideTest && u.is_test) return false;
+    if (!query) return true;
+    const hay = `${u.username || ''} ${u.current_page || ''} ${formatPageLabel(u.current_page)}`.toLowerCase();
+    return hay.includes(query);
+  });
+
+  countEl.textContent = `显示 ${filtered.length} / ${allUsers.length} 位`;
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">没有匹配的账号记录</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((u) => {
+    const tags = [
+      u.is_admin ? '<span class="adm-tag adm-tag--admin">管理员</span>' : '',
+      u.is_test ? '<span class="adm-tag adm-tag--test">测试号</span>' : ''
+    ].filter(Boolean).join('');
+
+    const statusHtml = u.is_online
+      ? `<div class="adm-state-online">在线学习</div><div class="adm-muted">${escHtml(formatPageLabel(u.current_page))}</div>`
+      : `<div class="adm-muted">离线${u.last_seen_at ? ` · ${escHtml(formatRelativeTime(u.last_seen_at))}` : ''}</div>`;
+
+    const syncHtml = u.synced_keys > 0
+      ? `<div class="adm-mono">${u.synced_keys} 项</div><div class="adm-muted">${escHtml(formatRelativeTime(u.last_sync_at))}</div>`
+      : `<div class="adm-muted">未同步</div>`;
+
+    return `
+      <tr>
+        <td>
+          <div class="adm-user-cell">
+            <span class="adm-status-dot ${u.is_online ? 'online' : ''}" aria-hidden="true"></span>
+            <span>${escHtml(u.username || '—')}</span>
+            ${tags}
+          </div>
+        </td>
+        <td>${statusHtml}</td>
+        <td>${syncHtml}</td>
+        <td class="adm-mono">${escHtml(formatDateTimeShort(u.last_sign_in_at))}</td>
+        <td class="adm-mono">${escHtml(formatDateTimeShort(u.created_at))}</td>
+      </tr>`;
+  }).join('');
+}
+
+function renderAdminDashboard(data) {
+  adminDashboardData = data || {};
+  const s = adminDashboardData.summary || {};
+  const total = Number(s.total_users) || 0;
+  const real = Number(s.real_users) || 0;
+  const testCnt = Math.max(0, total - real);
+
+  document.getElementById('admin-identity').textContent = adminDashboardData.admin_username || 'ADMIN';
+  document.getElementById('admin-updated-at').textContent = `更新于 ${formatDateTimeShort(adminDashboardData.generated_at)}`;
+  document.getElementById('adm-kpi-total').textContent = String(total);
+  document.getElementById('adm-kpi-total-sub').textContent = testCnt > 0 ? `真实账号 ${real} · 测试号 ${testCnt}` : `真实账号 ${real}`;
+  document.getElementById('adm-kpi-online').textContent = String(Number(s.online_now) || 0);
+  document.getElementById('adm-kpi-online-sub').textContent = `登录 ${Number(s.online_logged_in) || 0} · 访客 ${Number(s.online_guests) || 0}`;
+  document.getElementById('adm-kpi-24h').textContent = String(Number(s.active_24h) || 0);
+  document.getElementById('adm-kpi-7d-sub').textContent = `近 7 日活跃 ${Number(s.active_7d) || 0}`;
+  document.getElementById('adm-kpi-synced').textContent = String(Number(s.synced_users) || 0);
+
+  const pagesBox = document.getElementById('admin-pages-box');
+  const pages = Array.isArray(adminDashboardData.online_pages) ? adminDashboardData.online_pages : [];
+  if (!pages.length) {
+    pagesBox.innerHTML = '<div class="admin-empty-hint">近 2 分钟暂无页面心跳</div>';
+  } else {
+    pagesBox.innerHTML = pages.map((p) => `
+      <span class="admin-page-chip">
+        <span>${escHtml(formatPageLabel(p.page))}</span>
+        <b>${Number(p.count) || 0} 人</b>
+      </span>`).join('');
+  }
+
+  renderAdminUsersTable();
+  setAdminView('dashboard');
+}
+
+async function openAdminModal() {
+  const modal = document.getElementById('admin-modal');
+  const sync = window.StudyHubSync;
+  if (!modal) return;
+
+  showAdminMsg('', '');
+  setAdminView('login');
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+
+  if (!sync || typeof sync.fetchAdminDashboard !== 'function') {
+    showAdminMsg('云端模块尚未加载，请刷新页面后重试', 'err');
+    return;
+  }
+
+  const session = sync.getSession();
+  if (sync.hasAdminOverride() || session) {
+    showAdminMsg('正在校验管理员权限…', 'ok');
+    try {
+      const data = await sync.fetchAdminDashboard();
+      showAdminMsg('', '');
+      renderAdminDashboard(data);
+      return;
+    } catch (err) {
+      if (err && err.code === 'FORBIDDEN' && session) {
+        showAdminMsg(`当前登录账号（${session.username}）无管理员权限，请在下方输入管理员账号验证。`, 'ok');
+      } else if (err && err.code !== 'UNAUTHENTICATED') {
+        showAdminMsg(err.message || '无法加载管理数据，请稍后重试', 'err');
+      } else {
+        showAdminMsg('', '');
+      }
+    }
+  }
+  document.getElementById('admin-username')?.focus({ preventScroll: true });
+}
+
+function closeAdminModal() {
+  const modal = document.getElementById('admin-modal');
+  if (modal && modal.open) modal.close();
+  if (location.hash === '#admin') {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+function initAdminConsole() {
+  const sync = window.StudyHubSync;
+  const modal = document.getElementById('admin-modal');
+  if (!modal) return;
+
+  document.getElementById('admin-entry-btn')?.addEventListener('click', openAdminModal);
+  document.getElementById('btn-account-open-admin')?.addEventListener('click', () => {
+    closeAccountModal();
+    openAdminModal();
+  });
+  document.getElementById('admin-close-btn')?.addEventListener('click', closeAdminModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeAdminModal();
+  });
+  modal.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeAdminModal();
+  });
+
+  document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!sync || typeof sync.loginAdmin !== 'function') return;
+    const u = document.getElementById('admin-username').value;
+    const p = document.getElementById('admin-password').value;
+    const btn = document.getElementById('admin-login-submit');
+    btn.disabled = true;
+    showAdminMsg('正在校验管理员身份…', 'ok');
+    try {
+      const res = await sync.loginAdmin(u, p);
+      document.getElementById('admin-password').value = '';
+      showAdminMsg('', '');
+      renderAdminDashboard(res.dashboard);
+    } catch (err) {
+      showAdminMsg(err.message || '验证失败，请检查账号或网络', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('admin-refresh-btn')?.addEventListener('click', async () => {
+    if (!sync) return;
+    const btn = document.getElementById('admin-refresh-btn');
+    btn.disabled = true;
+    try {
+      const data = await sync.fetchAdminDashboard();
+      showAdminMsg('', '');
+      renderAdminDashboard(data);
+    } catch (err) {
+      showAdminMsg(err.message || '刷新失败，请稍后重试', 'err');
+      if (err && (err.code === 'FORBIDDEN' || err.code === 'UNAUTHENTICATED')) {
+        setAdminView('login');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+    if (!sync) return;
+    const res = await sync.logoutAdmin();
+    adminDashboardData = null;
+    setAdminView('login');
+    if (res && res.hadOverride) {
+      showAdminMsg('已退出管理员会话。', 'ok');
+    } else if (sync.getSession()) {
+      showAdminMsg('已返回登录界面（如需彻底退出当前账号，请前往右上角「账号与存档中心」）。', 'ok');
+    } else {
+      showAdminMsg('已退出管理视图。', 'ok');
+    }
+  });
+
+  document.getElementById('admin-user-search')?.addEventListener('input', renderAdminUsersTable);
+  document.getElementById('admin-hide-test')?.addEventListener('change', renderAdminUsersTable);
 }
 
 initSite();

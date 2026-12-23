@@ -43,6 +43,7 @@
   const SYNC_KEY_SET = new Set(SYNC_KEYS);
   const AUTH_SESSION_KEY = 'studyhub_auth_session_v1';
   const SYNC_META_KEY = 'studyhub_sync_meta_v1';
+  const CLIENT_ID_KEY = 'studyhub_client_id_v1';
 
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
@@ -53,6 +54,11 @@
   let syncErrorMsg = '';
   let pullInFlight = null;
   let pushInFlight = null;
+  let memClientId = null;
+  let lastPublicStats = null;
+  let heartbeatTimer = null;
+  let heartbeatInFlight = null;
+  let adminSessionOverride = null;
   const listeners = new Set();
 
   function emit(eventName, detail) {
@@ -147,6 +153,9 @@
     }
     if (low.includes('email not confirmed')) {
       return '账号尚未激活，请联系站点管理员关闭邮箱确认开关';
+    }
+    if (low.includes('admin access required') || low.includes('42501') || status === 403) {
+      return '该账号无管理员权限，仅限站点管理员登录';
     }
     if (status === 429 || low.includes('rate limit')) {
       return '请求过于频繁，请稍候片刻再试';
@@ -567,6 +576,7 @@
 
       syncStatus = 'synced';
       emit('login', { mode: 'register', merged: false });
+      sendHeartbeat({ force: true }).catch(() => {});
       return session;
     } catch (e) {
       syncStatus = 'error';
@@ -626,6 +636,7 @@
 
       syncStatus = 'synced';
       emit('login', { mode: 'login', changed, isolated: isDifferentPreviousUser });
+      sendHeartbeat({ force: true }).catch(() => {});
       return { session, changed, isolated: isDifferentPreviousUser };
     } catch (e) {
       syncStatus = 'error';
@@ -658,6 +669,7 @@
     syncStatus = 'idle';
     syncErrorMsg = '';
     emit('logout', { clearLocal });
+    sendHeartbeat({ force: true }).catch(() => {});
   }
 
   /* ========================================================================
@@ -952,7 +964,270 @@
     div.querySelector('#sh-reload-dismiss').addEventListener('click', () => div.remove());
   }
 
+  /* ========================================================================
+     Presence Heartbeat, Public Live Stats & Admin Console APIs
+     ======================================================================== */
+  const KNOWN_PAGES = [
+    'gaoshu/formulas.html',
+    'gaoshu/series-course.html',
+    'gaoshu/past-exams.html',
+    'clang/ch6-8-tutorial.html',
+    'clang/past-exams.html',
+    'xigai/quiz728.html',
+    'academic-english/vocab.html',
+    'cet4/sprint.html',
+    'index.html'
+  ];
+
+  function randomHex(byteCount) {
+    try {
+      if (global.crypto && typeof global.crypto.getRandomValues === 'function') {
+        const arr = new Uint8Array(byteCount);
+        global.crypto.getRandomValues(arr);
+        return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (_) {}
+    let out = '';
+    while (out.length < byteCount * 2) {
+      out += Math.floor(Math.random() * 0xffffffff).toString(16).padStart(8, '0');
+    }
+    return out.slice(0, byteCount * 2);
+  }
+
+  function getClientId() {
+    if (memClientId && /^shc_[A-Za-z0-9_-]{12,48}$/.test(memClientId)) return memClientId;
+    const saved = rawGet(CLIENT_ID_KEY);
+    if (saved && /^shc_[A-Za-z0-9_-]{12,48}$/.test(saved)) {
+      memClientId = saved;
+      return saved;
+    }
+    const generated = 'shc_' + randomHex(12);
+    memClientId = generated;
+    rawSet(CLIENT_ID_KEY, generated);
+    return generated;
+  }
+
+  function getCurrentPagePath() {
+    const rawPath = String((global.location && global.location.pathname) || '').replace(/\\/g, '/');
+    const lower = rawPath.toLowerCase();
+    for (const p of KNOWN_PAGES) {
+      if (lower.endsWith('/' + p) || lower === p) return p;
+    }
+    if (!rawPath || rawPath.endsWith('/')) return 'index.html';
+    const segs = rawPath.split('/').filter(Boolean);
+    if (segs.length >= 2) {
+      const pair = `${segs[segs.length - 2]}/${segs[segs.length - 1]}`.replace(/[^A-Za-z0-9/_.-]/g, '');
+      if (pair && !pair.includes(':')) return pair.slice(0, 80);
+    }
+    const last = (segs[segs.length - 1] || 'index.html').replace(/[^A-Za-z0-9._-]/g, '');
+    return (last || 'index.html').slice(0, 80);
+  }
+
+  function normalizePublicStats(data) {
+    if (!data || typeof data !== 'object') return null;
+    const reg = Number(data.registered_users);
+    const online = Number(data.online_now);
+    if (!Number.isFinite(reg) || !Number.isFinite(online)) return null;
+    return {
+      registered_users: Math.max(0, Math.floor(reg)),
+      online_now: Math.max(0, Math.floor(online)),
+      updatedAt: Date.now()
+    };
+  }
+
+  async function sendHeartbeat(opts) {
+    const force = Boolean(opts && opts.force);
+    if (!force && document.visibilityState === 'hidden') return lastPublicStats;
+    if (navigator.onLine === false) return null;
+    if (heartbeatInFlight && !force) return heartbeatInFlight;
+
+    const run = async () => {
+      try {
+        const headers = {};
+        if (getSession()) {
+          const s = await ensureFreshSession();
+          if (s && s.access_token) headers.Authorization = `Bearer ${s.access_token}`;
+        }
+        const data = await apiFetch('/rest/v1/rpc/studyhub_heartbeat', {
+          method: 'POST',
+          headers,
+          timeoutMs: 8000,
+          body: JSON.stringify({
+            p_client_id: getClientId(),
+            p_page: getCurrentPagePath()
+          })
+        });
+        const stats = normalizePublicStats(data);
+        if (stats) {
+          lastPublicStats = stats;
+          emit('stats', stats);
+        }
+        return stats;
+      } catch (_) {
+        return null;
+      } finally {
+        heartbeatInFlight = null;
+      }
+    };
+
+    const p = run();
+    if (!force) heartbeatInFlight = p;
+    return p;
+  }
+
+  async function fetchPublicStats() {
+    if (navigator.onLine === false) return null;
+    try {
+      const data = await apiFetch('/rest/v1/rpc/get_studyhub_public_stats', {
+        method: 'POST',
+        timeoutMs: 8000,
+        body: '{}'
+      });
+      const stats = normalizePublicStats(data);
+      if (stats) {
+        lastPublicStats = stats;
+        emit('stats', stats);
+      }
+      return stats;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function startPresenceHeartbeat() {
+    if (heartbeatTimer) return;
+    sendHeartbeat().catch(() => {});
+    heartbeatTimer = setInterval(() => {
+      if (!document.hidden) sendHeartbeat().catch(() => {});
+    }, 45000);
+  }
+
+  async function refreshSessionToken(session) {
+    if (!session) return null;
+    if (session.expires_at && Date.now() < session.expires_at - 60000) return session;
+    if (!session.refresh_token) return session;
+    try {
+      const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      if (data && data.access_token) {
+        return buildSessionFromAuth(data, session.username);
+      }
+    } catch (_) {}
+    return session;
+  }
+
+  async function getActiveAdminSession() {
+    if (adminSessionOverride) {
+      adminSessionOverride = await refreshSessionToken(adminSessionOverride);
+      return adminSessionOverride;
+    }
+    return ensureFreshSession();
+  }
+
+  async function checkIsAdmin() {
+    try {
+      const session = await getActiveAdminSession();
+      if (!session || !session.access_token) return false;
+      const rows = await apiFetch('/rest/v1/studyhub_admins?select=role', {
+        method: 'GET',
+        timeoutMs: 8000,
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+      return Array.isArray(rows) && rows.length > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function fetchAdminDashboard() {
+    const session = await getActiveAdminSession();
+    if (!session || !session.access_token) {
+      const err = new Error('请先登录管理员账号');
+      err.code = 'UNAUTHENTICATED';
+      throw err;
+    }
+    try {
+      return await apiFetch('/rest/v1/rpc/get_studyhub_admin_dashboard', {
+        method: 'POST',
+        timeoutMs: 12000,
+        headers: { Authorization: `Bearer ${session.access_token}` },
+        body: '{}'
+      });
+    } catch (e) {
+      const msg = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+      if (e && (e.status === 401 || e.status === 403 || msg.includes('admin access required') || msg.includes('42501'))) {
+        const forbidden = new Error('当前账号无管理员权限，请使用管理员账号登录');
+        forbidden.code = 'FORBIDDEN';
+        forbidden.status = e.status || 403;
+        throw forbidden;
+      }
+      throw e;
+    }
+  }
+
+  async function loginAdmin(rawUsername, password) {
+    const check = validateUsername(rawUsername);
+    if (!check.ok) throw new Error(check.error);
+    if (!password) throw new Error('请输入密码');
+
+    const data = await apiFetch('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      timeoutMs: 12000,
+      body: JSON.stringify({
+        email: check.email,
+        password: String(password)
+      })
+    });
+
+    const candidate = buildSessionFromAuth(data, check.username);
+    try {
+      const dashboard = await apiFetch('/rest/v1/rpc/get_studyhub_admin_dashboard', {
+        method: 'POST',
+        timeoutMs: 12000,
+        headers: { Authorization: `Bearer ${candidate.access_token}` },
+        body: '{}'
+      });
+      adminSessionOverride = candidate;
+      return { session: candidate, dashboard };
+    } catch (e) {
+      try {
+        await apiFetch('/auth/v1/logout', {
+          method: 'POST',
+          timeoutMs: 5000,
+          headers: { Authorization: `Bearer ${candidate.access_token}` }
+        });
+      } catch (_) {}
+      const msg = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+      if (e && (e.status === 401 || e.status === 403 || msg.includes('admin access required') || msg.includes('42501'))) {
+        const forbidden = new Error('该账号无管理员权限，仅限站点管理员登录');
+        forbidden.code = 'FORBIDDEN';
+        forbidden.status = 403;
+        throw forbidden;
+      }
+      throw e;
+    }
+  }
+
+  async function logoutAdmin() {
+    const hadOverride = Boolean(adminSessionOverride);
+    if (adminSessionOverride) {
+      const old = adminSessionOverride;
+      adminSessionOverride = null;
+      try {
+        await apiFetch('/auth/v1/logout', {
+          method: 'POST',
+          timeoutMs: 5000,
+          headers: { Authorization: `Bearer ${old.access_token}` }
+        });
+      } catch (_) {}
+    }
+    return { hadOverride };
+  }
+
   function initSubpageIntegration() {
+    startPresenceHeartbeat();
     const homeBack = document.querySelector('.home-back');
     if (!homeBack) return;
     ensureSubpageStyles();
@@ -978,6 +1253,7 @@
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) flushOnExit();
+    else sendHeartbeat().catch(() => {});
   });
   window.addEventListener('pagehide', flushOnExit);
 
@@ -1003,6 +1279,14 @@
     logout,
     syncNow,
     pushNow,
+    sendHeartbeat,
+    fetchPublicStats,
+    getLastPublicStats: () => lastPublicStats,
+    checkIsAdmin,
+    loginAdmin,
+    logoutAdmin,
+    fetchAdminDashboard,
+    hasAdminOverride: () => Boolean(adminSessionOverride),
     downloadBackupFile,
     importBackupObject,
     exportSyncCode,
