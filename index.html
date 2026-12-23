@@ -1688,7 +1688,7 @@ function openAccountModal(defaultTab) {
   showModalMsg('', '');
   if (defaultTab) switchModalTab(defaultTab);
   refreshAccountUi();
-  modal.showModal();
+  if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
   if (!window.StudyHubSync?.getSession() && (!defaultTab || defaultTab === 'cloud')) {
     document.getElementById('auth-username')?.focus({preventScroll:true});
@@ -1898,13 +1898,13 @@ function initAccountCenter() {
     sync.syncNow();
   }
 
-  // Support #account deep link from subpage status chip, or emphasize the non-blocking sign-in entry for guests
+  // Support #account deep link from subpage status chip, or auto-open on first visit when signed out
   if (location.hash === '#account') {
     openAccountModal('cloud');
   } else if (!sync.getSession()) {
     let dismissed = false;
     try { dismissed = sessionStorage.getItem(GUEST_DISMISSED_KEY) === '1'; } catch (_) {}
-    if (!dismissed) document.getElementById('account-btn').classList.add('first-visit');
+    if (!dismissed) openAccountModal('cloud');
   }
 }
 
