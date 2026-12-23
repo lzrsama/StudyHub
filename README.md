@@ -11,6 +11,8 @@ StudyHub/
 ├── index.html                           # 多学科总站门户（筛选、检索、本地进度看板、云端账号与备份中心）
 ├── shared/
 │   ├── cloud-sync.js                    # 全站公用云端账号同步 + 智能合并 + JSON/口令备份引擎（零外部依赖）
+│   ├── c-ide.js                         # C 语言本地 C99 WebAssembly 调试自测 IDE 组件（Worker 超时保护 + 双栏输出对比）
+│   ├── wcc/                             # 本地封装的 tyfkda/xcc（MIT）C99 WASM 编译器与补齐 libc 运行时（~241 KB，按需加载）
 │   └── scenes/                          # 8 张终末地工业极简风场景横幅（WebP 本地静态资源）
 ├── gaoshu/                              # 高等数学
 │   ├── formulas.html                    # 第 1–5 章公式速记手册（74 组公式 / 遮盖默背 / 闪卡 / 33 题自测）

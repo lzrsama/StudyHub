@@ -1058,6 +1058,27 @@ function markCopied(btn) {
   setTimeout(() => { btn.textContent = '复制代码'; btn.classList.remove('copied'); }, 1500);
 }
 
+const DEFAULT_INPUTS = {
+  E01: '200000\n', E04: '20220031\n',
+  D02: '3 -5 8 -1 0\n', D05: '10000 3\n', D06: '3 4 5\n', D07: 'Hello, C99! 2026\n',
+  D09: '15\n', D11: 'ABACBDxA\n', D14: 'hello world\no\n', D17: '2\n',
+  D22: 'a\n', D24: 'abcdefg\n2 3\n', D26: 'a *\n', D27: 'a\n', D28: '3\n', D29: 'AbCdEf123\n',
+  P01: 'A\n', P02: '1.5\n', P03: '2.0\n', P04: '12 -4 9\n', P05: '131\n', P06: '12 25 9\n',
+  P07: 'g\n', P08: '12.345\n', P09: '123\n', P10: '0.123\n', P11: '1.5\n', P12: '$100\n',
+  P13: '17\n', P15: '10\n', P16: '6\n', P21: '5\n', P25: 'hello_\nAbCdE12\n', P26: '7\n',
+  P27: '5\n', P28: 'g\n', P29: '12345\n', P30: '3\n', P31: 'Ab12cD34!\n', P33: 'ID:\nA1B2C3\n', P34: '12\n',
+  B01: '1\n', B02: '2024 3 1\n', B03: '12\n', B04: 'a1B2c3D4\n', B05: 'abcdef\n* 3\n',
+  B06: '1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16\n', B07: '2 10\n', B08: '5\n2 4 4 4 5\n',
+  B09: 'hello world from c99\n', B10: '3\n', B11: '5\n', B12: '4\n',
+  B13: 'Tom Alice Bob David\n', B14: 'cat elephant dog tiger\n', B15: '4\n',
+  B16: '1 2 3 4\n5 6 7 8\n9 10 11 12\n', B17: '1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16\n',
+  B19: '12\n', B20: '5 1 9 3 7 2 8 4 6 0\n', B21: '1 2 3 4 5 6 7 8 9 10\n',
+  B22: '100 12\n', B23: '10 30\n', B24: '12345\n', B25: '90\n', B26: '24 36\n',
+  B27: '10\n', B28: '8 * 7\n', B29: '120\n', B30: '7\n', B31: '3 4 5\n',
+  B32: '100\n', B33: '80 85 90 95 75\n', B34: '3 7 8.2 123.22 A a\n', B35: 'A\n'
+};
+let ideOpen = false;
+
 function renderStage() {
   const stage = document.getElementById('problemStage');
   const q = QUESTIONS.find(x => x.id === state.activeId) || QUESTIONS[0];
@@ -1104,6 +1125,11 @@ function renderStage() {
         '</div>' +
       '</details>' +
 
+      '<details class="drawer ide-drawer" id="ideDrawer"' + (ideOpen ? ' open' : '') + '>' +
+        '<summary><span class="sum-left">本地 C99 调试自测（粘贴代码 · 运行对比正确答案）</span><span class="sum-arrow">' + ic('ic-chev') + '</span></summary>' +
+        '<div class="drawer-body ide-drawer-body"><div id="cIdeMount"></div></div>' +
+      '</details>' +
+
       '<details class="drawer">' +
         '<summary><span class="sum-left">标准 C 参考代码</span><span class="sum-arrow">' + ic('ic-chev') + '</span></summary>' +
         '<div class="drawer-body">' +
@@ -1133,6 +1159,30 @@ function renderStage() {
   }
   if (nextQ) {
     document.getElementById('btnNext').addEventListener('click', () => goQuestion(nextQ.id));
+  }
+  const ideDrawer = document.getElementById('ideDrawer');
+  const ideMount = document.getElementById('cIdeMount');
+  let ideMounted = false;
+  const mountIdeNow = () => {
+    if (ideMounted || !ideMount) return;
+    if (window.StudyHubCIDE) {
+      ideMounted = true;
+      window.StudyHubCIDE.mount(ideMount, {
+        id: 'pe_' + q.id,
+        refCode: q.code,
+        defaultInput: Object.prototype.hasOwnProperty.call(DEFAULT_INPUTS, q.id) ? DEFAULT_INPUTS[q.id] : '',
+        noInput: !/\b(scanf|fgets|gets|getchar)\b/.test(q.code)
+      });
+    } else {
+      setTimeout(mountIdeNow, 60);
+    }
+  };
+  if (ideDrawer) {
+    if (ideOpen) mountIdeNow();
+    ideDrawer.addEventListener('toggle', () => {
+      ideOpen = ideDrawer.open;
+      if (ideDrawer.open) mountIdeNow();
+    });
   }
   bindCopyButtons(stage);
 }
@@ -1336,6 +1386,7 @@ function init() {
 
 init();
 </script>
+<script src="../shared/c-ide.js" defer></script>
 <script src="../shared/cloud-sync.js"></script>
 </body>
 </html>

@@ -4595,8 +4595,82 @@ printf("%d, %d\\n", *pa, *pb);`,
     renderQuizGroup(finalSlot);
     updateFinalBar();
   });
+
+  // ---------- Local C99 IDE for all 15 coding exercises ----------
+  const EX_DEFAULT_INPUTS = {
+    'l1-1': '-3\n',
+    'l1-2': '3 5\n',
+    'l2-1': '5\n60 80 90 70 100\n',
+    'l2-2': '10\n',
+    'l3-1': '9 2 5\n',
+    'l3-2': '17 5\n',
+    'l4-1': '30\n',
+    'l4-2': '5 2\n1 2 3 4 5\n',
+    'l5-1': '  hello   world  from  c99  \n',
+    'l5-2': 'programming g\n',
+    'l6-1': '5\nZhang Li Zhang Wang Li\n',
+    'l6-2': '3\n101 Zhang 80 90 85\n102 Li 95 88 92\n103 Wang 70 75 80\n',
+    'l7-1': '2 2 5 2 8 2 -1\n2\n',
+    'l7-2': '',
+    'l8-1': '4\npear apple banana grape\n'
+  };
+  const L7_2_PREFIX = '#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\n';
+  const L7_2_SUFFIX = '\n\nint main(void) {\n    Node c = {3, NULL}, b = {2, &c}, a = {1, &b};\n    Node *h = reverse_list(&a);\n    for (Node *p = h; p != NULL; p = p->next) {\n        printf("%d%s", p->data, p->next ? " " : "\\n");\n    }\n    return 0;\n}\n';
+  const L7_2_STARTER = L7_2_PREFIX + 'Node *reverse_list(Node *head) {\n    /* 在此实现原地反转单链表，返回新头结点 */\n\n    return head;\n}' + L7_2_SUFFIX;
+
+  document.querySelectorAll('.ex-card[data-ex]').forEach(card => {
+    const exId = card.dataset.ex;
+    const codeEl = Array.from(card.querySelectorAll('details.fold pre.code')).pop();
+    const rawSnippet = codeEl ? codeEl.textContent.trim() : '';
+    const isL72 = exId === 'l7-2';
+    const refCode = isL72 ? (L7_2_PREFIX + rawSnippet + L7_2_SUFFIX) : rawSnippet;
+    const starterCode = isL72 ? L7_2_STARTER : undefined;
+
+    let defaultInput = '';
+    const ioBoxes = card.querySelectorAll('.io-box');
+    ioBoxes.forEach(box => {
+      const b = box.querySelector('b');
+      if (b && b.textContent.includes('输入样例')) {
+        const clone = box.cloneNode(true);
+        clone.querySelector('b')?.remove();
+        const txt = clone.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').trim();
+        if (txt) defaultInput = txt + '\n';
+      }
+    });
+    if (!defaultInput && Object.prototype.hasOwnProperty.call(EX_DEFAULT_INPUTS, exId)) {
+      defaultInput = EX_DEFAULT_INPUTS[exId];
+    }
+
+    const fold = document.createElement('details');
+    fold.className = 'fold ide-fold';
+    fold.innerHTML = '<summary>本地 C99 调试自测（写代码 / 粘贴运行并对比正确答案）</summary><div class="fold-bd ide-fold-bd"><div class="c-ide-slot"></div></div>';
+    card.appendChild(fold);
+
+    let mounted = false;
+    const mountSlot = () => {
+      if (mounted) return;
+      const slot = fold.querySelector('.c-ide-slot');
+      if (!slot) return;
+      if (window.StudyHubCIDE) {
+        mounted = true;
+        window.StudyHubCIDE.mount(slot, {
+          id: 'tut_' + exId,
+          refCode,
+          starterCode,
+          defaultInput,
+          noInput: isL72 || !/\b(scanf|fgets|gets|getchar)\b/.test(refCode)
+        });
+      } else {
+        setTimeout(mountSlot, 60);
+      }
+    };
+    fold.addEventListener('toggle', () => {
+      if (fold.open) mountSlot();
+    });
+  });
 })();
 </script>
+<script src="../shared/c-ide.js" defer></script>
 <script src="../shared/cloud-sync.js"></script>
 </body>
 </html>

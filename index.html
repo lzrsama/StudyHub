@@ -937,11 +937,11 @@ const MATERIALS = [
     type: 'course',
     title: 'C语言第 6–8 章系统学习教程',
     subtitle: '现代 C99 · 全 9 课交互式精讲',
-    description: '围绕数组、指针、字符串、结构体、动态内存与单链表系统拆解 9 节核心课，内置指针步长可视化、随堂自测、手写笔记与字号/护眼调节。',
+    description: '围绕数组、指针、字符串、结构体、动态内存与单链表系统拆解 9 节核心课，内置指针步长可视化、随堂自测、15 道编程练习本地 C99 调试自测 IDE 与字号/护眼调节。',
     href: './clang/ch6-8-tutorial.html',
     cta: '进入系统教程',
     updatedAt: '2026-12-23',
-    tags: ['全 9 课精讲', '现代 C99', '随堂练习 + 笔记', '指针与链表专题'],
+    tags: ['全 9 课精讲', '现代 C99', '本地 IDE 自测', '指针与链表专题'],
     keywords: 'C语言 clang C99 第6章 第7章 第8章 数组 指针 字符串 结构体 动态内存 malloc 链表 教程 微课',
     progress: {
       mode: 'object_truthy',
@@ -958,11 +958,11 @@ const MATERIALS = [
     type: 'quiz',
     title: 'C语言期末历年真题汇编',
     subtitle: '105 题精排精解 · 逐题精刷与勘误',
-    description: '精选汇编 105 道 C 语言期末历年真题，内置语法高亮、按卷/考点过滤、逐题精刷与全卷总览双模式，并标注易错陷阱与原题勘误。',
+    description: '精选汇编 105 道 C 语言期末历年真题，内置本地 C99 WebAssembly 调试自测 IDE（运行结果与预期输出分栏对比）、逐题精刷与全卷总览双模式及勘误。',
     href: './clang/past-exams.html',
     cta: '进入真题汇编',
     updatedAt: '2026-12-23',
-    tags: ['105 道历年真题', '逐题精刷', '全卷总览', '考点与勘误'],
+    tags: ['105 道历年真题', '本地 C99 IDE', '运行对比答案', '考点与勘误'],
     keywords: 'C语言 clang 期末 历年 真题 汇编 刷题 指针 数组 结构体 递归 文件 勘误',
     progress: {
       mode: 'object_truthy',
@@ -1050,6 +1050,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-23',
+    version: 'v3.1',
+    subject: 'C语言',
+    summary: 'C 语言历届真题库（105 题）与第 6–8 章系统教程（15 道编程练习）全面内置浏览器本地 C99 调试自测 IDE：基于 WebAssembly 零依赖离线编译运行，支持自定义测试输入、无限循环超时保护，并将「你的运行结果」与「参考答案输出」分栏实时对比。'
+  },
   {
     date: '2026-12-23',
     version: 'v3.0',
