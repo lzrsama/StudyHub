@@ -151,7 +151,7 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .picker-head i { display:flex; align-items:center; flex:1; gap:12px; margin-left:8px; }
 .picker-head i::before { content:''; flex:1; height:1px; background:var(--border-strong); }
 .picker-head i::after { content:''; width:58px; height:11px; background:repeating-linear-gradient(-60deg,var(--border-strong) 0 3px, transparent 3px 6px); }
-.subjects { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.2vw,20px); }
+.subjects { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.2vw,20px); }
 .subject-card,.entry-card {
   position:relative; border:1px solid var(--border); background:var(--surface);
   display:flex; flex-direction:column; transition:transform .2s,box-shadow .2s,border-color .2s;
@@ -856,7 +856,8 @@ const SUBJECTS = [
   { id: 'clang',            name: 'C语言',    en: 'C Programming',       note: '数组指针结构体微课与期末历年真题' },
   { id: 'xigai',            name: '习概',     en: 'Xi Thought',          note: '728 题智能排雷、红蓝押题与帽子对比' },
   { id: 'academic-english', name: '学术英语', en: 'Academic English',    note: '新时代大学生学术英语 904 词精背' },
-  { id: 'cet4',             name: '四级',     en: 'CET-4',               note: '考前核心词表、易混词与冲刺训练' },
+  // 暂隐：四级已考完，下次备考季取消注释并把 .subjects 改回 repeat(5, ...) 即可恢复
+  // { id: 'cet4',             name: '四级',     en: 'CET-4',               note: '考前核心词表、易混词与冲刺训练' },
   { id: 'xiandai',          name: '线性代数', en: 'Linear Algebra',      note: '矩阵、向量空间与特征值' },
   { id: 'gailv',            name: '概率统计', en: 'Probability & Stats', note: '分布函数与参数估计' },
   { id: 'dawu',             name: '大学物理', en: 'College Physics',     note: '力学、电磁学与光学' },
@@ -1022,8 +1023,9 @@ const MATERIALS = [
       unit: '词',
       verb: '已掌握'
     }
-  },
-  {
+  }
+  /* 暂隐：四级已考完，下次备考季取消注释即可恢复（cet4/sprint.html 与云同步键完整保留）
+  ,{
     id: 'cet4-sprint',
     subject: 'cet4',
     type: 'vocab',
@@ -1046,10 +1048,17 @@ const MATERIALS = [
       verb: '已掌握'
     }
   }
+  */
 ];
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-23',
+    version: 'v3.2',
+    subject: '门户调整',
+    summary: '四级考试已结束，暂隐首页「四级」入口以聚焦期末核心学科（原页面与云端存档完整保留，后续备考季可随时恢复）。'
+  },
   {
     date: '2026-12-23',
     version: 'v3.1',
