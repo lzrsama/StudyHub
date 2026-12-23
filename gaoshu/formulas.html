@@ -3,111 +3,106 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>高数公式手账 · 第1–5章精要速记</title>
+<title>高数公式手账 · 第1–5章精要速记 · StudyHub</title>
 <style>
 /* ==========================================================================
-   Claude Editorial UI — Warm Parchment Design Tokens (Zero-Dependency Offline)
+   StudyHub Endfield Industrial Minimalist UI — Refined Inner Page Standard
+   Zero external CDN · 3 Themes · Mobile Drawer · Spoiler-Free Recall Mask
    ========================================================================== */
 :root {
-  /* Default: 米白 (Claude Warm Oat Parchment) */
-  --bg: #F4F2EC;
-  --bg-translucent: rgba(244, 242, 236, 0.88);
-  --surface: #FAF9F5;
-  --surface-2: #ECE9E0;
-  --surface-hover: #E5E1D6;
-  --text: #22201D;
-  --text-body: #33302B;
-  --muted: #736E65;
-  --border: #DFDBD0;
-  --border-strong: #CEC8BA;
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --surface: #fffefa;
+  --surface-2: #edece6;
+  --surface-hover: #e8e6de;
+  --text: #151719;
+  --text-body: #34373a;
+  --muted: #606669;
+  --border: #dfded7;
+  --border-strong: #c9c8c1;
 
-  /* Signature Terracotta Clay Accent */
-  --accent: #C96442;
-  --accent-hover: #B45333;
-  --accent-soft: #F3E5DE;
-  --accent-ring: rgba(201, 100, 66, 0.20);
+  --signal: #ffdb00;
+  --signal-hover: #f4c800;
+  --ink: #171819;
+  --accent: #151719;
+  --accent-soft: #edece6;
+  --accent-ring: rgba(210, 176, 0, 0.28);
 
-  /* Editorial Semantic States */
-  --warn: #8E5B17;
-  --warn-bg: #FBF3E1;
-  --warn-border: #E8D5AE;
-  --danger: #AE3E30;
-  --danger-bg: #F8E5E2;
-  --ok: #2D6A4F;
-  --ok-bg: #E6F0EA;
-  --ok-border: #B9D4C4;
+  --warn: #7d5700;
+  --warn-bg: #fdf5d6;
+  --warn-border: #e5d089;
+  --danger: #a52d1e;
+  --danger-bg: #f7e6e5;
+  --ok: #195b43;
+  --ok-bg: #e1efe9;
+  --ok-border: #b9d6ca;
 
-  /* Warm Charcoal Code Block */
-  --code-bg: #23211E;
-  --code-text: #EAE5DC;
+  --code-bg: #17181a;
+  --code-text: #f0eee8;
 
-  /* Elevation & Typography */
-  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
-  --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
-  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --font-sans: 'Inter', 'Arial', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Bahnschrift', 'Consolas', 'SFMono-Regular', Menlo, monospace;
   --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
 }
 
 [data-theme="eye"] {
-  /* 护眼: Warm Botanical Sage */
-  --bg: #E6EDE3;
-  --bg-translucent: rgba(230, 237, 227, 0.90);
-  --surface: #F1F6EF;
-  --surface-2: #DCE6D8;
-  --surface-hover: #D2DFCD;
-  --text: #1F2B21;
-  --text-body: #2D3B30;
-  --muted: #5A6D5E;
-  --border: #C7D5C3;
-  --border-strong: #B3C5AE;
-  --accent: #316B4B;
-  --accent-hover: #25563B;
-  --accent-soft: #D7E8DC;
-  --accent-ring: rgba(49, 107, 75, 0.20);
-  --warn: #855814;
-  --warn-bg: #F3EBD1;
-  --warn-border: #DECFA3;
-  --danger: #A63B32;
-  --danger-bg: #F3DDDD;
-  --ok: #256442;
-  --ok-bg: #D5EAD9;
-  --ok-border: #A8CEB4;
-  --code-bg: #1B231D;
-  --code-text: #E2EBE2;
+  --bg: #e6ede3;
+  --surface: #f1f6ef;
+  --surface-2: #dce6d8;
+  --surface-hover: #d2dfcd;
+  --text: #1a2b1e;
+  --text-body: #304335;
+  --muted: #526557;
+  --border: #c7d5c3;
+  --border-strong: #b3c5ae;
+  --signal: #f5d458;
+  --signal-hover: #e8c440;
+  --ink: #171819;
+  --accent: #1a2b1e;
+  --accent-soft: #dce6d8;
+  --accent-ring: rgba(245, 212, 88, 0.30);
+  --warn: #735008;
+  --warn-bg: #f3ebd1;
+  --warn-border: #d8c894;
+  --danger: #a52d1e;
+  --danger-bg: #f5e2e0;
+  --ok: #195b43;
+  --ok-bg: #d9ebd8;
+  --ok-border: #a8cdb0;
+  --code-bg: #171d18;
+  --code-text: #e4ede4;
 }
 
 [data-theme="dark"] {
-  /* 深褐: Claude Warm Obsidian Dark */
-  --bg: #1A1917;
-  --bg-translucent: rgba(26, 25, 23, 0.90);
-  --surface: #23221F;
-  --surface-2: #2C2A26;
-  --surface-hover: #35322D;
-  --text: #EDEAE3;
-  --text-body: #D6D1C7;
-  --muted: #989286;
-  --border: #35332E;
-  --border-strong: #47443D;
-  --accent: #D97757;
-  --accent-hover: #E58667;
-  --accent-soft: rgba(217, 119, 87, 0.15);
-  --accent-ring: rgba(217, 119, 87, 0.28);
-  --warn: #E0A952;
-  --warn-bg: rgba(224, 169, 82, 0.11);
-  --warn-border: rgba(224, 169, 82, 0.26);
-  --danger: #E57A6D;
-  --danger-bg: rgba(229, 122, 109, 0.14);
-  --ok: #6BC490;
-  --ok-bg: rgba(107, 196, 144, 0.13);
-  --ok-border: rgba(107, 196, 144, 0.30);
-  --code-bg: #141311;
-  --code-text: #E9E4DB;
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --bg: #1a1917;
+  --surface: #252420;
+  --surface-2: #393731;
+  --surface-hover: #403e38;
+  --text: #f6f3eb;
+  --text-body: #dae0e2;
+  --muted: #bdb9af;
+  --border: #403e38;
+  --border-strong: #666259;
+  --signal: #ffdb00;
+  --signal-hover: #f4c800;
+  --ink: #171819;
+  --accent: #ffdb00;
+  --accent-soft: rgba(255, 219, 0, 0.12);
+  --accent-ring: rgba(255, 219, 0, 0.30);
+  --warn: #f5d458;
+  --warn-bg: rgba(245, 212, 88, 0.12);
+  --warn-border: rgba(245, 212, 88, 0.30);
+  --danger: #ffb0a4;
+  --danger-bg: #442521;
+  --ok: #9de4b9;
+  --ok-bg: #20382e;
+  --ok-border: #365744;
+  --code-bg: #121210;
+  --code-text: #f0eee8;
 }
 
-/* Base & Warm Scrollbar */
+/* Base */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -117,441 +112,516 @@ body {
   color: var(--text);
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
 }
-button, input, select, textarea { font-family: inherit; }
-sub, sup {
-  font-size: 0.74em;
-  line-height: 0;
-  position: relative;
-  vertical-align: baseline;
+body.drawer-open { overflow: hidden; }
+button, input, select, textarea { font-family: inherit; border-radius: 0; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+::selection { background: var(--signal); color: var(--ink); }
+
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: square; stroke-linejoin: miter;
+  pointer-events: none;
 }
+
+sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
 sup { top: -0.44em; }
 sub { bottom: -0.22em; }
 .ifrac {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  vertical-align: middle;
-  margin: 0 0.18em;
-  font-family: var(--font-math);
-  font-size: 0.88em;
-  line-height: 1.14;
-  text-align: center;
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 0.18em;
+  font-family: var(--font-math); font-size: 0.88em; line-height: 1.14; text-align: center;
 }
-.ifrac-num {
-  padding: 0 0.22em 0.1em;
-  border-bottom: 1px solid currentColor;
-  white-space: nowrap;
-}
-.ifrac-den {
-  padding: 0.1em 0.22em 0;
-  white-space: nowrap;
-}
+.ifrac-num { padding: 0 0.22em 0.1em; border-bottom: 1px solid currentColor; white-space: nowrap; }
+.ifrac-den { padding: 0.1em 0.22em 0; white-space: nowrap; }
+
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-/* Translucent Sticky Editorial Topbar */
+/* ==========================================================================
+   Fixed Dark Industrial Topbar (#17181a)
+   ========================================================================== */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  height: 58px;
-  background: var(--bg-translucent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 24px;
+  min-height: 64px;
+  background: #17181a;
+  color: #ffffff;
+  border-bottom: 1px solid #2b2d31;
+  padding: 0 clamp(16px, 3vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.topbar-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; height: 64px; }
+
+.home-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 13px;
+  background: var(--signal); color: var(--ink);
+  text-decoration: none; font-size: 12.5px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  transition: background .15s ease;
+}
+.home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+/* Harmonize cloud-sync.js chip on dark topbar */
+.topbar .sh-sync-chip {
+  height: 34px; padding: 0 10px; border-radius: 0 !important;
+  background: #232529 !important;
+  border: 1px solid #383b42 !important;
+  color: #d6dae0 !important;
+  font-size: 12px !important;
+}
+.topbar .sh-sync-chip:hover {
+  background: #2f3238 !important;
+  border-color: var(--signal) !important;
+  color: #ffffff !important;
+}
+.topbar .sh-sync-chip.ok .sh-sync-dot { background: #6fe3a5 !important; }
+.topbar .sh-sync-chip.busy .sh-sync-dot { background: var(--signal) !important; }
+.topbar .sh-sync-chip.err .sh-sync-dot { background: #ff8f80 !important; }
+
 .brand {
   display: inline-flex; align-items: center; gap: 9px;
-  font-family: var(--font-serif);
-  font-weight: 700; font-size: 17px; letter-spacing: 0.3px;
-  color: var(--text); white-space: nowrap;
+  font-weight: 800; font-size: 15.5px; letter-spacing: 0.2px;
+  color: #ffffff; white-space: nowrap;
 }
-.brand-mark { color: var(--accent); font-size: 18px; line-height: 1; }
+.brand-mark {
+  display: inline-block; width: 4px; height: 15px;
+  background: var(--signal); flex-shrink: 0;
+}
 .brand-sub {
-  font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
-  color: var(--muted); padding: 2px 8px; border-radius: 99px;
-  background: var(--surface-2); letter-spacing: 0.2px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  color: #bdb9af; padding: 2px 7px;
+  background: #26282c; border: 1px solid #35383e; letter-spacing: 0.6px;
 }
 
-/* Mode Navigation Tabs */
 .mode-tabs {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--surface-2); padding: 3px; border-radius: 10px;
-  border: 1px solid var(--border);
+  display: inline-flex; align-items: stretch; gap: 6px;
+  height: 100%; margin-left: 8px;
 }
 .mode-tab {
-  border: none; background: transparent; color: var(--muted);
-  padding: 6px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
-  cursor: pointer; transition: all .16s ease; white-space: nowrap;
+  position: relative;
+  border: none; background: transparent; color: #c6c8ca;
+  padding: 0 14px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: color .16s ease; white-space: nowrap;
+  display: inline-flex; align-items: center;
 }
-.mode-tab:hover { color: var(--text); }
-.mode-tab.active {
-  background: var(--surface); color: var(--text); font-weight: 600;
-  box-shadow: var(--shadow-sm);
+.mode-tab:hover { color: #ffffff; }
+.mode-tab.active { color: #ffffff; font-weight: 700; }
+.mode-tab.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 3px; background: var(--signal);
 }
 
-/* Right Topbar Controls */
-.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
 .progress-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 12px; border-radius: 99px;
-  background: var(--surface); border: 1px solid var(--border);
-  font-size: 12.5px; color: var(--muted); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 11px;
+  background: #232529; border: 1px solid #35383e;
+  font-size: 12px; color: #bdb9af; white-space: nowrap;
 }
 .progress-pill strong {
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  color: var(--text); font-weight: 600;
+  color: #ffffff; font-weight: 700;
 }
-.progress-bar-mini {
-  width: 44px; height: 5px; border-radius: 99px;
-  background: var(--surface-2); overflow: hidden;
-}
-.progress-bar-mini span {
-  display: block; height: 100%; background: var(--accent);
-  border-radius: 99px; transition: width .25s ease;
-}
+.progress-bar-mini { width: 48px; height: 4px; background: #383b42; overflow: hidden; }
+.progress-bar-mini span { display: block; height: 100%; background: var(--signal); transition: width .25s ease; }
 
+/* Icon Theme Switcher (Matches index.html 1-to-1) */
 .theme-switcher {
   display: inline-flex; align-items: center; gap: 2px;
-  background: var(--surface-2); padding: 3px; border-radius: 9px;
-  border: 1px solid var(--border);
 }
 .theme-btn {
-  border: none; background: transparent; color: var(--muted);
-  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
-  cursor: pointer; transition: all .15s ease;
+  border: none; background: transparent; color: #c3c6c9;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
 }
-.theme-btn:hover { color: var(--text); }
-.theme-btn.active {
-  background: var(--surface); color: var(--text); font-weight: 600;
-  box-shadow: var(--shadow-sm);
-}
+.theme-btn .ic { width: 17px; height: 17px; }
+.theme-btn:hover { color: #ffffff; background: #333539; }
+.theme-btn.active { background: #373839; color: var(--signal); }
 
-/* Layout Shells */
+/* ==========================================================================
+   Compact Scene Header Ribbon (Scene 10: Glacier Array)
+   ========================================================================== */
+.scene-ribbon {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.scene-ribbon .scene-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+  object-fit: cover; object-position: 50% 38%;
+  filter: saturate(0.84); pointer-events: none;
+}
+.scene-ribbon::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(244, 242, 236, 0.94) 0%, rgba(244, 242, 236, 0.78) 38%, rgba(244, 242, 236, 0.14) 76%, transparent 100%);
+}
+.scene-ribbon::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(50, 52, 56, 0.35) 0.75px, transparent 0.9px);
+  background-size: 7px 7px; opacity: 0.20;
+  mask-image: linear-gradient(90deg, #000, transparent 42%);
+}
+[data-theme="eye"] .scene-ribbon::before {
+  background: linear-gradient(90deg, rgba(230, 237, 227, 0.95) 0%, rgba(230, 237, 227, 0.80) 40%, rgba(83, 116, 80, 0.14) 78%, transparent 100%);
+}
+[data-theme="dark"] .scene-ribbon { background: #191b1d; }
+[data-theme="dark"] .scene-ribbon .scene-bg { filter: brightness(0.62) saturate(0.85); }
+[data-theme="dark"] .scene-ribbon::before {
+  background: linear-gradient(90deg, rgba(26, 25, 23, 0.95) 0%, rgba(26, 25, 23, 0.78) 40%, rgba(26, 25, 23, 0.30) 78%, rgba(26, 25, 23, 0.22) 100%);
+}
+[data-theme="dark"] .scene-ribbon::after {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0.75px, transparent 0.9px);
+}
+.scene-ribbon-inner {
+  max-width: 1260px; margin: 0 auto;
+  padding: 13px clamp(16px, 3vw, 32px);
+  min-height: 84px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.scene-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.scene-kicker::before {
+  content: ''; width: 24px; height: 9px; transform: skew(-29deg);
+  background: repeating-linear-gradient(90deg, var(--signal) 0 6px, transparent 6px 9px);
+}
+.scene-title {
+  margin: 0; font-size: 19.5px; font-weight: 850; line-height: 1.25; color: var(--text);
+}
+.scene-title::after {
+  content: ''; display: inline-block; width: 0.26em; height: 0.26em;
+  background: var(--signal); margin-left: 0.22em; vertical-align: 0.04em;
+}
+.scene-meta { font-size: 12.5px; color: var(--text-body); margin-top: 2px; }
+.scene-tag {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px;
+  padding: 5px 10px; background: rgba(23, 24, 26, 0.78); color: #ffffff;
+  white-space: nowrap; flex-shrink: 0;
+}
+.scene-tag b { color: var(--signal); font-weight: 700; }
+
+/* ==========================================================================
+   Layout Shell, Mobile Chapter Bar & Collapsible Drawer Sidebar
+   ========================================================================== */
 .app-shell {
-  max-width: 1220px;
+  max-width: 1260px;
   margin: 0 auto;
-  padding: 24px 24px 56px;
+  padding: 24px clamp(16px, 3vw, 32px) 64px;
 }
 .study-layout {
   display: grid;
-  grid-template-columns: 262px minmax(0, 1fr);
+  grid-template-columns: 268px minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
 
-/* Sticky Left Index Sidebar */
+.mobile-toc-bar { display: none; }
+.sidebar-mobile-head { display: none; }
+.sidebar-backdrop { display: none; }
+
 .sidebar {
   position: sticky; top: 82px;
-  max-height: calc(100vh - 104px);
+  max-height: calc(100vh - 102px);
   overflow-y: auto;
   padding-right: 6px;
 }
 .sidebar-quick {
-  display: flex; gap: 6px; margin-bottom: 12px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
 }
 .scope-chip {
-  flex: 1;
   border: 1px solid var(--border); background: var(--surface);
-  color: var(--text-body); padding: 7px 10px; border-radius: 9px;
-  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  color: var(--text-body); padding: 7px 8px;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
   transition: all .15s ease; text-align: center;
 }
-.scope-chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.scope-chip:hover { border-color: var(--border-strong); background: var(--surface-hover); color: var(--text); }
 .scope-chip.active {
-  background: var(--accent-soft); border-color: var(--accent);
-  color: var(--accent); font-weight: 600;
+  background: var(--text); border-color: var(--text);
+  color: var(--surface); font-weight: 700;
 }
 
-.search-box {
-  position: relative; margin-bottom: 10px;
-}
+.search-box { position: relative; margin-bottom: 10px; }
 .search-box input {
-  width: 100%; padding: 8px 12px 8px 30px;
+  width: 100%; height: 38px; padding: 0 12px 0 34px;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 9px; font-size: 13px; color: var(--text);
-  outline: none; transition: border-color .16s ease, box-shadow .16s ease;
+  font-size: 13px; color: var(--text); outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
 .search-box input::placeholder { color: var(--muted); }
-.search-box input:focus {
-  border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring);
-}
+.search-box input:focus { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent-ring); }
 .search-icon {
   position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-  color: var(--muted); font-size: 13px; pointer-events: none;
+  color: var(--muted); display: inline-flex; pointer-events: none;
 }
 
-.filter-pills {
-  display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px;
-}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
 .pill {
-  border: 1px solid var(--border); background: transparent; color: var(--muted);
-  padding: 3px 10px; border-radius: 99px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
   transition: all .15s ease;
 }
 .pill:hover { border-color: var(--border-strong); color: var(--text); }
-.pill.active {
-  background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 600;
-}
+.pill.active { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 700; }
 
-.chapter-group { margin-bottom: 16px; }
+.chapter-group { margin-bottom: 14px; }
 .chapter-heading {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 8px 5px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
-  color: var(--muted); text-transform: uppercase;
+  padding: 5px 8px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--muted); border-bottom: 1px solid var(--border); margin-bottom: 4px;
 }
 .chapter-tag {
-  font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px;
-  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-sans); font-size: 10.5px; font-weight: 700;
+  padding: 1px 6px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--signal);
 }
 .chapter-tag.subtle {
-  background: var(--surface-2); color: var(--muted);
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
 }
 
 .nav-item {
-  width: 100%; text-align: left; border: none; background: transparent;
-  padding: 8px 10px; border-radius: 9px; margin-bottom: 2px;
+  width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  padding: 8px 10px 8px 11px; margin-bottom: 2px;
   cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  color: var(--text-body); font-size: 13.5px; line-height: 1.4;
-  transition: background .14s ease, color .14s ease;
+  color: var(--text-body); font-size: 13.2px; line-height: 1.4;
+  border-left: 3px solid transparent;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
 }
 .nav-item:hover { background: var(--surface-2); color: var(--text); }
 .nav-item.active {
-  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  background: var(--surface); color: var(--text); font-weight: 700;
+  border-color: var(--border); border-left: 3px solid var(--signal);
 }
 .nav-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item-count {
   font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
   font-variant-numeric: tabular-nums; flex-shrink: 0;
 }
-.nav-item.active .nav-item-count { color: var(--accent); }
+.nav-item.active .nav-item-count { color: var(--text); font-weight: 700; }
 
-/* Centered Single-Focus Editorial Paper Sheet */
-.main-column {
-  min-width: 0;
-  max-width: 840px;
-}
+/* ==========================================================================
+   Flat Architectural Paper Sheet (Single Surface — No Nested Box Clutter!)
+   ========================================================================== */
+.main-column { min-width: 0; max-width: 920px; }
 .paper-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 30px 34px;
-  box-shadow: var(--shadow-card);
+  padding: 28px 34px;
 }
 .sheet-header {
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 6px;
 }
 .breadcrumb {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--muted); margin-bottom: 8px;
+  font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px;
 }
 .exam-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 11.5px; font-weight: 600;
-  padding: 2px 9px; border-radius: 99px;
-  background: var(--accent-soft); color: var(--accent);
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 8px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--signal);
 }
 .paper-title {
   margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 25px; font-weight: 700; line-height: 1.32;
+  font-size: 24px; font-weight: 850; line-height: 1.3;
   color: var(--text);
+  display: flex; align-items: center; gap: 11px;
 }
-.sheet-summary {
-  margin: 0;
-  font-size: 14.5px; color: var(--text-body); line-height: 1.75;
+.paper-title::before {
+  content: ''; width: 4px; height: 0.88em; background: var(--signal); flex-shrink: 0;
 }
+.sheet-summary { margin: 0; font-size: 14.5px; color: var(--text-body); line-height: 1.78; }
 
 .sheet-toolbar {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 10px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-/* Buttons */
+/* Buttons (Yellow reserved strictly for Primary CTA) */
 .btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
-  padding: 7px 14px; border-radius: 9px; font-size: 13px; cursor: pointer;
-  font-weight: 500; box-shadow: var(--shadow-sm); transition: all .15s ease;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  padding: 7px 14px; font-size: 13px; cursor: pointer;
+  font-weight: 600; transition: all .15s ease;
   display: inline-flex; align-items: center; gap: 6px;
 }
-.btn:hover { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+.btn:hover { border-color: var(--text); background: var(--surface-2); color: var(--text); }
 .btn.primary {
-  background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600;
+  background: var(--signal); color: var(--ink); border-color: var(--signal); font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
 }
-.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FAF9F5; }
+.btn.primary:hover { background: var(--signal-hover); border-color: var(--signal-hover); color: var(--ink); }
 .btn.active-soft {
-  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600;
+  background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 700;
 }
-.btn.quiet {
-  box-shadow: none; background: transparent;
-}
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.quiet { background: transparent; border-color: var(--border); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-/* Formula Cards inside the Paper Sheet */
-.formula-list { display: flex; flex-direction: column; gap: 14px; }
+/* Flush Horizontal Formula Sections (Airy Rhythm, Zero Box-in-Box!) */
+.formula-list { display: flex; flex-direction: column; }
 .formula-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 18px 20px;
-  transition: border-color .16s ease, background .16s ease;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left .16s ease, border-color .16s ease;
 }
-.formula-card:hover { border-color: var(--border-strong); }
+.formula-card:last-child { border-bottom: none; padding-bottom: 8px; }
 .formula-card.mastered {
-  border-color: var(--ok-border);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  padding-left: 16px;
+  border-left: 3px solid var(--ok);
 }
 .formula-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-bottom: 12px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px; flex-wrap: wrap;
 }
-.formula-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
-.formula-name {
-  font-family: var(--font-serif);
-  font-size: 16px; font-weight: 700; color: var(--text);
-}
+.formula-meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; }
+.formula-name { font-size: 16.5px; font-weight: 800; color: var(--text); }
 
+/* Restrained Architectural Tier Badges (Ink > Outlined > Stone, Zero Yellow Spam) */
 .tier-badge {
-  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; padding: 2px 7px;
   letter-spacing: 0.3px; flex-shrink: 0;
 }
-.tier-must { background: var(--accent-soft); color: var(--accent); }
-.tier-apply { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
-.tier-skim { background: var(--surface-2); color: var(--muted); }
+.tier-must { background: var(--text); color: var(--surface); }
+.tier-apply { background: var(--surface-2); color: var(--text-body); border: 1px solid var(--border-strong); }
+.tier-skim { background: transparent; color: var(--muted); border: 1px solid var(--border); }
 
 .source-tag {
-  font-size: 11.5px; color: var(--muted);
-  padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border);
-  background: var(--surface);
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding: 1px 7px; border: 1px solid var(--border);
+  background: var(--bg);
 }
 
 .mastery-btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--muted);
+  padding: 5px 11px; font-size: 12px; font-weight: 600;
   cursor: pointer; transition: all .15s ease; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
 }
-.mastery-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.mastery-btn .ic { width: 13px; height: 13px; }
+.mastery-btn:hover { border-color: var(--text); color: var(--text); background: var(--surface-2); }
 .mastery-btn.done {
-  background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 600;
+  background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 700;
 }
 
-/* Mathematical Display Box */
+/* Clean Borderless Recessed Math Stage */
 .math-stage {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 15px 18px;
-  margin-bottom: 11px;
+  background: var(--bg);
+  border-left: 2px solid var(--border-strong);
+  padding: 16px 20px;
+  margin-bottom: 12px;
   overflow-x: auto;
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 11px;
 }
 .math-row {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
   min-height: 36px;
 }
-.math-side {
-  display: inline-flex; align-items: center;
-}
-.math-sep {
-  font-family: var(--font-math);
-  font-size: 18px; color: var(--muted); padding: 0 2px;
-}
+.math-side { display: inline-flex; align-items: center; }
+.math-sep { font-family: var(--font-math); font-size: 18px; color: var(--muted); padding: 0 2px; }
 .math-answer-wrap {
   position: relative; display: inline-flex; align-items: center;
-  border-radius: 8px; transition: all .18s ease;
+  transition: all .16s ease;
 }
 .math-answer-wrap.masked {
   cursor: pointer;
   background: var(--surface-2);
   border: 1px dashed var(--border-strong);
-  padding: 4px 14px;
+  padding: 4px 16px;
 }
-.math-answer-wrap.masked:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
+.math-answer-wrap.masked:hover { border-color: var(--text); background: var(--surface-hover); }
 .math-answer-wrap.masked .math-answer-content {
-  filter: blur(7px);
-  opacity: 0.16;
-  user-select: none;
-  pointer-events: none;
+  filter: blur(8px); opacity: 0.10; user-select: none; pointer-events: none;
 }
 .math-answer-wrap.masked::after {
-  content: "◇ 点击揭晓公式";
+  content: "点击揭晓结论";
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
-  color: var(--accent); letter-spacing: 0.3px;
-  white-space: nowrap;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+  color: var(--text); letter-spacing: 0.4px; white-space: nowrap;
 }
 .math-answer-wrap.revealed {
   cursor: pointer;
-  background: var(--accent-soft);
+  background: rgba(255, 219, 0, 0.16);
+  border-bottom: 2px solid var(--signal);
   padding: 2px 8px;
 }
 
-/* Native MathML Editorial Styling */
-math {
-  font-family: var(--font-math);
-  font-size: 18.5px;
-  color: var(--text);
-  line-height: 1.5;
-}
-math mtext {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--text-body);
-}
+/* Native MathML Styling */
+math { font-family: var(--font-math); font-size: 19px; color: var(--text); line-height: 1.5; }
+math.isqrt { font-size: 1.04em; font-weight: 400; vertical-align: -0.04em; margin: 0 0.14em; }
+.ifrac math.isqrt { font-size: 1em; margin: 0; }
+math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-body); }
 .inline-math math { font-size: 15.5px; }
-.math-boxed {
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
-  padding: 2px 6px;
-  background: var(--accent-soft);
-}
+.math-boxed { border: 1.5px solid var(--text); padding: 2px 6px; background: var(--surface); }
 
+/* Formula Tip + Anti-Spoiler Recall Shutter */
 .formula-tip {
-  font-size: 13.5px; color: var(--text-body); line-height: 1.68;
-  display: flex; align-items: baseline; gap: 7px;
+  position: relative;
+  font-size: 13.5px; color: var(--text-body); line-height: 1.72;
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 2px 0;
 }
 .tip-lead {
-  font-size: 12px; font-weight: 700; color: var(--accent);
-  flex-shrink: 0; letter-spacing: 0.2px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  color: var(--muted); letter-spacing: 0.4px;
+  padding-right: 9px; border-right: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
-.formula-note {
-  margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6;
+.formula-tip.tip-masked {
+  cursor: pointer;
+  padding: 7px 12px;
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
 }
+.formula-tip.tip-masked:hover { border-color: var(--text); background: var(--surface-2); }
+.formula-tip.tip-masked .tip-body {
+  filter: blur(7px); opacity: 0.10; user-select: none; pointer-events: none;
+}
+.formula-tip.tip-masked::after {
+  content: "解析已防剧透 · 点击查看提示";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.3px;
+}
+.formula-note { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 
-/* Quiet Collapsible Drawers */
-.drawers-section { margin-top: 24px; }
+/* Collapsible Drawers */
+.drawers-section { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
 .drawer {
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  margin-bottom: 10px;
-  overflow: hidden;
-  background: var(--surface);
+  border: 1px solid var(--border); margin-bottom: 8px;
+  overflow: hidden; background: var(--surface);
   transition: border-color .16s ease;
 }
 .drawer:hover, .drawer[open] { border-color: var(--border-strong); }
 .drawer summary {
   list-style: none; cursor: pointer;
-  padding: 12px 16px; font-size: 13.5px; font-weight: 600;
+  padding: 12px 16px; font-size: 13.5px; font-weight: 700;
   background: var(--bg); color: var(--text);
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   user-select: none;
 }
 .drawer summary::-webkit-details-marker { display: none; }
 .drawer summary:hover { background: var(--surface-2); }
-.drawer summary .chev { color: var(--muted); transition: transform .18s ease; font-size: 12px; }
+.drawer summary .summary-title { display: inline-flex; align-items: center; gap: 8px; }
+.drawer summary .chev { color: var(--muted); transition: transform .18s ease; display: inline-flex; }
 .drawer[open] summary .chev { transform: rotate(180deg); }
 .drawer-body {
   padding: 16px 20px; border-top: 1px solid var(--border);
@@ -564,274 +634,301 @@ math mtext {
 .sheet-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+  flex-wrap: wrap;
 }
 
-/* Flashcard Drill Mode */
-.drill-wrap { max-width: 720px; margin: 0 auto; }
+/* Flashcard & Quiz Modes */
+.drill-wrap { max-width: 780px; margin: 0 auto; }
 .drill-controls {
   display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
 }
 .select-clean {
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--text); padding: 7px 12px; border-radius: 9px;
-  font-size: 13px; cursor: pointer; outline: none;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--text); padding: 7px 12px; font-size: 13px; cursor: pointer; outline: none;
 }
-.select-clean:focus { border-color: var(--accent); }
+.select-clean:focus { border-color: var(--text); }
+
 .flashcard {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 32px 34px;
-  box-shadow: var(--shadow-card);
-  min-height: 360px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 30px 34px; min-height: 360px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
 .flashcard-top {
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 12.5px; color: var(--muted); margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
 }
-.flashcard-prompt {
-  text-align: center; padding: 20px 10px;
-}
-.flashcard-prompt h2 {
-  margin: 0 0 18px; font-family: var(--font-serif);
-  font-size: 22px; color: var(--text);
-}
+.flashcard-prompt { text-align: center; padding: 16px 10px; }
+.flashcard-prompt h2 { margin: 0 0 18px; font-size: 22px; font-weight: 800; color: var(--text); }
 .flashcard-math-box {
   display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
-  padding: 18px 26px; border-radius: 12px;
-  background: var(--bg); border: 1px solid var(--border);
+  padding: 18px 26px; background: var(--bg); border-left: 3px solid var(--border-strong);
   max-width: 100%; overflow-x: auto;
 }
 .flashcard-answer {
   margin-top: 20px; padding-top: 20px;
-  border-top: 1px dashed var(--border-strong);
-  text-align: center;
+  border-top: 1px dashed var(--border-strong); text-align: center;
 }
 .flashcard-answer.hidden { display: none; }
 .flashcard-answer-tip {
   margin-top: 14px; font-size: 13.5px; color: var(--text-body);
-  background: var(--bg); padding: 10px 14px; border-radius: 9px;
-  text-align: left; border: 1px solid var(--border);
+  background: var(--bg); padding: 11px 14px; text-align: left;
+  border-left: 2px solid var(--border-strong);
 }
 .flashcard-actions {
   display: flex; align-items: center; justify-content: center; gap: 12px;
   margin-top: 24px; flex-wrap: wrap;
 }
-.kbd-hint {
-  text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted);
-}
+.kbd-hint { text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
 kbd {
-  font-family: var(--font-mono); font-size: 11px;
-  padding: 2px 6px; border-radius: 5px;
-  background: var(--surface); border: 1px solid var(--border-strong);
-  color: var(--text-body);
+  font-family: var(--font-mono); font-size: 11px; padding: 2px 6px;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-body);
 }
 
-/* Drill & Quiz Sub-tabs + Exam Quiz Components */
 .submode-bar {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
 }
 .submode-switch {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--surface-2); padding: 3px; border-radius: 10px;
-  border: 1px solid var(--border);
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); padding: 3px; border: 1px solid var(--border);
 }
 .submode-btn {
   border: none; background: transparent; color: var(--muted);
-  padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
-  cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
 }
 .submode-btn:hover { color: var(--text); }
-.submode-btn.active {
-  background: var(--surface); color: var(--text); font-weight: 600;
-  box-shadow: var(--shadow-sm);
-}
+.submode-btn.active { background: var(--text); color: var(--surface); font-weight: 700; }
 .wrong-pill {
   font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  padding: 1px 6px; border-radius: 99px;
-  background: var(--danger-bg); color: var(--danger);
+  padding: 1px 6px; background: var(--danger-bg); color: var(--danger);
 }
 
 .quiz-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 30px 34px;
-  box-shadow: var(--shadow-card);
+  background: var(--surface); border: 1px solid var(--border); padding: 28px 32px;
 }
-.quiz-progress-bar {
-  height: 4px; border-radius: 99px; background: var(--surface-2);
-  overflow: hidden; margin-bottom: 20px;
-}
-.quiz-progress-bar span {
-  display: block; height: 100%; background: var(--accent);
-  transition: width .22s ease;
-}
-.quiz-question-stem {
-  font-family: var(--font-serif);
-  font-size: 19px; font-weight: 700; color: var(--text);
-  line-height: 1.55; margin: 0 0 14px;
-}
+.quiz-progress-bar { height: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 20px; }
+.quiz-progress-bar span { display: block; height: 100%; background: var(--signal); transition: width .22s ease; }
+.quiz-question-stem { font-size: 18.5px; font-weight: 800; color: var(--text); line-height: 1.55; margin: 0 0 14px; }
 .quiz-stem-math {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 11px; padding: 14px 18px; margin-bottom: 18px;
+  background: var(--bg); border-left: 3px solid var(--border-strong);
+  padding: 14px 18px; margin-bottom: 18px;
   overflow-x: auto; display: flex; justify-content: center;
 }
-.quiz-options {
-  display: flex; flex-direction: column; gap: 10px;
-}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
 .quiz-option {
   width: 100%; text-align: left;
-  border: 1px solid var(--border); background: var(--bg);
-  color: var(--text); border-radius: 11px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
   padding: 13px 16px; cursor: pointer;
   display: flex; align-items: center; gap: 12px;
   transition: all .15s ease; overflow-x: auto;
 }
-.quiz-option:hover:not(:disabled) {
-  border-color: var(--accent); background: var(--surface);
-}
+.quiz-option:hover:not(:disabled) { border-color: var(--text); background: var(--surface); }
 .quiz-option:disabled { cursor: default; }
 .quiz-opt-key {
-  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  width: 26px; height: 26px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
-  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
 }
-.quiz-option.correct {
-  border-color: var(--ok); background: var(--ok-bg);
-}
-.quiz-option.correct .quiz-opt-key {
-  background: var(--ok); border-color: var(--ok); color: #FAF9F5;
-}
-.quiz-option.wrong {
-  border-color: var(--danger); background: var(--danger-bg);
-}
-.quiz-option.wrong .quiz-opt-key {
-  background: var(--danger); border-color: var(--danger); color: #FAF9F5;
-}
+.quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); }
+.quiz-option.correct .quiz-opt-key { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+.quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.quiz-option.wrong .quiz-opt-key { background: var(--danger); border-color: var(--danger); color: #ffffff; }
 .quiz-feedback {
-  margin-top: 16px; padding: 14px 16px; border-radius: 11px;
-  border: 1px solid var(--border); background: var(--bg);
-  font-size: 13.8px; line-height: 1.7;
+  margin-top: 16px; padding: 14px 16px;
+  border: 1px solid var(--border); background: var(--bg); font-size: 13.8px; line-height: 1.7;
 }
 .quiz-feedback.ok { border-color: var(--ok-border); background: var(--ok-bg); }
 .quiz-feedback.bad { border-color: var(--danger); background: var(--danger-bg); }
-.quiz-summary-score {
-  display: flex; align-items: baseline; justify-content: center; gap: 10px;
-  margin: 14px 0 8px;
-}
+.quiz-summary-score { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 14px 0 8px; }
 .quiz-summary-score strong {
-  font-family: var(--font-serif); font-size: 44px; color: var(--accent); line-height: 1;
+  font-family: var(--font-mono); font-size: 46px; color: var(--text); line-height: 1;
+  border-bottom: 4px solid var(--signal); padding-bottom: 2px;
 }
-.quiz-review-list {
-  margin-top: 18px; display: flex; flex-direction: column; gap: 10px;
-}
-.quiz-review-item {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 10px; padding: 12px 15px; font-size: 13.5px;
-}
+.quiz-review-list { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.quiz-review-item { background: var(--bg); border-left: 2px solid var(--danger); padding: 12px 15px; font-size: 13.5px; }
 
 /* Guide & Sprint Mode */
-.guide-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-.sprint-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  margin: 16px 0;
-}
-.sprint-step {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 12px; padding: 16px 18px;
-}
-.sprint-step-num {
-  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-  color: var(--accent); margin-bottom: 4px;
-}
-.sprint-step h4 {
-  margin: 0 0 6px; font-family: var(--font-serif); font-size: 15.5px;
-}
+.guide-wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.sprint-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.sprint-step { background: var(--bg); border: 1px solid var(--border); border-top: 2px solid var(--border-strong); padding: 16px 18px; }
+.sprint-step-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.sprint-step h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
 .sprint-step p { margin: 0; font-size: 13px; color: var(--text-body); line-height: 1.65; }
 
-.curation-table {
-  width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px;
-}
-.curation-table th, .curation-table td {
-  text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.curation-table th {
-  font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
-}
+.curation-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+.curation-table th, .curation-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.curation-table th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); }
 
 /* Code Block & Form */
 .code-pre {
-  margin: 10px 0 0; padding: 15px 18px; border-radius: 10px;
-  background: var(--code-bg); color: var(--code-text);
-  overflow-x: auto; font-family: var(--font-mono);
-  font-size: 12.8px; line-height: 1.62;
+  margin: 10px 0 0; padding: 15px 18px; background: var(--code-bg); color: var(--code-text);
+  overflow-x: auto; font-family: var(--font-mono); font-size: 12.8px; line-height: 1.62;
+  border-left: 3px solid var(--signal);
 }
-.tok-cm { color: #8F897E; font-style: italic; }
-.tok-kw { color: #E08764; font-weight: 600; }
-.tok-st { color: #9CC294; }
-.tok-nm { color: #E3BD74; }
+.tok-cm { color: #8f897e; font-style: italic; }
+.tok-kw { color: #ffdb00; font-weight: 600; }
+.tok-st { color: #9de4b9; }
+.tok-nm { color: #f5b971; }
 
-.form-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-}
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .form-field { display: flex; flex-direction: column; gap: 5px; }
 .form-field.full { grid-column: 1 / -1; }
-.form-field label { font-size: 12.5px; font-weight: 600; color: var(--text-body); }
+.form-field label { font-size: 12.5px; font-weight: 700; color: var(--text-body); }
 .form-field input, .form-field select, .form-field textarea {
-  padding: 8px 11px; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--bg);
-  color: var(--text); font-size: 13.5px; outline: none;
+  padding: 8px 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
 }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-  border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring);
+  border-color: var(--text); box-shadow: 0 0 0 2px var(--accent-ring);
 }
 
 .empty-state {
   text-align: center; padding: 44px 20px; color: var(--muted);
-  background: var(--bg); border-radius: 12px; border: 1px dashed var(--border-strong);
+  background: var(--bg); border: 1px dashed var(--border-strong);
 }
 
 .toast {
-  position: fixed; bottom: 24px; right: 24px; z-index: 60;
-  background: var(--text); color: var(--surface);
-  padding: 10px 16px; border-radius: 10px; font-size: 13px;
-  box-shadow: var(--shadow-card); opacity: 0; transform: translateY(8px);
+  position: fixed; bottom: 24px; right: 24px; z-index: 95;
+  background: #17181a; color: #ffffff; border-left: 3px solid var(--signal);
+  padding: 10px 16px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(8px);
   pointer-events: none; transition: all .2s ease;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-/* Responsive */
+/* ==========================================================================
+   Responsive: Collapsible Mobile Drawer (First Formula Visible Above Fold!)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .brand-sub { display: none; }
+  .topbar { flex-wrap: wrap; padding: 8px 16px; gap: 8px; }
+  .topbar-left { height: auto; flex-wrap: wrap; gap: 10px; }
+  .mode-tabs { height: 38px; margin-left: 0; }
+}
 @media (max-width: 960px) {
-  .study-layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; max-height: none; padding-right: 0; }
+  .study-layout { display: block; }
+
+  .mobile-toc-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 8px 12px; margin-bottom: 14px;
+  }
+  .mobile-toc-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--text);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .mobile-toc-btn:hover { border-color: var(--text); background: var(--surface-2); }
+  .mobile-toc-current {
+    font-size: 13px; font-weight: 700; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0;
+  }
+  .mobile-toc-count {
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted); flex-shrink: 0;
+  }
+
+  .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 70;
+    background: rgba(11, 12, 15, 0.56);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 80;
+    width: min(320px, 86vw); max-height: 100vh;
+    background: var(--surface); border-right: 1px solid var(--border-strong);
+    padding: 16px 16px 28px;
+    transform: translateX(-104%);
+    transition: transform .22s ease;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.25);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .sidebar-mobile-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .sidebar-mobile-title { font-size: 14px; font-weight: 800; color: var(--text); }
+  .sidebar-close-btn {
+    width: 32px; height: 32px; border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
   .sprint-grid { grid-template-columns: 1fr; }
-  .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
-  .paper-card { padding: 22px 20px; }
+  .paper-card, .quiz-card, .flashcard { padding: 20px 18px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 600px) {
+  .scene-ribbon .scene-bg { object-position: 67% 50%; }
+  .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(244, 242, 236, 0.96) 0%, rgba(244, 242, 236, 0.88) 66%, rgba(244, 242, 236, 0.45) 100%);
+  }
+  [data-theme="eye"] .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(230, 237, 227, 0.96) 0%, rgba(230, 237, 227, 0.88) 66%, rgba(230, 237, 227, 0.45) 100%);
+  }
+  [data-theme="dark"] .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(26, 25, 23, 0.96) 0%, rgba(26, 25, 23, 0.86) 66%, rgba(26, 25, 23, 0.50) 100%);
+  }
+  .scene-ribbon-inner { min-height: 62px; padding: 10px 14px; }
+  .scene-kicker { display: none; }
+  .scene-title { font-size: 16px; }
+  .scene-meta { font-size: 11.5px; }
+  .scene-tag { display: none; }
+  .topbar-right { width: 100%; justify-content: space-between; }
+  .app-shell { padding: 14px 12px 44px; }
+  .paper-card { padding: 18px 15px; }
+  .paper-title { font-size: 19px; }
+  .formula-card { padding: 18px 0; }
+  .math-stage { padding: 12px 14px; }
+  .mode-tab { padding: 0 10px; font-size: 13px; }
+  .sheet-toolbar { gap: 8px; }
+}
+@media (max-width: 374px) {
+  .progress-bar-mini { display: none; }
+  .brand { font-size: 14px; }
+  .home-back { padding: 0 9px; font-size: 12px; }
+}
 @media print {
-  .topbar, .sidebar, .sheet-toolbar, .sheet-footer, .mastery-btn { display: none !important; }
+  .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .sheet-toolbar, .sheet-footer, .mastery-btn { display: none !important; }
   .study-layout { display: block; }
-  .paper-card { box-shadow: none; border: none; padding: 0; }
+  .paper-card { border: none; padding: 0; }
 }
 </style>
-<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:all .15s ease;white-space:nowrap;}.home-back:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}</style>
 </head>
 <body>
 
+<svg class="symbols" aria-hidden="true">
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="ic-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8M9.9 5.3A10.7 10.7 0 0 1 12 5.5c6.2 0 10 6.5 10 6.5a17 17 0 0 1-3.3 4M6.5 6.8C4 8.6 2 12 2 12s3.8 6.5 10 6.5a10.4 10.4 0 0 0 4.3-.9"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h12"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></symbol>
+  <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="ic-cards" viewBox="0 0 24 24"><rect x="4" y="6" width="13" height="14"/><path d="M8 6V3h12v14h-3"/></symbol>
+  <symbol id="ic-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 10h8M8 14h5"/></symbol>
+  <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 6h16l-6 7v5l-4 2v-7Z"/></symbol>
+</svg>
+
 <header class="topbar">
   <div class="topbar-left">
-    <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
     <div class="brand">
-      <span class="brand-mark">✦</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span>高数公式手账</span>
-      <span class="brand-sub">第1–5章 · 可扩充</span>
+      <span class="brand-sub">CH 1–5</span>
     </div>
     <nav class="mode-tabs" aria-label="视图切换">
       <button class="mode-tab active" data-mode="study">精读记背</button>
@@ -846,23 +943,51 @@ kbd {
       <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
     </div>
     <div class="theme-switcher" role="group" aria-label="配色主题">
-      <button class="theme-btn active" data-theme-set="light">米白</button>
-      <button class="theme-btn" data-theme-set="eye">护眼</button>
-      <button class="theme-btn" data-theme-set="dark">深褐</button>
+      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
 
+<section class="scene-ribbon" aria-label="课程头图">
+  <img class="scene-bg" src="../shared/scenes/glacier-array.webp" alt="" width="2172" height="724" decoding="async" />
+  <div class="scene-ribbon-inner">
+    <div>
+      <div class="scene-kicker">CALCULUS ARCHIVE · 01</div>
+      <h1 class="scene-title">高等数学（上）第 1–5 章公式速记手册</h1>
+      <div class="scene-meta">74 组高频公式分级整理 · 遮盖默背 · 闪卡抽背 · 33 题自测与错题本</div>
+    </div>
+    <div class="scene-tag">SCENE <b>10</b> / 冰原阵列</div>
+  </div>
+</section>
+
 <main class="app-shell">
   <!-- Mode 1: Study & Recall -->
   <section id="view-study" class="study-layout">
-    <aside class="sidebar">
+    <div class="mobile-toc-bar">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开章节目录">
+        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+        <span>目录</span>
+      </button>
+      <span class="mobile-toc-current" id="mobile-toc-current">第 4 章</span>
+      <span class="mobile-toc-count" id="mobile-toc-count">0/0</span>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="study-sidebar" aria-label="章节导航">
+      <div class="sidebar-mobile-head">
+        <span class="sidebar-mobile-title">章节目录与筛选</span>
+        <button type="button" class="sidebar-close-btn" id="mobile-toc-close" aria-label="关闭目录">
+          <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+        </button>
+      </div>
       <div class="sidebar-quick">
         <button class="scope-chip" id="scope-all">全部 1–5 章</button>
-        <button class="scope-chip active" id="scope-ch4">✦ 周六考 · 第4章</button>
+        <button class="scope-chip active" id="scope-ch4">积分重点 · 第4章</button>
       </div>
       <div class="search-box">
-        <span class="search-icon">◇</span>
+        <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
         <input type="text" id="search-input" placeholder="搜索公式、题型或关键词…" autocomplete="off" />
       </div>
       <div class="filter-pills" id="tier-filters">
@@ -879,7 +1004,7 @@ kbd {
     </div>
   </section>
 
-  <!-- Mode 2: Flashcard Active Recall -->
+  <!-- Mode 2: Flashcard Active Recall & Quiz -->
   <section id="view-drill" class="drill-wrap" style="display:none;"></section>
 
   <!-- Mode 3: Exam Sprint, Curation Map & Extensible Update Panel -->
@@ -915,8 +1040,8 @@ const BASE_CHAPTERS = [
         title: '等价无穷小与两个重要极限',
         summary: '求极限最核心的提速武器。把这 10 条等价替换与 1^∞ 秒杀式背熟，第 1 章计算题可覆盖七成以上。',
         curation: [
-          '原笔记里的 ε-N / ε-δ 证明过程、e 的二项展开单调有界证明、邻域形式定义均已主动精简，考前只记结论与适用条件即可。',
-          '等价替换铁律（原笔记蓝笔重点）：仅在乘除因子中直接替换，加减项不可盲目替换（除非消去后不为 0 且阶数匹配）。',
+          '教材中的 ε-N / ε-δ 证明过程、e 的二项展开单调有界证明与邻域形式定义均已精简，备考重点记忆结论与适用条件即可。',
+          '等价替换铁律：仅在乘除因子中直接替换，加减项不可盲目替换（除非消去后不为 0 且阶数匹配）。',
           '高阶无穷小运算只需记住一句话：加法看低阶 o(x^n)+o(x^m)=o(x^{min(m,n)})，乘法阶数相加。'
         ],
         examples: [
@@ -926,7 +1051,7 @@ const BASE_CHAPTERS = [
             explain: '把 x 换成任何趋于 0 的整体（如 x²、sin x、1/n），所有等价公式和重要极限全部照常生效。'
           },
           {
-            label: '高阶无穷小运算法则（原笔记 IMG_4250）',
+            label: '高阶无穷小运算法则',
             latex: 'x^n o(x^m)=o(x^{m+n}),\\quad o(x^n)\\cdot o(x^m)=o(x^{m+n}),\\quad o(x^n)+o(x^m)=o(x^{\\min(m,n)})',
             explain: '做泰勒展开合并余项时直接用，不需要单背证明。'
           }
@@ -936,7 +1061,6 @@ const BASE_CHAPTERS = [
             id: 'f1-eq-basic',
             name: '基础等价无穷小 6 式（全等价于 x）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'x \\to 0:\\quad \\sin x,\\ \\tan x,\\ \\arcsin x,\\ \\arctan x', sep: '\\sim', rhs: 'x' },
               { lhs: '\\ln(1+x),\\quad e^x - 1', sep: '\\sim', rhs: 'x' }
@@ -947,7 +1071,6 @@ const BASE_CHAPTERS = [
             id: 'f1-eq-adv',
             name: '进阶等价无穷小 4 式（易丢系数）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '1 - \\cos x', sep: '\\sim', rhs: '\\frac{1}{2}x^2' },
               { lhs: '(1+x)^\\alpha - 1', sep: '\\sim', rhs: '\\alpha x \\quad \\left(\\text{特例 } \\sqrt[n]{1+x}-1 \\sim \\frac{1}{n}x\\right)' },
@@ -959,7 +1082,6 @@ const BASE_CHAPTERS = [
             id: 'f1-imp-limits',
             name: '两个重要极限（广义形式）',
             tier: 'must',
-            source: '原笔记重点',
             lines: [
               { lhs: '\\lim_{\\square \\to 0} \\frac{\\sin\\square}{\\square}', sep: '=', rhs: '1' },
               { lhs: '\\lim_{\\square \\to 0} (1+\\square)^{\\frac{1}{\\square}} = \\lim_{\\square \\to \\infty} \\left(1+\\frac{1}{\\square}\\right)^{\\square}', sep: '=', rhs: 'e' }
@@ -970,7 +1092,6 @@ const BASE_CHAPTERS = [
             id: 'f1-one-inf',
             name: '1^∞ 型未定式秒杀公式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\lim \\alpha^{\\beta} \\quad (\\alpha \\to 1,\\ \\beta \\to \\infty)', sep: '=', rhs: 'e^{\\lim \\beta(\\alpha - 1)}' }
             ],
@@ -980,7 +1101,6 @@ const BASE_CHAPTERS = [
             id: 'f1-e-ineq',
             name: '关于 e 与 ln(1+1/n) 的常用不等式',
             tier: 'apply',
-            source: '原笔记 ☆',
             lines: [
               { lhs: '\\left(1+\\frac{1}{n}\\right)^n < e < \\left(1+\\frac{1}{n}\\right)^{n+1}', sep: '\\iff', rhs: '\\frac{1}{n+1} < \\ln\\left(1+\\frac{1}{n}\\right) < \\frac{1}{n}' }
             ],
@@ -991,19 +1111,19 @@ const BASE_CHAPTERS = [
       {
         id: 'ch1-limits-tools',
         title: '抓大头、常用数列极限与夹逼放缩',
-        summary: '处理 n→∞ 数列极限和多项式/和式极限的常用工具包，已为你校正原笔记中 3 处手写小笔误。',
+        summary: '处理 n→∞ 数列极限和多项式/和式极限的常用工具包，并标注了 3 处常见符号易错点。',
         curation: [
           '四则运算法则与唯一性属于常识性直觉，不必逐条背诵；重点记“∞/∞ 抓最高次”和“0×有界=0”两个高频动作。',
-          '原笔记中 a^{1/n}=0（应为 q^n=0, |q|<1）、x-1<[x]<x（右侧应为 ≤）、递减数列“只找上界”（应为下界）均已在此自动校正。'
+          '高频易错校正：q^n→0 需满足 |q|<1（非 a^{1/n}=0）、取整不等式为 x-1<[x]≤x（右侧含等号）、递减数列需找下界。'
         ],
         examples: [
           {
-            label: '三角不等式（原笔记方框，已校正左侧 ≤）',
+            label: '三角不等式（注意左侧含 ≤）',
             latex: '\\big||a| - |b|\\big| \\le |a \\pm b| \\le |a| + |b|',
             explain: '仅在做证明题或放缩时偶尔用到，了解方向即可。'
           },
           {
-            label: '极限存在性两大陷阱（原笔记 1.4）',
+            label: '极限存在性两大高频陷阱',
             latex: '\\lim x_n = A \\neq 0,\\ \\lim y_n \\text{ 不存在} \\implies \\lim x_n y_n \\text{ 不存在}',
             explain: '注意反过来：若 lim(x_n ± y_n) 存在，不能推出 lim x_n、lim y_n 各自存在。'
           }
@@ -1013,7 +1133,6 @@ const BASE_CHAPTERS = [
             id: 'f1-poly-ratio',
             name: '有理分式 x→∞ 三分法（抓大头）',
             tier: 'must',
-            source: '原笔记 ☆ 推',
             lines: [
               { lhs: '\\lim_{x \\to \\infty} \\frac{a_n x^n + \\cdots + a_0}{b_m x^m + \\cdots + b_0}', sep: '=', rhs: '\\begin{cases} 0, & m > n \\\\ \\frac{a_n}{b_m}, & m = n \\\\ \\infty, & m < n \\end{cases}' }
             ],
@@ -1023,7 +1142,6 @@ const BASE_CHAPTERS = [
             id: 'f1-seq-common',
             name: '4 个高频常用数列极限',
             tier: 'must',
-            source: '原笔记框栏',
             lines: [
               { lhs: '\\lim_{n \\to \\infty} q^n \\ (|q|<1)', sep: '=', rhs: '0 \\qquad \\lim_{n \\to \\infty} \\sqrt[n]{n} = 1 \\qquad \\lim_{n \\to \\infty} a^{\\frac{1}{n}} = 1 \\ (a>0)' },
               { lhs: '\\lim_{n \\to \\infty} \\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n}', sep: '=', rhs: '\\max\\{a_1, a_2, \\dots, a_m\\} \\quad (a_i > 0)' }
@@ -1034,7 +1152,6 @@ const BASE_CHAPTERS = [
             id: 'f1-zero-bounded',
             name: '无穷小 × 有界函数 = 0',
             tier: 'must',
-            source: '原笔记重点',
             lines: [
               { lhs: '\\lim x_n = 0,\\ y_n \\text{ 有界}', sep: '\\implies', rhs: '\\lim (x_n y_n) = 0' }
             ],
@@ -1044,7 +1161,6 @@ const BASE_CHAPTERS = [
             id: 'f1-squeeze-kit',
             name: '夹逼放缩常用 3 件套（取整 & 求和）',
             tier: 'apply',
-            source: '原笔记 ☆',
             lines: [
               { lhs: '\\text{取整函数不等式：}', sep: '', rhs: 'x - 1 < [x] \\le x' },
               { lhs: '1^2 + 2^2 + \\cdots + n^2', sep: '=', rhs: '\\frac{1}{6}n(n+1)(2n+1)' },
@@ -1056,7 +1172,6 @@ const BASE_CHAPTERS = [
             id: 'f1-order-mono',
             name: '保序性易错点 & 单调有界方向',
             tier: 'apply',
-            source: '原笔记 ☆ 圈注',
             lines: [
               { lhs: 'n > N \\text{ 时 } x_n > y_n', sep: '\\implies', rhs: '\\lim_{n\\to\\infty} x_n \\ge \\lim_{n\\to\\infty} y_n \\quad (\\text{严格变非严格!})' },
               { lhs: '\\text{单调有界准则：}', sep: '', rhs: '\\{x_n\\}\\uparrow \\text{ 找上界};\\quad \\{x_n\\}\\downarrow \\text{ 找下界}' }
@@ -1070,17 +1185,17 @@ const BASE_CHAPTERS = [
         title: '间断点分类、闭区间性质与三角速查',
         summary: '间断点是必考送分题，记住判定树即可；三角平方关系和反三角极限直接服务于第 4 章积分与极限计算。',
         curation: [
-          '和差化积 / 积化和差共 8 条公式记在原笔记里，但考试使用频次较低——已归入“了解”和下方速查抽屉，做三角积分遇到时翻看即可，考前不必强背。',
+          '和差化积 / 积化和差共 8 条公式考试使用频次较低，已归入「了解」和下方速查抽屉，做三角积分遇到时翻看即可。',
           '函数非负/非正分解、奇偶分解知道思想即可，真正做第 4 章对称积分用的是“奇 0 偶倍”。'
         ],
         examples: [
           {
-            label: '和差化积 4 式（原笔记蓝笔 · 用时速查）',
+            label: '和差化积 4 式（用时速查）',
             latex: '\\sin\\alpha \\pm \\sin\\beta = 2\\sin\\frac{\\alpha\\pm\\beta}{2}\\cos\\frac{\\alpha\\mp\\beta}{2},\\quad \\cos\\alpha + \\cos\\beta = 2\\cos\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}',
             explain: '余弦相减别忘负号：cos α - cos β = -2 sin((α+β)/2) sin((α-β)/2)。'
           },
           {
-            label: '积化和差 4 式（原笔记蓝笔 · 三角乘积积分速查）',
+            label: '积化和差 4 式（三角乘积积分速查）',
             latex: '\\sin\\alpha\\cos\\beta = \\frac{1}{2}[\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)],\\quad \\cos\\alpha\\cos\\beta = \\frac{1}{2}[\\cos(\\alpha+\\beta)+\\cos(\\alpha-\\beta)]',
             explain: '以及 sin α sin β = -1/2 [cos(α+β) - cos(α-β)]。做 ∫sin(mx)cos(nx)dx 时直接套。'
           }
@@ -1090,7 +1205,6 @@ const BASE_CHAPTERS = [
             id: 'f1-discont',
             name: '间断点查找与四类判定流程',
             tier: 'must',
-            source: '原笔记整理',
             lines: [
               { lhs: '\\text{第一步：在哪找？}', sep: '\\to', rhs: '\\text{无定义点（分母为 0 等）} + \\text{分段点}' },
               { lhs: '\\text{第一类（左右极限都存在）}', sep: '\\to', rhs: '\\begin{cases} f(x_0+0)=f(x_0-0) & \\text{可去间断点} \\\\ f(x_0+0)\\neq f(x_0-0) & \\text{跳跃间断点} \\end{cases}' },
@@ -1102,7 +1216,6 @@ const BASE_CHAPTERS = [
             id: 'f1-ivt',
             name: '闭区间连续函数核心：零点定理与介值定理',
             tier: 'must',
-            source: '原笔记 1.8',
             lines: [
               { lhs: 'f \\in C[a,b],\\quad f(a)\\cdot f(b) < 0', sep: '\\implies', rhs: '\\exists \\xi \\in (a,b),\\quad f(\\xi)=0' }
             ],
@@ -1112,7 +1225,6 @@ const BASE_CHAPTERS = [
             id: 'f1-trig-sq',
             name: '三角函数三大平方与倒数关系（积分地基）',
             tier: 'must',
-            source: '原笔记六边形',
             lines: [
               { lhs: '\\sin^2 x + \\cos^2 x = 1,\\quad 1 + \\tan^2 x', sep: '=', rhs: '\\sec^2 x,\\quad 1 + \\cot^2 x = \\csc^2 x' },
               { lhs: '\\sec x = \\frac{1}{\\cos x},\\quad \\csc x', sep: '=', rhs: '\\frac{1}{\\sin x},\\quad \\cot x = \\frac{1}{\\tan x}' }
@@ -1123,7 +1235,6 @@ const BASE_CHAPTERS = [
             id: 'f1-inv-trig',
             name: '反三角主值区间与无穷远极限（高频坑！）',
             tier: 'must',
-            source: '原笔记图像',
             lines: [
               { lhs: '\\lim_{x \\to +\\infty} \\arctan x = \\frac{\\pi}{2},\\quad \\lim_{x \\to -\\infty} \\arctan x', sep: '=', rhs: '-\\frac{\\pi}{2} \\quad (x\\to\\infty \\text{ 极限不存在!})' },
               { lhs: '\\lim_{x \\to +\\infty} \\operatorname{arccot} x = 0,\\quad \\lim_{x \\to -\\infty} \\operatorname{arccot} x', sep: '=', rhs: '\\pi' },
@@ -1135,7 +1246,6 @@ const BASE_CHAPTERS = [
             id: 'f1-polar-decomp',
             name: '极坐标互化与函数奇偶分解',
             tier: 'skim',
-            source: '原笔记 1.1',
             lines: [
               { lhs: 'x = \\rho\\cos\\theta,\\quad y = \\rho\\sin\\theta', sep: ',', rhs: '\\rho^2 = x^2 + y^2' },
               { lhs: 'f(x) = \\underbrace{\\frac{f(x)+f(-x)}{2}}_{\\text{偶}} + \\underbrace{\\frac{f(x)-f(-x)}{2}}_{\\text{奇}}', sep: '', rhs: '' }
@@ -1159,7 +1269,7 @@ const BASE_CHAPTERS = [
         summary: '求导是第 4 章凑微分与分部积分的逆向底座。幂、指、对默认已熟，这里重点死磕最易记混的 8 条三角与反三角导数。',
         curation: [
           '基本四则求导和复合求导链式法则默认熟练，不再占版面；重点只列出笔记蓝笔专门圈出的三角 4 式与反三角 4 式。',
-          '已自动校正原笔记两处小笔误：(cot x)\' = -csc²x（补齐平方）与 (arcsin x)\' = 1/√(1-x²)（推导末尾的加号修正为减号）。'
+          '高频易错提醒：(cot x)\' = -csc²x（勿漏平方），(arcsin x)\' = 1/√(1-x²)（根号内为减号）。'
         ],
         examples: [
           {
@@ -1173,7 +1283,6 @@ const BASE_CHAPTERS = [
             id: 'f2-trig-deriv',
             name: '易忘三角函数导数 4 式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '(\\tan x)\' = \\sec^2 x,\\qquad (\\cot x)\'', sep: '=', rhs: '-\\csc^2 x' },
               { lhs: '(\\sec x)\' = \\sec x\\tan x,\\qquad (\\csc x)\'', sep: '=', rhs: '-\\csc x\\cot x' }
@@ -1184,7 +1293,6 @@ const BASE_CHAPTERS = [
             id: 'f2-invtrig-deriv',
             name: '反三角函数导数 4 式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '(\\arcsin x)\' = \\frac{1}{\\sqrt{1-x^2}},\\qquad (\\arccos x)\'', sep: '=', rhs: '-\\frac{1}{\\sqrt{1-x^2}}' },
               { lhs: '(\\arctan x)\' = \\frac{1}{1+x^2},\\qquad (\\operatorname{arccot} x)\'', sep: '=', rhs: '-\\frac{1}{1+x^2}}' }
@@ -1209,11 +1317,11 @@ const BASE_CHAPTERS = [
         title: '反函数、参数方程求导与微分关系链',
         summary: '参数方程二阶导数是高频易错重灾区；一元函数的可微/可导/连续/极限关系链是概念选择题常客。',
         curation: [
-          '原笔记里的“微分四则运算”和导数四则运算完全同形，只需记住“一阶微分形式不变性 dy = f\'(x)dx”即可，无需单背。'
+          '微分四则运算与导数四则运算完全同形，只需记住「一阶微分形式不变性 dy = f\'(x)dx」即可，无需单独死背。'
         ],
         examples: [
           {
-            label: '线性近似原笔记例题（IMG_4252）',
+            label: '线性近似典型例题',
             latex: '\\sqrt{2} = f(1.96 + 0.04) \\approx \\sqrt{1.96} + \\frac{1}{2\\sqrt{1.96}}\\cdot 0.04 = 1.4 + \\frac{0.04}{2.8}',
             explain: '选一个离目标最近、且开方/三角值好算的基准点 x_0，直接代入 f(x_0)+f\'(x_0)Δx。'
           }
@@ -1223,7 +1331,6 @@ const BASE_CHAPTERS = [
             id: 'f2-inv-rule',
             name: '反函数求导法则',
             tier: 'must',
-            source: '原笔记 2.3',
             lines: [
               { lhs: 'y=f(x) \\text{ 的反函数 } x=\\varphi(y) \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)}' }
             ],
@@ -1233,7 +1340,6 @@ const BASE_CHAPTERS = [
             id: 'f2-param-1',
             name: '参数方程一阶导数',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\begin{cases} x=\\varphi(t) \\\\ y=\\psi(t) \\end{cases} \\implies \\frac{dy}{dx}', sep: '=', rhs: '\\frac{\\psi\'(t)}{\\varphi\'(t)} \\quad (\\varphi\'(t)\\neq 0)' }
             ],
@@ -1243,7 +1349,6 @@ const BASE_CHAPTERS = [
             id: 'f2-param-2',
             name: '参数方程二阶导数（极高频易错！）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{\\psi\'(t)}{\\varphi\'(t)}\\right)}{\\varphi\'(t)}', sep: '=', rhs: '\\frac{\\psi\'\'(t)\\varphi\'(t) - \\varphi\'\'(t)\\psi\'(t)}{[\\varphi\'(t)]^3}' }
             ],
@@ -1253,7 +1358,6 @@ const BASE_CHAPTERS = [
             id: 'f2-rel-chain',
             name: '一元函数：可微 · 可导 · 连续 · 极限关系链',
             tier: 'apply',
-            source: '原笔记蓝笔框图',
             lines: [
               { lhs: '\\text{可微} \\Longleftrightarrow \\text{可导}', sep: '\\Longrightarrow', rhs: '\\text{连续} \\Longrightarrow \\text{极限存在}' }
             ],
@@ -1263,7 +1367,6 @@ const BASE_CHAPTERS = [
             id: 'f2-linear-approx',
             name: '微分定义与一阶线性近似',
             tier: 'apply',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'dy = f\'(x_0)\\,dx,\\qquad f(x_0+\\Delta x)', sep: '\\approx', rhs: 'f(x_0) + f\'(x_0)\\Delta x' }
             ],
@@ -1276,7 +1379,7 @@ const BASE_CHAPTERS = [
         title: '高阶导数公式与莱布尼茨公式',
         summary: '求 n 阶导数考场只有两条路：直接套这 3 组常见 n 阶导公式，或者乘积形式用莱布尼茨公式（多项式放后面只算前几项）。',
         curation: [
-          '原笔记中的二项式展开 (a+b)^n 只是用来类比记忆莱布尼茨公式的脚手架，记熟莱布尼茨系数 C_n^k 即可。'
+          '二项式展开 (a+b)^n 可用于类比记忆莱布尼茨高阶导数公式，记熟组合系数 C_n^k 即可。'
         ],
         examples: [
           {
@@ -1290,7 +1393,6 @@ const BASE_CHAPTERS = [
             id: 'f2-ho-exp',
             name: '指数函数 n 阶导数',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\left(a^{kx+b}\\right)^{(n)}', sep: '=', rhs: 'a^{kx+b}\\cdot (\\ln a)^n \\cdot k^n' }
             ],
@@ -1300,7 +1402,6 @@ const BASE_CHAPTERS = [
             id: 'f2-ho-trig',
             name: '正余弦函数 n 阶导数',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '[\\sin(ax+b)]^{(n)}', sep: '=', rhs: 'a^n\\sin\\left(ax+b+\\frac{n\\pi}{2}\\right)' },
               { lhs: '[\\cos(ax+b)]^{(n)}', sep: '=', rhs: 'a^n\\cos\\left(ax+b+\\frac{n\\pi}{2}\\right)' }
@@ -1311,7 +1412,6 @@ const BASE_CHAPTERS = [
             id: 'f2-ho-frac',
             name: '有理分式 1/(ax+b) 的 n 阶导数',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\left(\\frac{1}{ax+b}\\right)^{(n)}', sep: '=', rhs: '\\frac{(-1)^n a^n n!}{(ax+b)^{n+1}}' }
             ],
@@ -1321,7 +1421,6 @@ const BASE_CHAPTERS = [
             id: 'f2-leibniz',
             name: '莱布尼茨公式（两函数乘积 n 阶导）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '(uv)^{(n)}', sep: '=', rhs: '\\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}' }
             ],
@@ -1348,12 +1447,12 @@ const BASE_CHAPTERS = [
         ],
         examples: [
           {
-            label: '罗尔定理辅助函数构造（原笔记 IMG_4254）',
+            label: '罗尔定理辅助函数构造',
             latex: '\\text{证 } f\'(\\xi)=f(\\xi) \\implies \\text{构造 } F(x)=e^{-x}f(x),\\quad F\'(x)=e^{-x}[f\'(x)-f(x)]',
             explain: '一般规律：遇到 f\'(x) + k f(x) = 0，直接乘积分因子 e^{kx} 构造 F(x)=e^{kx}f(x)！多项式方程有根则直接原函数积分构造 F(x)。'
           },
           {
-            label: '拉格朗日证对数不等式（原笔记 IMG_4254）',
+            label: '拉格朗日定理证明对数不等式',
             latex: '\\ln\\left(1+\\frac{1}{n}\\right)=\\ln(n+1)-\\ln n = \\frac{1}{\\xi}\\cdot 1 \\quad (\\xi \\in (n, n+1))',
             explain: '立刻得到 1/(n+1) < ln(1+1/n) < 1/n，比记过程更高效。'
           }
@@ -1363,7 +1462,6 @@ const BASE_CHAPTERS = [
             id: 'f3-rolle',
             name: '罗尔定理（证 f\'(ξ)=0 / 方程有根）',
             tier: 'apply',
-            source: '原笔记 3.1',
             lines: [
               { lhs: 'f \\in C[a,b],\\ (a,b)\\text{ 可导},\\ f(a)=f(b)', sep: '\\implies', rhs: '\\exists \\xi\\in(a,b),\\quad f\'(\\xi)=0' }
             ],
@@ -1373,7 +1471,6 @@ const BASE_CHAPTERS = [
             id: 'f3-lagrange',
             name: '拉格朗日中值定理（证差值不等式神器）',
             tier: 'apply',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'f \\in C[a,b],\\ (a,b)\\text{ 可导}', sep: '\\implies', rhs: 'f(b)-f(a) = f\'(\\xi)(b-a) \\quad (\\xi\\in(a,b))' }
             ],
@@ -1383,7 +1480,6 @@ const BASE_CHAPTERS = [
             id: 'f3-cauchy',
             name: '柯西中值定理（双函数比值）',
             tier: 'apply',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'f,g \\in C[a,b],\\ (a,b)\\text{ 可导},\\ g\'(x)\\neq 0', sep: '\\implies', rhs: '\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f\'(\\xi)}{g\'(\\xi)}' }
             ],
@@ -1393,7 +1489,6 @@ const BASE_CHAPTERS = [
             id: 'f3-curvature',
             name: '曲率与曲率半径公式',
             tier: 'must',
-            source: '原笔记 3.7',
             lines: [
               { lhs: 'K', sep: '=', rhs: '\\frac{|y\'\'|}{(1 + y\'^2)^{\\frac{3}{2}}},\\qquad R = \\frac{1}{K}' }
             ],
@@ -1403,7 +1498,6 @@ const BASE_CHAPTERS = [
             id: 'f3-fermat',
             name: '费马引理',
             tier: 'skim',
-            source: '原笔记 3.1',
             lines: [
               { lhs: 'f(x) \\text{ 在 } x_0 \\text{ 可导且取极值}', sep: '\\implies', rhs: 'f\'(x_0) = 0' }
             ],
@@ -1421,12 +1515,12 @@ const BASE_CHAPTERS = [
         ],
         examples: [
           {
-            label: '原笔记极限例题 1（IMG_4255）',
+            label: '泰勒展开求极限例题 1',
             latex: '\\lim_{n\\to\\infty} n^2\\left(1 - n\\sin\\frac{1}{n}\\right) = \\lim_{n\\to\\infty} \\frac{1 - n\\left(\\frac{1}{n}-\\frac{1}{6n^3}+o\\left(\\frac{1}{n^3}\\right)\\right)}{\\frac{1}{n^2}} = \\frac{1}{6}',
             explain: '把 sin(1/n) 展开到 1/n³ 项，与前面的 1 精确相消后直接读出系数 1/6。'
           },
           {
-            label: '原笔记极限例题 2（IMG_4255 铅笔题补全）',
+            label: '泰勒展开求极限例题 2',
             latex: '\\lim_{x\\to 0}\\frac{\\cos x - e^{-\\frac{1}{2}x^2}}{x^4} = \\lim_{x\\to 0}\\frac{\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}\\right)-\\left(1-\\frac{x^2}{2}+\\frac{x^4}{8}\\right)+o(x^4)}{x^4} = -\\frac{1}{12}',
             explain: '分母是 x⁴，分子两项都老老实实展到 x⁴ 阶：1/24 - 1/8 = -2/24 = -1/12。'
           }
@@ -1436,7 +1530,6 @@ const BASE_CHAPTERS = [
             id: 'f3-mac-exp',
             name: 'e^x 麦克劳林展开式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'e^x', sep: '=', rhs: '1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots + \\frac{x^n}{n!} + o(x^n)' }
             ],
@@ -1446,7 +1539,6 @@ const BASE_CHAPTERS = [
             id: 'f3-mac-sin',
             name: 'sin x 麦克劳林展开式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\sin x', sep: '=', rhs: 'x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots + (-1)^n\\frac{x^{2n+1}}{(2n+1)!} + o(x^{2n+2})' }
             ],
@@ -1456,7 +1548,6 @@ const BASE_CHAPTERS = [
             id: 'f3-mac-cos',
             name: 'cos x 麦克劳林展开式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\cos x', sep: '=', rhs: '1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots + (-1)^n\\frac{x^{2n}}{(2n)!} + o(x^{2n+1})' }
             ],
@@ -1466,7 +1557,6 @@ const BASE_CHAPTERS = [
             id: 'f3-mac-ln',
             name: 'ln(1+x) 麦克劳林展开式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\ln(1+x)', sep: '=', rhs: 'x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots + (-1)^{n-1}\\frac{x^n}{n} + o(x^n)' }
             ],
@@ -1476,7 +1566,6 @@ const BASE_CHAPTERS = [
             id: 'f3-mac-binom',
             name: '(1+x)^m 二项展开式',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '(1+x)^m', sep: '=', rhs: '1 + mx + \\frac{m(m-1)}{2!}x^2 + \\cdots + \\frac{m(m-1)\\cdots(m-n+1)}{n!}x^n + o(x^n)' }
             ],
@@ -1486,7 +1575,6 @@ const BASE_CHAPTERS = [
             id: 'f3-taylor-rem',
             name: '一般泰勒公式（拉格朗日余项 vs 皮亚诺余项）',
             tier: 'apply',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: 'f(x)', sep: '=', rhs: '\\sum_{k=0}^{n}\\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + R_n(x)' },
               { lhs: '\\text{拉格朗日（证明用）}', sep: ':', rhs: 'R_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1}' },
@@ -1503,15 +1591,15 @@ const BASE_CHAPTERS = [
     id: 'ch4',
     num: '第 4 章',
     title: '积分及其应用',
-    badge: '周六考',
+    badge: '核心',
     modules: [
       {
         id: 'ch4-basic-table',
         title: '必背基本积分表与补充高频公式',
-        summary: '周六考试第一优先级！基础 (1)–(11) 是求导逆运算不用死背，把下方标 ★ 的 10 条补充高频公式背到肌肉记忆，积分速度翻倍。',
+        summary: '积分计算第一优先级！基础 (1)–(11) 是求导逆运算不用死背，把下方 10 组高频补充积分公式背到肌肉记忆，做题速度翻倍。',
         curation: [
           '教材基本积分表 (1)–(11) 完全是第 2 章导数表的逆写，已折叠到下方速查抽屉，避免挤占背诵注意力。',
-          '原笔记教材第 164 页手画五角星 ★ 的 (12)–(13)、手写补充 (14)–(20)、红笔圈出的 arctan 公式，以及活页纸上的两个根式积分和蓝笔推导的 ∫sec³x dx，全部集中在本节作为死背核心！'
+          '高频补充积分 (12)–(20)、含参 arctan 积分、两组根式积分以及 ∫sec³x dx 全部集中在本节，建议优先熟练掌握。'
         ],
         examples: [
           {
@@ -1520,7 +1608,7 @@ const BASE_CHAPTERS = [
             explain: '以及 ∫cos x dx = sin x + C，∫sin x dx = -cos x + C，∫sec²x dx = tan x + C，∫csc²x dx = -cot x + C，∫1/√(1-x²) dx = arcsin x + C，∫1/(1+x²) dx = arctan x + C。'
           },
           {
-            label: '∫sec³x dx 忘掉时 3 步现推法（原笔记 IMG_4258）',
+            label: '∫sec³x dx 忘掉时 3 步现推法',
             latex: '\\int\\sec^3 x\\,dx = \\int\\sec x\\,d(\\tan x) = \\sec x\\tan x - \\int(\\sec^2 x - 1)\\sec x\\,dx',
             explain: '展开后把右边的 -∫sec³x dx 移到左边合并得 2∫sec³x dx = sec x tan x + ∫sec x dx，除以 2 即得！'
           }
@@ -1530,18 +1618,16 @@ const BASE_CHAPTERS = [
             id: 'f4-sec-tan',
             name: '易忘基础三角积分 (12)–(13)',
             tier: 'must',
-            source: '教材手标 ★',
             lines: [
               { lhs: '\\int \\sec x\\tan x\\,dx', sep: '=', rhs: '\\sec x + C' },
               { lhs: '\\int \\csc x\\cot x\\,dx', sep: '=', rhs: '-\\csc x + C' }
             ],
-            tip: '教材第 164 页你专门画了两个五角星 ★！记住 (sec x)\'=sec x tan x，(csc x)\'=-csc x cot x，立刻对应。'
+            tip: '记住 (sec x)\'=sec x tan x 与 (csc x)\'=-csc x cot x，求导逆推立刻对应，不易混淆负号。'
           },
           {
             id: 'f4-tan-cot',
             name: '正切与余切积分 (14)–(15)',
             tier: 'must',
-            source: '原笔记手写 ①②',
             lines: [
               { lhs: '\\int \\tan x\\,dx', sep: '=', rhs: '-\\ln|\\cos x| + C' },
               { lhs: '\\int \\cot x\\,dx', sep: '=', rhs: '\\ln|\\sin x| + C' }
@@ -1552,7 +1638,6 @@ const BASE_CHAPTERS = [
             id: 'f4-sec-csc',
             name: '正割与余割积分 (16)–(17)',
             tier: 'must',
-            source: '原笔记手写 ③',
             lines: [
               { lhs: '\\int \\sec x\\,dx', sep: '=', rhs: '\\ln|\\sec x + \\tan x| + C = \\frac{1}{2}\\ln\\left|\\frac{1+\\sin x}{1-\\sin x}\\right| + C' },
               { lhs: '\\int \\csc x\\,dx', sep: '=', rhs: '\\ln|\\csc x - \\cot x| + C' }
@@ -1563,17 +1648,15 @@ const BASE_CHAPTERS = [
             id: 'f4-a2-arctan',
             name: '分母 x²+a² 积分 (19)（最高频！）',
             tier: 'must',
-            source: '原笔记红笔',
             lines: [
               { lhs: '\\int \\frac{1}{x^2 + a^2}\\,dx', sep: '=', rhs: '\\frac{1}{a}\\arctan\\frac{x}{a} + C \\quad (a \\neq 0)' }
             ],
-            tip: '原笔记唯一用红笔标出的公式！有理函数配方收尾必用，千万别漏最前面那个 1/a！'
+            tip: '有理函数配方收尾必用高频公式，千万别漏最前面那个 1/a！'
           },
           {
             id: 'f4-a2-ln',
             name: '平方差倒数积分 (18)',
             tier: 'must',
-            source: '原笔记手写补录',
             lines: [
               { lhs: '\\int \\frac{1}{x^2 - a^2}\\,dx', sep: '=', rhs: '\\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right| + C \\quad (a \\neq 0)' }
             ],
@@ -1621,7 +1704,7 @@ const BASE_CHAPTERS = [
         ],
         examples: [
           {
-            label: '原笔记经典例题：被积函数含 x 换元求导（IMG_4256 & 4258）',
+            label: '经典例题：被积函数含 x 的换元求导',
             latex: '\\frac{d}{dx}\\int_{x}^{x^2} f(x-t)\\,dt \\xRightarrow{u=x-t} -\\frac{d}{dx}\\int_{0}^{x-x^2} f(u)\\,du = -f(x-x^2)(1-2x)',
             explain: '关键动作：令 u = x - t，则 dt = -du；t=x 时 u=0，t=x² 时 u=x-x²。换完元后被积函数里彻底没有 x 了，直接套求导通式！'
           }
@@ -1631,7 +1714,6 @@ const BASE_CHAPTERS = [
             id: 'f4-var-basic',
             name: '变上下限积分求导通式（核心必背）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\frac{d}{dx}\\int_{h(x)}^{g(x)} f(t)\\,dt', sep: '=', rhs: 'f(g(x))\\cdot g\'(x) - f(h(x))\\cdot h\'(x)' }
             ],
@@ -1641,7 +1723,6 @@ const BASE_CHAPTERS = [
             id: 'f4-var-with-x',
             name: '被积函数含求导变量 x 的两步套路',
             tier: 'apply',
-            source: '原笔记双下划线',
             lines: [
               { lhs: '\\text{情形 1（乘积可提）}\\int_x^{x^2} x f(t)\\,dt', sep: '\\to', rhs: 'x\\int_x^{x^2} f(t)\\,dt \\quad (\\text{提出后用乘法求导})' },
               { lhs: '\\text{情形 2（复合难提）}\\int_x^{x^2} f(x-t)\\,dt', sep: '\\to', rhs: '\\text{令 } u=x-t \\text{ 换元，把 } x \\text{ 赶进上下限!}' }
@@ -1652,7 +1733,6 @@ const BASE_CHAPTERS = [
             id: 'f4-int-mvt',
             name: '积分中值定理（含 θ 形式）',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\int_a^b f(x)\\,dx', sep: '=', rhs: 'f(\\xi)(b-a) = f\\big(a+\\theta(b-a)\\big)(b-a)' }
             ],
@@ -1687,7 +1767,7 @@ const BASE_CHAPTERS = [
           {
             label: '万能代换兜底公式（t = tan(x/2)）',
             latex: '\\sin x = \\frac{2t}{1+t^2},\\quad \\cos x = \\frac{1-t^2}{1+t^2},\\quad dx = \\frac{2}{1+t^2}\\,dt',
-            explain: '原笔记写了“万能式法”作为备忘；仅当普通三角凑微分失效时（如 ∫1/(2+sin x)dx）使用。'
+            explain: '万能代换仅当普通三角凑微分失效时（如 ∫1/(2+sin x)dx）使用。'
           }
         ],
         items: [
@@ -1695,7 +1775,6 @@ const BASE_CHAPTERS = [
             id: 'f4-sub1',
             name: '第一类换元（凑微分）与定积分换元三必须',
             tier: 'apply',
-            source: '原笔记方框',
             lines: [
               { lhs: '\\int f(\\varphi(x))\\,\\boxed{\\varphi\'(x)\\,dx}', sep: '=', rhs: '\\int f(\\varphi(x))\\,d\\varphi(x)' },
               { lhs: '\\text{定积分换元三必须：}', sep: '', rhs: '\\text{① 换上下限} \\quad \\text{② 换被积函数} \\quad \\text{③ 换积分变量}' }
@@ -1706,7 +1785,6 @@ const BASE_CHAPTERS = [
             id: 'f4-sub2-radicals',
             name: '第二类换元 5 大根式代换模板',
             tier: 'must',
-            source: '原笔记蓝笔 ①–⑤',
             lines: [
               { lhs: '\\sqrt{a^2 + x^2}', sep: '\\to', rhs: 'x = a\\tan t \\quad (\\text{或 } a\\operatorname{sh}t)' },
               { lhs: '\\sqrt{a^2 - x^2}', sep: '\\to', rhs: 'x = a\\sin t \\quad (\\text{或 } a\\cos t)' },
@@ -1719,7 +1797,6 @@ const BASE_CHAPTERS = [
             id: 'f4-ibp-rule',
             name: '分部积分公式与“进微分”口诀',
             tier: 'must',
-            source: '原笔记蓝笔 + 5条规则',
             lines: [
               { lhs: '\\int u\\,dv', sep: '=', rhs: 'uv - \\int v\\,du' },
               { lhs: '\\text{谁先进 } d(\\cdot)\\text{？口诀「指三幂对反」}', sep: ':', rhs: '\\text{越靠前越先进微分！（指数/三角优先，对数/反三角绝不进）}' }
@@ -1728,9 +1805,8 @@ const BASE_CHAPTERS = [
           },
           {
             id: 'f4-exp-trick',
-            name: '指数分式巧妙凑微分（原笔记边栏例题）',
+            name: '指数分式巧妙凑微分',
             tier: 'apply',
-            source: '原笔记边栏',
             lines: [
               { lhs: '\\int \\frac{1}{1+e^x}\\,dx = \\int \\frac{e^{-x}}{e^{-x}+1}\\,dx', sep: '=', rhs: '-\\ln(1+e^{-x}) + C = x - \\ln(1+e^x) + C' }
             ],
@@ -1747,9 +1823,9 @@ const BASE_CHAPTERS = [
         ],
         examples: [
           {
-            label: '原笔记有理函数核心例题完整拆解（IMG_4258 蓝笔）',
+            label: '有理函数积分核心例题完整拆解',
             latex: '\\int\\frac{3x+4}{x^2-x+1}\\,dx = \\frac{3}{2}\\int\\frac{2x-1}{x^2-x+1}\\,dx + \\frac{11}{2}\\int\\frac{dx}{\\left(x-\\frac{1}{2}\\right)^2+\\left(\\frac{\\sqrt{3}}{2}\\right)^2}',
-            explain: '第一步：凑分母导数 (x²-x+1)\'=2x-1，令 3x+4 = (3/2)(2x-1) + 11/2；第二步：前项得 (3/2)ln(x²-x+1)，后项套红笔 arctan 公式得 (11/√3)arctan((2x-1)/√3) + C。'
+            explain: '第一步：凑分母导数 (x²-x+1)\'=2x-1，令 3x+4 = (3/2)(2x-1) + 11/2；第二步：前项得 (3/2)ln(x²-x+1)，后项套标准 arctan 公式得 (11/√3)arctan((2x-1)/√3) + C。'
           }
         ],
         items: [
@@ -1767,7 +1843,6 @@ const BASE_CHAPTERS = [
             id: 'f4-sym-period',
             name: '对称区间“奇 0 偶倍”与周期平移不变',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\int_{-a}^{a} f(x)\\,dx', sep: '=', rhs: '\\int_0^a [f(x)+f(-x)]\\,dx \\quad (\\text{奇为 }0,\\ \\text{偶为 }2\\int_0^a)' },
               { lhs: '\\int_a^{a+T} f(x)\\,dx', sep: '=', rhs: '\\int_0^T f(x)\\,dx \\quad (f \\text{ 以 } T \\text{ 为周期})' }
@@ -1788,7 +1863,6 @@ const BASE_CHAPTERS = [
             id: 'f4-rational-quad',
             name: '不可约二次分母两步套路 + 部分分式拆项',
             tier: 'apply',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\int \\frac{Ax+B}{ax^2+bx+c}\\,dx', sep: '\\to', rhs: 'k\\int\\frac{\\text{分母}\'}{\\text{分母}}\\,dx + m\\int\\frac{dx}{u^2+p^2}' },
               { lhs: '\\text{拆项模板：}\\frac{\\cdots}{(x-1)(x+2)^2(x^2-x+1)}', sep: '=', rhs: '\\frac{A}{x-1}+\\frac{B}{x+2}+\\frac{C}{(x+2)^2}+\\frac{Dx+E}{x^2-x+1}' }
@@ -1848,7 +1922,6 @@ const BASE_CHAPTERS = [
             id: 'f4-vol-x',
             name: '绕 x 轴旋转体体积公式',
             tier: 'must',
-            source: '原笔记 4.8',
             lines: [
               { lhs: 'V_x', sep: '=', rhs: '\\int_{x_1}^{x_2} \\pi y^2\\,dx' }
             ],
@@ -1883,7 +1956,7 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{半球抽水（自顶深 } h \\text{）}\\frac{W(h)}{W_{\\text{总}}}', sep: '=', rhs: '1 - \\left(1 - \\frac{h^2}{R^2}\\right)^2' },
               { lhs: 'y=e^{-ax}\\sin(bx)\\ (x\\ge 0)\\text{ 总面积 } S', sep: '=', rhs: '\\frac{b}{a^2+b^2}\\cdot\\frac{e^{\\frac{a\\pi}{b}}+1}{e^{\\frac{a\\pi}{b}}-1} \\quad (a,b>0)' }
             ],
-            tip: '周六考前精力有限可只混眼熟：半球抽水做功大题用微元法几步就能推，阻尼正弦总面积本质是等比级数求和。'
+            tip: '考前精力有限时可先混个眼熟：半球抽水做功大题用微元法几步就能推，阻尼正弦总面积本质是等比级数求和。'
           }
         ]
       }
@@ -1901,7 +1974,7 @@ const BASE_CHAPTERS = [
         title: '常用基准级数与正项级数审敛法（5.1–5.2）',
         summary: '审敛法背诵的核心不是背文字，而是“看通项长相 3 秒选对判别法”！先牢记三大基准级数，再用比较/比值/根值对号入座。',
         curation: [
-          '原笔记 5.1–5.2 的全部重点已完整收录，尤其是标注“重”的对数 p-级数和蓝笔写的比值/根值选法特征。',
+          '5.1–5.2 节核心考点已完整收录，重点掌握对数 p-级数与比值法/根值法的选法特征。',
           '最新补充的 5.3 交错级数（莱布尼茨、绝对/条件收敛）与 5.4 幂级数核心已合并到下一节，随时切换查看与抽背。'
         ],
         examples: [
@@ -1916,7 +1989,6 @@ const BASE_CHAPTERS = [
             id: 'f5-benchmarks',
             name: '三大基准级数（等比 / p-级数 / 对数 p-级数）',
             tier: 'must',
-            source: '原笔记标“重”',
             lines: [
               { lhs: '\\text{等比级数 } \\sum_{n=0}^{\\infty} aq^n', sep: ':', rhs: '|q|<1\\text{ 收敛};\\quad |q|\\ge 1\\text{ 发散}' },
               { lhs: 'p\\text{-级数 } \\sum_{n=1}^{\\infty} \\frac{1}{n^p}', sep: ':', rhs: 'p>1\\text{ 收敛};\\quad p\\le 1\\text{ 发散}' },
@@ -1928,7 +2000,6 @@ const BASE_CHAPTERS = [
             id: 'f5-limit-comp',
             name: '比较审敛法（极限形式）',
             tier: 'must',
-            source: '原笔记 5.2',
             lines: [
               { lhs: '\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = C \\ (>0)', sep: '\\implies', rhs: '\\sum u_n \\text{ 与 } \\sum v_n \\text{ 同收同发}' },
               { lhs: '\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = 0 \\ (\\text{或 } \\infty)', sep: '\\implies', rhs: '\\text{大收推小收，小发推大发}' }
@@ -1939,7 +2010,6 @@ const BASE_CHAPTERS = [
             id: 'f5-ratio',
             name: '比值审敛法（达朗贝尔判别法）',
             tier: 'must',
-            source: '原笔记蓝笔口诀',
             lines: [
               { lhs: '\\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\rho', sep: '\\implies', rhs: '\\begin{cases} \\rho < 1 & \\text{收敛} \\\\ \\rho > 1 & \\text{发散} \\\\ \\rho = 1 & \\text{无法判断} \\end{cases}' }
             ],
@@ -1949,7 +2019,6 @@ const BASE_CHAPTERS = [
             id: 'f5-root',
             name: '根值审敛法（柯西判别法）',
             tier: 'must',
-            source: '原笔记蓝笔口诀',
             lines: [
               { lhs: '\\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\rho', sep: '\\implies', rhs: '\\begin{cases} \\rho < 1 & \\text{收敛} \\\\ \\rho > 1 & \\text{发散（且 } u_n\\to+\\infty\\text{）} \\\\ \\rho = 1 & \\text{无法判断} \\end{cases}' }
             ],
@@ -1960,10 +2029,10 @@ const BASE_CHAPTERS = [
       {
         id: 'ch5-alt-power',
         title: '交错级数、绝对/条件收敛与幂级数（5.3–5.4）',
-        summary: '最新笔记核心同步！含红星莱布尼茨判别法、绝对/条件收敛判定、阿贝尔定理、收敛半径（含缺项防坑）、逐项求导/积分及红笔 90% 求和底牌。',
+        summary: '系统收录莱布尼茨判别法、绝对/条件收敛判定、阿贝尔定理、收敛半径（含缺项防坑）、逐项求导/积分及常用求和底牌。',
         curation: [
-          '已完整录入最新 3 张笔记（IMG_4270–4272）中的所有红星、蓝笔、红笔重点，并将莱布尼茨单调条件规范为 u_n ≥ u_{n+1}。',
-          '幂级数最关键的减负原则：4 类经典收敛域（(-1,1)、[-1,1)、[-1,1]、R=∞/0）背熟当参照标尺；求和函数 90% 靠红笔底牌 1/(1-x) 与 ln(1+u) 变形，无需死记偏门公式。'
+          '完整梳理交错级数与幂级数高频考点，并将莱布尼茨单调条件规范为 u_n ≥ u_{n+1}。',
+          '幂级数最关键的减负原则：4 类经典收敛域（(-1,1)、[-1,1)、[-1,1]、R=∞/0）背熟当参照标尺；求和函数 90% 靠经典底牌 1/(1-x) 与 ln(1+u) 变形，无需死记偏门公式。'
         ],
         examples: [
           {
@@ -1975,9 +2044,8 @@ const BASE_CHAPTERS = [
         items: [
           {
             id: 'f5-leibniz-alt',
-            name: '交错级数莱布尼茨判别法（原笔记红星 ★）',
+            name: '交错级数莱布尼茨判别法',
             tier: 'must',
-            source: '原笔记红星 + 蓝笔',
             lines: [
               { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\text{ 满足：① } u_n \\ge u_{n+1}\\ (\\text{单减})\\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛}' }
             ],
@@ -1987,7 +2055,6 @@ const BASE_CHAPTERS = [
             id: 'f5-abs-cond',
             name: '绝对收敛与条件收敛判定流程',
             tier: 'must',
-            source: '原笔记 5.3',
             lines: [
               { lhs: '\\sum_{n=1}^{\\infty} |u_n| \\text{ 收敛}', sep: '\\implies', rhs: '\\sum_{n=1}^{\\infty} u_n \\text{ 绝对收敛（且必收敛）}' },
               { lhs: '\\sum_{n=1}^{\\infty} u_n \\text{ 收敛，且 } \\sum_{n=1}^{\\infty} |u_n| \\text{ 发散}', sep: '\\implies', rhs: '\\text{条件收敛}' }
@@ -1998,7 +2065,6 @@ const BASE_CHAPTERS = [
             id: 'f5-abel-4domains',
             name: '阿贝尔定理 & 4 类经典幂级数收敛域标尺',
             tier: 'must',
-            source: '原笔记 5.4',
             lines: [
               { lhs: '\\text{阿贝尔定理：对称半径 } R \\ge 0', sep: '\\implies', rhs: '(-R, R) \\text{ 绝对收敛，仅端点 } \\pm R \\text{ 单独验}' },
               { lhs: '\\sum x^n \\to (-1, 1);\\quad \\sum \\frac{x^n}{n} \\to [-1, 1);\\quad \\sum \\frac{x^n}{n^2}', sep: '\\to', rhs: '[-1, 1]' },
@@ -2010,7 +2076,6 @@ const BASE_CHAPTERS = [
             id: 'f5-radius-formula',
             name: '求收敛半径公式 & 缺项防翻车法则',
             tier: 'must',
-            source: '原笔记蓝笔',
             lines: [
               { lhs: '\\text{标准不缺项 } \\sum a_n x^n:\\ \\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}', sep: '\\implies', rhs: 'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}' },
               { lhs: '\\text{缺项（仅偶/奇次）防坑：}', sep: '', rhs: '\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|u_n(x)|} < 1' }
@@ -2019,9 +2084,8 @@ const BASE_CHAPTERS = [
           },
           {
             id: 'f5-power-ops-base',
-            name: '幂级数逐项求导/积分 & 90% 求和底牌（原笔记红笔！）',
+            name: '幂级数逐项求导/积分与常用求和底牌',
             tier: 'must',
-            source: '原笔记红笔 + 蓝笔',
             lines: [
               { lhs: 'S\'(x) = \\left(\\sum_{n=0}^{\\infty} a_n x^n\\right)\' = \\sum_{n=1}^{\\infty} n a_n x^{n-1},\\quad \\int_0^x S(t)\\,dt', sep: '=', rhs: '\\sum_{n=0}^{\\infty} \\frac{a_n}{n+1} x^{n+1} \\quad (|x| < R)' },
               { lhs: '\\text{【90% 底牌】}\\sum_{n=0}^{\\infty} x^n', sep: '=', rhs: '\\boxed{\\frac{1}{1 - x}} \\quad (-1 < x < 1)' },
@@ -2097,7 +2161,7 @@ const QUIZ_BANK = [
       { latex: '0' },
       { latex: '\\pi' }
     ],
-    explain: '原笔记反例重点！只要遇到 arctan x 在 x→∞，必须分正负无穷，左右不等故极限不存在。'
+    explain: '高频反例重点！只要遇到 arctan x 在 x→∞，必须分正负无穷，左右不等故极限不存在。'
   },
   {
     id: 'q1-order', chapterId: 'ch1', formulaId: 'f1-order-mono',
@@ -2109,7 +2173,7 @@ const QUIZ_BANK = [
       { latex: 'a = b' },
       { latex: 'a \\le b' }
     ],
-    explain: '原笔记画圈加星 ☆ 提醒：例如 1/n > 0，但取极限后 0 = 0，因此严格不等号必须放宽为 ≥。'
+    explain: '易错提醒：例如 1/n > 0，但取极限后 0 = 0，因此严格不等号必须放宽为 ≥。'
   },
 
   // ---- 第 2 章 ----
@@ -2185,7 +2249,7 @@ const QUIZ_BANK = [
       { latex: 'F(x) = x\\,f(x)' },
       { latex: 'F(x) = f(x) - x' }
     ],
-    explain: '原笔记经典例题！对 e^{-x}f(x) 求导得 e^{-x}[f\'(x)-f(x)]，且两端点仍为 0。'
+    explain: '经典例题：对 e^{-x}f(x) 求导得 e^{-x}[f\'(x)-f(x)]，且两端点仍为 0。'
   },
   {
     id: 'q3-curv', chapterId: 'ch3', formulaId: 'f3-curvature',
@@ -2227,7 +2291,7 @@ const QUIZ_BANK = [
   },
   {
     id: 'q4-arctan', chapterId: 'ch4', formulaId: 'f4-a2-arctan',
-    stem: '【原笔记红笔必考】直接套用标准公式计算：',
+    stem: '【核心必考】直接套用标准公式计算：',
     stemLatex: '\\int \\frac{1}{x^2 + 9}\\,dx =\\ ?',
     opts: [
       { latex: '\\frac{1}{3}\\arctan\\frac{x}{3} + C' },
@@ -2263,7 +2327,7 @@ const QUIZ_BANK = [
   },
   {
     id: 'q4-sec3', chapterId: 'ch4', formulaId: 'f4-root-up',
-    stem: '【原笔记蓝笔推导】高频积分 ∫sec³x dx 等于：',
+    stem: '【高频推导】高频积分 ∫sec³x dx 等于：',
     stemLatex: '\\int \\sec^3 x\\,dx =\\ ?',
     opts: [
       { latex: '\\frac{1}{2}\\left(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right) + C' },
@@ -2287,7 +2351,7 @@ const QUIZ_BANK = [
   },
   {
     id: 'q4-varlim-x', chapterId: 'ch4', formulaId: 'f4-var-with-x',
-    stem: '【原笔记双下划线重点】遇到被积函数含 x 的变上限求导，第一步正确操作是：',
+    stem: '【高频重点】遇到被积函数含 x 的变上限求导，第一步正确操作是：',
     stemLatex: '\\frac{d}{dx}\\int_{x}^{x^2} f(x - t)\\,dt',
     opts: [
       { text: '令 u = x - t 换元，先将 x 彻底赶出被积函数再求导' },
@@ -2373,7 +2437,7 @@ const QUIZ_BANK = [
   // ---- 第 5 章 ----
   {
     id: 'q5-bertrand', chapterId: 'ch5', formulaId: 'f5-benchmarks',
-    stem: '【原笔记标“重”】对数 p-级数在 α = 1 时收敛的充要条件是：',
+    stem: '【高频重点】对数 p-级数在 α = 1 时收敛的充要条件是：',
     stemLatex: '\\sum_{n=2}^{\\infty} \\frac{1}{n^\\alpha \\ln^\\beta n} \\quad (\\alpha = 1)',
     opts: [
       { latex: '\\beta > 1' },
@@ -2393,7 +2457,7 @@ const QUIZ_BANK = [
       { text: '比值审敛法：ρ = 3 > 1，发散' },
       { text: '比较审敛法：通项与调和级数同阶，发散' }
     ],
-    explain: '原笔记蓝笔口诀：见阶乘 n! 与常数^n 无脑上比值法！u_{n+1}/u_n = 3/(n+1) → 0 < 1，收敛。'
+    explain: '选法口诀：见阶乘 n! 与常数^n 无脑上比值法！u_{n+1}/u_n = 3/(n+1) → 0 < 1，收敛。'
   },
   {
     id: 'q5-root', chapterId: 'ch5', formulaId: 'f5-root',
@@ -2405,11 +2469,11 @@ const QUIZ_BANK = [
       { text: '根值审敛法：ρ = 1，无法判断' },
       { text: '比值审敛法：ρ = 3/2 > 1，发散' }
     ],
-    explain: '原笔记蓝笔口诀：见整体 n 次方首选根值法，直接剥掉外层 n 次幂得 2/3 < 1，收敛！'
+    explain: '选法口诀：见整体 n 次方首选根值法，直接剥掉外层 n 次幂得 2/3 < 1，收敛！'
   },
   {
     id: 'q5-leibniz', chapterId: 'ch5', formulaId: 'f5-leibniz-alt',
-    stem: '【原笔记红星 ★】交错级数 ∑_{n=1}^∞ (-1)^{n-1} u_n 依莱布尼茨判别法收敛的两项条件是：',
+    stem: '【核心判别】交错级数 ∑_{n=1}^∞ (-1)^{n-1} u_n 依莱布尼茨判别法收敛的两项条件是：',
     stemLatex: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\quad (u_n > 0)',
     opts: [
       { latex: 'u_n \\ge u_{n+1} \\text{（单调递减）且 } \\lim_{n\\to\\infty} u_n = 0' },
@@ -2441,11 +2505,11 @@ const QUIZ_BANK = [
       { latex: '(-1, 1]' },
       { latex: '[-1, 1]' }
     ],
-    explain: '原笔记标尺第 2 条！R=1，左端点 x=-1 变交错调和收敛，右端点 x=1 变调和发散，故左闭右开 [-1, 1)。'
+    explain: '经典收敛域标尺第 2 条！R=1，左端点 x=-1 变交错调和收敛，右端点 x=1 变调和发散，故左闭右开 [-1, 1)。'
   },
   {
     id: 'q5-radius-missing', chapterId: 'ch5', formulaId: 'f5-radius-formula',
-    stem: '【原笔记蓝笔缺项防坑】缺项幂级数 ∑_{n=1}^∞ x^{2n}/4^n 的收敛半径 R 等于：',
+    stem: '【缺项防坑】缺项幂级数 ∑_{n=1}^∞ x^{2n}/4^n 的收敛半径 R 等于：',
     stemLatex: '\\sum_{n=1}^{\\infty} \\frac{x^{2n}}{4^n}',
     opts: [
       { latex: 'R = 2' },
@@ -2457,7 +2521,7 @@ const QUIZ_BANK = [
   },
   {
     id: 'q5-sum-base', chapterId: 'ch5', formulaId: 'f5-power-ops-base',
-    stem: '【原笔记红笔底牌运用】对底牌 ∑_{n=0}^∞ x^n = 1/(1-x) 逐项求导，可得 ∑_{n=1}^∞ n x^{n-1} 在 (-1,1) 的和函数为：',
+    stem: '【求和底牌运用】对底牌 ∑_{n=0}^∞ x^n = 1/(1-x) 逐项求导，可得 ∑_{n=1}^∞ n x^{n-1} 在 (-1,1) 的和函数为：',
     stemLatex: '\\sum_{n=1}^{\\infty} n x^{n-1} =\\ ? \\quad (-1 < x < 1)',
     opts: [
       { latex: '\\frac{1}{(1-x)^2}' },
@@ -2849,7 +2913,55 @@ function renderLatexInto(container, latex) {
   container.appendChild(parseMath(latex));
 }
 
+function convertInlineSqrts(s) {
+  if (!s || !s.includes('√')) return s;
+  const uniToTex = { '⁰':'^0','¹':'^1','²':'^2','³':'^3','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','ⁿ':'^n','±':' \\pm ','∓':' \\mp ','·':' \\cdot ','×':' \\times ' };
+  const normalizeRadicand = (raw) => raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ±∓·×]/g, c => uniToTex[c] || c).replace(/′/g, "'");
+  const makeSqrtHtml = (radicand) => {
+    try {
+      const m = parseMath('\\sqrt{' + normalizeRadicand(radicand) + '}');
+      m.setAttribute('class', 'isqrt');
+      m.removeAttribute('displaystyle');
+      return m.outerHTML;
+    } catch (_) {
+      return '√(' + radicand + ')';
+    }
+  };
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    if (s[i] !== '√') { out += s[i++]; continue; }
+    if (s[i + 1] === '(') {
+      let depth = 0, j = i + 1;
+      for (; j < s.length; j++) {
+        if (s[j] === '(') depth++;
+        else if (s[j] === ')') { depth--; if (depth === 0) break; }
+      }
+      if (depth === 0) {
+        out += makeSqrtHtml(s.slice(i + 2, j));
+        i = j + 1;
+        continue;
+      }
+    }
+    const mTok = s.slice(i + 1).match(/^([0-9]+|[A-Za-z])/);
+    if (mTok) {
+      out += makeSqrtHtml(mTok[1]);
+      i += 1 + mTok[1].length;
+      continue;
+    }
+    out += s[i++];
+  }
+  return out;
+}
+
 function formatScriptsOnly(s) {
+  if (!s) return '';
+  if (s.includes('√')) {
+    return convertInlineSqrts(s).split(/(<math\b[\s\S]*?<\/math>)/g).map(part => {
+      if (part.startsWith('<math')) return part;
+      return formatScriptsOnly(part);
+    }).join('');
+  }
   const uniSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n','ₖ':'k','ᵢ':'i','ₓ':'x' };
   const uniSup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ˣ':'x','ᶻ':'z','⁺':'+','⁻':'−' };
   let out = s;
@@ -3052,33 +3164,40 @@ const state = {
   quizHistory: []            // { q, chosenIdx, correctIdx, isRight }
 };
 
+function lsGet(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); } catch (_) {}
+}
+
 function loadPersistence() {
-  const savedTheme = localStorage.getItem('studyhub_theme_v1') || localStorage.getItem(STORAGE_KEYS.theme) || 'light';
+  const savedTheme = lsGet('studyhub_theme_v1') || lsGet(STORAGE_KEYS.theme) || 'light';
   applyTheme(savedTheme, false);
   try {
-    const m = JSON.parse(localStorage.getItem(STORAGE_KEYS.mastered) || '[]');
+    const m = JSON.parse(lsGet(STORAGE_KEYS.mastered) || '[]');
     if (Array.isArray(m)) state.mastered = new Set(m);
   } catch (_) {}
   try {
-    const c = JSON.parse(localStorage.getItem(STORAGE_KEYS.custom) || '[]');
+    const c = JSON.parse(lsGet(STORAGE_KEYS.custom) || '[]');
     if (Array.isArray(c)) state.customItems = c;
   } catch (_) {}
   try {
-    const w = JSON.parse(localStorage.getItem(STORAGE_KEYS.wrongQuiz) || '[]');
+    const w = JSON.parse(lsGet(STORAGE_KEYS.wrongQuiz) || '[]');
     if (Array.isArray(w)) state.wrongQuizIds = new Set(w);
   } catch (_) {}
 }
 
 function saveWrongQuiz() {
-  localStorage.setItem(STORAGE_KEYS.wrongQuiz, JSON.stringify([...state.wrongQuizIds]));
+  lsSet(STORAGE_KEYS.wrongQuiz, JSON.stringify([...state.wrongQuizIds]));
 }
 
 function saveMastered() {
-  localStorage.setItem(STORAGE_KEYS.mastered, JSON.stringify([...state.mastered]));
+  lsSet(STORAGE_KEYS.mastered, JSON.stringify([...state.mastered]));
 }
 
 function saveCustomItems() {
-  localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(state.customItems));
+  lsSet(STORAGE_KEYS.custom, JSON.stringify(state.customItems));
 }
 
 function applyTheme(theme, persist = true) {
@@ -3088,8 +3207,8 @@ function applyTheme(theme, persist = true) {
     btn.classList.toggle('active', btn.dataset.themeSet === theme);
   });
   if (persist) {
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
-    localStorage.setItem('studyhub_theme_v1', theme);
+    lsSet(STORAGE_KEYS.theme, theme);
+    lsSet('studyhub_theme_v1', theme);
   }
 }
 
@@ -3166,6 +3285,30 @@ function updateTopProgress() {
   document.getElementById('top-progress-bar').style.width = `${pct}%`;
 }
 
+function svgIcon(id) {
+  return `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+}
+
+function openMobileDrawer() {
+  document.getElementById('study-sidebar')?.classList.add('open');
+  document.getElementById('sidebar-backdrop')?.classList.add('open');
+  document.body.classList.add('drawer-open');
+}
+
+function closeMobileDrawer() {
+  document.getElementById('study-sidebar')?.classList.remove('open');
+  document.getElementById('sidebar-backdrop')?.classList.remove('open');
+  document.body.classList.remove('drawer-open');
+}
+
+function scrollToStudyTop() {
+  const sheet = document.getElementById('study-sheet');
+  if (!sheet) return;
+  const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+  const y = Math.max(0, sheet.getBoundingClientRect().top + window.scrollY - topbarH - 12);
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
 function renderSidebar() {
   const chapters = getMergedChapters();
   const visibleChapters = state.scope === 'ch4'
@@ -3208,8 +3351,9 @@ function renderSidebar() {
         `<span class="nav-item-count">${done}/${countable.length}</span>`;
       btn.addEventListener('click', () => {
         state.activeModuleId = mod.id;
+        closeMobileDrawer();
         renderStudy();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToStudyTop();
       });
       group.appendChild(btn);
     }
@@ -3239,14 +3383,16 @@ function buildFormulaCard(item) {
     <div class="formula-meta">
       ${tierBadgeHTML(item.tier)}
       <span class="formula-name">${formatProse(item.name)}</span>
-      ${item.source ? `<span class="source-tag">${item.source}</span>` : ''}
+      
     </div>
   `;
 
   if (item.id !== 'f5-todo-slot') {
     const mBtn = document.createElement('button');
     mBtn.className = 'mastery-btn' + (isDone ? ' done' : '');
-    mBtn.textContent = isDone ? '✓ 已记住' : '○ 标记记住';
+    mBtn.innerHTML = isDone
+      ? svgIcon('ic-check') + '<span>已记住</span>'
+      : svgIcon('ic-circle') + '<span>标记记住</span>';
     mBtn.addEventListener('click', () => {
       if (state.mastered.has(item.id)) state.mastered.delete(item.id);
       else state.mastered.add(item.id);
@@ -3261,6 +3407,15 @@ function buildFormulaCard(item) {
 
   const stage = document.createElement('div');
   stage.className = 'math-stage';
+  const ansWraps = [];
+  let tipEl = null;
+
+  function syncTipMask() {
+    if (!tipEl || !state.recallMask) return;
+    const anyMasked = ansWraps.some(w => w.classList.contains('masked'));
+    if (!anyMasked) tipEl.classList.remove('tip-masked');
+    else if (!tipEl.dataset.manualReveal) tipEl.classList.add('tip-masked');
+  }
 
   for (const line of item.lines) {
     const row = document.createElement('div');
@@ -3286,6 +3441,7 @@ function buildFormulaCard(item) {
       inner.className = 'math-answer-content';
       renderLatexInto(inner, line.rhs);
       ansWrap.appendChild(inner);
+      ansWraps.push(ansWrap);
 
       ansWrap.addEventListener('click', () => {
         if (!state.recallMask) return;
@@ -3296,6 +3452,7 @@ function buildFormulaCard(item) {
           ansWrap.classList.remove('revealed');
           ansWrap.classList.add('masked');
         }
+        syncTipMask();
       });
       row.appendChild(ansWrap);
     }
@@ -3304,10 +3461,16 @@ function buildFormulaCard(item) {
   card.appendChild(stage);
 
   if (item.tip) {
-    const tip = document.createElement('div');
-    tip.className = 'formula-tip';
-    tip.innerHTML = `<span class="tip-lead">✦ 运用</span><span>${formatProse(item.tip)}</span>`;
-    card.appendChild(tip);
+    tipEl = document.createElement('div');
+    const shouldMaskTip = state.recallMask && ansWraps.length > 0;
+    tipEl.className = 'formula-tip' + (shouldMaskTip ? ' tip-masked' : '');
+    tipEl.innerHTML = `<span class="tip-lead">运用</span><span class="tip-body">${formatProse(item.tip)}</span>`;
+    tipEl.addEventListener('click', () => {
+      if (!tipEl.classList.contains('tip-masked')) return;
+      tipEl.classList.remove('tip-masked');
+      tipEl.dataset.manualReveal = '1';
+    });
+    card.appendChild(tipEl);
   }
 
   return card;
@@ -3333,13 +3496,23 @@ function renderStudySheet() {
   const { chapter, module } = flat[idx];
   const filteredItems = module.items.filter(itemMatchesFilter);
 
+  // Keep mobile chapter bar synced
+  const mobCur = document.getElementById('mobile-toc-current');
+  const mobCnt = document.getElementById('mobile-toc-count');
+  if (mobCur) mobCur.textContent = `${chapter.num} · ${module.title}`;
+  if (mobCnt) {
+    const countable = module.items.filter(i => i.id !== 'f5-todo-slot');
+    const doneInMod = countable.filter(i => state.mastered.has(i.id)).length;
+    mobCnt.textContent = `${doneInMod}/${countable.length}`;
+  }
+
   // Header
   const header = document.createElement('div');
   header.className = 'sheet-header';
   header.innerHTML = `
     <div class="breadcrumb">
       <span>${chapter.num} · ${chapter.title}</span>
-      ${chapter.id === 'ch4' ? '<span class="exam-badge">✦ 周六考试核心范围</span>' : ''}
+      ${chapter.id === 'ch4' ? '<span class="exam-badge">高频核心章节</span>' : ''}
       ${chapter.id === 'ch5' ? '<span class="source-tag">已录 5.1–5.4 + ln(1+u) · 持续更新</span>' : ''}
     </div>
     <h1 class="paper-title">${formatProse(module.title)}</h1>
@@ -3354,8 +3527,10 @@ function renderStudySheet() {
 
   const maskBtn = document.createElement('button');
   maskBtn.className = 'btn' + (state.recallMask ? ' active-soft' : '');
-  maskBtn.innerHTML = state.recallMask ? '✦ 退出遮盖默背' : '◇ 遮盖默背模式';
-  maskBtn.title = '快捷键 M：隐藏每条公式右侧结论，点击单独揭晓';
+  maskBtn.innerHTML = state.recallMask
+    ? svgIcon('ic-eye') + '<span>退出遮盖默背</span>'
+    : svgIcon('ic-eye-off') + '<span>遮盖默背模式</span>';
+  maskBtn.title = '快捷键 M：同时隐藏公式结论与提示解析，防止剧透，点击单独揭晓';
   maskBtn.addEventListener('click', () => {
     state.recallMask = !state.recallMask;
     renderStudySheet();
@@ -3363,7 +3538,7 @@ function renderStudySheet() {
 
   const unmBtn = document.createElement('button');
   unmBtn.className = 'btn' + (state.onlyUnmastered ? ' active-soft' : '');
-  unmBtn.textContent = state.onlyUnmastered ? '✓ 仅看未背' : '○ 仅看未背';
+  unmBtn.innerHTML = (state.onlyUnmastered ? svgIcon('ic-check') : svgIcon('ic-filter')) + '<span>仅看未背</span>';
   unmBtn.addEventListener('click', () => {
     state.onlyUnmastered = !state.onlyUnmastered;
     renderStudySheet();
@@ -3375,7 +3550,7 @@ function renderStudySheet() {
   rightBtns.className = 'toolbar-group';
   const drillSectionBtn = document.createElement('button');
   drillSectionBtn.className = 'btn';
-  drillSectionBtn.textContent = '◇ 闪卡抽背';
+  drillSectionBtn.innerHTML = svgIcon('ic-cards') + '<span>闪卡抽背</span>';
   drillSectionBtn.addEventListener('click', () => {
     state.drillSubmode = 'flash';
     state.drillScope = chapter.id;
@@ -3384,7 +3559,7 @@ function renderStudySheet() {
   });
   const quizSectionBtn = document.createElement('button');
   quizSectionBtn.className = 'btn primary';
-  quizSectionBtn.textContent = '→ 考查本章';
+  quizSectionBtn.innerHTML = '<span>考查本章</span>' + svgIcon('ic-arrow');
   quizSectionBtn.addEventListener('click', () => {
     state.drillSubmode = 'quiz';
     state.quizScope = chapter.id;
@@ -3416,7 +3591,7 @@ function renderStudySheet() {
     const d1 = document.createElement('details');
     d1.className = 'drawer';
     d1.innerHTML = `
-      <summary><span>◇ 本节取舍与减负说明（为什么不用全背）</span><span class="chev">▾</span></summary>
+      <summary><span class="summary-title">本节取舍与减负说明（为什么不用全背）</span><span class="chev">${svgIcon('ic-chev')}</span></summary>
       <div class="drawer-body">
         <ul>${module.curation.map(c => `<li>${formatProse(c)}</li>`).join('')}</ul>
       </div>
@@ -3435,7 +3610,7 @@ function renderStudySheet() {
       const lbl = document.createElement('div');
       lbl.style.fontWeight = '600';
       lbl.style.marginBottom = '6px';
-      lbl.innerHTML = '✦ ' + formatProse(ex.label);
+      lbl.innerHTML = formatProse(ex.label);
       const mBox = document.createElement('div');
       mBox.className = 'math-stage';
       mBox.style.marginBottom = '6px';
@@ -3447,7 +3622,7 @@ function renderStudySheet() {
       box.append(lbl, mBox, exp);
       body.appendChild(box);
     }
-    d2.innerHTML = `<summary><span>◇ 原笔记例题、口诀与速查补充（${module.examples.length} 项）</span><span class="chev">▾</span></summary>`;
+    d2.innerHTML = `<summary><span class="summary-title">典型例题、口诀与速查补充（${module.examples.length} 项）</span><span class="chev">${svgIcon('ic-chev')}</span></summary>`;
     d2.appendChild(body);
     drawers.appendChild(d2);
   }
@@ -3466,7 +3641,7 @@ function renderStudySheet() {
     if (idx > 0) {
       state.activeModuleId = flat[idx - 1].module.id;
       renderStudy();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToStudyTop();
     }
   });
 
@@ -3478,7 +3653,7 @@ function renderStudySheet() {
     if (idx < flat.length - 1) {
       state.activeModuleId = flat[idx + 1].module.id;
       renderStudy();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToStudyTop();
     }
   });
 
@@ -3553,7 +3728,7 @@ function renderDrillSubmodeBar(wrap) {
 
   const bFlash = document.createElement('button');
   bFlash.className = 'submode-btn' + (state.drillSubmode === 'flash' ? ' active' : '');
-  bFlash.textContent = '◇ 闪卡记背';
+  bFlash.innerHTML = svgIcon('ic-cards') + '<span>闪卡记背</span>';
   bFlash.addEventListener('click', () => {
     state.drillSubmode = 'flash';
     buildDrillDeck(false);
@@ -3563,7 +3738,7 @@ function renderDrillSubmodeBar(wrap) {
   const wrongCnt = state.wrongQuizIds.size;
   const bQuiz = document.createElement('button');
   bQuiz.className = 'submode-btn' + (state.drillSubmode === 'quiz' ? ' active' : '');
-  bQuiz.innerHTML = `✦ 自测考查` + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
+  bQuiz.innerHTML = svgIcon('ic-quiz') + '<span>自测考查</span>' + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
   bQuiz.addEventListener('click', () => {
     state.drillSubmode = 'quiz';
     startQuizSession();
@@ -3583,9 +3758,9 @@ function renderQuizView(wrap, topBar) {
   const scSel = document.createElement('select');
   scSel.className = 'select-clean';
   scSel.innerHTML = `
-    <option value="ch4">✦ 周六考纲 · 第4章 (14题)</option>
+    <option value="ch4">第 4 章 · 积分核心 (14题)</option>
     <option value="all">第 1–5 章综合考查 (33题)</option>
-    <option value="wrong">◇ 错题本专刷 (${state.wrongQuizIds.size}题)</option>
+    <option value="wrong">错题本专刷 (${state.wrongQuizIds.size}题)</option>
     <option value="ch1">第 1 章 · 极限与连续</option>
     <option value="ch2">第 2 章 · 导数与微分</option>
     <option value="ch3">第 3 章 · 中值与泰勒</option>
@@ -3614,7 +3789,7 @@ function renderQuizView(wrap, topBar) {
 
   const restartBtn = document.createElement('button');
   restartBtn.className = 'btn';
-  restartBtn.textContent = '◇ 重新出题';
+  restartBtn.innerHTML = svgIcon('ic-shuffle') + '<span>重新出题</span>';
   restartBtn.addEventListener('click', () => {
     startQuizSession();
     renderDrill();
@@ -3627,7 +3802,7 @@ function renderQuizView(wrap, topBar) {
     const empty = document.createElement('div');
     empty.className = 'quiz-card empty-state';
     empty.innerHTML = state.quizScope === 'wrong'
-      ? '<p>太棒了，当前错题本为空！切换回「周六考纲 · 第4章」或「综合考查」测验一下吧。</p>'
+      ? '<p>太棒了，当前错题本为空！切换回「第 4 章 · 积分核心」或「综合考查」测验一下吧。</p>'
       : '<p>当前范围暂无题目，请切换其他章节。</p>';
     wrap.appendChild(empty);
     return;
@@ -3644,7 +3819,7 @@ function renderQuizView(wrap, topBar) {
     card.className = 'quiz-card';
     card.innerHTML = `
       <div style="text-align:center;">
-        <div class="exam-badge" style="margin-bottom:8px;">✦ 本轮考查完成</div>
+        <div class="exam-badge" style="margin-bottom:8px;">本轮考查完成</div>
         <div class="quiz-summary-score">
           <strong>${pct}%</strong>
           <span style="color:var(--muted);font-size:15px;">答对 ${right} / ${total} 题</span>
@@ -3655,8 +3830,8 @@ function renderQuizView(wrap, topBar) {
             : '错题已自动收进错题本，建议立刻点「专刷错题」把薄弱公式清零！'}
         </p>
         <div class="flashcard-actions" style="margin-top:0;">
-          <button class="btn primary" id="quiz-again-btn">◇ 再测一轮</button>
-          ${state.wrongQuizIds.size > 0 ? `<button class="btn" id="quiz-wrong-btn">✦ 专刷错题本 (${state.wrongQuizIds.size})</button>` : ''}
+          <button class="btn primary" id="quiz-again-btn">再测一轮</button>
+          ${state.wrongQuizIds.size > 0 ? `<button class="btn" id="quiz-wrong-btn">专刷错题本 (${state.wrongQuizIds.size})</button>` : ''}
         </div>
       </div>
     `;
@@ -3683,7 +3858,7 @@ function renderQuizView(wrap, topBar) {
         const qLine = document.createElement('div');
         qLine.style.fontWeight = '600';
         qLine.style.marginBottom = '4px';
-        qLine.innerHTML = '◇ ' + formatProse(w.q.stem);
+        qLine.innerHTML = formatProse(w.q.stem);
 
         const aLine = document.createElement('div');
         aLine.style.display = 'flex';
@@ -3807,7 +3982,7 @@ function renderQuizView(wrap, topBar) {
     const isRight = state.quizAnswered === q.correctIdx;
     const fb = document.createElement('div');
     fb.className = 'quiz-feedback ' + (isRight ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${isRight ? '✓ 回答正确！' : `◇ 答错了，正确答案是 ${keys[q.correctIdx]}（已自动收录错题本）`}</strong><br>${formatProse(q.explain)}`;
+    fb.innerHTML = `<strong>${isRight ? '回答正确' : `答错了，正确答案是 ${keys[q.correctIdx]}（已自动收录错题本）`}</strong><br>${formatProse(q.explain)}`;
     card.appendChild(fb);
 
     const nextRow = document.createElement('div');
@@ -3850,7 +4025,7 @@ function renderDrill() {
   const chSel = document.createElement('select');
   chSel.className = 'select-clean';
   chSel.innerHTML = `
-    <option value="ch4">✦ 周六考纲 · 第4章</option>
+    <option value="ch4">第 4 章 · 积分核心</option>
     <option value="all">全部第 1–5 章</option>
     <option value="ch1">第 1 章 · 极限与连续</option>
     <option value="ch2">第 2 章 · 导数与微分</option>
@@ -3881,7 +4056,7 @@ function renderDrill() {
 
   const shufBtn = document.createElement('button');
   shufBtn.className = 'btn';
-  shufBtn.textContent = '◇ 打乱顺序';
+  shufBtn.innerHTML = svgIcon('ic-shuffle') + '<span>打乱顺序</span>';
   shufBtn.addEventListener('click', () => {
     buildDrillDeck(true);
     renderDrill();
@@ -3963,7 +4138,7 @@ function renderDrill() {
   if (item.tip) {
     const tip = document.createElement('div');
     tip.className = 'flashcard-answer-tip';
-    tip.innerHTML = `<span class="tip-lead">✦ 考场运用：</span>${formatProse(item.tip)}`;
+    tip.innerHTML = `<span class="tip-lead">考场运用</span> <span>${formatProse(item.tip)}</span>`;
     ans.appendChild(tip);
   }
   prompt.appendChild(ans);
@@ -3984,7 +4159,7 @@ function renderDrill() {
   } else {
     const againBtn = document.createElement('button');
     againBtn.className = 'btn';
-    againBtn.textContent = '◇ 还要再背 (1)';
+    againBtn.textContent = '还要再背 (1)';
     againBtn.addEventListener('click', () => {
       state.mastered.delete(item.id);
       saveMastered();
@@ -3994,7 +4169,7 @@ function renderDrill() {
 
     const okBtn = document.createElement('button');
     okBtn.className = 'btn primary';
-    okBtn.textContent = '✓ 已记住，下一张 (2)';
+    okBtn.innerHTML = svgIcon('ic-check') + '<span>已记住，下一张 (2)</span>';
     okBtn.addEventListener('click', () => {
       state.mastered.add(item.id);
       saveMastered();
@@ -4056,14 +4231,14 @@ function renderGuide() {
 
   wrap.innerHTML = `
     <section class="paper-card">
-      <div class="breadcrumb"><span class="exam-badge">✦ 周六第二次考试冲刺</span><span>范围：第 4 章 积分及其应用</span></div>
+      <div class="breadcrumb"><span class="exam-badge">第 4 章积分专题</span><span>范围：第 4 章 积分及其应用</span></div>
       <h2 class="paper-title">三步高效背诵路线（只抓得分公式）</h2>
       <p class="sheet-summary">第 4 章最怕陷入“公式太多背不完”的焦虑。按下面三步刷，考前只需牢记 <strong>${ch4Must.length} 组必背核心</strong>（当前已掌握 ${ch4MustDone} / ${ch4Must.length}）。</p>
       <div class="sprint-grid">
         <div class="sprint-step">
           <div class="sprint-step-num">STAGE 01 · 30 分钟</div>
           <h4>死磕补充积分表</h4>
-          <p>tan / cot / sec / csc、红笔 1/(x²+a²)、平方差、√(a²-x²)、√(u²±a²) 与 sec³x。直接进「抽背闪卡」刷两轮。</p>
+          <p>${formatProse('tan / cot / sec / csc、标准 1/(x²+a²)、平方差、√(a²-x²)、√(u²±a²) 与 sec³x。直接进「抽背闪卡」刷两轮。')}</p>
         </div>
         <div class="sprint-step">
           <div class="sprint-step-num">STAGE 02 · 25 分钟</div>
@@ -4085,7 +4260,7 @@ function renderGuide() {
 
     <section class="paper-card">
       <h2 class="paper-title" style="font-size:21px;">第 1–5 章笔记取舍对照总览</h2>
-      <p class="sheet-summary">已逐页核对全部 26 张笔记图片（并修正原笔记微小符号笔误），以下为主动保留与主动舍弃的边界：</p>
+      <p class="sheet-summary">围绕实战得分对高等数学（上）第 1–5 章进行了系统精简与取舍，以下为重点保留与主动舍弃的边界：</p>
       <table class="curation-table">
         <thead>
           <tr><th style="width:16%">章节</th><th style="width:42%">必背 & 活用（重点得分）</th><th style="width:42%">主动舍弃 / 仅作了解（减轻记忆负担）</th></tr>
@@ -4107,13 +4282,13 @@ function renderGuide() {
             <td>费马引理长文字、各定理严谨证明过程、繁琐高次泰勒展开手工计算。</td>
           </tr>
           <tr>
-            <td><strong>第 4 章 ★</strong><br><span style="color:var(--accent);font-size:12px;">周六考纲</span></td>
+            <td><strong>第 4 章</strong><br><span style="color:var(--muted);font-size:12px;">核心重点</span></td>
             <td>补充积分表 (12)–(20)+根式+sec³x、变上限求导、5 类根式代换、分部口诀、华里士公式、对称/周期/[0,π]消x、极坐标面积/弧长/旋转体体积。</td>
             <td>最基础 (1)–(11) 逆求导表（折叠温习）、定积分直觉性质、万能代换繁琐计算、半球抽水/阻尼正弦面积（选填余力再背）。</td>
           </tr>
           <tr>
             <td><strong>第 5 章</strong><br><span style="color:var(--muted);font-size:12px;">已更新至 5.4</span></td>
-            <td>三大基准级数（含标“重”对数 p-级数）、正项三大判别法、红星莱布尼茨与绝对/条件收敛、阿贝尔与 4 类收敛域标尺、收敛半径（含缺项）、逐项求导/积分、红笔底牌 1/(1-x) 与 ln(1+u)。</td>
+            <td>三大基准级数（含对数 p-级数）、正项三大判别法、莱布尼茨与绝对/条件收敛、阿贝尔与 4 类收敛域标尺、收敛半径（含缺项）、逐项求导/积分、常用底牌 1/(1-x) 与 ln(1+u)。</td>
             <td>5.5（其余展开与欧拉公式）及 5.6（傅里叶级数）已预留扩展位，记完新笔记后随时继续合入。</td>
           </tr>
         </tbody>
@@ -4293,6 +4468,10 @@ function init() {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
   });
 
+  document.getElementById('mobile-toc-open')?.addEventListener('click', openMobileDrawer);
+  document.getElementById('mobile-toc-close')?.addEventListener('click', closeMobileDrawer);
+  document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileDrawer);
+
   document.getElementById('scope-all').addEventListener('click', () => {
     state.scope = 'all';
     renderStudy();
@@ -4323,6 +4502,10 @@ function init() {
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('study-sidebar')?.classList.contains('open')) {
+      closeMobileDrawer();
+      return;
+    }
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     if (state.mode === 'drill' && state.drillSubmode === 'flash') {
       if (e.code === 'Space') {

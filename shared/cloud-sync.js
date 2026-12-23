@@ -73,16 +73,30 @@
     }
   }
 
+  function getStorage() {
+    try { return global.localStorage; } catch (_) { return null; }
+  }
+
+  function rawGet(key) {
+    const st = getStorage();
+    if (!st) return null;
+    try { return st.getItem(key); } catch (_) { return null; }
+  }
+
   function rawSet(key, val) {
-    try { origSetItem.call(localStorage, key, val); } catch (_) {}
+    const st = getStorage();
+    if (!st) return;
+    try { origSetItem.call(st, key, val); } catch (_) {}
   }
 
   function rawRemove(key) {
-    try { origRemoveItem.call(localStorage, key); } catch (_) {}
+    const st = getStorage();
+    if (!st) return;
+    try { origRemoveItem.call(st, key); } catch (_) {}
   }
 
   function getSession() {
-    const s = safeParse(localStorage.getItem(AUTH_SESSION_KEY), null);
+    const s = safeParse(rawGet(AUTH_SESSION_KEY), null);
     if (!s || !s.access_token || !s.user_id) return null;
     return s;
   }
@@ -93,7 +107,7 @@
   }
 
   function getSyncMeta() {
-    return safeParse(localStorage.getItem(SYNC_META_KEY), {
+    return safeParse(rawGet(SYNC_META_KEY), {
       ownerId: null,
       ownerName: null,
       lastSyncedAt: null,
@@ -184,7 +198,7 @@
   function captureLocalSnapshot() {
     const data = {};
     for (const k of SYNC_KEYS) {
-      const v = localStorage.getItem(k);
+      const v = rawGet(k);
       if (v !== null && v !== '') data[k] = v;
     }
     return data;
@@ -411,7 +425,7 @@
     try {
       if (replaceAll) {
         for (const k of SYNC_KEYS) {
-          if (!(k in snap) && localStorage.getItem(k) !== null) {
+          if (!(k in snap) && rawGet(k) !== null) {
             rawRemove(k);
             changed = true;
           }
@@ -420,7 +434,7 @@
       for (const [k, v] of Object.entries(snap || {})) {
         if (!SYNC_KEY_SET.has(k)) continue;
         const strVal = typeof v === 'string' ? v : JSON.stringify(v);
-        if (localStorage.getItem(k) !== strVal) {
+        if (rawGet(k) !== strVal) {
           rawSet(k, strVal);
           changed = true;
         }
@@ -746,14 +760,16 @@
      ======================================================================== */
   Storage.prototype.setItem = function (key, value) {
     origSetItem.call(this, key, value);
-    if (this === localStorage && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
+    const st = getStorage();
+    if (st && this === st && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
       schedulePush();
     }
   };
 
   Storage.prototype.removeItem = function (key) {
     origRemoveItem.call(this, key);
-    if (this === localStorage && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
+    const st = getStorage();
+    if (st && this === st && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
       schedulePush();
     }
   };
