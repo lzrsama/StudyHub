@@ -1,6 +1,6 @@
 # StudyHub · 个人多学科复习资料手账
 
-克劳德编辑风（Claude Editorial UI）零依赖纯静态学习资料站：无需任何外部 CDN，国内直连秒开、下载离线亦可用；支持**米白 / 护眼 / 深褐**三套暖色主题，**免登录即可本地保存进度，也支持注册免费云端账号跨设备自动同步**（基于 Supabase Auth + PostgreSQL RLS 行级隔离，账号间互不串数据）。
+工业极简风（`studyhub-endfield-ui`）零依赖纯静态学习资料站：无需任何外部 CDN，国内直连秒开、下载离线亦可用；支持**米白 / 护眼 / 深褐**三套主题，**免登录即可本地保存进度，也支持注册免费云端账号跨设备自动同步**（基于 Supabase Auth + PostgreSQL RLS 行级隔离，账号间互不串数据）。
 
 - **在线访问（GitHub Pages 永久地址）**：https://lzrsama.github.io/StudyHub/
 
