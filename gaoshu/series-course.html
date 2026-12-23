@@ -3,101 +3,110 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>高数系统课 · 5.4 幂级数 · 5.5 幂级数展开 · 5.6 傅里叶级数</title>
+<title>高数级数系统课 · 5.4–5.6 零基础精讲 · StudyHub</title>
 <style>
 /* ==========================================================================
-   Claude Editorial UI — Warm Parchment Design System (Zero-Dependency Offline)
+   StudyHub Endfield Industrial Minimalist UI — Calculus Series Course
+   Zero external CDN · 3 Themes · Mobile Drawer · Canvas Labs · MathML
    ========================================================================== */
 :root {
-  --bg: #F4F2EC;
-  --bg-translucent: rgba(244, 242, 236, 0.88);
-  --surface: #FAF9F5;
-  --surface-2: #ECE9E0;
-  --surface-hover: #E5E1D6;
-  --text: #22201D;
-  --text-body: #33302B;
-  --muted: #736E65;
-  --border: #DFDBD0;
-  --border-strong: #CEC8BA;
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --surface: #fffefa;
+  --surface-2: #edece6;
+  --surface-hover: #e8e6de;
+  --text: #151719;
+  --text-body: #34373a;
+  --muted: #606669;
+  --border: #dfded7;
+  --border-strong: #c9c8c1;
 
-  --accent: #C96442;
-  --accent-hover: #B45333;
-  --accent-soft: #F3E5DE;
-  --accent-ring: rgba(201, 100, 66, 0.20);
+  --signal: #ffdb00;
+  --signal-hover: #f4c800;
+  --ink: #171819;
+  --accent: #151719;
+  --accent-soft: #edece6;
+  --accent-ring: rgba(210, 176, 0, 0.28);
 
-  --warn: #8E5B17;
-  --warn-bg: #FBF3E1;
-  --warn-border: #E8D5AE;
-  --danger: #AE3E30;
-  --danger-bg: #F8E5E2;
-  --ok: #2D6A4F;
-  --ok-bg: #E6F0EA;
-  --ok-border: #B9D4C4;
+  --curve: #b44622;
+  --curve-band: rgba(255, 219, 0, 0.14);
 
-  --code-bg: #23211E;
-  --code-text: #EAE5DC;
+  --warn: #7d5700;
+  --warn-bg: #fdf5d6;
+  --warn-border: #e5d089;
+  --danger: #a52d1e;
+  --danger-bg: #f7e6e5;
+  --ok: #195b43;
+  --ok-bg: #e1efe9;
+  --ok-border: #b9d6ca;
 
-  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.04), 0 8px 24px rgba(38, 30, 20, 0.035);
-  --shadow-sm: 0 1px 2px rgba(38, 30, 20, 0.05);
-  --font-serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --code-bg: #17181a;
+  --code-text: #f0eee8;
+
+  --font-sans: 'Inter', 'Arial', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Bahnschrift', 'Consolas', 'SFMono-Regular', Menlo, monospace;
   --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
 }
 
 [data-theme="eye"] {
-  --bg: #E6EDE3;
-  --bg-translucent: rgba(230, 237, 227, 0.90);
-  --surface: #F1F6EF;
-  --surface-2: #DCE6D8;
-  --surface-hover: #D2DFCD;
-  --text: #1F2B21;
-  --text-body: #2D3B30;
-  --muted: #5A6D5E;
-  --border: #C7D5C3;
-  --border-strong: #B3C5AE;
-  --accent: #316B4B;
-  --accent-hover: #25563B;
-  --accent-soft: #D7E8DC;
-  --accent-ring: rgba(49, 107, 75, 0.20);
-  --warn: #855814;
-  --warn-bg: #F3EBD1;
-  --warn-border: #DECFA3;
-  --danger: #A63B32;
-  --danger-bg: #F3DDDD;
-  --ok: #256442;
-  --ok-bg: #D5EAD9;
-  --ok-border: #A8CEB4;
-  --code-bg: #1B231D;
-  --code-text: #E2EBE2;
+  --bg: #e6ede3;
+  --surface: #f1f6ef;
+  --surface-2: #dce6d8;
+  --surface-hover: #d2dfcd;
+  --text: #1a2b1e;
+  --text-body: #304335;
+  --muted: #526557;
+  --border: #c7d5c3;
+  --border-strong: #b3c5ae;
+  --signal: #f5d458;
+  --signal-hover: #e8c440;
+  --ink: #171819;
+  --accent: #1a2b1e;
+  --accent-soft: #dce6d8;
+  --accent-ring: rgba(245, 212, 88, 0.30);
+  --curve: #a84220;
+  --curve-band: rgba(245, 212, 88, 0.16);
+  --warn: #735008;
+  --warn-bg: #f3ebd1;
+  --warn-border: #d8c894;
+  --danger: #a52d1e;
+  --danger-bg: #f5e2e0;
+  --ok: #195b43;
+  --ok-bg: #d9ebd8;
+  --ok-border: #a8cdb0;
+  --code-bg: #171d18;
+  --code-text: #e4ede4;
 }
 
 [data-theme="dark"] {
-  --bg: #1A1917;
-  --bg-translucent: rgba(26, 25, 23, 0.90);
-  --surface: #23221F;
-  --surface-2: #2C2A26;
-  --surface-hover: #35322D;
-  --text: #EDEAE3;
-  --text-body: #D6D1C7;
-  --muted: #989286;
-  --border: #35332E;
-  --border-strong: #47443D;
-  --accent: #D97757;
-  --accent-hover: #E58667;
-  --accent-soft: rgba(217, 119, 87, 0.15);
-  --accent-ring: rgba(217, 119, 87, 0.28);
-  --warn: #E0A952;
-  --warn-bg: rgba(224, 169, 82, 0.11);
-  --warn-border: rgba(224, 169, 82, 0.26);
-  --danger: #E57A6D;
-  --danger-bg: rgba(229, 122, 109, 0.14);
-  --ok: #6BC490;
-  --ok-bg: rgba(107, 196, 144, 0.13);
-  --ok-border: rgba(107, 196, 144, 0.30);
-  --code-bg: #141311;
-  --code-text: #E9E4DB;
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --bg: #1a1917;
+  --surface: #252420;
+  --surface-2: #393731;
+  --surface-hover: #403e38;
+  --text: #f6f3eb;
+  --text-body: #dae0e2;
+  --muted: #bdb9af;
+  --border: #403e38;
+  --border-strong: #666259;
+  --signal: #ffdb00;
+  --signal-hover: #f4c800;
+  --ink: #171819;
+  --accent: #ffdb00;
+  --accent-soft: rgba(255, 219, 0, 0.12);
+  --accent-ring: rgba(255, 219, 0, 0.30);
+  --curve: #ffdb00;
+  --curve-band: rgba(255, 219, 0, 0.10);
+  --warn: #f5d458;
+  --warn-bg: rgba(245, 212, 88, 0.12);
+  --warn-border: rgba(245, 212, 88, 0.30);
+  --danger: #ffb0a4;
+  --danger-bg: #442521;
+  --ok: #9de4b9;
+  --ok-bg: #20382e;
+  --ok-border: #365744;
+  --code-bg: #121210;
+  --code-text: #f0eee8;
 }
 
 * { box-sizing: border-box; }
@@ -107,159 +116,259 @@ body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.8;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
 }
-button, input, select { font-family: inherit; }
-sub, sup {
-  font-size: 0.74em;
-  line-height: 0;
-  position: relative;
-  vertical-align: baseline;
+body.drawer-open { overflow: hidden; }
+button, input, select { font-family: inherit; border-radius: 0; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+::selection { background: var(--signal); color: var(--ink); }
+
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: square; stroke-linejoin: miter;
+  pointer-events: none;
 }
+
+sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
 sup { top: -0.44em; }
 sub { bottom: -0.22em; }
 .ifrac {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  vertical-align: middle;
-  margin: 0 0.18em;
-  font-family: var(--font-math);
-  font-size: 0.88em;
-  line-height: 1.14;
-  text-align: center;
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 0.18em;
+  font-family: var(--font-math); font-size: 0.88em; line-height: 1.14; text-align: center;
 }
-.ifrac-num {
-  padding: 0 0.22em 0.1em;
-  border-bottom: 1px solid currentColor;
-  white-space: nowrap;
-}
-.ifrac-den {
-  padding: 0.1em 0.22em 0;
-  white-space: nowrap;
-}
+.ifrac-num { padding: 0 0.22em 0.1em; border-bottom: 1px solid currentColor; white-space: nowrap; }
+.ifrac-den { padding: 0.1em 0.22em 0; white-space: nowrap; }
+
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-/* Sticky Topbar */
+/* Fixed Dark Industrial Topbar (#17181a) */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  height: 58px;
-  background: var(--bg-translucent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 24px;
+  min-height: 64px;
+  background: #17181a;
+  color: #ffffff;
+  border-bottom: 1px solid #2b2d31;
+  padding: 0 clamp(16px, 3vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.topbar-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; height: 64px; }
+
+.home-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 13px;
+  background: var(--signal); color: var(--ink);
+  text-decoration: none; font-size: 12.5px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  transition: background .15s ease;
+}
+.home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+.topbar .sh-sync-chip {
+  height: 34px; padding: 0 10px; border-radius: 0 !important;
+  background: #232529 !important;
+  border: 1px solid #383b42 !important;
+  color: #d6dae0 !important;
+  font-size: 12px !important;
+}
+.topbar .sh-sync-chip:hover {
+  background: #2f3238 !important;
+  border-color: var(--signal) !important;
+  color: #ffffff !important;
+}
+.topbar .sh-sync-chip.ok .sh-sync-dot { background: #6fe3a5 !important; }
+.topbar .sh-sync-chip.busy .sh-sync-dot { background: var(--signal) !important; }
+.topbar .sh-sync-chip.err .sh-sync-dot { background: #ff8f80 !important; }
+
 .brand {
   display: inline-flex; align-items: center; gap: 9px;
-  font-family: var(--font-serif); font-weight: 700; font-size: 17px;
-  color: var(--text); white-space: nowrap;
+  font-weight: 800; font-size: 15.5px; letter-spacing: 0.2px;
+  color: #ffffff; white-space: nowrap;
 }
-.brand-mark { color: var(--accent); font-size: 18px; line-height: 1; }
+.brand-mark { display: inline-block; width: 4px; height: 15px; background: var(--signal); flex-shrink: 0; }
 .brand-sub {
-  font-family: var(--font-sans); font-size: 11.5px; font-weight: 500;
-  color: var(--muted); padding: 2px 8px; border-radius: 99px;
-  background: var(--surface-2);
-}
-.mode-tabs {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--surface-2); padding: 3px; border-radius: 10px;
-  border: 1px solid var(--border);
-}
-.mode-tab {
-  border: none; background: transparent; color: var(--muted);
-  padding: 6px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500;
-  cursor: pointer; transition: all .15s ease; white-space: nowrap;
-}
-.mode-tab:hover { color: var(--text); }
-.mode-tab.active {
-  background: var(--surface); color: var(--text); font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  color: #bdb9af; padding: 2px 7px;
+  background: #26282c; border: 1px solid #35383e; letter-spacing: 0.6px;
 }
 
-.topbar-right { display: flex; align-items: center; gap: 12px; }
+.mode-tabs { display: inline-flex; align-items: stretch; gap: 6px; height: 100%; margin-left: 8px; }
+.mode-tab {
+  position: relative;
+  border: none; background: transparent; color: #c6c8ca;
+  padding: 0 14px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; transition: color .16s ease; white-space: nowrap;
+  display: inline-flex; align-items: center;
+}
+.mode-tab:hover { color: #ffffff; }
+.mode-tab.active { color: #ffffff; font-weight: 700; }
+.mode-tab.active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 3px; background: var(--signal);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 14px; }
 .progress-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 12px; border-radius: 99px;
-  background: var(--surface); border: 1px solid var(--border);
-  font-size: 12.5px; color: var(--muted); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 11px;
+  background: #232529; border: 1px solid #35383e;
+  font-size: 12px; color: #bdb9af; white-space: nowrap;
 }
 .progress-pill strong {
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text);
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  color: #ffffff; font-weight: 700;
 }
-.progress-bar-mini {
-  width: 44px; height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden;
-}
-.progress-bar-mini span {
-  display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s ease;
-}
+.progress-bar-mini { width: 48px; height: 4px; background: #383b42; overflow: hidden; }
+.progress-bar-mini span { display: block; height: 100%; background: var(--signal); transition: width .25s ease; }
 
-.theme-switcher {
-  display: inline-flex; gap: 2px; background: var(--surface-2);
-  padding: 3px; border-radius: 9px; border: 1px solid var(--border);
-}
+.theme-switcher { display: inline-flex; align-items: center; gap: 2px; }
 .theme-btn {
-  border: none; background: transparent; color: var(--muted);
-  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
+  border: none; background: transparent; color: #c3c6c9;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
 }
-.theme-btn:hover { color: var(--text); }
-.theme-btn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+.theme-btn .ic { width: 17px; height: 17px; }
+.theme-btn:hover { color: #ffffff; background: #333539; }
+.theme-btn.active { background: #373839; color: var(--signal); }
 
-/* Shell */
-.app-shell { max-width: 1220px; margin: 0 auto; padding: 24px 24px 60px; }
+/* Compact Scene Header Ribbon (Scene 12: Summit Ring) */
+.scene-ribbon {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.scene-ribbon .scene-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+  object-fit: cover; object-position: 50% 31%;
+  filter: saturate(0.84); pointer-events: none;
+}
+.scene-ribbon::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(244, 242, 236, 0.94) 0%, rgba(244, 242, 236, 0.78) 38%, rgba(244, 242, 236, 0.14) 76%, transparent 100%);
+}
+.scene-ribbon::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(50, 52, 56, 0.35) 0.75px, transparent 0.9px);
+  background-size: 7px 7px; opacity: 0.20;
+  mask-image: linear-gradient(90deg, #000, transparent 42%);
+}
+[data-theme="eye"] .scene-ribbon::before {
+  background: linear-gradient(90deg, rgba(230, 237, 227, 0.95) 0%, rgba(230, 237, 227, 0.80) 40%, rgba(83, 116, 80, 0.14) 78%, transparent 100%);
+}
+[data-theme="dark"] .scene-ribbon { background: #191b1d; }
+[data-theme="dark"] .scene-ribbon .scene-bg { filter: brightness(0.62) saturate(0.85); }
+[data-theme="dark"] .scene-ribbon::before {
+  background: linear-gradient(90deg, rgba(26, 25, 23, 0.95) 0%, rgba(26, 25, 23, 0.78) 40%, rgba(26, 25, 23, 0.30) 78%, rgba(26, 25, 23, 0.22) 100%);
+}
+[data-theme="dark"] .scene-ribbon::after {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0.75px, transparent 0.9px);
+}
+.scene-ribbon-inner {
+  max-width: 1260px; margin: 0 auto;
+  padding: 13px clamp(16px, 3vw, 32px);
+  min-height: 82px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.scene-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.scene-kicker::before {
+  content: ''; width: 24px; height: 9px; transform: skew(-29deg);
+  background: repeating-linear-gradient(90deg, var(--signal) 0 6px, transparent 6px 9px);
+}
+.scene-title {
+  margin: 0; font-size: 19.5px; font-weight: 850; line-height: 1.25; color: var(--text);
+}
+.scene-title::after {
+  content: ''; display: inline-block; width: 0.26em; height: 0.26em;
+  background: var(--signal); margin-left: 0.22em; vertical-align: 0.04em;
+}
+.scene-meta { font-size: 12.5px; color: var(--text-body); margin-top: 2px; }
+.scene-tag {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px;
+  padding: 5px 10px; background: rgba(23, 24, 26, 0.78); color: #ffffff;
+  white-space: nowrap; flex-shrink: 0;
+}
+.scene-tag b { color: var(--signal); font-weight: 700; }
+
+/* Shell & Layout */
+.app-shell { max-width: 1260px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 64px; }
 .course-layout {
-  display: grid; grid-template-columns: 266px minmax(0, 1fr);
+  display: grid; grid-template-columns: 274px minmax(0, 1fr);
   gap: 28px; align-items: start;
 }
+
+.mobile-toc-bar { display: none; }
+.sidebar-mobile-head { display: none; }
+.sidebar-backdrop { display: none; }
 
 /* Sidebar Syllabus */
 .sidebar {
   position: sticky; top: 82px;
-  max-height: calc(100vh - 104px);
+  max-height: calc(100vh - 102px);
   overflow-y: auto; padding-right: 6px;
 }
 .syllabus-card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 13px; padding: 12px 14px; margin-bottom: 16px;
-  font-size: 12.5px; color: var(--text-body); line-height: 1.65;
+  border-left: 3px solid var(--signal);
+  padding: 12px 14px; margin-bottom: 16px;
+  font-size: 12.5px; color: var(--text-body); line-height: 1.68;
 }
-.syllabus-card strong { color: var(--accent); }
+.syllabus-card strong { color: var(--text); font-weight: 800; }
 .unit-group { margin-bottom: 16px; }
 .unit-title {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 8px 5px; font-size: 11.5px; font-weight: 700;
+  padding: 5px 8px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
   color: var(--muted); letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border); margin-bottom: 4px;
 }
 .unit-badge {
-  font-size: 10.5px; padding: 1px 7px; border-radius: 99px;
-  background: var(--surface-2); color: var(--muted); font-weight: 600;
+  font-family: var(--font-sans); font-size: 10.5px; padding: 1px 6px;
+  background: var(--surface-2); color: var(--muted); font-weight: 700;
+  border: 1px solid var(--border);
 }
 .lesson-nav-btn {
-  width: 100%; text-align: left; border: none; background: transparent;
-  padding: 8px 10px; border-radius: 9px; margin-bottom: 3px;
+  width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  padding: 8px 10px 8px 11px; margin-bottom: 2px;
   cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
   color: var(--text-body); font-size: 13.2px; line-height: 1.45;
-  transition: background .14s ease, color .14s ease;
+  border-left: 3px solid transparent;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
 }
 .lesson-nav-btn:hover { background: var(--surface-2); color: var(--text); }
-.lesson-nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.lesson-status-dot {
-  font-family: var(--font-mono); font-size: 12px; width: 16px; flex-shrink: 0;
-  text-align: center; margin-top: 1px; color: var(--muted);
+.lesson-nav-btn.active {
+  background: var(--surface); color: var(--text); font-weight: 700;
+  border-color: var(--border); border-left: 3px solid var(--signal);
 }
-.lesson-nav-btn.done .lesson-status-dot { color: var(--ok); font-weight: 700; }
-.lesson-nav-btn.active .lesson-status-dot { color: var(--accent); }
+.lesson-status-dot {
+  width: 15px; height: 18px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); margin-top: 1px;
+}
+.lesson-status-dot .ic { width: 13px; height: 13px; }
+.lesson-nav-btn.done .lesson-status-dot { color: var(--ok); }
+.lesson-nav-btn.active .lesson-status-dot { color: var(--text); }
 
-/* Paper Lesson Sheet */
-.main-col { min-width: 0; max-width: 840px; }
+/* Flat Architectural Paper Lesson Sheet */
+.main-col { min-width: 0; max-width: 880px; }
 .paper-card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 32px 36px; box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--text);
+  padding: 28px 34px 34px;
 }
 .lesson-meta-row {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -267,110 +376,118 @@ sub { bottom: -0.22em; }
 }
 .breadcrumb {
   display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--muted);
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
 }
 .tag-pill {
-  font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
-  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 8px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--signal);
 }
-.tag-pill.sage { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.tag-pill.sage { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); border-left: 3px solid var(--ok); }
 .paper-title {
-  margin: 0 0 10px; font-family: var(--font-serif);
-  font-size: 26px; font-weight: 700; line-height: 1.32; color: var(--text);
+  margin: 0 0 8px; font-size: 24px; font-weight: 850; line-height: 1.32; color: var(--text);
+  letter-spacing: -0.2px;
 }
-.lesson-subtitle { margin: 0 0 22px; font-size: 14.8px; color: var(--muted); }
+.lesson-subtitle { margin: 0 0 22px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
 
-/* Pedagogical Blocks */
+/* Pedagogical Blocks — Flat Hairline Hierarchy */
 .intuition-box {
-  background: var(--bg); border-left: 3px solid var(--accent);
-  border-radius: 0 12px 12px 0; padding: 16px 20px; margin-bottom: 24px;
+  background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--signal);
+  padding: 15px 18px; margin-bottom: 24px;
 }
 .block-eyebrow {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-  color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
+  color: var(--text); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px;
+  text-transform: uppercase;
 }
+.block-eyebrow .ic { width: 14px; height: 14px; color: var(--muted); }
 .intuition-box p { margin: 0; font-size: 14.5px; color: var(--text-body); line-height: 1.82; }
 
 .section-heading {
-  font-family: var(--font-serif); font-size: 18px; font-weight: 700;
-  color: var(--text); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px;
+  font-size: 17.5px; font-weight: 800; color: var(--text);
+  margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 9px;
 }
-.section-heading .sec-mark { color: var(--accent); font-size: 14px; }
+.section-heading .sec-mark {
+  display: inline-block; width: 4px; height: 15px; background: var(--signal); flex-shrink: 0;
+}
 
 .concept-card {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 13px; padding: 18px 20px; margin-bottom: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
 }
+.concept-card:last-of-type { border-bottom: none; }
 .concept-title {
-  font-family: var(--font-serif); font-size: 15.5px; font-weight: 700;
-  color: var(--text); margin: 0 0 10px; display: block;
+  font-size: 15.5px; font-weight: 800; color: var(--text); margin: 0 0 8px; display: block;
 }
 .concept-desc { margin: 0 0 10px; font-size: 14px; color: var(--text-body); line-height: 1.78; }
 
 .math-stage {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 14px 18px; margin: 10px 0;
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  padding: 14px 18px; margin: 10px 0;
   overflow-x: auto; display: flex; flex-direction: column; gap: 10px;
 }
 .math-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 32px; }
-math {
-  font-family: var(--font-math); font-size: 18.5px; color: var(--text); line-height: 1.5;
-}
+math { font-family: var(--font-math); font-size: 18.5px; color: var(--text); line-height: 1.5; }
+math.isqrt { font-size: 1.04em; font-weight: 400; vertical-align: -0.04em; margin: 0 0.14em; }
+.ifrac math.isqrt { font-size: 1em; margin: 0; }
 math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-body); }
-.math-boxed {
-  border: 1.5px solid var(--accent); border-radius: 6px; padding: 2px 6px; background: var(--accent-soft);
-}
+.math-boxed { border: 1.5px solid var(--text); padding: 2px 6px; background: var(--surface); }
 
 /* Numbered Step Recipe */
-.step-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.step-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .step-list li {
   display: flex; align-items: flex-start; gap: 12px;
   background: var(--bg); border: 1px solid var(--border);
-  border-radius: 11px; padding: 12px 15px; font-size: 14px; color: var(--text-body);
+  padding: 12px 15px; font-size: 14px; color: var(--text-body);
 }
 .step-num {
-  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
-  background: var(--accent-soft); color: var(--accent);
+  width: 24px; height: 24px; flex-shrink: 0;
+  background: var(--text); color: var(--surface);
   font-family: var(--font-mono); font-size: 12px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
 }
 
 .callout-warn {
   background: var(--warn-bg); border: 1px solid var(--warn-border);
-  border-radius: 11px; padding: 13px 16px; margin: 16px 0;
+  border-left: 3px solid var(--warn);
+  padding: 13px 16px; margin: 18px 0;
   font-size: 13.8px; color: var(--text-body); line-height: 1.72;
 }
 .callout-warn strong { color: var(--warn); }
 
 /* Formula Comparison Table */
+.ref-table-wrap { overflow-x: auto; margin: 12px 0; }
 .ref-table {
-  width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.8px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  width: 100%; border-collapse: collapse; font-size: 13.8px;
+  background: var(--surface); border: 1px solid var(--border);
 }
 .ref-table th, .ref-table td {
   padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle;
 }
-.ref-table th { background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600; }
+.ref-table th { background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 700; }
 .ref-table tr:last-child td { border-bottom: none; }
 
 /* Inline Mini-Check inside Lesson */
 .mini-check {
   margin-top: 24px; background: var(--bg); border: 1px solid var(--border-strong);
-  border-radius: 13px; padding: 18px 20px;
+  border-top: 2px solid var(--text);
+  padding: 18px 20px;
 }
-.mini-check-q { font-weight: 600; font-size: 14.5px; color: var(--text); margin: 0 0 12px; }
+.mini-check-q { font-weight: 700; font-size: 14.5px; color: var(--text); margin: 0 0 12px; }
 .mini-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .mini-opt {
-  text-align: left; padding: 10px 13px; border-radius: 9px;
+  text-align: left; padding: 10px 13px;
   border: 1px solid var(--border); background: var(--surface);
   color: var(--text); cursor: pointer; font-size: 13.5px;
   display: flex; align-items: center; gap: 9px; transition: all .14s ease; overflow-x: auto;
 }
-.mini-opt:hover:not(:disabled) { border-color: var(--accent); }
+.mini-opt:hover:not(:disabled) { border-color: var(--text); background: var(--surface-2); }
 .mini-opt.ok { border-color: var(--ok); background: var(--ok-bg); }
 .mini-opt.bad { border-color: var(--danger); background: var(--danger-bg); }
 .mini-fb {
-  margin-top: 12px; padding: 10px 13px; border-radius: 9px;
+  margin-top: 12px; padding: 10px 13px;
   font-size: 13.5px; line-height: 1.68; display: none;
 }
 .mini-fb.show { display: block; }
@@ -380,33 +497,37 @@ math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-b
 /* Collapsible Drawers */
 .drawers-section { margin-top: 22px; }
 .drawer {
-  border: 1px solid var(--border); border-radius: 11px; margin-bottom: 10px;
+  border: 1px solid var(--border); margin-bottom: 10px;
   overflow: hidden; background: var(--surface); transition: border-color .15s ease;
 }
 .drawer:hover, .drawer[open] { border-color: var(--border-strong); }
 .drawer summary {
   list-style: none; cursor: pointer; padding: 12px 16px;
-  font-size: 13.8px; font-weight: 600; background: var(--bg); color: var(--text);
+  font-size: 13.8px; font-weight: 700; background: var(--bg); color: var(--text);
   display: flex; align-items: center; justify-content: space-between; user-select: none;
 }
 .drawer summary::-webkit-details-marker { display: none; }
 .drawer summary:hover { background: var(--surface-2); }
-.drawer summary .chev { color: var(--muted); transition: transform .18s ease; font-size: 12px; }
+.drawer summary .chev { color: var(--muted); transition: transform .18s ease; display: inline-flex; }
 .drawer[open] summary .chev { transform: rotate(180deg); }
 .drawer-body { padding: 16px 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-body); }
-.example-step { margin-bottom: 10px; line-height: 1.75; }
+.example-step { margin-bottom: 12px; line-height: 1.75; }
+.example-step:last-child { margin-bottom: 0; }
 
 /* Buttons & Footer */
 .btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
-  padding: 8px 15px; border-radius: 9px; font-size: 13.2px; cursor: pointer;
-  font-weight: 500; box-shadow: var(--shadow-sm); transition: all .15s ease;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  padding: 8px 15px; font-size: 13px; cursor: pointer;
+  font-weight: 600; transition: all .15s ease;
   display: inline-flex; align-items: center; gap: 6px;
 }
-.btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
-.btn.primary { background: var(--accent); color: #FAF9F5; border-color: var(--accent); font-weight: 600; }
-.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn.done-btn { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 600; }
+.btn:hover:not(:disabled) { border-color: var(--text); background: var(--surface-2); }
+.btn.primary {
+  background: var(--signal); color: var(--ink); border-color: var(--signal); font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+.btn.primary:hover:not(:disabled) { background: var(--signal-hover); border-color: var(--signal-hover); color: var(--ink); }
+.btn.done-btn { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); font-weight: 700; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .lesson-footer {
@@ -416,126 +537,224 @@ math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-b
 
 /* Interactive Visual Labs Mode */
 .labs-wrap { max-width: 920px; margin: 0 auto; }
-.lab-tabs {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
-}
+.lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 .lab-tab {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
-  padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body);
+  padding: 9px 15px; font-size: 13px; font-weight: 600;
   cursor: pointer; transition: all .15s ease;
 }
-.lab-tab:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.lab-tab:hover { border-color: var(--text); background: var(--surface-2); color: var(--text); }
 .lab-tab.active {
-  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600;
+  background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 700;
 }
 .lab-controls {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 14px; margin: 16px 0;
-  padding: 14px 16px; border-radius: 11px; background: var(--bg); border: 1px solid var(--border);
+  padding: 14px 16px; background: var(--bg); border: 1px solid var(--border);
 }
 .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .preset-btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-body);
-  padding: 5px 11px; border-radius: 8px; font-size: 12.8px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body);
+  padding: 5px 11px; font-size: 12.8px; font-weight: 600; cursor: pointer;
 }
-.preset-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 600; }
-.slider-group { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-body); }
-.slider-group input[type="range"] { accent-color: var(--accent); width: 150px; cursor: pointer; }
+.preset-btn:hover { border-color: var(--text); color: var(--text); }
+.preset-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 700; }
+.slider-group { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-body); font-weight: 600; }
+.slider-group input[type="range"] { accent-color: var(--text); width: 150px; cursor: pointer; }
+[data-theme="dark"] .slider-group input[type="range"] { accent-color: var(--signal); }
 .slider-val {
-  font-family: var(--font-mono); font-weight: 700; color: var(--accent);
+  font-family: var(--font-mono); font-weight: 700; color: var(--text);
   min-width: 44px; display: inline-block; text-align: right;
 }
 .canvas-box {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 12px; padding: 12px; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--border-strong);
+  padding: 10px; overflow: hidden;
 }
-.canvas-box canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.canvas-box canvas { width: 100%; height: auto; display: block; }
 .lab-readout {
   margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
 }
 .readout-tile {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
   padding: 10px 14px;
 }
 .readout-label { font-size: 11.5px; color: var(--muted); }
 .readout-value {
-  font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 2px;
+  font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 3px;
 }
 .lab-insight {
   margin-top: 14px; font-size: 13.8px; color: var(--text-body); line-height: 1.75;
-  padding: 12px 15px; border-radius: 10px; background: var(--bg); border-left: 3px solid var(--ok);
+  padding: 12px 15px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--ok);
 }
 
 /* Graded Quiz Mode */
-.quiz-wrap { max-width: 740px; margin: 0 auto; }
+.quiz-wrap { max-width: 760px; margin: 0 auto; }
 .quiz-toolbar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   margin-bottom: 16px;
 }
 .select-clean {
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--text); padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.quiz-progress-bar {
-  height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-bottom: 18px;
-}
-.quiz-progress-bar span { display: block; height: 100%; background: var(--accent); transition: width .22s ease; }
-.quiz-stem { font-family: var(--font-serif); font-size: 19px; font-weight: 700; margin: 0 0 14px; line-height: 1.5; }
+.quiz-progress-bar { height: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 18px; }
+.quiz-progress-bar span { display: block; height: 100%; background: var(--signal); transition: width .22s ease; }
+.quiz-stem { font-size: 18.5px; font-weight: 800; margin: 0 0 14px; line-height: 1.5; }
 .quiz-stem-math {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+  background: var(--bg); border: 1px solid var(--border);
   padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: center; overflow-x: auto;
 }
-.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 9px; }
 .quiz-option {
   width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg);
-  color: var(--text); border-radius: 11px; padding: 13px 16px; cursor: pointer;
+  color: var(--text); padding: 13px 16px; cursor: pointer;
   display: flex; align-items: center; gap: 12px; transition: all .14s ease; overflow-x: auto;
 }
-.quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
+.quiz-option:hover:not(:disabled) { border-color: var(--text); background: var(--surface); }
 .quiz-option:disabled { cursor: default; }
 .quiz-opt-key {
-  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  width: 26px; height: 26px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
 }
 .quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); }
-.quiz-option.correct .quiz-opt-key { background: var(--ok); border-color: var(--ok); color: #FAF9F5; }
+.quiz-option.correct .quiz-opt-key { background: var(--ok); border-color: var(--ok); color: #ffffff; }
 .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); }
-.quiz-option.wrong .quiz-opt-key { background: var(--danger); border-color: var(--danger); color: #FAF9F5; }
+.quiz-option.wrong .quiz-opt-key { background: var(--danger); border-color: var(--danger); color: #ffffff; }
 .quiz-feedback {
-  margin-top: 16px; padding: 14px 16px; border-radius: 11px;
+  margin-top: 16px; padding: 14px 16px;
   font-size: 13.8px; line-height: 1.72; border: 1px solid var(--border);
 }
-.quiz-feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); }
-.quiz-feedback.bad { background: var(--danger-bg); border-color: var(--danger); }
+.quiz-feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); border-left: 3px solid var(--ok); }
+.quiz-feedback.bad { background: var(--danger-bg); border-color: var(--danger); border-left: 3px solid var(--danger); }
 
 .kbd-hint { text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
 kbd {
   font-family: var(--font-mono); font-size: 11px; padding: 2px 6px;
-  border-radius: 5px; background: var(--surface); border: 1px solid var(--border-strong);
+  background: var(--surface); border: 1px solid var(--border-strong);
 }
 
+/* Responsive: Collapsible Mobile Drawer */
+@media (max-width: 1080px) {
+  .brand-sub { display: none; }
+  .topbar { flex-wrap: wrap; padding: 8px 16px; gap: 8px; }
+  .topbar-left { height: auto; flex-wrap: wrap; gap: 10px; }
+  .mode-tabs { height: 38px; margin-left: 0; }
+}
 @media (max-width: 960px) {
-  .course-layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; max-height: none; }
-  .paper-card { padding: 22px 20px; }
+  .course-layout { display: block; }
+  .mobile-toc-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 8px 12px; margin-bottom: 14px;
+  }
+  .mobile-toc-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--text);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .mobile-toc-btn:hover { border-color: var(--text); background: var(--surface-2); }
+  .mobile-toc-current {
+    font-size: 13px; font-weight: 700; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0;
+  }
+  .mobile-toc-count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+
+  .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 70;
+    background: rgba(11, 12, 15, 0.56);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 80;
+    width: min(320px, 86vw); max-height: 100vh;
+    background: var(--surface); border-right: 1px solid var(--border-strong);
+    padding: 16px 16px 28px;
+    transform: translateX(-104%);
+    transition: transform .22s ease;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.25);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .sidebar-mobile-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .sidebar-mobile-title { font-size: 14px; font-weight: 800; color: var(--text); }
+  .sidebar-close-btn {
+    width: 32px; height: 32px; border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
+  .paper-card { padding: 20px 18px; }
   .mini-opts { grid-template-columns: 1fr; }
   .lab-readout { grid-template-columns: 1fr; }
-  .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .scene-ribbon .scene-bg { object-position: 67% 50%; }
+  .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(244, 242, 236, 0.96) 0%, rgba(244, 242, 236, 0.88) 66%, rgba(244, 242, 236, 0.45) 100%);
+  }
+  [data-theme="eye"] .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(230, 237, 227, 0.96) 0%, rgba(230, 237, 227, 0.88) 66%, rgba(230, 237, 227, 0.45) 100%);
+  }
+  [data-theme="dark"] .scene-ribbon::before {
+    background: linear-gradient(90deg, rgba(26, 25, 23, 0.96) 0%, rgba(26, 25, 23, 0.86) 66%, rgba(26, 25, 23, 0.50) 100%);
+  }
+  .scene-ribbon-inner { min-height: 60px; padding: 10px 14px; }
+  .scene-kicker, .scene-tag { display: none; }
+  .scene-title { font-size: 16px; }
+  .scene-meta { font-size: 11.5px; }
+  .topbar-right { width: 100%; justify-content: space-between; }
+  .app-shell { padding: 14px 12px 44px; }
+  .paper-card { padding: 18px 15px; }
+  .paper-title { font-size: 19px; }
+  .mode-tab { padding: 0 10px; font-size: 13px; }
+}
+@media (max-width: 374px) {
+  .progress-bar-mini { display: none; }
+  .brand { font-size: 14px; }
+  .home-back { padding: 0 9px; font-size: 12px; }
+}
+@media print {
+  .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .lesson-footer { display: none !important; }
+  .course-layout { display: block; }
+  .paper-card { border: none; padding: 0; }
 }
 </style>
-<style>.home-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:all .15s ease;white-space:nowrap;}.home-back:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}</style>
+
 </head>
 <body>
 
+<svg class="symbols" aria-hidden="true">
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h12"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></symbol>
+  <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></symbol>
+  <symbol id="ic-dot" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ic-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 9v5M12 17h.01"/></symbol>
+</svg>
+
 <header class="topbar">
   <div class="topbar-left">
-    <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
     <div class="brand">
-      <span class="brand-mark">✦</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span>级数系统课</span>
-      <span class="brand-sub">5.4–5.6 零基础精讲</span>
+      <span class="brand-sub">5.4–5.6</span>
     </div>
     <nav class="mode-tabs" aria-label="课程模块">
       <button class="mode-tab active" data-mode="course">系统精讲</button>
@@ -550,17 +769,45 @@ kbd {
       <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
     </div>
     <div class="theme-switcher" role="group" aria-label="配色主题">
-      <button class="theme-btn active" data-theme-set="light">米白</button>
-      <button class="theme-btn" data-theme-set="eye">护眼</button>
-      <button class="theme-btn" data-theme-set="dark">深褐</button>
+      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
 
+<section class="scene-ribbon" aria-label="课程头图">
+  <img class="scene-bg" src="../shared/scenes/summit-ring.webp" alt="" width="2172" height="724" decoding="async" />
+  <div class="scene-ribbon-inner">
+    <div>
+      <div class="scene-kicker">CALCULUS COURSE · 02</div>
+      <h1 class="scene-title">幂级数与傅里叶级数零基础系统课</h1>
+      <div class="scene-meta">5.4 幂级数 · 5.5 函数展开 · 5.6 傅里叶级数 · 9 课精讲 · 3 大 Canvas 实验 · 18 题过关自测</div>
+    </div>
+    <div class="scene-tag">SCENE <b>12</b> / 山脊环门</div>
+  </div>
+</section>
+
 <main class="app-shell">
   <!-- Mode 1: Guided 9-Lesson Course -->
   <section id="view-course" class="course-layout">
-    <aside class="sidebar">
+    <div class="mobile-toc-bar">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开课程目录">
+        <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+        <span>目录</span>
+      </button>
+      <span class="mobile-toc-current" id="mobile-toc-current">第 1 课</span>
+      <span class="mobile-toc-count" id="mobile-toc-count">0/9</span>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="course-sidebar" aria-label="课程目录">
+      <div class="sidebar-mobile-head">
+        <span class="sidebar-mobile-title">课程目录（共 9 课）</span>
+        <button type="button" class="sidebar-close-btn" id="mobile-toc-close" aria-label="关闭目录">
+          <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+        </button>
+      </div>
       <div class="syllabus-card">
         <strong>学习路线（共 9 课）</strong><br />
         按教材 5.4 → 5.5 → 5.6 循序渐进，每课约 6 分钟：先建直觉 → 再记套路 → 练真题例题 → 做随堂小测。
@@ -873,7 +1120,72 @@ function renderLatex(container, latex) {
   container.appendChild(parseMath(latex));
 }
 
-function formatScriptsOnly(s) {
+function convertInlineSqrts(s) {
+  if (!s || !s.includes('√')) return s;
+  const uniToTex = { '⁰':'^0','¹':'^1','²':'^2','³':'^3','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','ⁿ':'^n','₀':'_0','₁':'_1','₂':'_2','₃':'_3','₄':'_4','₅':'_5','₆':'_6','₇':'_7','₈':'_8','₉':'_9','ₙ':'_n','ₖ':'_k','ᵢ':'_i','ₓ':'_x','±':' \\pm ','∓':' \\mp ','·':' \\cdot ','×':' \\times ' };
+  const idxMap = { 'ⁿ':'n','³':'3','⁴':'4','⁵':'5','ᵐ':'m','ᵏ':'k' };
+  const normalizeRadicand = (raw) => raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ₀₁₂₃₄₅₆₇₈₉ₙₖᵢₓ±∓·×]/g, c => uniToTex[c] || c).replace(/′/g, "'");
+  const makeSqrtHtml = (radicand, rootIdx) => {
+    try {
+      const cmd = rootIdx ? '\\sqrt[' + rootIdx + ']{' + normalizeRadicand(radicand) + '}' : '\\sqrt{' + normalizeRadicand(radicand) + '}';
+      const m = parseMath(cmd);
+      m.setAttribute('class', 'isqrt');
+      m.removeAttribute('displaystyle');
+      return m.outerHTML;
+    } catch (_) {
+      return (rootIdx ? rootIdx : '') + '√(' + radicand + ')';
+    }
+  };
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    let rootIdx = '';
+    if (idxMap[s[i]] && s[i + 1] === '√') {
+      rootIdx = idxMap[s[i]];
+      i++;
+    } else if (s[i] !== '√') {
+      out += s[i++];
+      continue;
+    }
+    if (s[i + 1] === '(') {
+      let depth = 0, j = i + 1;
+      for (; j < s.length; j++) {
+        if (s[j] === '(') depth++;
+        else if (s[j] === ')') { depth--; if (depth === 0) break; }
+      }
+      if (depth === 0) {
+        out += makeSqrtHtml(s.slice(i + 2, j), rootIdx);
+        i = j + 1;
+        continue;
+      }
+    }
+    if (s[i + 1] === '|') {
+      const closeBar = s.indexOf('|', i + 2);
+      if (closeBar !== -1) {
+        out += makeSqrtHtml(s.slice(i + 1, closeBar + 1), rootIdx);
+        i = closeBar + 1;
+        continue;
+      }
+    }
+    const mTok = s.slice(i + 1).match(/^([0-9]+|[A-Za-z](?:_\{[^}]+\}|_[A-Za-z0-9]|[₀-₉ₙₖᵢₓ])?)/);
+    if (mTok) {
+      out += makeSqrtHtml(mTok[1], rootIdx);
+      i += 1 + mTok[1].length;
+      continue;
+    }
+    out += (rootIdx ? s[i - 1] : '') + s[i++];
+  }
+  return out;
+}
+
+function formatScriptsOnly(s, skipSqrt = false) {
+  if (!s) return '';
+  if (!skipSqrt && s.includes('√')) {
+    return convertInlineSqrts(s).split(/(<math\b[\s\S]*?<\/math>)/g).map(part => {
+      if (part.startsWith('<math')) return part;
+      return formatScriptsOnly(part, true);
+    }).join('');
+  }
   const uniSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n','ₖ':'k','ᵢ':'i','ₓ':'x' };
   const uniSup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ˣ':'x','ᶻ':'z','⁺':'+','⁻':'−' };
   let out = s;
@@ -1875,28 +2187,55 @@ function allLessons() {
   return res;
 }
 
+function lsGet(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
+function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
+function ic(id) { return `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`; }
+
+function openMobileDrawer() {
+  const sb = document.getElementById('course-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  if (sb) sb.classList.add('open');
+  if (bd) bd.classList.add('open');
+  document.body.classList.add('drawer-open');
+}
+function closeMobileDrawer() {
+  const sb = document.getElementById('course-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  if (sb) sb.classList.remove('open');
+  if (bd) bd.classList.remove('open');
+  document.body.classList.remove('drawer-open');
+}
+function scrollToLessonContent() {
+  const target = document.getElementById('lesson-sheet');
+  if (!target) return;
+  const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+  const y = target.getBoundingClientRect().top + window.scrollY - topbarH - 12;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
 function loadState() {
-  applyTheme(localStorage.getItem('studyhub_theme_v1') || localStorage.getItem(STORE.theme) || 'light', false);
+  applyTheme(lsGet('studyhub_theme_v1') || lsGet(STORE.theme) || 'light', false);
   try {
-    const d = JSON.parse(localStorage.getItem(STORE.doneLessons) || '[]');
+    const d = JSON.parse(lsGet(STORE.doneLessons) || '[]');
     if (Array.isArray(d)) state.doneLessons = new Set(d);
   } catch (_) {}
   try {
-    const w = JSON.parse(localStorage.getItem(STORE.wrongQuiz) || '[]');
+    const w = JSON.parse(lsGet(STORE.wrongQuiz) || '[]');
     if (Array.isArray(w)) state.wrongQuizIds = new Set(w);
   } catch (_) {}
 }
 
-function saveDone() { localStorage.setItem(STORE.doneLessons, JSON.stringify([...state.doneLessons])); }
-function saveWrong() { localStorage.setItem(STORE.wrongQuiz, JSON.stringify([...state.wrongQuizIds])); }
+function saveDone() { lsSet(STORE.doneLessons, JSON.stringify([...state.doneLessons])); }
+function saveWrong() { lsSet(STORE.wrongQuiz, JSON.stringify([...state.wrongQuizIds])); }
 
 function applyTheme(t, persist = true) {
+  if (t !== 'eye' && t !== 'dark') t = 'light';
   if (t === 'light') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', t);
   document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.themeSet === t));
   if (persist) {
-    localStorage.setItem(STORE.theme, t);
-    localStorage.setItem('studyhub_theme_v1', t);
+    lsSet(STORE.theme, t);
+    lsSet('studyhub_theme_v1', t);
   }
   if (state.mode === 'labs') drawActiveLab();
 }
@@ -1906,6 +2245,8 @@ function updateTopProgress() {
   const done = state.doneLessons.size;
   document.getElementById('top-progress-text').textContent = `${done} / ${total}`;
   document.getElementById('top-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+  const mCount = document.getElementById('mobile-toc-count');
+  if (mCount) mCount.textContent = `${done}/${total}`;
 }
 
 /* ==========================================================================
@@ -1923,11 +2264,13 @@ function renderSyllabus() {
       const active = les.id === state.activeLessonId;
       const btn = document.createElement('button');
       btn.className = 'lesson-nav-btn' + (active ? ' active' : '') + (done ? ' done' : '');
-      btn.innerHTML = `<span class="lesson-status-dot">${done ? '✓' : (active ? '✦' : '○')}</span><span>${les.num} · ${formatProse(les.title)}</span>`;
+      const iconId = done ? 'ic-check' : (active ? 'ic-dot' : 'ic-circle');
+      btn.innerHTML = `<span class="lesson-status-dot">${ic(iconId)}</span><span>${les.num} · ${formatProse(les.title)}</span>`;
       btn.addEventListener('click', () => {
         state.activeLessonId = les.id;
         renderCourse();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeMobileDrawer();
+        scrollToLessonContent();
       });
       g.appendChild(btn);
     }
@@ -1941,6 +2284,9 @@ function renderLessonSheet() {
   const { unit, lesson } = flat[idx];
   const isDone = state.doneLessons.has(lesson.id);
 
+  const mCur = document.getElementById('mobile-toc-current');
+  if (mCur) mCur.textContent = `${lesson.num} · ${lesson.title}`;
+
   const sheet = document.getElementById('lesson-sheet');
   sheet.innerHTML = '';
 
@@ -1950,14 +2296,14 @@ function renderLessonSheet() {
   meta.innerHTML = `
     <div class="breadcrumb">
       <span>${unit.code} · ${unit.title}</span>
-      <span>·</span>
+      <span>/</span>
       <span>教材 ${lesson.sectionRef}</span>
-      ${isDone ? '<span class="tag-pill sage">✓ 已学完</span>' : `<span class="tag-pill">${lesson.num}</span>`}
+      ${isDone ? '<span class="tag-pill sage">已学完</span>' : `<span class="tag-pill">${lesson.num}</span>`}
     </div>
   `;
   const labBtn = document.createElement('button');
   labBtn.className = 'btn';
-  labBtn.textContent = '◇ 打开配套可视化实验';
+  labBtn.innerHTML = `${ic('ic-lab')}<span>打开配套可视化实验</span>`;
   labBtn.addEventListener('click', () => {
     state.activeLab = lesson.labLink;
     switchMode('labs');
@@ -1976,14 +2322,14 @@ function renderLessonSheet() {
   // Intuition Box
   const intu = document.createElement('div');
   intu.className = 'intuition-box';
-  intu.innerHTML = `<div class="block-eyebrow">✦ 零基础直觉：它在干什么？</div><p>${formatProse(lesson.intuition)}</p>`;
+  intu.innerHTML = `<div class="block-eyebrow">${ic('ic-spark')}<span>零基础直觉：它在干什么？</span></div><p>${formatProse(lesson.intuition)}</p>`;
   sheet.appendChild(intu);
 
   // Core Concepts
   if (lesson.concepts && lesson.concepts.length) {
     const sh = document.createElement('h2');
     sh.className = 'section-heading';
-    sh.innerHTML = '<span class="sec-mark">§</span>核心概念与必背公式';
+    sh.innerHTML = '<span class="sec-mark" aria-hidden="true"></span><span>核心概念与必背公式</span>';
     sheet.appendChild(sh);
 
     for (const c of lesson.concepts) {
@@ -2007,9 +2353,11 @@ function renderLessonSheet() {
   if (lesson.refTable) {
     const sh = document.createElement('h2');
     sh.className = 'section-heading';
-    sh.innerHTML = `<span class="sec-mark">§</span>${lesson.tableTitle}`;
+    sh.innerHTML = `<span class="sec-mark" aria-hidden="true"></span><span>${lesson.tableTitle}</span>`;
     sheet.appendChild(sh);
 
+    const wrap = document.createElement('div');
+    wrap.className = 'ref-table-wrap';
     const tbl = document.createElement('table');
     tbl.className = 'ref-table';
     const isL9 = lesson.id === 'L9';
@@ -2027,14 +2375,15 @@ function renderLessonSheet() {
       tb.appendChild(tr);
     }
     tbl.appendChild(tb);
-    sheet.appendChild(tbl);
+    wrap.appendChild(tbl);
+    sheet.appendChild(wrap);
   }
 
   // Step-by-step recipe
   if (lesson.steps && lesson.steps.length) {
     const sh = document.createElement('h2');
     sh.className = 'section-heading';
-    sh.innerHTML = `<span class="sec-mark">§</span>${lesson.stepsTitle}`;
+    sh.innerHTML = `<span class="sec-mark" aria-hidden="true"></span><span>${lesson.stepsTitle}</span>`;
     sheet.appendChild(sh);
 
     const ol = document.createElement('ol');
@@ -2051,27 +2400,27 @@ function renderLessonSheet() {
   if (lesson.warn) {
     const w = document.createElement('div');
     w.className = 'callout-warn';
-    w.innerHTML = `<strong>◇ 易错避坑提醒：</strong>${formatProse(lesson.warn)}`;
+    w.innerHTML = `<strong>易错避坑提醒：</strong>${formatProse(lesson.warn)}`;
     sheet.appendChild(w);
   }
 
-  // Collapsible Worked Examples / NEU Real Exam Drawers (collapsed by default!)
+  // Collapsible Worked Examples Drawers (collapsed by default)
   if (lesson.drawers && lesson.drawers.length) {
     const dwWrap = document.createElement('div');
     dwWrap.className = 'drawers-section';
     for (const dr of lesson.drawers) {
       const d = document.createElement('details');
       d.className = 'drawer';
-      d.innerHTML = `<summary><span>${formatProse(dr.title)}</span><span class="chev">▾</span></summary>`;
+      d.innerHTML = `<summary><span>${formatProse(dr.title)}</span><span class="chev">${ic('ic-chev')}</span></summary>`;
       const body = document.createElement('div');
       body.className = 'drawer-body';
       for (const it of dr.items) {
         const blk = document.createElement('div');
         blk.className = 'example-step';
         const lbl = document.createElement('div');
-        lbl.style.fontWeight = '600';
+        lbl.style.fontWeight = '700';
         lbl.style.color = 'var(--text)';
-        lbl.innerHTML = '✦ ' + formatProse(it.label);
+        lbl.innerHTML = formatProse(it.label);
         const mBox = document.createElement('div');
         mBox.className = 'math-stage';
         renderLatex(mBox, it.latex);
@@ -2093,7 +2442,7 @@ function renderLessonSheet() {
     const mc = lesson.miniCheck;
     const box = document.createElement('div');
     box.className = 'mini-check';
-    box.innerHTML = `<div class="block-eyebrow">◇ 随堂 1 题即时检验</div><p class="mini-check-q">${formatProse(mc.q)}</p>`;
+    box.innerHTML = `<div class="block-eyebrow"><span>随堂 1 题即时检验</span></div><p class="mini-check-q">${formatProse(mc.q)}</p>`;
     const grid = document.createElement('div');
     grid.className = 'mini-opts';
     const fb = document.createElement('div');
@@ -2118,7 +2467,7 @@ function renderLessonSheet() {
           else if (j === i) btn.classList.add('bad');
         });
         fb.className = 'mini-fb show ' + (opt.ok ? 'ok' : 'bad');
-        fb.innerHTML = `<strong>${opt.ok ? '✓ 理解到位！' : '◇ 差一点，再看解析：'}</strong> ${formatProse(mc.explain)}`;
+        fb.innerHTML = `<strong>${opt.ok ? '理解到位：' : '差一点，再看解析：'}</strong>${formatProse(mc.explain)}`;
       });
       grid.appendChild(b);
     });
@@ -2135,12 +2484,12 @@ function renderLessonSheet() {
   prevBtn.disabled = idx === 0;
   prevBtn.textContent = idx > 0 ? `← ${flat[idx - 1].lesson.num}` : '← 已是第一课';
   prevBtn.addEventListener('click', () => {
-    if (idx > 0) { state.activeLessonId = flat[idx - 1].lesson.id; renderCourse(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (idx > 0) { state.activeLessonId = flat[idx - 1].lesson.id; renderCourse(); scrollToLessonContent(); }
   });
 
   const doneBtn = document.createElement('button');
   doneBtn.className = 'btn ' + (isDone ? 'done-btn' : 'primary');
-  doneBtn.textContent = isDone ? '✓ 本课已学完（点击取消）' : '✓ 标记本课学完';
+  doneBtn.innerHTML = isDone ? `${ic('ic-check')}<span>本课已学完（点击取消）</span>` : `${ic('ic-check')}<span>标记本课学完</span>`;
   doneBtn.addEventListener('click', () => {
     if (state.doneLessons.has(lesson.id)) state.doneLessons.delete(lesson.id);
     else state.doneLessons.add(lesson.id);
@@ -2157,7 +2506,7 @@ function renderLessonSheet() {
       saveDone();
       state.activeLessonId = flat[idx + 1].lesson.id;
       renderCourse();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToLessonContent();
     });
   } else {
     nextBtn.className = 'btn primary';
@@ -2180,7 +2529,7 @@ function renderCourse() {
 }
 
 /* ==========================================================================
-   6. 模式二：三大互动 Canvas 可视化实验室（动态读取当前 Claude 配色！）
+   6. 模式二：三大互动 Canvas 可视化实验室（动态读取当前 Endfield 配色！）
    ========================================================================== */
 function getThemeColors() {
   const cs = getComputedStyle(document.documentElement);
@@ -2190,8 +2539,8 @@ function getThemeColors() {
     border: cs.getPropertyValue('--border-strong').trim(),
     text: cs.getPropertyValue('--text').trim(),
     muted: cs.getPropertyValue('--muted').trim(),
-    accent: cs.getPropertyValue('--accent').trim(),
-    accentSoft: cs.getPropertyValue('--accent-soft').trim(),
+    accent: cs.getPropertyValue('--curve').trim(),
+    accentSoft: cs.getPropertyValue('--curve-band').trim(),
     ok: cs.getPropertyValue('--ok').trim(),
     danger: cs.getPropertyValue('--danger').trim()
   };
@@ -2221,7 +2570,7 @@ const TAYLOR_PRESETS = {
   sin: { name: 'sin x', R: Infinity, fn: x => Math.sin(x),
     poly: (x, N) => { let s = 0, term = x; for (let k = 0; k < N; k++) { if (k > 0) term *= -x * x / ((2 * k) * (2 * k + 1)); s += term; } return s; },
     xMin: -6.5, xMax: 6.5, yMin: -2.2, yMax: 2.2,
-    insight: 'sin x 的收敛半径 R = +∞：每次增加一项，红褐色多项式曲线就把真实正弦波包裹得更远！' },
+    insight: 'sin x 的收敛半径 R = +∞：每次增加一项，逼近多项式曲线就把真实正弦波包裹得更远！' },
   cos: { name: 'cos x', R: Infinity, fn: x => Math.cos(x),
     poly: (x, N) => { let s = 0, term = 1; for (let k = 0; k < N; k++) { if (k > 0) term *= -x * x / ((2 * k - 1) * (2 * k)); s += term; } return s; },
     xMin: -6.5, xMax: 6.5, yMin: -2.2, yMax: 2.2,
@@ -2245,7 +2594,7 @@ const FOURIER_PRESETS = {
     fn: x => { const t = ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return (t < Math.PI) ? 1 : -1; },
     term: (k, x) => { const m = 2 * k - 1; return (4 / (Math.PI * m)) * Math.sin(m * x); },
     jumps: [-Math.PI, 0, Math.PI], jumpVal: 0,
-    insight: '方波只用奇数倍正弦波 sin x, sin 3x, sin 5x… 就能拼出陡峭的直角！注意观察跳跃点 x = 0, ±π 上的红褐色圆点：级数永远精准穿过左右极限中点 0（同时可见边角微凸的“吉布斯现象”）。' },
+    insight: '方波只用奇数倍正弦波 sin x, sin 3x, sin 5x… 就能拼出陡峭的直角！注意观察跳跃点 x = 0, ±π 上的圆点：级数永远精准穿过左右极限中点 0（同时可见边角微凸的“吉布斯现象”）。' },
   saw: { name: '锯齿波 f(x)=x',
     fn: x => { let t = ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return t; },
     term: (k, x) => (2 * (k % 2 === 1 ? 1 : -1) / k) * Math.sin(k * x),
@@ -2326,7 +2675,7 @@ function buildRadiusLab(card) {
 
   const ins = document.createElement('div');
   ins.className = 'lab-insight';
-  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  ins.innerHTML = '<strong>观察要点：</strong>' + formatProse(p.insight);
   card.appendChild(ins);
 
   document.getElementById('lr-x').addEventListener('input', e => {
@@ -2466,7 +2815,7 @@ function buildTaylorLab(card) {
   const p = TAYLOR_PRESETS[state.labTaylorPreset];
   card.innerHTML = `
     <h2 class="paper-title" style="font-size:22px;">麦克劳林多项式逐阶逼近实验室</h2>
-    <p class="lesson-subtitle" style="margin-bottom:14px;">拖动项数 N，对比真实曲线（深绿）与多项式逼近 P<sub>n</sub>(x)（陶土红），亲眼看懂“收敛墙”的几何含义。</p>
+    <p class="lesson-subtitle" style="margin-bottom:14px;">拖动项数 N，对比真实曲线（绿色）与多项式逼近 P<sub>n</sub>(x)（高亮曲线），亲眼看懂“收敛墙”的几何含义。</p>
   `;
   const ctrl = document.createElement('div');
   ctrl.className = 'lab-controls';
@@ -2508,7 +2857,7 @@ function buildTaylorLab(card) {
 
   const ins = document.createElement('div');
   ins.className = 'lab-insight';
-  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  ins.innerHTML = '<strong>观察要点：</strong>' + formatProse(p.insight);
   card.appendChild(ins);
 
   document.getElementById('lt-n').addEventListener('input', e => {
@@ -2630,7 +2979,7 @@ function buildFourierLab(card) {
 
   const ins = document.createElement('div');
   ins.className = 'lab-insight';
-  ins.innerHTML = '✦ 观察要点：' + formatProse(p.insight);
+  ins.innerHTML = '<strong>观察要点：</strong>' + formatProse(p.insight);
   card.appendChild(ins);
 
   document.getElementById('lf-n').addEventListener('input', e => {
@@ -2750,18 +3099,18 @@ function renderQuiz() {
   const sel = document.createElement('select');
   sel.className = 'select-clean';
   sel.innerHTML = `
-    <option value="all">✦ 三节综合过关测试（18题）</option>
+    <option value="all">三节综合过关测试（18题）</option>
     <option value="u54">5.4 幂级数专项（6题）</option>
     <option value="u55">5.5 函数展开成幂级数专项（6题）</option>
     <option value="u56">5.6 傅里叶级数专项（6题）</option>
-    <option value="wrong">◇ 错题本专刷（${state.wrongQuizIds.size}题）</option>
+    <option value="wrong">错题本专刷（${state.wrongQuizIds.size}题）</option>
   `;
   sel.value = state.quizScope;
   sel.addEventListener('change', () => { state.quizScope = sel.value; startQuiz(); renderQuiz(); });
 
   const restartBtn = document.createElement('button');
   restartBtn.className = 'btn';
-  restartBtn.textContent = '◇ 重新洗牌出题';
+  restartBtn.innerHTML = `${ic('ic-shuffle')}<span>重新洗牌出题</span>`;
   restartBtn.addEventListener('click', () => { startQuiz(); renderQuiz(); });
   bar.append(sel, restartBtn);
   wrap.appendChild(bar);
@@ -2781,12 +3130,12 @@ function renderQuiz() {
     const pct = Math.round((right / total) * 100);
     card.innerHTML = `
       <div style="text-align:center;">
-        <span class="tag-pill">✦ 过关自测成绩单</span>
-        <div style="margin:14px 0 8px;"><strong style="font-family:var(--font-serif);font-size:44px;color:var(--accent);">${pct}%</strong> <span style="color:var(--muted);">（答对 ${right} / ${total} 题）</span></div>
+        <span class="tag-pill">过关自测成绩单</span>
+        <div style="margin:14px 0 8px;"><strong style="font-family:var(--font-mono);font-size:44px;color:var(--text);">${pct}%</strong> <span style="color:var(--muted);">（答对 ${right} / ${total} 题）</span></div>
         <p style="color:var(--text-body);margin-bottom:18px;">${pct === 100 ? '满分通关！这三节的核心概念与计算套路你已经彻底拿下。' : pct >= 80 ? '掌握得非常扎实！点下方专刷错题把最后几个小盲点清零。' : '错题已自动收进错题本，建议回看对应课时后再点「专刷错题」巩固！'}</p>
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-          <button class="btn primary" id="q-retry">◇ 再测一轮</button>
-          ${state.wrongQuizIds.size ? `<button class="btn" id="q-wrong">✦ 专刷错题 (${state.wrongQuizIds.size})</button>` : ''}
+          <button class="btn primary" id="q-retry">再测一轮</button>
+          ${state.wrongQuizIds.size ? `<button class="btn" id="q-wrong">专刷错题 (${state.wrongQuizIds.size})</button>` : ''}
         </div>
       </div>
     `;
@@ -2851,7 +3200,7 @@ function renderQuiz() {
     const isRight = state.quizAnswered === q.correctIdx;
     const fb = document.createElement('div');
     fb.className = 'quiz-feedback ' + (isRight ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${isRight ? '✓ 回答正确！' : `◇ 答错了，正确答案是 ${keys[q.correctIdx]}（已记入错题本）`}</strong><br>${formatProse(q.explain)}`;
+    fb.innerHTML = `<strong>${isRight ? '回答正确' : `答错了，正确答案是 ${keys[q.correctIdx]}（已记入错题本）`}</strong><br>${formatProse(q.explain)}`;
     card.appendChild(fb);
 
     const row = document.createElement('div');
@@ -2890,8 +3239,12 @@ function init() {
   loadState();
   updateTopProgress();
 
-  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => { closeMobileDrawer(); switchMode(b.dataset.mode); }));
   document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet, true)));
+  document.getElementById('mobile-toc-open')?.addEventListener('click', openMobileDrawer);
+  document.getElementById('mobile-toc-close')?.addEventListener('click', closeMobileDrawer);
+  document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileDrawer(); });
 
   document.addEventListener('keydown', e => {
     if (state.mode !== 'quiz') return;

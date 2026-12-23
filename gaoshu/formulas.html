@@ -2915,22 +2915,31 @@ function renderLatexInto(container, latex) {
 
 function convertInlineSqrts(s) {
   if (!s || !s.includes('√')) return s;
-  const uniToTex = { '⁰':'^0','¹':'^1','²':'^2','³':'^3','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','ⁿ':'^n','±':' \\pm ','∓':' \\mp ','·':' \\cdot ','×':' \\times ' };
-  const normalizeRadicand = (raw) => raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ±∓·×]/g, c => uniToTex[c] || c).replace(/′/g, "'");
-  const makeSqrtHtml = (radicand) => {
+  const uniToTex = { '⁰':'^0','¹':'^1','²':'^2','³':'^3','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','ⁿ':'^n','₀':'_0','₁':'_1','₂':'_2','₃':'_3','₄':'_4','₅':'_5','₆':'_6','₇':'_7','₈':'_8','₉':'_9','ₙ':'_n','ₖ':'_k','ᵢ':'_i','ₓ':'_x','±':' \\pm ','∓':' \\mp ','·':' \\cdot ','×':' \\times ' };
+  const idxMap = { 'ⁿ':'n','³':'3','⁴':'4','⁵':'5','ᵐ':'m','ᵏ':'k' };
+  const normalizeRadicand = (raw) => raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ₀₁₂₃₄₅₆₇₈₉ₙₖᵢₓ±∓·×]/g, c => uniToTex[c] || c).replace(/′/g, "'");
+  const makeSqrtHtml = (radicand, rootIdx) => {
     try {
-      const m = parseMath('\\sqrt{' + normalizeRadicand(radicand) + '}');
+      const cmd = rootIdx ? '\\sqrt[' + rootIdx + ']{' + normalizeRadicand(radicand) + '}' : '\\sqrt{' + normalizeRadicand(radicand) + '}';
+      const m = parseMath(cmd);
       m.setAttribute('class', 'isqrt');
       m.removeAttribute('displaystyle');
       return m.outerHTML;
     } catch (_) {
-      return '√(' + radicand + ')';
+      return (rootIdx ? rootIdx : '') + '√(' + radicand + ')';
     }
   };
   let out = '';
   let i = 0;
   while (i < s.length) {
-    if (s[i] !== '√') { out += s[i++]; continue; }
+    let rootIdx = '';
+    if (idxMap[s[i]] && s[i + 1] === '√') {
+      rootIdx = idxMap[s[i]];
+      i++;
+    } else if (s[i] !== '√') {
+      out += s[i++];
+      continue;
+    }
     if (s[i + 1] === '(') {
       let depth = 0, j = i + 1;
       for (; j < s.length; j++) {
@@ -2938,28 +2947,36 @@ function convertInlineSqrts(s) {
         else if (s[j] === ')') { depth--; if (depth === 0) break; }
       }
       if (depth === 0) {
-        out += makeSqrtHtml(s.slice(i + 2, j));
+        out += makeSqrtHtml(s.slice(i + 2, j), rootIdx);
         i = j + 1;
         continue;
       }
     }
-    const mTok = s.slice(i + 1).match(/^([0-9]+|[A-Za-z])/);
+    if (s[i + 1] === '|') {
+      const closeBar = s.indexOf('|', i + 2);
+      if (closeBar !== -1) {
+        out += makeSqrtHtml(s.slice(i + 1, closeBar + 1), rootIdx);
+        i = closeBar + 1;
+        continue;
+      }
+    }
+    const mTok = s.slice(i + 1).match(/^([0-9]+|[A-Za-z](?:_\{[^}]+\}|_[A-Za-z0-9]|[₀-₉ₙₖᵢₓ])?)/);
     if (mTok) {
-      out += makeSqrtHtml(mTok[1]);
+      out += makeSqrtHtml(mTok[1], rootIdx);
       i += 1 + mTok[1].length;
       continue;
     }
-    out += s[i++];
+    out += (rootIdx ? s[i - 1] : '') + s[i++];
   }
   return out;
 }
 
-function formatScriptsOnly(s) {
+function formatScriptsOnly(s, skipSqrt = false) {
   if (!s) return '';
-  if (s.includes('√')) {
+  if (!skipSqrt && s.includes('√')) {
     return convertInlineSqrts(s).split(/(<math\b[\s\S]*?<\/math>)/g).map(part => {
       if (part.startsWith('<math')) return part;
-      return formatScriptsOnly(part);
+      return formatScriptsOnly(part, true);
     }).join('');
   }
   const uniSub = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n','ₖ':'k','ᵢ':'i','ₓ':'x' };
