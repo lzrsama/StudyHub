@@ -580,9 +580,36 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   display:flex; align-items:stretch; gap:8px;
 }
 .code-row input { flex:1 1 auto; min-width:0; font-family:var(--mono); letter-spacing:2px; }
+.code-row input[type="email"] { font-family:var(--sans); letter-spacing:0; }
 .code-send-btn {
   flex:0 0 auto; white-space:nowrap; min-height:38px; padding:0 12px; font-size:12.5px;
 }
+.field-opt { font-weight:500; color:var(--muted); font-size:11.8px; }
+.reg-step-pill {
+  font:700 11px/1.2 var(--mono); padding:3px 8px;
+  background:var(--surface-2); border:1px solid var(--border-strong);
+  color:var(--text-body); white-space:nowrap; flex:none;
+}
+.reg-bind-summary {
+  padding:10px 12px; margin-bottom:13px;
+  background:var(--bg); border:1px solid var(--border);
+  border-left:3px solid var(--ok);
+  font-size:12.5px; line-height:1.6; color:var(--text-body);
+  overflow-wrap:anywhere;
+}
+.reg-bind-summary strong { color:var(--text); font-family:var(--mono); }
+#reg-bind-code { font-family:var(--mono); letter-spacing:2px; }
+#email-remind-modal { width:min(440px,calc(100% - 28px)); }
+#email-remind-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
+.remind-desc {
+  font-size:13.5px; line-height:1.65; color:var(--text-body);
+  margin:0 0 13px; overflow-wrap:anywhere;
+}
+.remind-desc strong { color:var(--text); font-family:var(--mono); }
+.remind-actions {
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+}
+.remind-actions .btn { flex:1 1 140px; text-align:center; }
 
 .security-box {
   margin-top:14px; border:1px solid var(--border);
@@ -1075,13 +1102,18 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
             <div class="field" id="auth-confirm-wrap" style="display:none;">
               <label for="auth-confirm">确认密码</label>
               <input id="auth-confirm" type="password" minlength="6" placeholder="请再输入一次密码" autocomplete="new-password" />
+            </div>
+            <div class="field" id="auth-reg-email-wrap" style="display:none;">
+              <label for="auth-reg-email">找回邮箱 <span class="field-opt">（可选，不填也可直接注册）</span></label>
+              <input id="auth-reg-email" type="email" maxlength="254" placeholder="留空即免邮箱注册；填写后注册完成将发 6 位验证码" autocomplete="email" />
+              <p class="field-hint">仅用于忘记密码时接收 6 位验证码，绝不公开展示；留空也可随时在登录后「账号安全」绑定。</p>
               <div class="privacy-note" role="note" aria-label="密码安全与隐私说明">
                 <div class="privacy-title">
                   <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
                   <span>密码存储与隐私说明</span>
                 </div>
                 <p>密码经 HTTPS 加密传输，由认证服务采用 <strong>bcrypt 单向加盐哈希</strong>处理后存储，<strong>数据库不保存明文密码，站点管理员及任何人都无法查看或还原你的密码</strong>；学习进度启用 RLS 行级隔离，仅你本人可访问。</p>
-                <p class="privacy-sub">提示：仍支持免邮箱 3 秒注册；登录后可在「账号安全」随时可选绑定/换绑/解绑邮箱，用于 6 位验证码找回密码。</p>
+                <p class="privacy-sub">提示：仍支持免邮箱 3 秒注册；注册时可选填找回邮箱，或在登录后「账号安全」随时绑定/换绑/解绑。</p>
               </div>
             </div>
 
@@ -1134,6 +1166,34 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
             <button type="submit" class="btn primary btn-full" id="btn-forgot-submit">验证并重置密码</button>
           </form>
         </div>
+      </div>
+
+      <div id="cloud-register-bind" hidden>
+        <div class="forgot-head">
+          <h3>注册成功 · 验证找回邮箱</h3>
+          <span class="reg-step-pill">可选步骤</span>
+        </div>
+        <div class="reg-bind-summary">
+          账号 <strong id="reg-bind-username">—</strong> 已创建并同步进度。找回邮箱：<strong id="reg-bind-masked">—</strong>（如 1 分钟内未收到验证码，请检查垃圾箱/广告邮件夹）。
+        </div>
+        <div class="field">
+          <label for="reg-bind-email">找回邮箱（如有误可修改后重发）</label>
+          <div class="code-row">
+            <input id="reg-bind-email" type="email" maxlength="254" placeholder="输入本人常用邮箱（如 name@example.com）" autocomplete="email" />
+            <button type="button" class="btn code-send-btn" id="btn-reg-bind-resend">重新发送验证码</button>
+          </div>
+        </div>
+        <form id="reg-bind-form" autocomplete="off">
+          <div class="field">
+            <label for="reg-bind-code">6 位邮箱验证码</label>
+            <input id="reg-bind-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="输入邮箱收到的 6 位数字验证码" />
+            <p class="field-hint">验证码 10 分钟内有效；不绑定不影响使用云同步与学习存档。</p>
+          </div>
+          <div class="auth-actions">
+            <button type="submit" class="btn primary btn-full" id="btn-reg-bind-verify">验证并绑定</button>
+            <button type="button" class="btn-guest" id="btn-reg-bind-skip">跳过，稍后在账号安全里绑定</button>
+          </div>
+        </form>
       </div>
 
       <div id="cloud-signed-in" style="display:none;">
@@ -1269,6 +1329,29 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <button type="button" class="btn primary" id="btn-apply-code">导入上方口令</button>
         </div>
       </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Recovery Email Bind Reminder Modal -->
+<dialog class="modal-backdrop" id="email-remind-modal" aria-labelledby="email-remind-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="admin-eyebrow">ACCOUNT SECURITY</div>
+        <h2 class="modal-title" id="email-remind-title">是否现在绑定找回邮箱？</h2>
+      </div>
+      <button type="button" class="modal-close" id="email-remind-close-btn" aria-label="关闭">×</button>
+    </div>
+    <p class="remind-desc">
+      当前账号 <strong id="email-remind-username">—</strong> 尚未绑定找回邮箱，是否现在绑定？
+    </p>
+    <div class="modal-tip">
+      绑定后忘记密码时可通过 6 位邮箱验证码自助重置，不影响云端学习存档；邮箱仅用于安全验证，绝不公开展示，后续也可随时更换或解绑。
+    </div>
+    <div class="remind-actions">
+      <button type="button" class="btn primary" id="btn-email-remind-now">立即去绑定</button>
+      <button type="button" class="btn" id="btn-email-remind-later">暂不绑定 / 稍后再说</button>
     </div>
   </div>
 </dialog>
@@ -1614,6 +1697,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-24',
+    version: 'v3.4',
+    subject: '账号安全',
+    summary: '上线完整账号安全与找回体系：注册表单保留 3 秒免邮箱注册同时新增可选绑定找回邮箱（填邮箱后自动发 6 位验证码并支持跳过），未绑邮箱的已登录账号每次登录及打开首页时友好提醒绑定；支持 6 位邮箱验证码自助找回密码、已登录自主改密与换绑/解绑邮箱，管理后台同步新增管理员一键生成一次性临时密码协助重置功能。'
+  },
   {
     date: '2026-12-23',
     version: 'v3.3',
@@ -2291,6 +2380,7 @@ function refreshAccountUi() {
   saveLabel.previousElementSibling.querySelector('use').setAttribute('href', session ? '#i-cloud' : '#i-save');
 
   const outBox = document.getElementById('cloud-signed-out');
+  const regBindBox = document.getElementById('cloud-register-bind');
   const inBox = document.getElementById('cloud-signed-in');
 
   if (session) {
@@ -2304,8 +2394,12 @@ function refreshAccountUi() {
     } else {
       btnText.textContent = `${session.username} · 已同步`;
     }
+    const inRegBind = Boolean(
+      pendingRegisterBind && (!pendingRegisterBind.userId || pendingRegisterBind.userId === session.user_id)
+    );
     outBox.style.display = 'none';
-    inBox.style.display = 'block';
+    if (regBindBox) regBindBox.hidden = !inRegBind;
+    inBox.style.display = inRegBind ? 'none' : 'block';
     document.getElementById('profile-avatar').textContent = (session.username || 'U').slice(0, 1).toUpperCase();
     document.getElementById('profile-name').textContent = session.username;
     const statusText = st.status === 'syncing'
@@ -2317,6 +2411,7 @@ function refreshAccountUi() {
   } else {
     btnText.textContent = '登录 / 云同步';
     outBox.style.display = 'block';
+    if (regBindBox) regBindBox.hidden = true;
     inBox.style.display = 'none';
   }
   refreshAdminShortcut(session);
@@ -2325,6 +2420,9 @@ function refreshAccountUi() {
 
 let recoveryCache = { userId: null, status: null };
 let recoveryInFlight = null;
+let pendingRegisterBind = null;
+let emailRemindDismissedInPage = false;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const codeCooldownTimers = {};
 
 function stopButtonCooldown(btnId, defaultLabel) {
@@ -2361,11 +2459,163 @@ function clearAccountSecurityForms() {
     'forgot-code', 'forgot-new-password', 'forgot-confirm-password',
     'bind-current-password', 'bind-email-code',
     'unbind-current-password',
-    'chg-current-password', 'chg-new-password', 'chg-confirm-password'
+    'chg-current-password', 'chg-new-password', 'chg-confirm-password',
+    'reg-bind-code'
   ].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
+}
+
+function queryRecoveryEmailStatus() {
+  const sync = window.StudyHubSync;
+  if (!sync) return Promise.resolve({ supported: false, unavailable: true, bound: false });
+  const fn = typeof sync.getRecoveryEmailStatus === 'function'
+    ? sync.getRecoveryEmailStatus
+    : (typeof sync.getRecoveryStatus === 'function' ? sync.getRecoveryStatus : null);
+  if (!fn) return Promise.resolve({ supported: false, unavailable: true, bound: false });
+  return Promise.resolve().then(() => fn.call(sync)).catch((err) => ({
+    supported: false,
+    unavailable: true,
+    bound: false,
+    reason: 'OFFLINE',
+    error: err && err.message
+  }));
+}
+
+function isExplicitlyUnboundRecovery(status) {
+  return Boolean(
+    status &&
+    status.bound === false &&
+    status.unavailable !== true &&
+    status.supported !== false
+  );
+}
+
+function renderRegisterBindView() {
+  if (!pendingRegisterBind) return;
+  const userEl = document.getElementById('reg-bind-username');
+  const maskedEl = document.getElementById('reg-bind-masked');
+  const emailInput = document.getElementById('reg-bind-email');
+  if (userEl) userEl.textContent = pendingRegisterBind.username || '—';
+  if (maskedEl) maskedEl.textContent = pendingRegisterBind.maskedEmail || pendingRegisterBind.email || '—';
+  if (emailInput && emailInput.value.trim().toLowerCase() !== pendingRegisterBind.email) {
+    emailInput.value = pendingRegisterBind.email || '';
+  }
+}
+
+async function sendRegisterBindCode(rawEmail) {
+  const sync = window.StudyHubSync;
+  if (!sync || !pendingRegisterBind) return false;
+  const norm = String(rawEmail || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(norm)) {
+    showModalMsg('请输入有效的找回邮箱地址，或点击下方「跳过」稍后再绑定。', 'err');
+    document.getElementById('reg-bind-email')?.focus();
+    return false;
+  }
+  const resendBtn = document.getElementById('btn-reg-bind-resend');
+  if (resendBtn) resendBtn.disabled = true;
+  pendingRegisterBind.email = norm;
+  pendingRegisterBind.maskedEmail = sync.maskEmail ? sync.maskEmail(norm) : norm;
+  renderRegisterBindView();
+  showModalMsg('账号已注册成功！正在发送 6 位邮箱验证码…', 'ok');
+  try {
+    const res = await sync.sendBindEmailCode(pendingRegisterBind.password, norm);
+    if (!pendingRegisterBind) return true;
+    pendingRegisterBind.sent = true;
+    pendingRegisterBind.maskedEmail = res.masked_email || pendingRegisterBind.maskedEmail;
+    renderRegisterBindView();
+    const baseMsg = res.message || `账号已注册成功！6 位验证码已发送至 ${pendingRegisterBind.maskedEmail}。`;
+    showModalMsg(baseMsg.includes('垃圾箱') ? baseMsg : `${baseMsg} 如 1 分钟内未收到，请检查垃圾箱/广告邮件夹。`, 'ok');
+    startButtonCooldown('btn-reg-bind-resend', res.cooldown_sec || 60, '重新发送验证码');
+    document.getElementById('reg-bind-code')?.focus();
+    return true;
+  } catch (err) {
+    if (resendBtn) {
+      resendBtn.disabled = false;
+      resendBtn.textContent = '重新发送验证码';
+    }
+    showModalMsg(
+      `账号已注册成功并登录，但验证码发送失败：${err.message || '请稍后重试'}。你可以修改下方邮箱后重新发送，或直接跳过稍后再绑定。`,
+      'err'
+    );
+    document.getElementById('reg-bind-email')?.focus();
+    return false;
+  }
+}
+
+function exitRegisterBindState(opts) {
+  const hadPending = Boolean(pendingRegisterBind);
+  pendingRegisterBind = null;
+  stopButtonCooldown('btn-reg-bind-resend', '重新发送验证码');
+  const codeEl = document.getElementById('reg-bind-code');
+  const emailEl = document.getElementById('reg-bind-email');
+  if (codeEl) codeEl.value = '';
+  if (emailEl) emailEl.value = '';
+  if (hadPending || (opts && opts.suppressRemind)) {
+    emailRemindDismissedInPage = true;
+  }
+}
+
+function closeEmailRemindModal(markDismissed) {
+  const modal = document.getElementById('email-remind-modal');
+  if (modal && modal.open) modal.close();
+  if (markDismissed) emailRemindDismissedInPage = true;
+}
+
+function openEmailRemindModal(session) {
+  const modal = document.getElementById('email-remind-modal');
+  if (!modal || !session) return;
+  const userEl = document.getElementById('email-remind-username');
+  if (userEl) userEl.textContent = session.username || '当前账号';
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  document.getElementById('btn-email-remind-now')?.focus({ preventScroll: true });
+}
+
+function openBindEmailFromRemind() {
+  closeEmailRemindModal(true);
+  openAccountModal('cloud');
+  const box = document.getElementById('account-security-box');
+  if (box) box.open = true;
+  switchSecurityTab('email');
+  const unbindForm = document.getElementById('unbind-email-form');
+  const bindForm = document.getElementById('bind-email-form');
+  if (unbindForm) unbindForm.hidden = true;
+  if (bindForm) bindForm.hidden = false;
+  if (box) {
+    requestAnimationFrame(() => {
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('bind-current-password')?.focus({ preventScroll: true });
+    });
+  }
+}
+
+async function maybePromptBindEmail(trigger) {
+  const sync = window.StudyHubSync;
+  if (!sync) return;
+  const session = sync.getSession();
+  if (!session || !session.user_id) return;
+  if (emailRemindDismissedInPage || pendingRegisterBind) return;
+  if (location.hash === '#admin' || document.getElementById('admin-modal')?.open) return;
+  if (trigger === 'session-restore' && (location.hash === '#account' || document.getElementById('account-modal')?.open)) {
+    return;
+  }
+
+  const status = await refreshRecoveryStatus(session, trigger === 'login');
+  if (!isExplicitlyUnboundRecovery(status)) return;
+
+  const latest = sync.getSession();
+  if (!latest || latest.user_id !== session.user_id) return;
+  if (emailRemindDismissedInPage || pendingRegisterBind) return;
+  if (location.hash === '#admin' || document.getElementById('admin-modal')?.open) return;
+  if (trigger === 'session-restore' && document.getElementById('account-modal')?.open) return;
+
+  if (trigger === 'login') {
+    const accModal = document.getElementById('account-modal');
+    if (accModal && accModal.open) closeAccountModal();
+  }
+  openEmailRemindModal(latest);
 }
 
 function setForgotView(show) {
@@ -2449,35 +2699,44 @@ function renderRecoveryState(status) {
 
 function refreshRecoveryStatus(session, force) {
   const sync = window.StudyHubSync;
-  if (!sync || typeof sync.getRecoveryStatus !== 'function') return;
+  if (!sync || (typeof sync.getRecoveryEmailStatus !== 'function' && typeof sync.getRecoveryStatus !== 'function')) {
+    return Promise.resolve(null);
+  }
 
   if (!session || !session.user_id) {
     recoveryCache = { userId: null, status: null };
+    recoveryInFlight = null;
     const box = document.getElementById('account-security-box');
     if (box) box.open = false;
-    renderRecoveryState({ supported: true, bound: false, email: null, maskedEmail: null });
-    return;
+    renderRecoveryState({ supported: true, unavailable: true, bound: false, email: null, maskedEmail: null });
+    return Promise.resolve(null);
   }
 
   if (!force && recoveryCache.userId === session.user_id && recoveryCache.status) {
     renderRecoveryState(recoveryCache.status);
-    return;
+    return Promise.resolve(recoveryCache.status);
   }
 
-  if (recoveryInFlight === session.user_id && !force) return;
-  recoveryInFlight = session.user_id;
+  if (recoveryInFlight && recoveryInFlight.userId === session.user_id && !force) {
+    return recoveryInFlight.promise;
+  }
   if (!recoveryCache.status || recoveryCache.userId !== session.user_id) {
     renderRecoveryState(null);
   }
-  sync.getRecoveryStatus().then((st) => {
+  const promise = queryRecoveryEmailStatus().then((st) => {
     recoveryCache = { userId: session.user_id, status: st };
     const current = sync.getSession();
     if (current && current.user_id === session.user_id) {
       renderRecoveryState(st);
     }
+    return st;
   }).finally(() => {
-    if (recoveryInFlight === session.user_id) recoveryInFlight = null;
+    if (recoveryInFlight && recoveryInFlight.promise === promise) {
+      recoveryInFlight = null;
+    }
   });
+  recoveryInFlight = { userId: session.user_id, promise };
+  return promise;
 }
 
 function openAccountModal(defaultTab) {
@@ -2498,6 +2757,7 @@ function closeAccountModal() {
   document.getElementById('account-modal').close();
   document.getElementById('account-btn').classList.remove('first-visit');
   setForgotView(false);
+  exitRegisterBindState();
   clearAccountSecurityForms();
   try { sessionStorage.setItem(GUEST_DISMISSED_KEY, '1'); } catch (_) {}
   if (location.hash === '#account') {
@@ -2520,12 +2780,15 @@ function setAuthMode(mode) {
   document.querySelectorAll('.auth-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.authMode === mode));
   const confirmWrap = document.getElementById('auth-confirm-wrap');
   const confirmInput = document.getElementById('auth-confirm');
+  const regEmailWrap = document.getElementById('auth-reg-email-wrap');
+  const regEmailInput = document.getElementById('auth-reg-email');
   const passInput = document.getElementById('auth-password');
   const submitBtn = document.getElementById('auth-submit-btn');
   const forgotEntry = document.getElementById('forgot-entry-row');
   if (mode === 'register') {
     confirmWrap.style.display = 'block';
     confirmInput.required = true;
+    if (regEmailWrap) regEmailWrap.style.display = 'block';
     passInput.setAttribute('autocomplete', 'new-password');
     submitBtn.textContent = '立即注册并同步本机进度';
     if (forgotEntry) forgotEntry.hidden = true;
@@ -2533,6 +2796,8 @@ function setAuthMode(mode) {
     confirmWrap.style.display = 'none';
     confirmInput.required = false;
     confirmInput.value = '';
+    if (regEmailWrap) regEmailWrap.style.display = 'none';
+    if (regEmailInput) regEmailInput.value = '';
     passInput.setAttribute('autocomplete', 'current-password');
     submitBtn.textContent = '登录并同步进度';
     if (forgotEntry) forgotEntry.hidden = false;
@@ -2567,10 +2832,16 @@ function initAccountCenter() {
     const u = document.getElementById('auth-username').value;
     const p = document.getElementById('auth-password').value;
     const c = document.getElementById('auth-confirm').value;
+    const regEmail = (document.getElementById('auth-reg-email')?.value || '').trim().toLowerCase();
     const btn = document.getElementById('auth-submit-btn');
 
     if (authMode === 'register' && p !== c) {
       showModalMsg('两次输入的密码不一致，请检查后重试', 'err');
+      return;
+    }
+    if (authMode === 'register' && regEmail && !EMAIL_RE.test(regEmail)) {
+      showModalMsg('找回邮箱格式不正确，请修正或清空后直接注册', 'err');
+      document.getElementById('auth-reg-email')?.focus();
       return;
     }
 
@@ -2578,27 +2849,131 @@ function initAccountCenter() {
     showModalMsg(authMode === 'register' ? '正在创建账号并同步进度…' : '正在登录并拉取云端存档…', 'ok');
     try {
       if (authMode === 'register') {
-        await sync.register(u, p);
-        showModalMsg('注册成功！已自动将本机进度保存到云端账号。', 'ok');
+        emailRemindDismissedInPage = true;
+        if (regEmail) {
+          pendingRegisterBind = {
+            userId: null,
+            username: u.trim(),
+            password: p,
+            email: regEmail,
+            maskedEmail: sync.maskEmail ? sync.maskEmail(regEmail) : regEmail,
+            sent: false
+          };
+        } else {
+          pendingRegisterBind = null;
+        }
+        const sess = await sync.register(u, p);
+        recoveryCache = {
+          userId: sess.user_id,
+          status: { supported: true, unavailable: false, bound: false, email: null, maskedEmail: null, verifiedAt: null }
+        };
+        document.getElementById('auth-password').value = '';
+        document.getElementById('auth-confirm').value = '';
+        const regEmailEl = document.getElementById('auth-reg-email');
+        if (regEmailEl) regEmailEl.value = '';
+        applyTheme(getSavedTheme(), false);
+        renderCards();
+
+        if (regEmail && pendingRegisterBind) {
+          pendingRegisterBind.userId = sess.user_id;
+          pendingRegisterBind.username = sess.username;
+          renderRegisterBindView();
+          refreshAccountUi();
+          await sendRegisterBindCode(regEmail);
+        } else {
+          showModalMsg('注册成功！已自动将本机进度保存到云端账号。', 'ok');
+          refreshAccountUi();
+        }
       } else {
         const res = await sync.login(u, p);
+        exitRegisterBindState();
+        emailRemindDismissedInPage = false;
+        recoveryCache = { userId: null, status: null };
+        recoveryInFlight = null;
+        document.getElementById('auth-password').value = '';
+        document.getElementById('auth-confirm').value = '';
+        applyTheme(getSavedTheme(), false);
+        renderCards();
         showModalMsg(
           res.isolated
             ? '登录成功！已切换到你的专属云端存档（已自动隔离上一账号缓存）。'
             : '登录成功！已智能合并本机与云端进度。',
           'ok'
         );
+        refreshAccountUi();
+        await maybePromptBindEmail('login');
       }
-      document.getElementById('auth-password').value = '';
-      document.getElementById('auth-confirm').value = '';
-      applyTheme(getSavedTheme(), false);
-      renderCards();
-      refreshAccountUi();
     } catch (err) {
+      if (authMode === 'register' && !sync.getSession()) {
+        exitRegisterBindState();
+        emailRemindDismissedInPage = false;
+      }
       showModalMsg(err.message || '操作失败，请稍后重试', 'err');
     } finally {
       btn.disabled = false;
     }
+  });
+
+  // Post-register optional email bind step handlers
+  document.getElementById('btn-reg-bind-resend')?.addEventListener('click', async () => {
+    const email = document.getElementById('reg-bind-email')?.value || '';
+    await sendRegisterBindCode(email);
+  });
+
+  document.getElementById('reg-bind-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!pendingRegisterBind) return;
+    const email = (document.getElementById('reg-bind-email')?.value || pendingRegisterBind.email || '').trim().toLowerCase();
+    const code = (document.getElementById('reg-bind-code')?.value || '').trim();
+    if (!EMAIL_RE.test(email)) {
+      showModalMsg('请输入有效的找回邮箱地址', 'err');
+      document.getElementById('reg-bind-email')?.focus();
+      return;
+    }
+    const btn = document.getElementById('btn-reg-bind-verify');
+    btn.disabled = true;
+    showModalMsg('正在验证邮箱验证码…', 'ok');
+    try {
+      const res = await sync.verifyBindEmailCode(email, code);
+      const sess = sync.getSession();
+      recoveryCache = {
+        userId: sess ? sess.user_id : null,
+        status: {
+          supported: true,
+          unavailable: false,
+          bound: true,
+          email: res.email || email,
+          maskedEmail: res.masked_email || (sync.maskEmail ? sync.maskEmail(email) : email),
+          verifiedAt: res.verified_at || new Date().toISOString()
+        }
+      };
+      exitRegisterBindState({ suppressRemind: true });
+      refreshAccountUi();
+      showModalMsg(res.message || '找回邮箱已绑定成功，账号安全保护已开启。', 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '绑定失败，请检查验证码后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btn-reg-bind-skip')?.addEventListener('click', () => {
+    exitRegisterBindState({ suppressRemind: true });
+    refreshAccountUi();
+    showModalMsg('已跳过邮箱绑定，账号已登录并同步进度；随时可在下方「账号安全」中补充绑定。', 'ok');
+  });
+
+  // Unbound email reminder modal handlers
+  const remindModal = document.getElementById('email-remind-modal');
+  document.getElementById('email-remind-close-btn')?.addEventListener('click', () => closeEmailRemindModal(true));
+  document.getElementById('btn-email-remind-later')?.addEventListener('click', () => closeEmailRemindModal(true));
+  document.getElementById('btn-email-remind-now')?.addEventListener('click', openBindEmailFromRemind);
+  remindModal?.addEventListener('click', (e) => {
+    if (e.target === remindModal) closeEmailRemindModal(true);
+  });
+  remindModal?.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeEmailRemindModal(true);
   });
 
   document.getElementById('btn-sync-now').addEventListener('click', async () => {
@@ -2624,7 +2999,11 @@ function initAccountCenter() {
     await sync.logout({ clearLocal });
     btn.disabled = false;
     document.getElementById('logout-clear-local').checked = false;
+    exitRegisterBindState();
+    emailRemindDismissedInPage = false;
+    closeEmailRemindModal(false);
     recoveryCache = { userId: null, status: null };
+    recoveryInFlight = null;
     clearAccountSecurityForms();
     stopButtonCooldown('btn-bind-send', '发送验证码');
     applyTheme(getSavedTheme(), false);
@@ -2773,12 +3152,15 @@ function initAccountCenter() {
         userId: sess ? sess.user_id : null,
         status: {
           supported: true,
+          unavailable: false,
           bound: true,
           email: res.email || email.toLowerCase(),
           maskedEmail: res.masked_email || sync.maskEmail(email),
           verifiedAt: res.verified_at || new Date().toISOString()
         }
       };
+      emailRemindDismissedInPage = true;
+      closeEmailRemindModal(false);
       renderRecoveryState(recoveryCache.status);
       document.getElementById('bind-email-input').value = '';
       clearAccountSecurityForms();
@@ -2802,7 +3184,7 @@ function initAccountCenter() {
       const sess = sync.getSession();
       recoveryCache = {
         userId: sess ? sess.user_id : null,
-        status: { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null }
+        status: { supported: true, unavailable: false, bound: false, email: null, maskedEmail: null, verifiedAt: null }
       };
       renderRecoveryState(recoveryCache.status);
       clearAccountSecurityForms();
@@ -2919,6 +3301,8 @@ function initAccountCenter() {
     let dismissed = false;
     try { dismissed = sessionStorage.getItem(GUEST_DISMISSED_KEY) === '1'; } catch (_) {}
     if (!dismissed) openAccountModal('cloud');
+  } else {
+    maybePromptBindEmail('session-restore');
   }
 }
 
@@ -3261,6 +3645,7 @@ async function openAdminModal() {
   const sync = window.StudyHubSync;
   if (!modal) return;
 
+  closeEmailRemindModal(false);
   showAdminMsg('', '');
   setAdminView('login');
   if (!modal.open) modal.showModal();

@@ -1356,7 +1356,7 @@
   async function getRecoveryStatus() {
     const session = await ensureFreshSession();
     if (!session || !session.access_token) {
-      return { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null };
+      return { supported: true, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'UNAUTHENTICATED' };
     }
     try {
       const rows = await apiFetch(
@@ -1371,6 +1371,7 @@
         const row = rows[0];
         return {
           supported: true,
+          unavailable: false,
           bound: true,
           email: row.email,
           maskedEmail: maskEmail(row.email),
@@ -1378,7 +1379,7 @@
           updatedAt: row.updated_at || null
         };
       }
-      return { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null };
+      return { supported: true, unavailable: false, bound: false, email: null, maskedEmail: null, verifiedAt: null };
     } catch (e) {
       const raw = String((e && e.raw) || (e && e.message) || '').toLowerCase();
       if (
@@ -1388,9 +1389,9 @@
         raw.includes('does not exist') ||
         raw.includes('could not find the table')
       ) {
-        return { supported: false, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'NOT_DEPLOYED' };
+        return { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'NOT_DEPLOYED' };
       }
-      return { supported: false, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'OFFLINE', error: e && e.message };
+      return { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'OFFLINE', error: e && e.message };
     }
   }
 
@@ -1510,6 +1511,7 @@
     maskEmail,
     changePassword,
     getRecoveryStatus,
+    getRecoveryEmailStatus: getRecoveryStatus,
     callAccountRecovery,
     sendBindEmailCode,
     verifyBindEmailCode,
