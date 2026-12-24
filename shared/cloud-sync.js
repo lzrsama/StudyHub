@@ -1226,6 +1226,226 @@
     return { hadOverride };
   }
 
+  /* ========================================================================
+     Optional Email Recovery, Self Password Change & Admin Password Reset
+     ======================================================================== */
+  function maskEmail(rawEmail) {
+    const norm = String(rawEmail || '').trim().toLowerCase();
+    const at = norm.indexOf('@');
+    if (at <= 0) return '';
+    const local = norm.slice(0, at);
+    const domain = norm.slice(at + 1);
+    const prefix = local.length <= 2 ? local.slice(0, 1) : local.slice(0, 2);
+    return `${prefix}***@${domain}`;
+  }
+
+  async function callAccountRecovery(action, payload, opts) {
+    const authMode = (opts && opts.authMode) || 'none';
+    const headers = {
+      apikey: CONFIG.publishableKey,
+      'Content-Type': 'application/json'
+    };
+
+    if (authMode === 'user') {
+      const session = await ensureFreshSession();
+      if (!session || !session.access_token) {
+        const err = new Error('请先登录账号后再操作');
+        err.code = 'UNAUTHENTICATED';
+        throw err;
+      }
+      headers.Authorization = `Bearer ${session.access_token}`;
+    } else if (authMode === 'admin') {
+      const session = await getActiveAdminSession();
+      if (!session || !session.access_token) {
+        const err = new Error('请先登录管理员账号');
+        err.code = 'UNAUTHENTICATED';
+        throw err;
+      }
+      headers.Authorization = `Bearer ${session.access_token}`;
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutMs = (opts && opts.timeoutMs) || 15000;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      const res = await fetch(`${CONFIG.url}/functions/v1/account-recovery`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(Object.assign({ action }, payload || {})),
+        signal: controller ? controller.signal : undefined
+      });
+      const text = await res.text();
+      const json = safeParse(text, null);
+
+      if (!res.ok) {
+        if (res.status === 404 && (!json || !json.error)) {
+          const err = new Error('邮箱找回与安全服务尚未部署，暂不影响正常登录与云端同步');
+          err.status = 404;
+          err.code = 'SERVICE_UNAVAILABLE';
+          throw err;
+        }
+        const rawMsg = json && (json.error || json.message || json.msg);
+        const err = new Error(rawMsg ? String(rawMsg) : `安全服务请求失败（HTTP ${res.status}）`);
+        err.status = res.status;
+        err.code = (json && json.code) || 'RECOVERY_ERROR';
+        err.raw = rawMsg || text;
+        throw err;
+      }
+
+      if (!json || typeof json !== 'object') {
+        throw new Error('安全服务返回格式异常，请稍后重试');
+      }
+      if (json.ok === false) {
+        const err = new Error(json.error || '操作失败，请稍后重试');
+        err.status = res.status;
+        err.code = json.code || 'RECOVERY_ERROR';
+        throw err;
+      }
+      return json;
+    } catch (e) {
+      if (e && (e.status || e.code)) throw e;
+      const err = new Error('无法连接邮箱安全服务（可能离线或服务端尚未部署），暂不影响正常登录与同步');
+      err.code = 'NETWORK_ERROR';
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function changePassword(currentPassword, newPassword) {
+    const cur = String(currentPassword || '');
+    const next = String(newPassword || '');
+    if (!cur) throw new Error('请输入当前密码');
+    if (next.length < 6 || next.length > 128) throw new Error('新密码长度需为 6–128 位字符');
+    if (cur === next) throw new Error('新密码不能与当前密码相同');
+
+    const session = await ensureFreshSession();
+    if (!session || !session.access_token) throw new Error('登录状态已失效，请重新登录');
+
+    const authEmail = `${String(session.username || '').trim().toLowerCase()}@${CONFIG.emailDomain}`;
+    let verifiedAuth;
+    try {
+      verifiedAuth = await apiFetch('/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        body: JSON.stringify({ email: authEmail, password: cur })
+      });
+    } catch (e) {
+      const raw = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+      if (e && (e.status === 400 || raw.includes('invalid login credentials') || raw.includes('不正确'))) {
+        throw new Error('当前密码不正确');
+      }
+      throw e;
+    }
+
+    const fresh = (verifiedAuth && verifiedAuth.access_token)
+      ? buildSessionFromAuth(verifiedAuth, session.username)
+      : session;
+    saveSession(fresh);
+
+    await apiFetch('/auth/v1/user', {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${fresh.access_token}` },
+      body: JSON.stringify({ password: next })
+    });
+
+    emit('password-changed');
+    return { ok: true };
+  }
+
+  async function getRecoveryStatus() {
+    const session = await ensureFreshSession();
+    if (!session || !session.access_token) {
+      return { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null };
+    }
+    try {
+      const rows = await apiFetch(
+        `/rest/v1/studyhub_user_recovery?user_id=eq.${encodeURIComponent(session.user_id)}&select=email,verified_at,updated_at&limit=1`,
+        {
+          method: 'GET',
+          timeoutMs: 8000,
+          headers: { Authorization: `Bearer ${session.access_token}` }
+        }
+      );
+      if (Array.isArray(rows) && rows.length > 0 && rows[0] && rows[0].email) {
+        const row = rows[0];
+        return {
+          supported: true,
+          bound: true,
+          email: row.email,
+          maskedEmail: maskEmail(row.email),
+          verifiedAt: row.verified_at || null,
+          updatedAt: row.updated_at || null
+        };
+      }
+      return { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null };
+    } catch (e) {
+      const raw = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+      if (
+        (e && e.status === 404) ||
+        raw.includes('pgrst205') ||
+        raw.includes('42p01') ||
+        raw.includes('does not exist') ||
+        raw.includes('could not find the table')
+      ) {
+        return { supported: false, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'NOT_DEPLOYED' };
+      }
+      return { supported: false, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'OFFLINE', error: e && e.message };
+    }
+  }
+
+  async function sendBindEmailCode(currentPassword, email) {
+    const cur = String(currentPassword || '');
+    const norm = String(email || '').trim().toLowerCase();
+    if (!cur) throw new Error('请输入当前密码以确认身份');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(norm)) throw new Error('请输入有效的邮箱地址');
+    return callAccountRecovery('bind_send_code', { current_password: cur, email: norm }, { authMode: 'user' });
+  }
+
+  async function verifyBindEmailCode(email, code) {
+    const norm = String(email || '').trim().toLowerCase();
+    const cleanCode = String(code || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(norm)) throw new Error('请输入有效的邮箱地址');
+    if (!/^\d{6}$/.test(cleanCode)) throw new Error('请输入 6 位数字验证码');
+    const res = await callAccountRecovery('bind_verify', { email: norm, code: cleanCode }, { authMode: 'user' });
+    emit('recovery-updated', { bound: true, maskedEmail: res.masked_email || maskEmail(norm) });
+    return res;
+  }
+
+  async function unbindRecoveryEmail(currentPassword) {
+    const cur = String(currentPassword || '');
+    if (!cur) throw new Error('请输入当前密码以确认解绑');
+    const res = await callAccountRecovery('unbind_email', { current_password: cur }, { authMode: 'user' });
+    emit('recovery-updated', { bound: false, maskedEmail: null });
+    return res;
+  }
+
+  async function sendForgotCode(identifier) {
+    const ident = String(identifier || '').trim();
+    if (!ident) throw new Error('请输入用户名或已绑定的邮箱');
+    return callAccountRecovery('forgot_send_code', { identifier: ident }, { authMode: 'none' });
+  }
+
+  async function resetPasswordWithCode(identifier, code, newPassword) {
+    const ident = String(identifier || '').trim();
+    const cleanCode = String(code || '').trim();
+    const next = String(newPassword || '');
+    if (!ident) throw new Error('请输入用户名或已绑定的邮箱');
+    if (!/^\d{6}$/.test(cleanCode)) throw new Error('请输入 6 位数字验证码');
+    if (next.length < 6 || next.length > 128) throw new Error('新密码长度需为 6–128 位字符');
+    return callAccountRecovery('forgot_reset_password', {
+      identifier: ident,
+      code: cleanCode,
+      new_password: next
+    }, { authMode: 'none' });
+  }
+
+  async function adminResetUserPassword(targetUserId) {
+    const uid = String(targetUserId || '').trim();
+    if (!uid) throw new Error('缺少目标用户 ID');
+    return callAccountRecovery('admin_reset_password', { target_user_id: uid }, { authMode: 'admin' });
+  }
+
   function initSubpageIntegration() {
     startPresenceHeartbeat();
     const homeBack = document.querySelector('.home-back');
@@ -1287,6 +1507,16 @@
     logoutAdmin,
     fetchAdminDashboard,
     hasAdminOverride: () => Boolean(adminSessionOverride),
+    maskEmail,
+    changePassword,
+    getRecoveryStatus,
+    callAccountRecovery,
+    sendBindEmailCode,
+    verifyBindEmailCode,
+    unbindRecoveryEmail,
+    sendForgotCode,
+    resetPasswordWithCode,
+    adminResetUserPassword,
     downloadBackupFile,
     importBackupObject,
     exportSyncCode,

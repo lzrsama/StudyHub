@@ -385,6 +385,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .modal-close { background:var(--bg); width:34px; height:34px; font-size:20px; }
 .modal-close:hover { background:var(--signal); color:var(--ink); }
 #progress-modal { width:min(560px,calc(100% - 28px)); }
+#account-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
 #progress-info { padding:10px 12px; background:var(--bg); display:flex; justify-content:space-around; align-items:center; font-size:13px; }
 #progress-info b { display:block; text-align:center; font:700 21px/1.4 var(--mono); }
 .progress-item { display:block; padding:14px 6px; border-bottom:1px solid var(--border); }
@@ -422,7 +423,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .field label {
   display: block; font-size: 12.5px; font-weight: 600; color: var(--text-body); margin-bottom: 5px;
 }
-.field input[type="text"], .field input[type="password"], .field textarea {
+.field input[type="text"], .field input[type="password"], .field input[type="email"], .field textarea {
   width: 100%; border: 1px solid var(--border);
   background: var(--bg); color: var(--text);
   padding: 9px 12px; font-size: 13.5px; outline: none;
@@ -553,7 +554,83 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .auth-mode-btn.active { border-bottom-color:var(--signal); }
 .btn.primary { background:var(--signal); color:var(--ink); border-color:var(--signal); }
 .btn.primary:hover { background:#f4c800; color:#111; border-color:#f4c800; }
+.btn.danger { background:var(--danger-bg); color:var(--danger); border-color:rgba(174, 62, 48, 0.35); }
+.btn.danger:hover { background:var(--danger); color:#fff; border-color:var(--danger); }
 #account-btn.first-visit .ic { stroke-width:2.2; }
+
+.auth-sub-row {
+  display:flex; justify-content:flex-end; margin:-6px 0 12px;
+}
+.text-link-btn {
+  border:none; background:transparent; padding:2px 0;
+  font-size:12.3px; font-weight:600; color:var(--muted);
+  cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+}
+.text-link-btn:hover { color:var(--text); }
+.forgot-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--border);
+}
+.forgot-head h3 {
+  margin:0; font-size:14.5px; font-weight:750; color:var(--text);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.forgot-head h3::before { content:''; width:4px; height:13px; background:var(--signal); }
+.code-row {
+  display:flex; align-items:stretch; gap:8px;
+}
+.code-row input { flex:1 1 auto; min-width:0; font-family:var(--mono); letter-spacing:2px; }
+.code-send-btn {
+  flex:0 0 auto; white-space:nowrap; min-height:38px; padding:0 12px; font-size:12.5px;
+}
+
+.security-box {
+  margin-top:14px; border:1px solid var(--border);
+  border-left:3px solid var(--signal); background:var(--bg);
+}
+.security-box > summary {
+  list-style:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:11px 13px; font-size:13px; font-weight:700; color:var(--text);
+  user-select:none;
+}
+.security-box > summary::-webkit-details-marker { display:none; }
+.sec-sum-left { display:inline-flex; align-items:center; gap:7px; min-width:0; }
+.sec-sum-left .ic { width:15px; height:15px; flex:none; }
+.sec-badge {
+  font:700 11px/1.2 var(--mono); padding:3px 7px;
+  border:1px solid var(--border-strong); color:var(--muted);
+  background:var(--surface); white-space:nowrap; flex:none;
+}
+.sec-badge.bound {
+  background:var(--ok-bg); color:var(--ok); border-color:var(--ok-border);
+}
+.sec-body {
+  padding:0 13px 13px; border-top:1px solid var(--border);
+  background:var(--surface);
+}
+.sec-tabs {
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  background:var(--surface-2); padding:3px; margin:11px 0 12px;
+  border:1px solid var(--border);
+}
+.sec-tab {
+  border:none; background:transparent; color:var(--muted);
+  padding:6px 8px; font-size:12.3px; font-weight:650; cursor:pointer;
+}
+.sec-tab.active { background:var(--surface); color:var(--text); }
+.sec-email-bar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:9px 11px; margin-bottom:11px;
+  background:var(--bg); border:1px solid var(--border); font-size:12.3px; color:var(--text-body);
+}
+.sec-email-bar strong { font-family:var(--mono); color:var(--text); word-break:break-all; }
+.sec-inline-actions {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;
+}
+.sec-btn-sm {
+  min-height:32px; padding:0 11px; font-size:12px;
+}
 
 /* Admin login & dashboard modal */
 #admin-modal { width:min(470px,calc(100% - 28px)); }
@@ -659,7 +736,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   background:var(--surface);
 }
 .admin-table {
-  width:100%; border-collapse:collapse; font-size:12.5px; min-width:600px;
+  width:100%; border-collapse:collapse; font-size:12.5px; min-width:740px;
   font-variant-numeric:tabular-nums;
 }
 .admin-table th {
@@ -687,9 +764,38 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .adm-state-online { color:var(--ok); font-weight:650; }
 .adm-muted { color:var(--muted); font-size:11.5px; }
 .adm-mono { font-family:var(--mono); font-size:11.8px; }
+.adm-email-bound { font-family:var(--mono); font-size:11.8px; color:var(--text); }
+.adm-reset-btn {
+  min-height:28px; padding:0 9px; font-size:11.5px; white-space:nowrap;
+}
+.admin-reset-panel {
+  margin-bottom:12px; padding:12px 14px;
+  background:var(--bg); border:1px solid var(--border-strong);
+  border-left:4px solid var(--signal);
+}
+.admin-reset-head {
+  font-size:13px; font-weight:750; color:var(--text); margin-bottom:6px;
+}
+.admin-reset-desc {
+  font-size:12.2px; color:var(--text-body); line-height:1.55; margin:0 0 10px;
+}
+.temp-pwd-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 10px;
+}
+.temp-pwd-box {
+  flex:1 1 180px; min-width:0; padding:8px 11px;
+  background:var(--ink); color:var(--signal);
+  font:700 15px/1.3 var(--mono); letter-spacing:1.5px;
+  user-select:all; word-break:break-all;
+}
+.admin-reset-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .admin-privacy-foot { margin-top:12px; }
 @media (max-width:700px) {
   .admin-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:420px) {
+  .code-row { flex-direction:column; }
+  .code-send-btn { width:100%; }
 }
 
 @media (max-width:1240px) {
@@ -948,49 +1054,86 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
     <!-- Tab 1: Cloud Account -->
     <div id="tab-panel-cloud">
       <div id="cloud-signed-out">
-        <div class="auth-mode-switch">
-          <button type="button" class="auth-mode-btn active" data-auth-mode="login">账号登录</button>
-          <button type="button" class="auth-mode-btn" data-auth-mode="register">注册新账号</button>
+        <div id="auth-main-view">
+          <div class="auth-mode-switch">
+            <button type="button" class="auth-mode-btn active" data-auth-mode="login">账号登录</button>
+            <button type="button" class="auth-mode-btn" data-auth-mode="register">注册新账号</button>
+          </div>
+
+          <form id="auth-form" autocomplete="on">
+            <div class="field">
+              <label for="auth-username">用户名</label>
+              <input id="auth-username" type="text" required minlength="3" maxlength="24" placeholder="3–24 位字母、数字、下划线（如 zhangsan_26）" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="auth-password">密码</label>
+              <input id="auth-password" type="password" required minlength="6" placeholder="至少 6 位密码" autocomplete="current-password" />
+            </div>
+            <div class="auth-sub-row" id="forgot-entry-row">
+              <button type="button" class="text-link-btn" id="btn-open-forgot">忘记密码？通过绑定邮箱重置</button>
+            </div>
+            <div class="field" id="auth-confirm-wrap" style="display:none;">
+              <label for="auth-confirm">确认密码</label>
+              <input id="auth-confirm" type="password" minlength="6" placeholder="请再输入一次密码" autocomplete="new-password" />
+              <div class="privacy-note" role="note" aria-label="密码安全与隐私说明">
+                <div class="privacy-title">
+                  <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+                  <span>密码存储与隐私说明</span>
+                </div>
+                <p>密码经 HTTPS 加密传输，由认证服务采用 <strong>bcrypt 单向加盐哈希</strong>处理后存储，<strong>数据库不保存明文密码，站点管理员及任何人都无法查看或还原你的密码</strong>；学习进度启用 RLS 行级隔离，仅你本人可访问。</p>
+                <p class="privacy-sub">提示：仍支持免邮箱 3 秒注册；登录后可在「账号安全」随时可选绑定/换绑/解绑邮箱，用于 6 位验证码找回密码。</p>
+              </div>
+            </div>
+
+            <div class="auth-actions">
+              <button type="submit" class="btn primary btn-full" id="auth-submit-btn">登录并同步进度</button>
+              <button type="button" class="btn-guest" id="btn-continue-guest">暂不登录，直接进入复习</button>
+            </div>
+
+            <div class="auth-compare" aria-label="登录与不登录的区别">
+              <div class="cmp-row login">
+                <span class="cmp-icon">✓</span>
+                <span><strong>登录账号：</strong>3 秒免邮箱注册，手机 / 电脑 / 平板<strong>自动云端同步</strong>全部进度与错题本；登录后可随时可选绑定找回邮箱。</span>
+              </div>
+              <div class="cmp-row guest">
+                <span class="cmp-icon">!</span>
+                <span><strong>不登录直接用：</strong>进度仅保存在当前浏览器本地，<strong>换设备、换浏览器或清理缓存后所有存档都会消失</strong>（可随时在上方「本地备份」手动导出）。</span>
+              </div>
+            </div>
+          </form>
         </div>
 
-        <form id="auth-form" autocomplete="on">
-          <div class="field">
-            <label for="auth-username">用户名</label>
-            <input id="auth-username" type="text" required minlength="3" maxlength="24" placeholder="3–24 位字母、数字、下划线（如 zhangsan_26）" autocomplete="username" />
+        <div id="forgot-panel" hidden>
+          <div class="forgot-head">
+            <h3>通过绑定邮箱重置密码</h3>
+            <button type="button" class="btn sec-btn-sm" id="btn-forgot-back">返回登录</button>
           </div>
-          <div class="field">
-            <label for="auth-password">密码</label>
-            <input id="auth-password" type="password" required minlength="6" placeholder="至少 6 位密码" autocomplete="current-password" />
+          <div class="modal-tip">
+            输入用户名或已绑定的找回邮箱获取 6 位验证码（10 分钟内有效）。重置密码不会影响原有云端学习存档；未绑定邮箱的账号请联系站点管理员协助重置。
           </div>
-          <div class="field" id="auth-confirm-wrap" style="display:none;">
-            <label for="auth-confirm">确认密码</label>
-            <input id="auth-confirm" type="password" minlength="6" placeholder="请再输入一次密码" autocomplete="new-password" />
-            <div class="privacy-note" role="note" aria-label="密码安全与隐私说明">
-              <div class="privacy-title">
-                <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
-                <span>密码存储与隐私说明</span>
+          <form id="forgot-form" autocomplete="off">
+            <div class="field">
+              <label for="forgot-identifier">用户名或已绑定邮箱</label>
+              <input id="forgot-identifier" type="text" required maxlength="254" placeholder="输入用户名（如 zhangsan_26）或已绑定的邮箱" />
+            </div>
+            <div class="field">
+              <label for="forgot-code">6 位邮箱验证码</label>
+              <div class="code-row">
+                <input id="forgot-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="输入 6 位数字验证码" />
+                <button type="button" class="btn code-send-btn" id="btn-forgot-send">发送验证码</button>
               </div>
-              <p>密码经 HTTPS 加密传输，由认证服务采用 <strong>bcrypt 单向加盐哈希</strong>处理后存储，<strong>数据库不保存明文密码，站点管理员及任何人都无法查看或还原你的密码</strong>；学习进度启用 RLS 行级隔离，仅你本人可访问。</p>
-              <p class="privacy-sub">提示：免邮箱注册无法通过邮件找回密码，请牢记用户名与密码（建议使用独立密码）。</p>
             </div>
-          </div>
-
-          <div class="auth-actions">
-            <button type="submit" class="btn primary btn-full" id="auth-submit-btn">登录并同步进度</button>
-            <button type="button" class="btn-guest" id="btn-continue-guest">暂不登录，直接进入复习</button>
-          </div>
-
-          <div class="auth-compare" aria-label="登录与不登录的区别">
-            <div class="cmp-row login">
-              <span class="cmp-icon">✓</span>
-              <span><strong>登录账号：</strong>3 秒免邮箱注册，手机 / 电脑 / 平板<strong>自动云端同步</strong>全部进度与错题本；密码采用单向加盐加密，<strong>管理员无法查看用户密码</strong>。</span>
+            <div class="field">
+              <label for="forgot-new-password">新密码</label>
+              <input id="forgot-new-password" type="password" required minlength="6" maxlength="128" placeholder="至少 6 位新密码" autocomplete="new-password" />
             </div>
-            <div class="cmp-row guest">
-              <span class="cmp-icon">!</span>
-              <span><strong>不登录直接用：</strong>进度仅保存在当前浏览器本地，<strong>换设备、换浏览器或清理缓存后所有存档都会消失</strong>（可随时在上方「本地备份」手动导出）。</span>
+            <div class="field">
+              <label for="forgot-confirm-password">确认新密码</label>
+              <input id="forgot-confirm-password" type="password" required minlength="6" maxlength="128" placeholder="请再输入一次新密码" autocomplete="new-password" />
             </div>
-          </div>
-        </form>
+            <button type="submit" class="btn primary btn-full" id="btn-forgot-submit">验证并重置密码</button>
+          </form>
+        </div>
       </div>
 
       <div id="cloud-signed-in" style="display:none;">
@@ -1012,6 +1155,83 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
         </div>
 
         <button type="button" class="btn btn-full admin-shortcut-btn" id="btn-account-open-admin" hidden>进入站点管理控制台</button>
+
+        <details class="security-box" id="account-security-box">
+          <summary>
+            <span class="sec-sum-left">
+              <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+              <span>账号安全（邮箱找回与改密）</span>
+            </span>
+            <span class="sec-badge" id="sec-email-badge">未绑邮箱</span>
+          </summary>
+          <div class="sec-body">
+            <div class="sec-tabs" role="tablist" aria-label="账号安全操作">
+              <button type="button" class="sec-tab active" data-sec-tab="email" role="tab" aria-selected="true">找回邮箱</button>
+              <button type="button" class="sec-tab" data-sec-tab="password" role="tab" aria-selected="false">修改密码</button>
+            </div>
+
+            <div id="sec-panel-email">
+              <div class="sec-email-bar">
+                <div id="sec-email-status">可选绑定个人邮箱，用于忘记密码时接收 6 位验证码。</div>
+                <div class="sec-inline-actions" id="sec-bound-actions" hidden>
+                  <button type="button" class="btn sec-btn-sm" id="btn-show-rebind">更换邮箱</button>
+                  <button type="button" class="btn danger sec-btn-sm" id="btn-show-unbind">解绑邮箱</button>
+                </div>
+              </div>
+
+              <form id="bind-email-form" autocomplete="off">
+                <div class="field">
+                  <label for="bind-current-password">当前登录密码</label>
+                  <input id="bind-current-password" type="password" required minlength="6" placeholder="用于确认本人操作" autocomplete="current-password" />
+                </div>
+                <div class="field">
+                  <label for="bind-email-input">找回邮箱</label>
+                  <input id="bind-email-input" type="email" required maxlength="254" placeholder="输入本人常用邮箱（如 name@example.com）" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="bind-email-code">6 位邮箱验证码</label>
+                  <div class="code-row">
+                    <input id="bind-email-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="输入 6 位数字验证码" />
+                    <button type="button" class="btn code-send-btn" id="btn-bind-send">发送验证码</button>
+                  </div>
+                </div>
+                <div class="sec-inline-actions">
+                  <button type="submit" class="btn primary sec-btn-sm" id="btn-bind-verify">验证并绑定邮箱</button>
+                  <button type="button" class="btn sec-btn-sm" id="btn-bind-cancel" hidden>取消</button>
+                </div>
+              </form>
+
+              <form id="unbind-email-form" autocomplete="off" hidden>
+                <div class="field">
+                  <label for="unbind-current-password">输入当前密码确认解绑</label>
+                  <input id="unbind-current-password" type="password" required minlength="6" placeholder="解绑后仍可随时重新绑定" autocomplete="current-password" />
+                </div>
+                <div class="sec-inline-actions">
+                  <button type="submit" class="btn danger sec-btn-sm" id="btn-unbind-submit">确认解绑邮箱</button>
+                  <button type="button" class="btn sec-btn-sm" id="btn-unbind-cancel">取消</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="sec-panel-password" hidden>
+              <form id="change-pwd-form" autocomplete="off">
+                <div class="field">
+                  <label for="chg-current-password">当前密码</label>
+                  <input id="chg-current-password" type="password" required minlength="6" placeholder="请输入当前使用的密码" autocomplete="current-password" />
+                </div>
+                <div class="field">
+                  <label for="chg-new-password">新密码</label>
+                  <input id="chg-new-password" type="password" required minlength="6" maxlength="128" placeholder="至少 6 位新密码" autocomplete="new-password" />
+                </div>
+                <div class="field">
+                  <label for="chg-confirm-password">确认新密码</label>
+                  <input id="chg-confirm-password" type="password" required minlength="6" maxlength="128" placeholder="请再次输入新密码" autocomplete="new-password" />
+                </div>
+                <button type="submit" class="btn primary btn-full" id="btn-chg-pwd-submit">保存新密码</button>
+              </form>
+            </div>
+          </div>
+        </details>
 
         <label class="check-line">
           <input type="checkbox" id="logout-clear-local" />
@@ -1133,8 +1353,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
         <div class="admin-section-head">
           <div class="admin-section-title">注册用户明细</div>
         </div>
+        <div class="admin-reset-panel" id="admin-reset-panel" hidden></div>
         <div class="admin-filters">
-          <input type="search" class="admin-search" id="admin-user-search" placeholder="搜索用户名或当前页面…" aria-label="搜索注册用户" />
+          <input type="search" class="admin-search" id="admin-user-search" placeholder="搜索用户名、邮箱或当前页面…" aria-label="搜索注册用户" />
           <label class="admin-toggle">
             <input type="checkbox" id="admin-hide-test" checked />
             <span>隐藏测试号</span>
@@ -1147,9 +1368,11 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
               <tr>
                 <th>用户名</th>
                 <th>状态 / 当前页面</th>
+                <th>找回邮箱</th>
                 <th>云端存档</th>
                 <th>最近登录</th>
                 <th>注册时间</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody id="admin-user-tbody"></tbody>
@@ -1162,7 +1385,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
           <span>隐私边界说明</span>
         </div>
-        <p>控制台仅展示账号统计、活跃时间与存档键数量，<strong>不保存也不返回任何用户密码、哈希、邮箱或个人学习笔记</strong>。</p>
+        <p>控制台仅展示账号统计、活跃时间、存档键数量与脱敏找回邮箱状态，<strong>不返回任何用户密码、哈希、明文邮箱或个人学习笔记</strong>；管理员重置仅生成一次性临时密码，不留存明文。</p>
       </div>
     </div>
   </div>
@@ -2097,6 +2320,164 @@ function refreshAccountUi() {
     inBox.style.display = 'none';
   }
   refreshAdminShortcut(session);
+  refreshRecoveryStatus(session, false);
+}
+
+let recoveryCache = { userId: null, status: null };
+let recoveryInFlight = null;
+const codeCooldownTimers = {};
+
+function stopButtonCooldown(btnId, defaultLabel) {
+  if (codeCooldownTimers[btnId]) {
+    clearInterval(codeCooldownTimers[btnId]);
+    delete codeCooldownTimers[btnId];
+  }
+  const btn = document.getElementById(btnId);
+  if (btn) {
+    btn.disabled = false;
+    if (defaultLabel) btn.textContent = defaultLabel;
+  }
+}
+
+function startButtonCooldown(btnId, seconds, defaultLabel) {
+  stopButtonCooldown(btnId, defaultLabel);
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  let left = Math.max(1, Math.floor(Number(seconds) || 60));
+  btn.disabled = true;
+  btn.textContent = `${left}s 后重发`;
+  codeCooldownTimers[btnId] = setInterval(() => {
+    left -= 1;
+    if (left <= 0) {
+      stopButtonCooldown(btnId, defaultLabel);
+    } else {
+      btn.textContent = `${left}s 后重发`;
+    }
+  }, 1000);
+}
+
+function clearAccountSecurityForms() {
+  [
+    'forgot-code', 'forgot-new-password', 'forgot-confirm-password',
+    'bind-current-password', 'bind-email-code',
+    'unbind-current-password',
+    'chg-current-password', 'chg-new-password', 'chg-confirm-password'
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function setForgotView(show) {
+  const mainView = document.getElementById('auth-main-view');
+  const forgotPanel = document.getElementById('forgot-panel');
+  if (!mainView || !forgotPanel) return;
+  mainView.hidden = Boolean(show);
+  forgotPanel.hidden = !show;
+  showModalMsg('', '');
+  if (show) {
+    const authUser = document.getElementById('auth-username')?.value?.trim() || '';
+    const identInput = document.getElementById('forgot-identifier');
+    if (identInput && !identInput.value.trim() && authUser) {
+      identInput.value = authUser;
+    }
+    identInput?.focus({ preventScroll: true });
+  }
+}
+
+function switchSecurityTab(tab) {
+  document.querySelectorAll('.sec-tab').forEach((b) => {
+    const active = b.dataset.secTab === tab;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+  const emailPanel = document.getElementById('sec-panel-email');
+  const pwdPanel = document.getElementById('sec-panel-password');
+  if (emailPanel) emailPanel.hidden = tab !== 'email';
+  if (pwdPanel) pwdPanel.hidden = tab !== 'password';
+  showModalMsg('', '');
+}
+
+function renderRecoveryState(status) {
+  const badge = document.getElementById('sec-email-badge');
+  const statusEl = document.getElementById('sec-email-status');
+  const boundActions = document.getElementById('sec-bound-actions');
+  const bindForm = document.getElementById('bind-email-form');
+  const unbindForm = document.getElementById('unbind-email-form');
+  const bindBtn = document.getElementById('btn-bind-verify');
+  const bindCancel = document.getElementById('btn-bind-cancel');
+  if (!badge || !statusEl || !boundActions || !bindForm || !unbindForm) return;
+
+  badge.classList.remove('bound');
+  unbindForm.hidden = true;
+
+  if (!status) {
+    badge.textContent = '查询中…';
+    statusEl.textContent = '正在读取找回邮箱绑定状态…';
+    boundActions.hidden = true;
+    bindForm.hidden = true;
+    return;
+  }
+
+  if (status.supported === false) {
+    badge.textContent = status.reason === 'OFFLINE' ? '离线待查' : '暂未启用';
+    statusEl.textContent = status.reason === 'OFFLINE'
+      ? '当前离线或暂时无法查询邮箱绑定状态，请稍后重试；自主改密与本地备份不受影响。'
+      : '邮箱找回服务尚未在云端部署，暂不影响正常登录、云端同步与自主修改密码。';
+    boundActions.hidden = true;
+    bindForm.hidden = true;
+    return;
+  }
+
+  if (status.bound) {
+    badge.textContent = '已绑邮箱';
+    badge.classList.add('bound');
+    statusEl.innerHTML = `已绑定找回邮箱：<strong>${escHtml(status.maskedEmail || status.email || '')}</strong>`;
+    boundActions.hidden = false;
+    bindForm.hidden = true;
+    if (bindBtn) bindBtn.textContent = '验证并更换邮箱';
+    if (bindCancel) bindCancel.hidden = false;
+  } else {
+    badge.textContent = '未绑邮箱';
+    statusEl.textContent = '当前未绑定找回邮箱（可选绑定，用于忘记密码时接收 6 位验证码）。';
+    boundActions.hidden = true;
+    bindForm.hidden = false;
+    if (bindBtn) bindBtn.textContent = '验证并绑定邮箱';
+    if (bindCancel) bindCancel.hidden = true;
+  }
+}
+
+function refreshRecoveryStatus(session, force) {
+  const sync = window.StudyHubSync;
+  if (!sync || typeof sync.getRecoveryStatus !== 'function') return;
+
+  if (!session || !session.user_id) {
+    recoveryCache = { userId: null, status: null };
+    const box = document.getElementById('account-security-box');
+    if (box) box.open = false;
+    renderRecoveryState({ supported: true, bound: false, email: null, maskedEmail: null });
+    return;
+  }
+
+  if (!force && recoveryCache.userId === session.user_id && recoveryCache.status) {
+    renderRecoveryState(recoveryCache.status);
+    return;
+  }
+
+  if (recoveryInFlight === session.user_id && !force) return;
+  recoveryInFlight = session.user_id;
+  if (!recoveryCache.status || recoveryCache.userId !== session.user_id) {
+    renderRecoveryState(null);
+  }
+  sync.getRecoveryStatus().then((st) => {
+    recoveryCache = { userId: session.user_id, status: st };
+    const current = sync.getSession();
+    if (current && current.user_id === session.user_id) {
+      renderRecoveryState(st);
+    }
+  }).finally(() => {
+    if (recoveryInFlight === session.user_id) recoveryInFlight = null;
+  });
 }
 
 function openAccountModal(defaultTab) {
@@ -2116,6 +2497,8 @@ const GUEST_DISMISSED_KEY = 'studyhub_guest_dismissed_v1';
 function closeAccountModal() {
   document.getElementById('account-modal').close();
   document.getElementById('account-btn').classList.remove('first-visit');
+  setForgotView(false);
+  clearAccountSecurityForms();
   try { sessionStorage.setItem(GUEST_DISMISSED_KEY, '1'); } catch (_) {}
   if (location.hash === '#account') {
     history.replaceState(null, '', location.pathname + location.search);
@@ -2139,17 +2522,20 @@ function setAuthMode(mode) {
   const confirmInput = document.getElementById('auth-confirm');
   const passInput = document.getElementById('auth-password');
   const submitBtn = document.getElementById('auth-submit-btn');
+  const forgotEntry = document.getElementById('forgot-entry-row');
   if (mode === 'register') {
     confirmWrap.style.display = 'block';
     confirmInput.required = true;
     passInput.setAttribute('autocomplete', 'new-password');
     submitBtn.textContent = '立即注册并同步本机进度';
+    if (forgotEntry) forgotEntry.hidden = true;
   } else {
     confirmWrap.style.display = 'none';
     confirmInput.required = false;
     confirmInput.value = '';
     passInput.setAttribute('autocomplete', 'current-password');
     submitBtn.textContent = '登录并同步进度';
+    if (forgotEntry) forgotEntry.hidden = false;
   }
   showModalMsg('', '');
 }
@@ -2238,10 +2624,215 @@ function initAccountCenter() {
     await sync.logout({ clearLocal });
     btn.disabled = false;
     document.getElementById('logout-clear-local').checked = false;
+    recoveryCache = { userId: null, status: null };
+    clearAccountSecurityForms();
+    stopButtonCooldown('btn-bind-send', '发送验证码');
     applyTheme(getSavedTheme(), false);
     renderCards();
     refreshAccountUi();
     showModalMsg(clearLocal ? '已退出登录并清空本机进度。' : '已退出登录，云端进度已安全保留。', 'ok');
+  });
+
+  // Forgot password flow (signed out)
+  document.getElementById('btn-open-forgot')?.addEventListener('click', () => setForgotView(true));
+  document.getElementById('btn-forgot-back')?.addEventListener('click', () => {
+    setForgotView(false);
+    setAuthMode('login');
+  });
+
+  document.getElementById('btn-forgot-send')?.addEventListener('click', async () => {
+    const ident = document.getElementById('forgot-identifier')?.value?.trim() || '';
+    if (!ident) {
+      showModalMsg('请先输入用户名或已绑定的邮箱', 'err');
+      document.getElementById('forgot-identifier')?.focus();
+      return;
+    }
+    const btn = document.getElementById('btn-forgot-send');
+    btn.disabled = true;
+    showModalMsg('正在发送 6 位找回验证码…', 'ok');
+    try {
+      const res = await sync.sendForgotCode(ident);
+      showModalMsg(res.message || '如果该账号存在且已绑定找回邮箱，验证码已发送。', 'ok');
+      startButtonCooldown('btn-forgot-send', res.cooldown_sec || 60, '发送验证码');
+      document.getElementById('forgot-code')?.focus();
+    } catch (err) {
+      btn.disabled = false;
+      showModalMsg(err.message || '发送验证码失败，请稍后重试', 'err');
+    }
+  });
+
+  document.getElementById('forgot-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ident = document.getElementById('forgot-identifier').value.trim();
+    const code = document.getElementById('forgot-code').value.trim();
+    const newPwd = document.getElementById('forgot-new-password').value;
+    const confirmPwd = document.getElementById('forgot-confirm-password').value;
+    if (newPwd !== confirmPwd) {
+      showModalMsg('两次输入的新密码不一致，请检查后重试', 'err');
+      return;
+    }
+    const btn = document.getElementById('btn-forgot-submit');
+    btn.disabled = true;
+    showModalMsg('正在验证验证码并重置密码…', 'ok');
+    try {
+      const res = await sync.resetPasswordWithCode(ident, code, newPwd);
+      clearAccountSecurityForms();
+      stopButtonCooldown('btn-forgot-send', '发送验证码');
+      setForgotView(false);
+      setAuthMode('login');
+      if (res.username) {
+        const uInput = document.getElementById('auth-username');
+        if (uInput) uInput.value = res.username;
+      }
+      showModalMsg(res.message || '密码已重置成功，请使用新密码登录。', 'ok');
+      document.getElementById('auth-password')?.focus();
+    } catch (err) {
+      showModalMsg(err.message || '重置密码失败，请检查验证码后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Account security (signed in): tabs, bind/rebind/unbind email, self change password
+  document.getElementById('account-security-box')?.addEventListener('toggle', (e) => {
+    if (e.target.open) {
+      refreshRecoveryStatus(sync.getSession(), true);
+    }
+  });
+
+  document.querySelectorAll('.sec-tab').forEach((b) => {
+    b.addEventListener('click', () => switchSecurityTab(b.dataset.secTab));
+  });
+
+  document.getElementById('btn-show-rebind')?.addEventListener('click', () => {
+    document.getElementById('unbind-email-form').hidden = true;
+    document.getElementById('bind-email-form').hidden = false;
+    showModalMsg('', '');
+    document.getElementById('bind-current-password')?.focus();
+  });
+
+  document.getElementById('btn-bind-cancel')?.addEventListener('click', () => {
+    document.getElementById('bind-email-form').hidden = true;
+    clearAccountSecurityForms();
+    showModalMsg('', '');
+  });
+
+  document.getElementById('btn-show-unbind')?.addEventListener('click', () => {
+    document.getElementById('bind-email-form').hidden = true;
+    document.getElementById('unbind-email-form').hidden = false;
+    showModalMsg('', '');
+    document.getElementById('unbind-current-password')?.focus();
+  });
+
+  document.getElementById('btn-unbind-cancel')?.addEventListener('click', () => {
+    document.getElementById('unbind-email-form').hidden = true;
+    clearAccountSecurityForms();
+    showModalMsg('', '');
+  });
+
+  document.getElementById('btn-bind-send')?.addEventListener('click', async () => {
+    const curPwd = document.getElementById('bind-current-password').value;
+    const email = document.getElementById('bind-email-input').value.trim();
+    if (!curPwd) {
+      showModalMsg('请先输入当前登录密码以确认身份', 'err');
+      document.getElementById('bind-current-password')?.focus();
+      return;
+    }
+    if (!email) {
+      showModalMsg('请输入要绑定的邮箱地址', 'err');
+      document.getElementById('bind-email-input')?.focus();
+      return;
+    }
+    const btn = document.getElementById('btn-bind-send');
+    btn.disabled = true;
+    showModalMsg('正在校验密码并发送验证码…', 'ok');
+    try {
+      const res = await sync.sendBindEmailCode(curPwd, email);
+      showModalMsg(res.message || '验证码已发送，请查收邮箱。', 'ok');
+      startButtonCooldown('btn-bind-send', res.cooldown_sec || 60, '发送验证码');
+      document.getElementById('bind-email-code')?.focus();
+    } catch (err) {
+      btn.disabled = false;
+      showModalMsg(err.message || '发送验证码失败，请稍后重试', 'err');
+    }
+  });
+
+  document.getElementById('bind-email-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('bind-email-input').value.trim();
+    const code = document.getElementById('bind-email-code').value.trim();
+    const btn = document.getElementById('btn-bind-verify');
+    btn.disabled = true;
+    showModalMsg('正在验证邮箱验证码…', 'ok');
+    try {
+      const res = await sync.verifyBindEmailCode(email, code);
+      const sess = sync.getSession();
+      recoveryCache = {
+        userId: sess ? sess.user_id : null,
+        status: {
+          supported: true,
+          bound: true,
+          email: res.email || email.toLowerCase(),
+          maskedEmail: res.masked_email || sync.maskEmail(email),
+          verifiedAt: res.verified_at || new Date().toISOString()
+        }
+      };
+      renderRecoveryState(recoveryCache.status);
+      document.getElementById('bind-email-input').value = '';
+      clearAccountSecurityForms();
+      stopButtonCooldown('btn-bind-send', '发送验证码');
+      showModalMsg(res.message || '找回邮箱已绑定成功。', 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '绑定失败，请检查验证码后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('unbind-email-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const curPwd = document.getElementById('unbind-current-password').value;
+    const btn = document.getElementById('btn-unbind-submit');
+    btn.disabled = true;
+    showModalMsg('正在验证密码并解绑邮箱…', 'ok');
+    try {
+      const res = await sync.unbindRecoveryEmail(curPwd);
+      const sess = sync.getSession();
+      recoveryCache = {
+        userId: sess ? sess.user_id : null,
+        status: { supported: true, bound: false, email: null, maskedEmail: null, verifiedAt: null }
+      };
+      renderRecoveryState(recoveryCache.status);
+      clearAccountSecurityForms();
+      showModalMsg(res.message || '已解除找回邮箱绑定。', 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '解绑失败，请稍后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('change-pwd-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const curPwd = document.getElementById('chg-current-password').value;
+    const newPwd = document.getElementById('chg-new-password').value;
+    const confirmPwd = document.getElementById('chg-confirm-password').value;
+    if (newPwd !== confirmPwd) {
+      showModalMsg('两次输入的新密码不一致，请检查后重试', 'err');
+      return;
+    }
+    const btn = document.getElementById('btn-chg-pwd-submit');
+    btn.disabled = true;
+    showModalMsg('正在校验当前密码并保存新密码…', 'ok');
+    try {
+      await sync.changePassword(curPwd, newPwd);
+      clearAccountSecurityForms();
+      showModalMsg('密码已修改成功，下次登录请使用新密码。', 'ok');
+    } catch (err) {
+      showModalMsg(err.message || '修改密码失败，请稍后重试', 'err');
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   // Offline backup handlers
@@ -2492,14 +3083,14 @@ function renderAdminUsersTable() {
   const filtered = allUsers.filter((u) => {
     if (hideTest && u.is_test) return false;
     if (!query) return true;
-    const hay = `${u.username || ''} ${u.current_page || ''} ${formatPageLabel(u.current_page)}`.toLowerCase();
+    const hay = `${u.username || ''} ${u.masked_email || ''} ${u.current_page || ''} ${formatPageLabel(u.current_page)}`.toLowerCase();
     return hay.includes(query);
   });
 
   countEl.textContent = `显示 ${filtered.length} / ${allUsers.length} 位`;
 
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">没有匹配的账号记录</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">没有匹配的账号记录</td></tr>';
     return;
   }
 
@@ -2513,9 +3104,19 @@ function renderAdminUsersTable() {
       ? `<div class="adm-state-online">在线学习</div><div class="adm-muted">${escHtml(formatPageLabel(u.current_page))}</div>`
       : `<div class="adm-muted">离线${u.last_seen_at ? ` · ${escHtml(formatRelativeTime(u.last_seen_at))}` : ''}</div>`;
 
+    const emailHtml = u.has_email
+      ? `<div class="adm-email-bound">${escHtml(u.masked_email || '已绑定')}</div>`
+      : `<div class="adm-muted">未绑定</div>`;
+
     const syncHtml = u.synced_keys > 0
       ? `<div class="adm-mono">${u.synced_keys} 项</div><div class="adm-muted">${escHtml(formatRelativeTime(u.last_sync_at))}</div>`
       : `<div class="adm-muted">未同步</div>`;
+
+    const actionHtml = u.is_admin
+      ? '<span class="adm-muted" title="管理员账号禁止远程重置">—</span>'
+      : u.user_id
+        ? `<button type="button" class="btn adm-reset-btn" data-admin-reset-uid="${escHtml(u.user_id)}" data-admin-reset-name="${escHtml(u.username || '')}">重置密码</button>`
+        : '<span class="adm-muted">—</span>';
 
     return `
       <tr>
@@ -2527,11 +3128,94 @@ function renderAdminUsersTable() {
           </div>
         </td>
         <td>${statusHtml}</td>
+        <td>${emailHtml}</td>
         <td>${syncHtml}</td>
         <td class="adm-mono">${escHtml(formatDateTimeShort(u.last_sign_in_at))}</td>
         <td class="adm-mono">${escHtml(formatDateTimeShort(u.created_at))}</td>
+        <td>${actionHtml}</td>
       </tr>`;
   }).join('');
+}
+
+function hideAdminResetPanel() {
+  const panel = document.getElementById('admin-reset-panel');
+  if (!panel) return;
+  panel.hidden = true;
+  panel.innerHTML = '';
+}
+
+function openAdminResetConfirm(userId, username) {
+  const panel = document.getElementById('admin-reset-panel');
+  if (!panel) return;
+  const displayName = username || userId.slice(0, 8);
+  panel.innerHTML = `
+    <div class="admin-reset-head">确认重置账号密码：${escHtml(displayName)}</div>
+    <p class="admin-reset-desc">确认后将立即为 <strong>${escHtml(displayName)}</strong> 生成一次性临时密码，原密码随即失效，云端学习存档不受影响。</p>
+    <div class="admin-reset-actions">
+      <button type="button" class="btn primary sec-btn-sm" id="adm-reset-confirm-btn">确认生成临时密码</button>
+      <button type="button" class="btn sec-btn-sm" id="adm-reset-cancel-btn">取消</button>
+    </div>
+  `;
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  panel.querySelector('#adm-reset-cancel-btn')?.addEventListener('click', hideAdminResetPanel);
+  panel.querySelector('#adm-reset-confirm-btn')?.addEventListener('click', async (ev) => {
+    const sync = window.StudyHubSync;
+    if (!sync || typeof sync.adminResetUserPassword !== 'function') return;
+    const btn = ev.currentTarget;
+    btn.disabled = true;
+    btn.textContent = '正在重置…';
+    showAdminMsg('', '');
+    try {
+      const res = await sync.adminResetUserPassword(userId);
+      renderAdminResetResult(res.username || displayName, res.temp_password || '');
+      showAdminMsg(`已重置 ${res.username || displayName} 的登录密码。`, 'ok');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '确认生成临时密码';
+      showAdminMsg(err.message || '重置密码失败，请稍后重试', 'err');
+    }
+  });
+}
+
+function renderAdminResetResult(username, tempPassword) {
+  const panel = document.getElementById('admin-reset-panel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="admin-reset-head">已重置账号 ${escHtml(username)} 的密码</div>
+    <p class="admin-reset-desc">以下一次性临时密码仅展示一次（关闭后无法再次查看），请复制并发送给该同学，提醒其登录后及时在「账号安全」中修改密码：</p>
+    <div class="temp-pwd-row">
+      <code class="temp-pwd-box" id="adm-temp-pwd-val">${escHtml(tempPassword)}</code>
+      <button type="button" class="btn primary sec-btn-sm" id="adm-copy-temp-pwd">复制临时密码</button>
+    </div>
+    <div class="admin-reset-actions">
+      <button type="button" class="btn sec-btn-sm" id="adm-reset-done-btn">已复制，关闭提示</button>
+    </div>
+  `;
+  panel.hidden = false;
+
+  panel.querySelector('#adm-copy-temp-pwd')?.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(tempPassword);
+        copied = true;
+      }
+    } catch (_) {}
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = tempPassword;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    showAdminMsg(copied ? `已复制 ${username} 的临时密码到剪贴板。` : '请手动选中上方临时密码复制。', 'ok');
+  });
+  panel.querySelector('#adm-reset-done-btn')?.addEventListener('click', hideAdminResetPanel);
 }
 
 function renderAdminDashboard(data) {
@@ -2550,6 +3234,9 @@ function renderAdminDashboard(data) {
   document.getElementById('adm-kpi-24h').textContent = String(Number(s.active_24h) || 0);
   document.getElementById('adm-kpi-7d-sub').textContent = `近 7 日活跃 ${Number(s.active_7d) || 0}`;
   document.getElementById('adm-kpi-synced').textContent = String(Number(s.synced_users) || 0);
+  document.getElementById('adm-kpi-synced-sub').textContent = typeof s.email_bound_users === 'number'
+    ? `含有效存档 · 已绑邮箱 ${s.email_bound_users}`
+    : '含有效存档数据';
 
   const pagesBox = document.getElementById('admin-pages-box');
   const pages = Array.isArray(adminDashboardData.online_pages) ? adminDashboardData.online_pages : [];
@@ -2605,6 +3292,7 @@ async function openAdminModal() {
 
 function closeAdminModal() {
   const modal = document.getElementById('admin-modal');
+  hideAdminResetPanel();
   if (modal && modal.open) modal.close();
   if (location.hash === '#admin') {
     history.replaceState(null, '', location.pathname + location.search);
@@ -2672,6 +3360,7 @@ function initAdminConsole() {
     if (!sync) return;
     const res = await sync.logoutAdmin();
     adminDashboardData = null;
+    hideAdminResetPanel();
     setAdminView('login');
     if (res && res.hadOverride) {
       showAdminMsg('已退出管理员会话。', 'ok');
@@ -2680,6 +3369,14 @@ function initAdminConsole() {
     } else {
       showAdminMsg('已退出管理视图。', 'ok');
     }
+  });
+
+  document.getElementById('admin-user-tbody')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-admin-reset-uid]');
+    if (!btn) return;
+    const uid = btn.getAttribute('data-admin-reset-uid');
+    const uname = btn.getAttribute('data-admin-reset-name') || '';
+    if (uid) openAdminResetConfirm(uid, uname);
   });
 
   document.getElementById('admin-user-search')?.addEventListener('input', renderAdminUsersTable);
