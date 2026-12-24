@@ -956,7 +956,7 @@ kbd {
     <div>
       <div class="scene-kicker">CALCULUS ARCHIVE · 01</div>
       <h1 class="scene-title">高等数学（上）第 1–5 章公式速记手册</h1>
-      <div class="scene-meta">74 组高频公式分级整理 · 遮盖默背 · 闪卡抽背 · 33 题自测与错题本</div>
+      <div class="scene-meta">110 组高频公式分级整理 · 第 1–5 章全覆盖 · 遮盖默背 · 闪卡抽背 · 33 题自测与错题本</div>
     </div>
     <div class="scene-tag">SCENE <b>10</b> / 冰原阵列</div>
   </div>
@@ -1177,6 +1177,17 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{单调有界准则：}', sep: '', rhs: '\\{x_n\\}\\uparrow \\text{ 找上界};\\quad \\{x_n\\}\\downarrow \\text{ 找下界}' }
             ],
             tip: '选择题高频坑：数列严格大于 x_n > y_n，取极限后可能取等号（如 1/n > 0，极限为 0）。'
+          },
+          {
+            id: 'f1-subseq',
+            name: '收敛有界性与奇偶子列充要判据',
+            tier: 'must',
+            source: '真题高频 · 2004-2005上',
+            lines: [
+              { lhs: '\\{x_n\\} \\text{ 收敛}', sep: '\\implies', rhs: '\\{x_n\\} \\text{ 有界（逆命题不成立，如 } (-1)^n \\text{）}' },
+              { lhs: '\\lim_{n\\to\\infty} x_n = A', sep: '\\iff', rhs: '\\lim_{n\\to\\infty} x_{2n} = \\lim_{n\\to\\infty} x_{2n+1} = A' }
+            ],
+            tip: '奇偶子列互补覆盖全部项，同极限才充要；仅凭 x_{3n-1} 与 x_{3n+1} 同极限（漏掉 x_{3n}）或仅知数列有界，均不能推出收敛；若存在两子列极限不等，则原数列发散。'
           }
         ]
       },
@@ -1207,10 +1218,21 @@ const BASE_CHAPTERS = [
             tier: 'must',
             lines: [
               { lhs: '\\text{第一步：在哪找？}', sep: '\\to', rhs: '\\text{无定义点（分母为 0 等）} + \\text{分段点}' },
-              { lhs: '\\text{第一类（左右极限都存在）}', sep: '\\to', rhs: '\\begin{cases} f(x_0+0)=f(x_0-0) & \\text{可去间断点} \\\\ f(x_0+0)\\neq f(x_0-0) & \\text{跳跃间断点} \\end{cases}' },
+              { lhs: '\\text{第一类（左右极限都存在）}', sep: '\\to', rhs: '\\begin{cases} f(x_0+0)=f(x_0-0)\\neq f(x_0)\\text{（或无定义）} & \\text{可去间断点} \\\\ f(x_0+0)\\neq f(x_0-0) & \\text{跳跃间断点} \\end{cases}' },
               { lhs: '\\text{第二类（至少一侧不存在）}', sep: '\\to', rhs: '\\begin{cases} \\text{至少一侧为 }\\infty & \\text{无穷间断点} \\\\ \\text{其他（如 }\\sin\\frac{1}{x}\\text{）} & \\text{振荡间断点} \\end{cases}' }
             ],
-            tip: '别漏掉分段点！判断类型永远只看左极限 f(x_0-0) 和右极限 f(x_0+0)，跟该点函数值本身无关。'
+            tip: '别漏掉分段点！可去间断点除左右极限存在且相等外，还须该点无定义或极限值不等于 f(x_0)（若三者全相等则连续）；左右极限不等为跳跃间断点，至少一侧不存在为第二类间断点。'
+          },
+          {
+            id: 'f1-join',
+            name: '分段函数连续性与拼接点待定常数',
+            tier: 'apply',
+            source: '真题高频 · 2015-2016上',
+            lines: [
+              { lhs: 'f(x) \\text{ 在分段点 } x_0 \\text{ 连续}', sep: '\\iff', rhs: '\\lim_{x\\to x_0^{-}} f(x) = \\lim_{x\\to x_0^{+}} f(x) = f(x_0)' },
+              { lhs: '\\text{分段函数之和 } F(x)=f(x)+g(x)', sep: '\\to', rhs: '\\text{合并全部断点重写分段，在每个断点令 } F(x_0^{-})=F(x_0^{+})=F(x_0)' }
+            ],
+            tip: '求含参分段函数（或两分段函数之和，如 2015-2016上）在实轴连续的待定常数时，先把全部断点排序重划子区间，再逐个断点核对左极限、右极限与该点函数值相等。'
           },
           {
             id: 'f1-ivt',
@@ -1295,7 +1317,7 @@ const BASE_CHAPTERS = [
             tier: 'must',
             lines: [
               { lhs: '(\\arcsin x)\' = \\frac{1}{\\sqrt{1-x^2}},\\qquad (\\arccos x)\'', sep: '=', rhs: '-\\frac{1}{\\sqrt{1-x^2}}' },
-              { lhs: '(\\arctan x)\' = \\frac{1}{1+x^2},\\qquad (\\operatorname{arccot} x)\'', sep: '=', rhs: '-\\frac{1}{1+x^2}}' }
+              { lhs: '(\\arctan x)\' = \\frac{1}{1+x^2},\\qquad (\\operatorname{arccot} x)\'', sep: '=', rhs: '-\\frac{1}{1+x^2}' }
             ],
             tip: 'arcsin 分母带根号且是减号 √(1-x²)；arctan 分母无根号且是加号 1+x²。正反双向必须秒认！'
           },
@@ -1314,27 +1336,88 @@ const BASE_CHAPTERS = [
       },
       {
         id: 'ch2-rules-param',
-        title: '反函数、参数方程求导与微分关系链',
-        summary: '参数方程二阶导数是高频易错重灾区；一元函数的可微/可导/连续/极限关系链是概念选择题常客。',
+        title: '导数定义、复合/隐式/对数/参数求导与切法线',
+        summary: '覆盖分段点可导判定、二阶复合与隐函数求导、幂指对数求导、切法线、反函数及参数方程二阶导，完整打通第 2 章核心计算题型。',
         curation: [
-          '微分四则运算与导数四则运算完全同形，只需记住「一阶微分形式不变性 dy = f\'(x)dx」即可，无需单独死背。'
+          '微分四则运算与导数四则运算完全同形，只需记住「一阶微分形式不变性 dy = f\'(x)dx」即可，无需单独死背。',
+          '反函数、隐函数与参数方程求导均需先核对分母非零条件；切线斜率为 0 时法线单独写成竖直直线 x = x_0。'
         ],
         examples: [
           {
             label: '线性近似典型例题',
             latex: '\\sqrt{2} = f(1.96 + 0.04) \\approx \\sqrt{1.96} + \\frac{1}{2\\sqrt{1.96}}\\cdot 0.04 = 1.4 + \\frac{0.04}{2.8}',
             explain: '选一个离目标最近、且开方/三角值好算的基准点 x_0，直接代入 f(x_0)+f\'(x_0)Δx。'
+          },
+          {
+            label: '隐函数二阶导数例题（2019-2020上）',
+            latex: 'y=\\tan(x+y) \\implies y\'=-\\csc^2(x+y),\\quad y\'\'=-2\\csc^2(x+y)\\cot^3(x+y)=-\\frac{2(1+y^2)}{y^5}',
+            explain: '两边对 x 求导解出 y\' 与 1+y\'=-cot²(x+y)（须 tan(x+y)≠0），再对一阶关系式二次求导并回代化简。'
           }
         ],
         items: [
           {
+            id: 'f2-definition',
+            name: '导数定义、左右差商与分段点可导判定',
+            tier: 'must',
+            source: '真题高频 · 2024-2025上A',
+            lines: [
+              { lhs: 'f\'(x_0)', sep: '=', rhs: '\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0)}{h} = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}' },
+              { lhs: 'f \\text{ 在分段点 } x_0 \\text{ 可导}', sep: '\\iff', rhs: 'f\'_{-}(x_0) = f\'_{+}(x_0) \\quad (\\text{先验连续 } f(x_0^{-})=f(x_0^{+})=f(x_0))' }
+            ],
+            tip: '分段点可导必须先验连续再用定义核对左右差商相等（如 2024-2025上A 第四题先证 x=1 连续且 f\'_-(1)=f\'_+(1)=-1）；遇抽象极限如 lim n·f(2/n)（已知 f(0)=0）直接凑导数定义得 2f\'(0)。'
+          },
+          {
+            id: 'f2-chain2',
+            name: '复合函数一、二阶链式求导法则',
+            tier: 'must',
+            source: '真题高频 · 2017-2018上',
+            lines: [
+              { lhs: '\\big[f(\\varphi(x))\\big]\'', sep: '=', rhs: 'f\'(\\varphi(x))\\cdot \\varphi\'(x)' },
+              { lhs: '\\big[f(\\varphi(x))\\big]\'\'', sep: '=', rhs: 'f\'\'(\\varphi(x))\\cdot[\\varphi\'(x)]^2 + f\'(\\varphi(x))\\cdot \\varphi\'\'(x)' }
+            ],
+            tip: '二阶复合求导最易丢掉 [φ\'(x)]² 的平方或漏写后项 f\'(φ)·φ\'\'（如 2017-2018上 求 [f((ln x)/x)]\'\'）；牢记一阶导是乘积，二阶先按乘法法则拆两项再对 f\'(φ(x)) 用一次链式法则。'
+          },
+          {
+            id: 'f2-implicit',
+            name: '隐函数两次求导与分母非零条件',
+            tier: 'apply',
+            source: '真题高频 · 2019-2020上',
+            lines: [
+              { lhs: 'F(x,y)=0 \\text{ 两边对 } x \\text{ 求导}', sep: '\\to', rhs: '\\text{视 } y=y(x) \\text{ 解出 } y\' \\quad (\\text{须 } y\' \\text{ 的系数 } \\neq 0)' },
+              { lhs: '\\text{二阶导 } y\'\'', sep: '\\to', rhs: '\\text{对一阶导等式再对 } x \\text{ 求导，将 } y\' \\text{ 回代并结合原方程化简}' }
+            ],
+            tip: '求某具体点 (x_0, y_0) 处的 y\', y\'\' 时，每次求导完直接代数字最快；求解析式时务必确认解出 y\' 与 y\'\' 时的分母非零，避免把未化简的 y\' 留在结果中。'
+          },
+          {
+            id: 'f2-logdiff',
+            name: '正底数幂指函数对数求导法',
+            tier: 'apply',
+            source: '真题高频 · 2024-2025上A',
+            lines: [
+              { lhs: 'y = u(x)^{v(x)} \\quad (u(x)>0)', sep: '\\implies', rhs: '\\ln y = v(x)\\ln u(x) \\implies \\frac{y\'}{y} = v\'\\ln u + v\\frac{u\'}{u}' },
+              { lhs: '\\big[u(x)^{v(x)}\\big]\'', sep: '=', rhs: 'u(x)^{v(x)}\\left[v\'(x)\\ln u(x) + \\frac{v(x)u\'(x)}{u(x)}\\right]' }
+            ],
+            tip: '适用前提是底数 u(x) > 0（如 y=(ln x)^{e^x} 要求 x > 1）；多项连乘除、带根式求导也适用取对数化乘除为加减，最后一步切勿忘记把左边的 y 乘回右端！'
+          },
+          {
+            id: 'f2-tangent',
+            name: '切线与法线方程（零斜率单列）',
+            tier: 'must',
+            source: '真题高频 · 2016-2017上',
+            lines: [
+              { lhs: '\\text{过 } (x_0,y_0) \\text{ 切线方程}', sep: ':', rhs: 'y - y_0 = f\'(x_0)(x - x_0)' },
+              { lhs: '\\text{法线方程}', sep: ':', rhs: '\\begin{cases} y - y_0 = -\\frac{1}{f\'(x_0)}(x - x_0), & f\'(x_0)\\neq 0 \\\\ x = x_0, & f\'(x_0) = 0 \\end{cases}' }
+            ],
+            tip: '当 f\'(x_0)=0 时切线为 y=y_0、法线为 x=x_0，切忌把 0 写入分母；若切线竖直（导数为 ∞）则切线 x=x_0、法线 y=y_0；两曲线在同一点相切即函数值与一阶导均相等。'
+          },
+          {
             id: 'f2-inv-rule',
-            name: '反函数求导法则',
+            name: '反函数求导法则（导数非零条件）',
             tier: 'must',
             lines: [
-              { lhs: 'y=f(x) \\text{ 的反函数 } x=\\varphi(y) \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)}' }
+              { lhs: 'y=f(x) \\text{ 严格单调且 } f\'(x)\\neq 0 \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)} \\quad (f\'(x)\\neq 0)' }
             ],
-            tip: '求反函数一阶导只需倒数；若题目要求反函数二阶导 x\'\'(y)，别忘对 x 求导后还要再乘一次 dx/dy = 1/f\'(x)！'
+            tip: '反函数在 y=f(x) 处可导须满足原函数严格单调连续且 f\'(x) ≠ 0；若题目要求反函数二阶导 x\'\'(y) = -f\'\'(x)/[f\'(x)]³，别忘对 x 求导后再乘 dx/dy = 1/f\'(x)！'
           },
           {
             id: 'f2-param-1',
@@ -1425,6 +1508,17 @@ const BASE_CHAPTERS = [
               { lhs: '(uv)^{(n)}', sep: '=', rhs: '\\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}' }
             ],
             tip: '形式与二项式定理完全一致，0 阶导就是函数本身。永远把多项式设为 v！'
+          },
+          {
+            id: 'f2-log-n',
+            name: '对数函数 ln(ax+b) 的 n 阶导数与阶乘偏移',
+            tier: 'apply',
+            source: '真题高频 · 2010-2011上',
+            lines: [
+              { lhs: '\\big[\\ln(ax+b)\\big]^{(n)} \\quad (n \\ge 1)', sep: '=', rhs: '\\frac{(-1)^{n-1} a^n (n-1)!}{(ax+b)^n}' },
+              { lhs: '(\\ln x)^{(n)}', sep: '=', rhs: '\\frac{(-1)^{n-1}(n-1)!}{x^n} \\implies (\\ln x)^{(n)}\\big|_{x=1} = (-1)^{n-1}(n-1)!' }
+            ],
+            tip: '切勿与 1/(ax+b) 的 n 阶导混淆：对数求 1 阶导变为 a/(ax+b) 后再求 n-1 阶导，因此符号是 (-1)^{n-1}、阶乘是 (n-1)!、分母次幂是 n（比有理分式整体退 1 阶）。'
           }
         ]
       }
@@ -1581,6 +1675,75 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{皮亚诺（极限用）}', sep: ':', rhs: 'R_n(x)=o((x-x_0)^n)' }
             ],
             tip: '口诀：算极限用皮亚诺（局部、展开到分母同阶），证不等式或中值题用拉格朗日（整体带 ξ）。'
+          }
+        ]
+      },
+      {
+        id: 'ch3-analysis',
+        title: '洛必达法则与函数性态分析（极值、凹凸与渐近线）',
+        summary: '补齐第 3 章导数应用高频解答题核心：未定式洛必达与失效避坑、极值最值与方程根数讨论、凹凸拐点变号判据及三类渐近线。',
+        curation: [
+          '洛必达仅在 0/0 或 ∞/∞ 且导数比极限存在（或为 ∞）时生效，先用等价无穷小、提非零因子或泰勒化简可大幅降低算错率。',
+          '找极值必须分辨驻点、不可导点和闭区间端点；找拐点不能只查 f\'\'=0，还要查 f\'\' 不存在点且必须验证左右二阶导变号。'
+        ],
+        examples: [
+          {
+            label: '极值与实根个数典型例题（2025-2026上A）',
+            latex: 'g(x)=\\ln x-ax\\ (x>0),\\quad g\'(x)=\\frac{1-ax}{x} \\implies g_{\\max}=g\\left(\\frac{1}{a}\\right)=-\\ln(ae)',
+            explain: '两端极限 lim_{x→0^+}g(x)=lim_{x→+∞}g(x)=-∞；故 a>1/e 时无实根，a=1/e 时 1 根 (x=e)，0<a<1/e 时由零点定理与严格单调性有 2 根。'
+          },
+          {
+            label: '二阶导不存在点成为拐点例题（2019-2020上 校注）',
+            latex: 'y=(x-2)^{\\frac{5}{3}}-\\frac{5}{9}x^2 \\implies y\'\'=\\frac{10}{9}\\left(\\frac{1}{\\sqrt[3]{x-2}}-1\\right)\\ (x\\neq 2)',
+            explain: '分界点为 x=2（y\'\' 不存在但连续）和 x=3（y\'\'=0）；y\'\' 在 (-∞,2) 负、(2,3) 正、(3,+∞) 负，因此两处均变号，拐点为 (2, -20/9) 与 (3, -4)！'
+          }
+        ],
+        items: [
+          {
+            id: 'f3-hopital',
+            name: '洛必达法则及失效条件',
+            tier: 'must',
+            source: '真题高频 · 2025-2026上A',
+            lines: [
+              { lhs: '\\frac{0}{0}\\text{ 或 }\\frac{\\infty}{\\infty}\\text{ 型且 }\\lim\\frac{f\'(x)}{g\'(x)}=A\\text{（或 }\\infty\\text{）}', sep: '\\implies', rhs: '\\lim\\frac{f(x)}{g(x)}=\\lim\\frac{f\'(x)}{g\'(x)}' },
+              { lhs: '\\text{其他未定式转化}', sep: '\\to', rhs: '0\\cdot\\infty\\text{ 取倒数};\\ \\infty-\\infty\\text{ 通分/提公因式};\\ 0^0,\\infty^0,1^\\infty\\text{ 化为 }e^{\\ln(\\cdot)}' }
+            ],
+            tip: '三大失效避坑：①每次求导前必核对仍为 0/0 或 ∞/∞；②若 lim f\'/g\' 振荡不存在（如 (x+sin x)/x）不代表原极限不存在，改用抓大头；③含多步高次相消优先改用泰勒展开（如 2025-2026上A 第一题令 t=1/x 展开 ln(1+t) 得 1/2）。'
+          },
+          {
+            id: 'f3-extrema',
+            name: '单调性、极值、闭区间最值与方程根数',
+            tier: 'must',
+            source: '真题高频 · 2025-2026上A',
+            lines: [
+              { lhs: '\\text{极值候选点（须全查）}', sep: ':', rhs: '\\text{驻点 } f\'(x_0)=0 \\text{ 与不可导点，看 } f\' \\text{ 左右变号}' },
+              { lhs: '\\text{二阶导判别与闭区间最值}', sep: ':', rhs: 'f\'(x_0)=0,\\ f\'\'(x_0)>0\\text{ 极小（}<0\\text{ 极大）};\\ [a,b]\\text{ 最值必并入端点 } f(a),f(b)' },
+              { lhs: '\\text{讨论方程 } g(x)=0 \\text{ 根数}', sep: '\\to', rhs: '\\text{划单调区间} + \\text{比较极值与端点/无穷极限符号} + \\text{零点定理}' }
+            ],
+            tip: '务必分辨驻点、不可导点（如 |x| 在 0 点取极小）与区间端点（端点不叫极值点但可能是最值点）；当 f\'\'(x_0)=0 时二阶判别法失效，须回退一阶导左右变号判定。'
+          },
+          {
+            id: 'f3-inflection',
+            name: '凹凸区间与拐点的变号判据',
+            tier: 'apply',
+            source: '真题高频 · 2019-2020上',
+            lines: [
+              { lhs: 'f\'\'(x)>0\\text{（下凹）};\\quad f\'\'(x)<0\\text{（上凸）}', sep: '\\implies', rhs: '\\text{分界点同时查 } f\'\'(x)=0 \\text{ 与 } f\'\'(x) \\text{ 不存在点}' },
+              { lhs: '(x_0, f(x_0)) \\text{ 为曲线拐点}', sep: '\\iff', rhs: 'f \\text{ 在 } x_0 \\text{ 连续，且 } f\'\'(x) \\text{ 在 } x_0 \\text{ 两侧异号}' }
+            ],
+            tip: '不能仅凭 f\'\'(x_0)=0 定拐点（如 y=x⁴ 在 x=0 处二阶导不变号，不是拐点）；也绝不能漏查二阶导不存在但函数连续的点（见上方 2019-2020上 例题），拐点必须写成坐标形式 (x_0, f(x_0))。'
+          },
+          {
+            id: 'f3-asymptote',
+            name: '铅直、水平与斜渐近线求法',
+            tier: 'must',
+            source: '真题高频 · 2023-2024上B',
+            lines: [
+              { lhs: '\\text{铅直（查无定义点）}', sep: ':', rhs: '\\lim_{x\\to x_0^{+}} f(x)=\\infty \\text{ 或 } \\lim_{x\\to x_0^{-}} f(x)=\\infty \\implies x=x_0' },
+              { lhs: '\\text{水平（分 } \\pm\\infty \\text{）}', sep: ':', rhs: '\\lim_{x\\to +\\infty\\text{ 或 }-\\infty} f(x)=c \\implies y=c' },
+              { lhs: '\\text{斜渐近线 } y=kx+b', sep: ':', rhs: 'k=\\lim_{x\\to \\pm\\infty}\\frac{f(x)}{x}\\ (\\neq 0),\\quad b=\\lim_{x\\to \\pm\\infty}[f(x)-kx]' }
+            ],
+            tip: '遇 e^x、arctan x、√(x²) 时务必分 x→+∞ 与 x→-∞ 两侧分别求；同一方向已有水平渐近线则无斜渐近线（如 2023-2024上B 求 y=x ln(e+1/x) 得 k=1, b=1/e，斜渐近线 y=x+1/e）。'
           }
         ]
       }
@@ -1747,6 +1910,28 @@ const BASE_CHAPTERS = [
               { lhs: '\\int_a^b f(x)\\,dx = F(b) - F(a),\\qquad \\left(\\int_a^x f(t)\\,dt\\right)\'', sep: '=', rhs: 'f(x)' }
             ],
             tip: '只要 f(x) 连续，变上限函数一定可导且导数就是 f(x)；原函数一定存在。'
+          },
+          {
+            id: 'f4-constant',
+            name: '含定积分常数的函数方程求解法',
+            tier: 'apply',
+            source: '真题高频 · 2024-2025上B',
+            lines: [
+              { lhs: 'f(x)=g(x)+\\int_a^b f(t)w(t)\\,dt', sep: '\\to', rhs: '\\text{令常数 } C=\\int_a^b f(t)w(t)\\,dt,\\quad f(x)=g(x)+C' },
+              { lhs: '\\text{两边乘 } w(x) \\text{ 再在 } [a,b] \\text{ 积分}', sep: '\\implies', rhs: 'C = \\int_a^b [g(t)+C]w(t)\\,dt \\implies \\text{解线性方程得 } C' }
+            ],
+            tip: '定积分上下限均为常数时，整个积分只是待定常数 C！回代进定义式即可列出关于 C 的一元一次方程（如 2024-2025上B 第八题令 a=∫_0^π f(x)cos(x/2)dx，解得 a=-π/2）。'
+          },
+          {
+            id: 'f4-bound',
+            name: '定积分估值与导数上界不等式证明',
+            tier: 'apply',
+            source: '真题高频 · 2022-2023上',
+            lines: [
+              { lhs: 'm\\le f(x)\\le M\\text{ 于 }[a,b]', sep: '\\implies', rhs: 'm(b-a)\\le \\int_a^b f(x)\\,dx\\le M(b-a),\\quad \\left|\\int_a^b f\\,dx\\right|\\le \\int_a^b |f|\\,dx' },
+              { lhs: 'f(a)=f(b)=0,\\ f\'\\in C[a,b]', sep: '\\implies', rhs: '\\left|\\int_a^b f(x)\\,dx\\right| \\le \\frac{(b-a)^2}{4}\\max_{x\\in[a,b]}|f\'(x)|' }
+            ],
+            tip: '端点为 0 的积分导数上界证明（如 2022-2023上 第九题），固定套路是在中点 (a+b)/2 拆两段积分，分别用拉格朗日中值定理写成 f\'(ξ₁)(x-a) 与 f\'(ξ₂)(x-b)，取绝对值提 max|f\'| 积出 (b-a)²/4！'
           }
         ]
       },
@@ -1878,6 +2063,28 @@ const BASE_CHAPTERS = [
               { lhs: '\\int_0^{+\\infty} e^{-kx}\\,dx \\quad (k > 0)', sep: '=', rhs: '\\frac{1}{k}' }
             ],
             tip: '反常积分 = 定积分 + 极限！遇到瑕积分（如区间内部有分母为 0 的点）务必在瑕点处拆成两段分别取极限，绝不能直接牛顿-莱布尼茨跨过去！'
+          },
+          {
+            id: 'f4-reflect',
+            name: '区间反射恒等式与对称配对求积分',
+            tier: 'apply',
+            source: '真题高频 · 2024-2025上A',
+            lines: [
+              { lhs: '\\int_a^b f(x)\\,dx \\quad (\\text{令 } t=a+b-x)', sep: '=', rhs: '\\int_a^b f(a+b-x)\\,dx = \\frac{1}{2}\\int_a^b [f(x)+f(a+b-x)]\\,dx' },
+              { lhs: '\\text{经典配对 } \\int_0^{\\frac{\\pi}{4}}\\ln(1+\\tan x)\\,dx', sep: '=', rhs: '\\frac{1}{2}\\int_0^{\\frac{\\pi}{4}}\\ln 2\\,dx = \\frac{\\pi}{8}\\ln 2' }
+            ],
+            tip: '看到原函数难积的定积分（尤其 [0, π/2]、[0, π/4] 或 [a, b]），令 t=a+b-x 与原式相加得 2I！在 [0, π/4] 配 tan(π/4 - x)=(1-tan x)/(1+tan x) 一秒消去 tan x（2024-2025上A 第八题）。'
+          },
+          {
+            id: 'f4-improper-p',
+            name: '无穷限与瑕点的 p-判别尺及瑕点拆算',
+            tier: 'must',
+            source: '真题高频 · 2021-2022上',
+            lines: [
+              { lhs: '\\text{无穷限 } \\int_a^{+\\infty} \\frac{dx}{x^p}\\ (a>0)', sep: ':', rhs: 'p > 1 \\text{ 收敛};\\quad p \\le 1 \\text{ 发散}' },
+              { lhs: '\\text{瑕积分 } \\int_a^b \\frac{dx}{(x-a)^p} \\text{ 或 } \\int_a^b \\frac{dx}{(b-x)^p}', sep: ':', rhs: 'p < 1 \\text{ 收敛};\\quad p \\ge 1 \\text{ 发散（与无穷限相反!）}' }
+            ],
+            tip: '口诀：无穷远 p>1 收，有限瑕点 p<1 收！算 ∫_0^1 ln(1-x²)dx 等端点瑕积分必先取 c→1^- 的极限再凑 (c-1)ln(1-c)→0（2021-2022上 正确结果为 2 ln 2 - 2，原函数莫漏 -x 负号）。'
           }
         ]
       },
@@ -1899,13 +2106,24 @@ const BASE_CHAPTERS = [
         items: [
           {
             id: 'f4-polar-area',
-            name: '极坐标面积公式',
+            name: '极坐标面积公式（只扫一遍防重复）',
             tier: 'must',
             source: '活页纸加框',
             lines: [
-              { lhs: 'S', sep: '=', rhs: '\\boxed{\\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2(\\theta)\\,d\\theta} \\quad (\\text{闭曲线取 } [0, 2\\pi])' }
+              { lhs: 'S', sep: '=', rhs: '\\boxed{\\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2(\\theta)\\,d\\theta} \\quad (\\text{须使曲线仅扫过一遍})' }
             ],
-            tip: '千万别漏系数 1/2！心形线、双纽线等对称图形先找对称轴算一瓣再翻倍，避免 r<0 算错区间。'
+            tip: '千万别漏系数 1/2！极坐标面积务必确认 r(θ)≥0 且图形只扫一遍（如圆 r=2a cos θ 只需 θ∈[-π/2, π/2]，扫 [0, 2π] 会算两遍）；心形线、双纽线先找对称轴算一瓣再翻倍最稳。'
+          },
+          {
+            id: 'f4-area',
+            name: '分段与两曲线围成平面图形面积',
+            tier: 'must',
+            source: '真题高频 · 2024-2025上B',
+            lines: [
+              { lhs: '\\text{X-型 } [a,b]\\text{ 区域面积}', sep: '=', rhs: '\\int_a^b |y_{\\text{上}}(x) - y_{\\text{下}}(x)|\\,dx' },
+              { lhs: '\\text{Y-型 } [c,d]\\text{ 区域面积}', sep: '=', rhs: '\\int_c^d |x_{\\text{右}}(y) - x_{\\text{左}}(y)|\\,dy' }
+            ],
+            tip: '先联立求全部交点并画草图定上下/左右边界！若曲线在区间内相交或位于 x 轴下方（如 2024-2025上B 第七题 f(x)≤0），必须分段或加负号保证面积微元非负，优先选不分段的坐标轴。'
           },
           {
             id: 'f4-arc-len',
@@ -1925,7 +2143,40 @@ const BASE_CHAPTERS = [
             lines: [
               { lhs: 'V_x', sep: '=', rhs: '\\int_{x_1}^{x_2} \\pi y^2\\,dx' }
             ],
-            tip: '两曲线 y_上 ≥ y_下 ≥ 0 围成区域绕 x 轴旋转时，注意是 π∫(y_上² - y_下²)dx，不是 (y_上 - y_下)²！'
+            tip: '两曲线 y_上 ≥ y_下 ≥ 0 围成区域绕 x 轴旋转时，注意是 π∫(y_上² - y_下²)dx，不是 (y_上 - y_下)²；图形跨轴时防重复计体积见下条垫片与柱壳法。'
+          },
+          {
+            id: 'f4-washer',
+            name: '垫片法与柱壳法（严防跨轴重复计体积）',
+            tier: 'must',
+            source: '真题高频 · 2013-2014上',
+            lines: [
+              { lhs: '\\text{垫片法（绕 } x \\text{ 轴，} 0\\le y_1\\le y_2\\text{）}', sep: ':', rhs: 'V_x = \\pi\\int_a^b \\big(y_2^2 - y_1^2\\big)\\,dx' },
+              { lhs: '\\text{柱壳法（绕 } y \\text{ 轴，} 0\\le a<b\\text{）}', sep: ':', rhs: 'V_y = 2\\pi\\int_a^b x\\,|y_2(x)-y_1(x)|\\,dx = \\pi\\int_c^d \\big(x_2^2 - x_1^2\\big)\\,dy' }
+            ],
+            tip: '旋转截面必防跨轴重复！若图形跨越旋转轴（如 2013-2014上 第八题跨 y 轴），左右旋转体会重叠，绝不能把两侧直接相加，须按 y 取最大外半径包络；绕直线 x=x_0 旋转时柱壳半径改为 |x-x_0|。'
+          },
+          {
+            id: 'f4-parametric',
+            name: '参数曲线的弧长、面积与旋转体体积',
+            tier: 'apply',
+            source: '真题高频 · 2009-2010上',
+            lines: [
+              { lhs: '\\text{参数弧长 } (\\alpha\\le t\\le \\beta)', sep: ':', rhs: 'L = \\int_\\alpha^\\beta \\sqrt{[\\varphi\'(t)]^2 + [\\psi\'(t)]^2}\\,dt' },
+              { lhs: '\\text{参数面积与绕 } x \\text{ 轴体积}', sep: ':', rhs: 'S = \\int_\\alpha^\\beta |y(t)\\,x\'(t)|\\,dt,\\qquad V_x = \\pi\\int_\\alpha^\\beta y^2(t)\\,|x\'(t)|\\,dt' }
+            ],
+            tip: '用 dx=x\'(t)dt 代换时务必核对下限对应较小 x、上限对应较大 x（避免面积或体积算负）；经典摆线 x=a(t-sin t), y=a(1-cos t) 第一拱 (0≤t≤2π) 弧长为 8a，绕 x 轴体积为 5π²a³（2009-2010上）。'
+          },
+          {
+            id: 'f4-physics',
+            name: '变力做功与静水压力微元法',
+            tier: 'skim',
+            source: '真题高频 · 2019-2020上',
+            lines: [
+              { lhs: '\\text{变力与抽水做功微元}', sep: ':', rhs: 'W = \\int_a^b F(x)\\,dx,\\qquad dW = \\rho g\\,A(x)\\,h(x)\\,dx' },
+              { lhs: '\\text{竖直薄板静水压力微元}', sep: ':', rhs: 'P = \\int_a^b \\rho g\\,h(x)\\,w(x)\\,dx \\quad (h\\text{ 为水深，}w\\text{ 为水平宽})' }
+            ],
+            tip: '物理微元四步：建坐标系 → 写坐标 x 处水深/提升距离 h(x) 与宽度 w(x)（或截面积 A(x)）→ 写 dP 或 dW → 定上下限积分；如 2019-2020上 半径 2m 半圆薄板（底边深 4m）得 P=ρg(8π - 16/3)。'
           },
           {
             id: 'f4-pappus',
@@ -1967,21 +2218,26 @@ const BASE_CHAPTERS = [
     id: 'ch5',
     num: '第 5 章',
     title: '无穷级数',
-    badge: '持续更新',
+    badge: '5.1–5.6',
     modules: [
       {
         id: 'ch5-positive-series',
-        title: '常用基准级数与正项级数审敛法（5.1–5.2）',
-        summary: '审敛法背诵的核心不是背文字，而是“看通项长相 3 秒选对判别法”！先牢记三大基准级数，再用比较/比值/根值对号入座。',
+        title: '基准级数、正项审敛、裂项放缩与余项估阶（5.1–5.2）',
+        summary: '审敛法背诵的核心不是背文字，而是“看通项长相 3 秒选对判别法”！先牢记三大基准级数，再用比较/比值/根值及裂项放缩、泰勒估阶对号入座。',
         curation: [
-          '5.1–5.2 节核心考点已完整收录，重点掌握对数 p-级数与比值法/根值法的选法特征。',
-          '最新补充的 5.3 交错级数（莱布尼茨、绝对/条件收敛）与 5.4 幂级数核心已合并到下一节，随时切换查看与抽背。'
+          '5.1–5.2 节核心考点与真题高频证明套路（裂项部分和、拉格朗日几何上界、泰勒余项估阶）已完整收录。',
+          '5.3–5.6（交错级数、幂级数、泰勒展开与欧拉公式、傅里叶级数）均已按系统课 9 课与历届真题完整补齐至后续模块。'
         ],
         examples: [
           {
             label: '正项级数 3 秒选法决策树',
             latex: '\\text{含 } n! / c^n \\to \\text{比值法};\\quad \\text{含 } (\\cdots)^n / n^n \\to \\text{根值法};\\quad \\text{分式/等价无穷小} \\to \\text{极限比较配 } p\\text{-级数}',
             explain: '做题前先瞄一眼通项是否趋于 0：若 lim u_n ≠ 0，不用任何审敛法，直接判定发散！'
+          },
+          {
+            label: '递推放缩出几何上界（2024-2025上A 第九题）',
+            latex: 'g(x)=\\ln f(x),\\ |g\'(x)|<m<1 \\implies |a_n-a_{n-1}|\\le m|a_{n-1}-a_{n-2}|\\le m^{n-1}|a_1-a_0|',
+            explain: '由拉格朗日中值定理递推放缩到公比 0<m<1 的收敛等比级数，立刻由比较审敛法证得 ∑(a_n - a_{n-1}) 绝对收敛。'
           }
         ],
         items: [
@@ -2023,33 +2279,75 @@ const BASE_CHAPTERS = [
               { lhs: '\\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\rho', sep: '\\implies', rhs: '\\begin{cases} \\rho < 1 & \\text{收敛} \\\\ \\rho > 1 & \\text{发散（且 } u_n\\to+\\infty\\text{）} \\\\ \\rho = 1 & \\text{无法判断} \\end{cases}' }
             ],
             tip: '蓝笔触发词：通项带整体 n 次方、复杂 a^n、n^n 时用根值法，直接把外层 n 次幂剥掉！'
+          },
+          {
+            id: 'f5-telescope',
+            name: '裂项相消、部分和判敛与有界乘子绝对收敛',
+            tier: 'apply',
+            source: '真题高频 · 2023-2024上B / 2024-2025上A',
+            lines: [
+              { lhs: '\\sum_{n=1}^{\\infty}(u_n - u_{n-1}) \\text{ 的部分和}', sep: '=', rhs: 'S_n = u_n - u_0 \\quad (\\text{收敛} \\iff \\lim_{n\\to\\infty} u_n \\text{ 存在})' },
+              { lhs: '|u_n|\\le M \\text{ 且正项级数 } \\sum v_n \\text{ 收敛}', sep: '\\implies', rhs: '|u_n v_n| \\le M v_n \\implies \\sum u_n v_n \\text{ 绝对收敛}' }
+            ],
+            tip: '遇 ∑(u_n - u_{n-1}) 先写部分和 S_n=u_n - u_0：收敛即知 {u_n} 收敛有界，再乘收敛正项级数 v_n 由比较法得绝对收敛（2023-2024上B 第九题）；遇压缩递推可用拉格朗日中值定理放缩出几何上界（见上例）。'
+          },
+          {
+            id: 'f5-majorant',
+            name: '泰勒余项估阶与抽象函数级数绝对收敛',
+            tier: 'apply',
+            source: '真题高频 · 2025-2026上A',
+            lines: [
+              { lhs: 'f \\text{ 在 } 0 \\text{ 邻域二阶连续可导，}\\lim_{x\\to 0}\\frac{f(x)}{x}=0', sep: '\\implies', rhs: 'f(0)=f\'(0)=0,\\quad f\\left(\\frac{1}{n}\\right)=\\frac{f\'\'(0)}{2n^2}+o\\left(\\frac{1}{n^2}\\right)' },
+              { lhs: '\\text{配 } p\\text{-级数比较}', sep: '\\implies', rhs: '\\left|f\\left(\\frac{1}{n}\\right)\\right|\\le \\frac{C}{n^2}\\ (n\\ge N) \\implies \\sum_{n=1}^{\\infty} f\\left(\\frac{1}{n}\\right) \\text{ 绝对收敛}' }
+            ],
+            tip: '把 1/n 看作趋于 0 的 x，先由极限推出 f(0)=0 与 f\'(0)=0，再用带皮亚诺余项的二阶泰勒展开估出 |f(1/n)| = O(1/n²) 阶，对照 ∑1/n² 即证绝对收敛（2025-2026上A 第八题）。'
           }
         ]
       },
       {
         id: 'ch5-alt-power',
         title: '交错级数、绝对/条件收敛与幂级数（5.3–5.4）',
-        summary: '系统收录莱布尼茨判别法、绝对/条件收敛判定、阿贝尔定理、收敛半径（含缺项防坑）、逐项求导/积分及常用求和底牌。',
+        summary: '系统收录莱布尼茨判别法（含最终单调）、绝对/条件收敛、阿贝尔内外推断、收敛半径与缺项防坑、逐项求导积分及分子/分母带 n 的求和全套方法。',
         curation: [
-          '完整梳理交错级数与幂级数高频考点，并将莱布尼茨单调条件规范为 u_n ≥ u_{n+1}。',
-          '幂级数最关键的减负原则：4 类经典收敛域（(-1,1)、[-1,1)、[-1,1]、R=∞/0）背熟当参照标尺；求和函数 90% 靠经典底牌 1/(1-x) 与 ln(1+u) 变形，无需死记偏门公式。'
+          '完整核对系统课 L1–L3 与历届真题：明确比值/根值极限存在条件、缺项按实际幂次判别、分子带 n 补首项、分母带 n 补零点与端点连续性。',
+          '下方例题抽屉附 5.4 节多道东北大学期末真题完整计算过程（含 2017-2018上、2020-2021上、2022-2023上、2024-2025上A、2025-2026上A）。'
         ],
         examples: [
           {
-            label: '求幂级数收敛域标准四步 & 求和函数看 n 选招',
-            latex: '\\text{分子有 } n \\to \\text{先积后导};\\qquad \\text{分母有 } n \\to \\text{先导后积（从 } 0 \\text{ 到 } x \\text{）}',
-            explain: '收敛域四步：①算 R（缺项用整项比值/根值 < 1）→ ②写开区间 (-R, R) → ③单独代入左右端点判敛散 → ④拼出最终开/闭区间。'
+            label: '求收敛域与求和函数总策略（L2–L3）',
+            latex: '\\text{分子有 } n \\to \\text{先积后导（或拆 } n(n-1),n,1\\text{）};\\qquad \\text{分母有 } n \\to \\text{先导后积（从 } 0 \\text{ 到 } x \\text{ 并补 } S(0)\\text{）}',
+            explain: '收敛域四步：①算 R（缺项用整项比值/根值 < 1）→ ②写开区间 (x_0-R, x_0+R) → ③单独代入左右端点判敛散 → ④拼出最终开/闭区间。'
+          },
+          {
+            label: '真题完整计算 1：缺项收敛域与逐项求导（2024-2025上A 六）',
+            latex: 's(x)=\\sum_{n=1}^{\\infty}(-1)^n\\frac{x^{2n}}{n^2},\\quad \\left|\\frac{u_{n+1}}{u_n}\\right|\\to x^2<1,\\quad x=\\pm 1\\text{ 绝对收敛} \\implies [-1,1]',
+            explain: '逐项求导得 s\'(x) = ∑(-1)^n · 2x^{2n-1}/n = -(2/x)ln(1+x²)（x≠0），且 s\'(0)=0；代入 x=1/2 得 s\'(1/2) = -4 ln(5/4)！'
+          },
+          {
+            label: '真题完整计算 2：拆项求和与幂次对齐（2022-2023上 七）',
+            latex: 'S(x)=\\sum_{n=1}^{\\infty}\\frac{n}{n+1}x^{n+1}=\\frac{x^2}{1-x}+x+\\ln(1-x)=\\frac{x}{1-x}+\\ln(1-x),\\quad x\\in(-1,1)',
+            explain: '拆分子 n/(n+1)=1-1/(n+1)，后项先求导得 x/(1-x) 再从 0 积回 -x-ln(1-x)；代数项级数时注意幂次是 (1/3)^n 而非 (1/3)^{n+1}，故 ∑ n/((n+1)·3^n) = 3S(1/3) = 3/2 + 3 ln(2/3)（切勿漏乘 3 写成 S(1/3)）！'
+          },
+          {
+            label: '真题完整计算 3：补零点与端点连续性（2017-2018上 四(2) & 2020-2021上 六）',
+            latex: '\\sum_{n=1}^{\\infty}\\frac{x^n}{n3^n}=\\ln 3-\\ln(3-x)\\ (x\\in[-3,3));\\qquad \\sum_{n=0}^{\\infty}\\frac{(-1)^n x^n}{n+1}=\\begin{cases}\\frac{\\ln(1+x)}{x}, & x\\in(-1,0)\\text{ 或 }(0,1]\\\\ 1, & x=0\\end{cases}',
+            explain: '前式 R=3，x=-3 交错调和收敛、x=3 发散，故 [-3,3) 且 S(-3)=-ln 2；后式 R=1，收敛域 (-1,1]，除 x 后务必单补 S(0)=1，代 x=-1/2 得 ∑ 1/((n+1)·2^n) = S(-1/2) = 2 ln 2！'
+          },
+          {
+            label: '真题完整计算 4：双分母裂项与两特殊点补值（2025-2026上A 五）',
+            latex: 'S(x)=\\sum_{n=1}^{\\infty}\\frac{x^{n-1}}{n(n+1)}=\\begin{cases}\\frac{1}{x}+\\frac{1-x}{x^2}\\ln(1-x), & x\\in[-1,0)\\text{ 或 }(0,1)\\\\ \\frac{1}{2}, & x=0\\\\ 1, & x=1\\end{cases}',
+            explain: 'R=1，x=±1 均绝对收敛故收敛域 [-1,1]；裂项 1/[n(n+1)]=1/n-1/(n+1) 后由 xS(x)=1+((1-x)/x)ln(1-x) 除 x 得通式；单算 S(0)=1/2、S(1)=1，且验证左端点 S(-1)=2 ln 2 - 1。'
           }
         ],
         items: [
           {
             id: 'f5-leibniz-alt',
-            name: '交错级数莱布尼茨判别法',
+            name: '交错级数莱布尼茨判别法（最终单调与余项界）',
             tier: 'must',
             lines: [
-              { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\text{ 满足：① } u_n \\ge u_{n+1}\\ (\\text{单减})\\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛}' }
+              { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\text{ 满足：① 最终 } u_n \\ge u_{n+1} > 0 \\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛，且余项 } |R_n| \\le u_{n+1}' }
             ],
-            tip: '遇到带 (-1)^n 或 (-1)^{n-1} 的交错级数，立刻验这两条！特别常用于幂级数端点处 x = -R 的敛散性判定。'
+            tip: '遇到 (-1)^n 或 (-1)^{n-1} 立刻验这两条！前有限项不单调不影响收敛，只需证 n 充分大时正且单减（如 2016-2017上 第六题用 f\'(0)>0 及导数连续保号证 f(1/n) 最终单减，再配调和级数证条件收敛）。'
           },
           {
             id: 'f5-abs-cond',
@@ -2063,24 +2361,36 @@ const BASE_CHAPTERS = [
           },
           {
             id: 'f5-abel-4domains',
-            name: '阿贝尔定理 & 4 类经典幂级数收敛域标尺',
+            name: '阿贝尔定理 & 4 类经典零中心收敛域标尺',
             tier: 'must',
             lines: [
               { lhs: '\\text{阿贝尔定理：对称半径 } R \\ge 0', sep: '\\implies', rhs: '(-R, R) \\text{ 绝对收敛，仅端点 } \\pm R \\text{ 单独验}' },
               { lhs: '\\sum x^n \\to (-1, 1);\\quad \\sum \\frac{x^n}{n} \\to [-1, 1);\\quad \\sum \\frac{x^n}{n^2}', sep: '\\to', rhs: '[-1, 1]' },
               { lhs: '\\sum \\frac{x^n}{n!} \\to R = +\\infty;\\qquad \\sum n!\\,x^n', sep: '\\to', rhs: 'R = 0 \\ (\\text{仅 } x=0 \\text{ 收敛})' }
             ],
-            tip: '0 < R < +∞ 时收敛域必为 (-R, R)、[-R, R)、(-R, R]、[-R, R] 四者之一；记住这 4 组经典例子一眼看清阶乘与 n^p 的威力！'
+            tip: '0 < R < +∞ 时收敛域必为 (-R, R)、[-R, R)、(-R, R]、[-R, R] 四者之一；记住这 4 组经典例子一眼看清阶乘与 n^p 的威力（非零中心与内外推断见下条）！'
+          },
+          {
+            id: 'f5-center',
+            name: '平移中心、阿贝尔内外推断与端点验算',
+            tier: 'must',
+            source: '系统课 L1–L2 · 2017-2018上',
+            lines: [
+              { lhs: '\\sum_{n=0}^{\\infty} a_n(x-x_0)^n \\text{ 在 } x_1 \\text{ 收敛}', sep: '\\implies', rhs: '|x-x_0|<|x_1-x_0| \\text{ 必绝对收敛（等距另一端须另验）}' },
+              { lhs: '\\text{在 } x_2 \\text{ 发散}', sep: '\\implies', rhs: '|x-x_0|>|x_2-x_0| \\text{ 必发散（故 } |x_1-x_0|\\le R\\le |x_2-x_0|\\text{）}' },
+              { lhs: '\\text{平移 } t=x-x_0 \\text{ 求收敛域}', sep: '\\to', rhs: '\\text{先定 } (x_0-R, x_0+R),\\text{ 再分别代入 } x_0-R \\text{ 与 } x_0+R \\text{ 判敛散}' }
+            ],
+            tip: '铁律：已知某点收敛只能严格内推绝对收敛，不能外推也不能断定对称等距点；已知发散只能外推发散；若在 x_1 处条件收敛，则收敛半径必恰好为 R=|x_1 - x_0|！'
           },
           {
             id: 'f5-radius-formula',
-            name: '求收敛半径公式 & 缺项防翻车法则',
+            name: '求收敛半径公式（极限条件）& 缺项防翻车法则',
             tier: 'must',
             lines: [
-              { lhs: '\\text{标准不缺项 } \\sum a_n x^n:\\ \\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}', sep: '\\implies', rhs: 'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}' },
-              { lhs: '\\text{缺项（仅偶/奇次）防坑：}', sep: '', rhs: '\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|u_n(x)|} < 1' }
+              { lhs: '\\text{不缺项 } \\sum a_n(x-x_0)^n\\text{，若 } \\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} \\text{ 存在}', sep: '\\implies', rhs: 'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}' },
+              { lhs: '\\text{缺项（如 } x^{2n}\\text{）按实际指数整项判}', sep: ':', rhs: '\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|u_n(x)|} < 1' }
             ],
-            tip: '千万别对缺项级数（如含 x^{2n}）乱套 R=1/ρ！直接把含 x 的整体通项放进比值/根值解不等式 < 1，永不翻车。'
+            tip: '比值/根值公式前提是极限 ρ 存在（如含 e^n-(-1)^n 时比值振荡不存在，改用根值法得 ρ=e, R=1/e）；缺项不可硬套 1/ρ，直接对整项 u_n(x) 解不等式 < 1，并分别验中心与两端点！'
           },
           {
             id: 'f5-power-ops-base',
@@ -2091,28 +2401,218 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{【90% 底牌】}\\sum_{n=0}^{\\infty} x^n', sep: '=', rhs: '\\boxed{\\frac{1}{1 - x}} \\quad (-1 < x < 1)' },
               { lhs: '\\text{【对数展开】}\\ln(1 + u)', sep: '=', rhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{u^n}{n} \\quad (-1 < u \\le 1)' }
             ],
-            tip: '逐项求导/积分保持收敛半径 R 不变（端点需重验）；求和函数核心就是通过求导或积分把陌生级数变回 1/(1-x) 或 ln(1+u)！'
+            tip: '逐项求导/积分保持半径 R 不变但端点须重验！积分务必恢复首项与常数 S(0)；变形中若除过 x，绝不能漏掉 x=0 的单独赋值；代数值求数项级数时先核对幂次（如 2022-2023上 为 3S(1/3) 而非 S(1/3)）。'
+          },
+          {
+            id: 'f5-weighted-sum',
+            name: '分子带 n 的幂级数求和与补齐首项',
+            tier: 'apply',
+            source: '系统课 L3 · 2015-2016上',
+            lines: [
+              { lhs: '\\sum_{n=1}^{\\infty} n x^n = x\\left(\\frac{1}{1-x}\\right)\'', sep: '=', rhs: '\\frac{x}{(1-x)^2} \\quad (-1 < x < 1)' },
+              { lhs: '\\sum_{n=1}^{\\infty} n^2 x^n = x\\left(\\frac{x}{(1-x)^2}\\right)\'', sep: '=', rhs: '\\frac{x(1+x)}{(1-x)^3},\\qquad \\sum_{n=2}^{\\infty} n(n-1)x^n = \\frac{2x^2}{(1-x)^3}' }
+            ],
+            tip: '分子为二次多项式时按 n(n-1)、n、1 拆项最快；若原级数从 n=2 开始（如 2015-2016上 第四题 ∑(n²-n+1)x^n），补齐首项套公式后别忘减去补进的 n=0,1 项（正确答案 (x⁴-2x³+3x²)/(1-x)³，代 x=-1/2 得 17/54）。'
+          },
+          {
+            id: 'f5-log-sum',
+            name: '分母带 n 的积分求和、补零点与端点连续性',
+            tier: 'apply',
+            source: '系统课 L3 · 2020-2021上 / 2025-2026上A',
+            lines: [
+              { lhs: '\\text{分母含 } n+k:\\quad x^k S(x)', sep: '\\to', rhs: '\\text{先逐项求导消去 } n+k,\\text{ 再从 } 0 \\text{ 积回 } \\int_0^x \\cdots\\,dt \\text{ 并除以 } x^k' },
+              { lhs: '\\text{除 } x \\text{ 后与收敛端点补值}', sep: ':', rhs: 'S(0)\\text{ 直接代原级数首项};\\quad \\text{收敛端点用单侧极限或直接求和}' }
+            ],
+            tip: '凡变形中除以过 x 或出现 ln(1-x) 在端点 x=1 无定义时，必须写成分段函数逐点补值：如 2020-2021上 补 S(0)=1；2025-2026上A 裂项 1/[n(n+1)] 后补 S(0)=1/2、S(1)=1，且左端点满足 S(-1)=2 ln 2 - 1。'
           }
         ]
       },
       {
         id: 'ch5-upcoming',
-        title: '后续待更新章节占位（5.5 下 – 5.6）',
-        summary: '目前第 5 章已录至 5.4 幂级数与 5.5 开篇 ln(1+u)。剩余 5.5（其余基准展开、间接展开、欧拉公式）与 5.6（傅里叶级数）可等你学完记笔记后再一键合入。',
+        title: '函数展开成幂级数、欧拉公式与近似计算（5.5）',
+        summary: '完整覆盖泰勒级数余项趋零条件与系数唯一性、八大常用无穷展开式（含精准收敛域）、非零点间接展开与百阶导数秒读、欧拉公式及截断误差界。',
         curation: [
-          '待补充清单：5.5 完整 7 大麦克劳林展开式、非零点展开与欧拉公式；5.6 三角正交性、傅里叶系数、狄利克雷收敛定理与 2l 周期展开。（若想先系统自学，可直接打开文件夹里的《第5章后三节系统课_幂级数与傅里叶级数.html》！）'
+          '沿用原扩展模块 ID 接住用户旧自定义卡，并已全面补齐系统课 L4–L6 内容；8 大展开式沿用前文等比与对数两式，本节补全其余六式及收敛域边界。',
+          '多个展开式相加减须先在公共收敛域合并；若合并后高次或奇偶项发生抵消，必须重新检查收敛域。正项级数误差不能直接拿首弃项 u_{n+1} 估尾。'
         ],
-        examples: [],
+        examples: [
+          {
+            label: '真题完整计算 1：非零点展开与百阶导数（2023-2024上B 六）',
+            latex: 'f(x)=\\ln\\frac{x}{1+x}=-\\ln 2+\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n}\\left(1-\\frac{1}{2^n}\\right)(x-1)^n,\\quad x\\in(0,2]',
+            explain: '拆为 ln[1+(x-1)] - ln 2 - ln[1+(x-1)/2]，两项域 (0,2] 与 (-1,3] 取交集得 (0,2]；读 a_{100} 乘 100! 得 f^{(100)}(1) = (2^{-100}-1)·99!。'
+          },
+          {
+            label: '真题完整计算 2：非零点裂项展开与 t 域条件（2019-2020上 三(3)）',
+            latex: '\\frac{x-4}{(x+2)(x+4)}=\\frac{3}{1-t}+\\frac{4}{1+t}=\\sum_{n=0}^{\\infty}\\big[3+4(-1)^n\\big](x+3)^n \\quad (t=x+3,\\ |t|<1)',
+            explain: '令 t=x+3 先裂项再凑 1±t，条件 |t|<1 施于 t 即 -4 < x < -2，切勿误写成 |x|<1！'
+          },
+          {
+            label: '真题完整计算 3：展开双曲正弦并求数项和（2024-2025上B 六）',
+            latex: '\\frac{e^x-e^{-x}}{2}=\\sum_{n=1}^{\\infty}\\frac{x^{2n-1}}{(2n-1)!}\\ (x\\in(-\\infty,+\\infty)) \\implies \\sum_{n=1}^{\\infty}\\frac{2^n}{(2n-1)!}=\\frac{\\sqrt{2}(e^{\\sqrt{2}}-e^{-\\sqrt{2}})}{2}',
+            explain: '偶次项相消只留奇次项；两边同乘 x 得 ∑ x^{2n}/(2n-1)!，令 x=√2 立刻出和（注意校注：原手写稿误按 (e^x+e^{-x})/2 展开）。'
+          },
+          {
+            label: '真题完整计算 4：拉格朗日余项近似计算（2014-2015上 六）',
+            latex: '\\sin 31°\\approx \\frac{1}{2}+\\frac{\\sqrt{3}}{2}\\cdot\\frac{\\pi}{180}-\\frac{1}{4}\\left(\\frac{\\pi}{180}\\right)^2,\\quad |R_2|\\le\\frac{1}{3!}\\left(\\frac{\\pi}{180}\\right)^3<\\frac{1}{6}\\left(\\frac{1}{40}\\right)^3<\\frac{1}{2}\\times 10^{-4}',
+            explain: '以 x_0=π/6 为中心展开，用 |sin(ξ+3π/2)|≤1 估计拉格朗日余项，n=2 即精确到四位小数（≈0.5150）。'
+          }
+        ],
         items: [
           {
-            id: 'f5-todo-slot',
-            name: '第 5 章剩余模块预告（5.5 下 – 5.6）',
-            tier: 'skim',
-            source: '教材目录预留',
+            id: 'f5-coefficient',
+            name: '泰勒级数、余项趋零条件与唯一性反推高阶导',
+            tier: 'must',
+            source: '系统课 L4–L5 · 2021-2022上',
             lines: [
-              { lhs: '\\text{5.5 展开与欧拉公式} \\cdot \\text{5.6 傅里叶级数}', sep: '', rhs: '' }
+              { lhs: 'f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n \\ (|x-x_0|<R)', sep: '\\iff', rhs: '\\lim_{n\\to\\infty} R_n(x) = 0 \\quad (R_n \\text{ 为泰勒余项})' },
+              { lhs: '\\text{展开唯一性：} f(x)=\\sum_{n=0}^{\\infty} a_n(x-x_0)^n', sep: '\\implies', rhs: '\\boxed{f^{(n)}(x_0) = n!\\cdot a_n}' }
             ],
-            tip: '学完对应章节、放进新笔记后随时告诉我继续更新此手册，也可以在顶部「考纲与更新」中手动添加。'
+            tip: '任意间接方法展开成的 (x-x_0) 幂级数都唯一等于泰勒级数！求 f^{(100)}(x_0) 直接读 (x-x_0)^{100} 的系数乘 100!（如 2021-2022上 第六题注意保留公共因子 1/e，得 f^{(100)}(1) = -101/e）。'
+          },
+          {
+            id: 'f5-entire',
+            name: '指数与正余弦函数的全实轴无穷展开',
+            tier: 'must',
+            source: '系统课 L4–L5 · 2024-2025上B',
+            lines: [
+              { lhs: 'e^x = \\sum_{n=0}^{\\infty}\\frac{x^n}{n!}', sep: ',', rhs: 'x \\in (-\\infty, +\\infty)' },
+              { lhs: '\\sin x = \\sum_{n=0}^{\\infty}(-1)^n\\frac{x^{2n+1}}{(2n+1)!}', sep: ',', rhs: 'x \\in (-\\infty, +\\infty)' },
+              { lhs: '\\cos x = \\sum_{n=0}^{\\infty}(-1)^n\\frac{x^{2n}}{(2n)!}', sep: ',', rhs: 'x \\in (-\\infty, +\\infty)' }
+            ],
+            tip: '分母均带阶乘，收敛域皆为 (-∞,+∞)；配 1/(1-x) 与 ln(1+x)（见上节）及下两条构成完整八大基准展开表。sin²x、cos²x 先降幂成 (1∓cos 2x)/2 再展开最省事！'
+          },
+          {
+            id: 'f5-arctan',
+            name: '交错等比 1/(1+x) 与反正切 arctan x 展开',
+            tier: 'must',
+            source: '系统课 L4',
+            lines: [
+              { lhs: '\\frac{1}{1+x} = \\sum_{n=0}^{\\infty}(-1)^n x^n', sep: ',', rhs: 'x \\in (-1, 1) \\quad \\left(\\frac{1}{1-x}=\\sum_{n=0}^{\\infty} x^n,\\ (-1,1)\\right)' },
+              { lhs: '\\arctan x = \\sum_{n=0}^{\\infty}(-1)^n\\frac{x^{2n+1}}{2n+1}', sep: ',', rhs: 'x \\in [-1, 1] \\quad (\\text{无阶乘，两端全闭!})' }
+            ],
+            tip: '记牢端点差异：1/(1±x) 两端开 (-1,1)；ln(1+x) 左开右闭 (-1,1]；arctan x 两端均为交错级数且 1/(2n+1)↓0，故全闭 [-1,1]（令 x=1 得 π/4 = 1 - 1/3 + 1/5 - …）。'
+          },
+          {
+            id: 'f5-binomial',
+            name: '广义二项式级数 (1+x)^α 与端点收敛条件',
+            tier: 'apply',
+            source: '系统课 L4',
+            lines: [
+              { lhs: '(1+x)^\\alpha', sep: '=', rhs: '1 + \\sum_{n=1}^{\\infty}\\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}x^n \\quad (-1<x<1)' },
+              { lhs: '\\text{非整数 } \\alpha \\text{ 端点 } x=\\pm 1 \\text{ 收敛域}', sep: ':', rhs: '\\alpha>0\\text{ 时 }[-1,1];\\ -1<\\alpha<0\\text{ 时 }(-1,1];\\ \\alpha\\le -1\\text{ 时 }(-1,1)' }
+            ],
+            tip: 'α 为非负整数时退化为有限多项式（全实轴成立）；α=1/2 得 √(1+x) 在 [-1,1] 收敛，α=-1/2 得 1/√(1+x) 在 (-1,1] 收敛（令 x→-x² 再逐项积分可得 arcsin x 展开）。'
+          },
+          {
+            id: 'f5-shift',
+            name: '非零点间接展开：换元、裂项、拆对数与合并域',
+            tier: 'apply',
+            source: '系统课 L5 · 2019-2020上 / 2023-2024上B',
+            lines: [
+              { lhs: '\\text{令 } t=x-x_0 \\text{ 提常数凑 } 1', sep: '\\to', rhs: '\\frac{1}{a+bt}=\\frac{1}{a}\\cdot\\frac{1}{1+\\frac{b}{a}t},\\quad \\ln(a+bt)=\\ln a+\\ln\\left(1+\\frac{b}{a}t\\right)' },
+              { lhs: '\\text{多式相加减的收敛域}', sep: ':', rhs: '\\text{先在公共收敛域内合并；若高次项抵消则须重新判定合并后的收敛域}' }
+            ],
+            tip: '有理分式先部分分式裂项，对数先用 ln(A/B)=ln A - ln B 拆分，再统一令 t=x-x_0 提常数凑基准式；切记收敛不等式 |u(t)|<1 施于 t 而非直接施于 x（见上方两道真题）。'
+          },
+          {
+            id: 'f5-euler',
+            name: '欧拉公式与三角函数复指数反表',
+            tier: 'skim',
+            source: '系统课 L6',
+            lines: [
+              { lhs: 'e^{ix}', sep: '=', rhs: '\\cos x + i\\sin x \\qquad (e^{a+bi}=e^a(\\cos b+i\\sin b),\\ e^{i\\pi}+1=0)' },
+              { lhs: '\\cos x = \\frac{e^{ix}+e^{-ix}}{2}', sep: ',', rhs: '\\sin x = \\frac{e^{ix}-e^{-ix}}{2i}' }
+            ],
+            tip: '由 e^z 级数代入 z=ix 按实虚部分组即得；注意 sin x 反表分母为 2i（别漏 i），与双曲正弦 (e^x-e^{-x})/2 区分。'
+          },
+          {
+            id: 'f5-error',
+            name: '截断误差界与幂级数近似计算',
+            tier: 'apply',
+            source: '系统课 L6 · 2014-2015上',
+            lines: [
+              { lhs: '\\text{莱布尼茨交错级数截断误差}', sep: ':', rhs: '|R_n| \\le |u_{n+1}| \\quad (\\text{满足单减趋零时，找首个 } |u_{n+1}|<\\varepsilon)' },
+              { lhs: '\\text{非交错/正项级数误差估尾}', sep: ':', rhs: '|R_n(x)|=\\frac{|f^{(n+1)}(\\xi)|}{(n+1)!}|x-x_0|^{n+1} \\text{ 或用等比级数放大余项}' }
+            ],
+            tip: '严防误用：正项级数绝不能直接拿第一个舍去项 u_{n+1} 当误差上界！不可积定积分（如 ∫_0^{0.5} e^{-x²}dx）先展开再逐项积分；精确到小数点后 k 位通常控制误差小于 0.5×10^{-k}。'
+          }
+        ]
+      },
+      {
+        id: 'ch5-fourier',
+        title: '傅里叶级数、奇偶延拓与一般周期（5.6）',
+        summary: '完整收录三角函数系正交性与平方范数、2π 与 2l 周期傅里叶系数、奇偶延拓半区间公式及狄利克雷收敛定理在连续点、跳点与周期接缝处的取值。',
+        curation: [
+          '记住“π → l、nx → nπx/l”一条替换即可打通 2π 与 2l 两套系数公式；半区间系数比全周期多 2 倍因子，分部积分时原函数带系数 l/(nπ)，求导才带 nπ/l。',
+          '下方例题抽屉含 2015-2016上、2019-2020上、2020-2021上 期末真题及一般周期 2l 余弦级数完整计算。'
+        ],
+        examples: [
+          {
+            label: '真题完整计算 1：分段周期系数与远点接缝（2015-2016上 一(6) 校注）',
+            latex: 'b_3=\\frac{1}{\\pi}\\int_0^{\\pi} x\\sin 3x\\,dx=\\frac{1}{3},\\qquad S(-81\\pi)=\\frac{f(\\pi^{-})+f(-\\pi^{+})}{2}=\\frac{\\pi+0}{2}=\\frac{\\pi}{2}',
+            explain: 'f(x) 在 [-π,0) 为 0、在 [0,π) 为 x，故积 b_3 下限是 0 而非 -π（得 1/3）；-81π 与 π 同余为周期接缝，取均值 π/2；连续点 S(26π/3)=S(2π/3)=2π/3。'
+          },
+          {
+            label: '真题完整计算 2：半区间偶延拓与跳点求值（2019-2020上 一(5)）',
+            latex: 'S\\left(-\\frac{5}{2}\\right)=S\\left(-\\frac{1}{2}\\right)=S\\left(\\frac{1}{2}\\right)=\\frac{1}{2}\\left[f\\left(\\frac{1}{2}-0\\right)+f\\left(\\frac{1}{2}+0\\right)\\right]=\\frac{1}{2}\\left(\\frac{1}{2}+1\\right)=\\frac{3}{4}',
+            explain: '余弦级数 a_n=2∫_0^1 f(x)cos(nπx)dx 对应 l=1、周期 2 的偶延拓；先加周期 2 移入 [-1,1]，再借偶性翻到 1/2，最后按跳点取左右极限均值 3/4！'
+          },
+          {
+            label: '真题完整计算 3：偶延拓在 π 取值反求积分级数和（2020-2021上 十）',
+            latex: 'a_0=\\frac{2}{\\pi}\\int_0^{\\pi}\\ln(1+x^2)\\,dx=2\\ln(1+\\pi^2)-4+\\frac{4}{\\pi}\\arctan\\pi \\xRightarrow{x=\\pi} \\sum_{n=1}^{\\infty}(-1)^n\\int_0^{\\pi}\\ln(1+x^2)\\cos nx\\,dx=\\pi-\\arctan\\pi',
+            explain: 'f(x)=ln(1+x²) 在 [-π,π] 偶且连续，x=π 时 S(π)=ln(1+π²)=a_0/2+∑(-1)^n a_n，消去 ln(1+π²) 得 ∑(-1)^n a_n = 2 - (2/π)arctan π，两边乘 π/2 即得 π - arctan π！'
+          },
+          {
+            label: '一般周期 2l 完整计算：f(x)=x (0≤x≤1) 偶延拓余弦级数（L9）',
+            latex: 'a_0=2\\int_0^1 x\\,dx=1,\\quad a_n=2\\int_0^1 x\\cos(n\\pi x)\\,dx=\\frac{2[(-1)^n-1]}{n^2\\pi^2} \\implies x=\\frac{1}{2}-\\frac{4}{\\pi^2}\\sum_{k=1}^{\\infty}\\frac{\\cos[(2k-1)\\pi x]}{(2k-1)^2}',
+            explain: '此处 l=1、延拓周期 2l=2；分部积分原函数带系数 l/(nπ)=1/(nπ)，延拓后为 [-1,1] 上的 |x| 处处连续，故整个 [0,1] 精确相等（令 x=0 顺手得 ∑ 1/(2k-1)² = π²/8）。'
+          }
+        ],
+        items: [
+          {
+            id: 'f5-orthogonal',
+            name: '三角函数系正交性与平方范数',
+            tier: 'skim',
+            source: '系统课 L7',
+            lines: [
+              { lhs: '\\int_{-\\pi}^{\\pi}\\cos mx\\cos nx\\,dx = \\int_{-\\pi}^{\\pi}\\sin mx\\sin nx\\,dx = \\int_{-\\pi}^{\\pi}\\cos mx\\sin nx\\,dx', sep: '=', rhs: '0 \\quad (\\text{前两式 } m\\neq n,\\ \\text{第三式任意 } m,n)' },
+              { lhs: '\\int_{-\\pi}^{\\pi} 1^2\\,dx = 2\\pi,\\qquad \\int_{-\\pi}^{\\pi}\\cos^2 nx\\,dx = \\int_{-\\pi}^{\\pi}\\sin^2 nx\\,dx', sep: '=', rhs: '\\pi \\quad (n\\ge 1;\\ 2l \\text{ 周期对应 } 2l \\text{ 与 } l)' }
+            ],
+            tip: '常数 1 的模平方是 2π（2l 周期为 2l），而正频率 cos nx、sin nx 的模平方是 π（2l 周期为 l），恰好相差 2 倍，这正是展开式常数项写成 a_0/2 以统一系数公式的原因。'
+          },
+          {
+            id: 'f5-fourier',
+            name: '全周期傅里叶展开、系数与周期平均值（2π / 2l 对照）',
+            tier: 'must',
+            source: '系统课 L7、L9 · 2015-2016上',
+            lines: [
+              { lhs: 'T=2\\pi:\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}(a_n\\cos nx+b_n\\sin nx)', sep: ',', rhs: 'a_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx,\\ b_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx' },
+              { lhs: 'T=2l:\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left(a_n\\cos\\frac{n\\pi x}{l}+b_n\\sin\\frac{n\\pi x}{l}\\right)', sep: ',', rhs: 'a_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\cos\\frac{n\\pi x}{l}\\,dx,\\ b_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\sin\\frac{n\\pi x}{l}\\,dx' },
+              { lhs: '\\text{常数项与分部积分系数}', sep: ':', rhs: '\\frac{a_0}{2}=\\frac{1}{2l}\\int_{-l}^{l} f(x)\\,dx;\\quad \\int\\cos\\frac{n\\pi x}{l}\\,dx=\\frac{l}{n\\pi}\\sin\\frac{n\\pi x}{l}+C' }
+            ],
+            tip: '2l 只需将 2π 公式中的 π→l、nx→nπx/l，整周期因子 1/l、频率 nπ/l；分部积分时原函数带 l/(nπ)，求导才带 nπ/l！分段函数算系数切记按非零段写积分限（如 2015-2016上 仅在 [0,π) 取 x）。'
+          },
+          {
+            id: 'f5-half',
+            name: '奇偶延拓与半区间 [0, l] 傅里叶系数',
+            tier: 'must',
+            source: '系统课 L8–L9 · 2019-2020上 / 2020-2021上',
+            lines: [
+              { lhs: '\\text{奇函数 / } [0,l] \\text{ 奇延拓（正弦级数）}', sep: ':', rhs: 'a_n=0,\\quad b_n = \\frac{2}{l}\\int_0^l f(x)\\sin\\frac{n\\pi x}{l}\\,dx \\quad (l=\\pi\\text{ 时因子 }\\frac{2}{\\pi})' },
+              { lhs: '\\text{偶函数 / } [0,l] \\text{ 偶延拓（余弦级数）}', sep: ':', rhs: 'b_n=0,\\quad a_n = \\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\,dx \\quad (n=0,1,2,\\dots)' }
+            ],
+            tip: '半区间 [0, l] 延拓后周期为 2l（半周期 l），系数因子为 2/l！端点差别牢记：奇延拓在 x=0, l 处和函数恒为 0；偶延拓在 x=0 收敛于 f(0^+)、在 x=l 收敛于 f(l^-)（别忘单算 a_0 且常数项是 a_0/2）。'
+          },
+          {
+            id: 'f5-dirichlet',
+            name: '狄利克雷收敛定理：连续点、跳点与周期接缝',
+            tier: 'must',
+            source: '系统课 L8–L9 · 2015-2016上 / 2019-2020上',
+            lines: [
+              { lhs: '\\text{周期 } 2l \\text{ 函数满足狄利克雷条件} \\implies S(x)', sep: '=', rhs: '\\begin{cases} f(x), & x\\text{ 为连续点} \\\\ \\frac{f(x^{-})+f(x^{+})}{2}, & x\\text{ 为区间内间断点} \\\\ \\frac{f(-l^{+})+f(l^{-})}{2}, & x=\\pm l\\text{（周期拼接端点）} \\end{cases}' },
+              { lhs: '\\text{周期外远点求值}', sep: '\\to', rhs: 'S(x+2kl)=S(x)\\text{ 先平移入 }[-l,l]\\text{（偶延拓再用 }S(-x)=S(x)\\text{）}' }
+            ],
+            tip: '高频必考坑：周期拼接端点 x=±l 收敛于 [f(-l^+)+f(l^-)]/2，绝不直接等于 f(l)！先用周期 2l 移回主周期，再区分连续点、内跳点或接缝（如 2015-2016上 S(-81π)=π/2；2019-2020上 S(-5/2)=3/4）。'
           }
         ]
       }
@@ -3530,7 +4030,7 @@ function renderStudySheet() {
     <div class="breadcrumb">
       <span>${chapter.num} · ${chapter.title}</span>
       ${chapter.id === 'ch4' ? '<span class="exam-badge">高频核心章节</span>' : ''}
-      ${chapter.id === 'ch5' ? '<span class="source-tag">已录 5.1–5.4 + ln(1+u) · 持续更新</span>' : ''}
+      ${chapter.id === 'ch5' ? '<span class="source-tag">已完整覆盖 5.1–5.6（含幂级数与傅里叶）</span>' : ''}
     </div>
     <h1 class="paper-title">${formatProse(module.title)}</h1>
     <p class="sheet-summary">${formatProse(module.summary)}</p>
@@ -4276,37 +4776,37 @@ function renderGuide() {
     </section>
 
     <section class="paper-card">
-      <h2 class="paper-title" style="font-size:21px;">第 1–5 章笔记取舍对照总览</h2>
-      <p class="sheet-summary">围绕实战得分对高等数学（上）第 1–5 章进行了系统精简与取舍，以下为重点保留与主动舍弃的边界：</p>
+      <h2 class="paper-title" style="font-size:21px;">第 1–5 章考纲补齐与取舍对照总览（共 110 组）</h2>
+      <p class="sheet-summary">结合 5.4–5.6 系统课与 2003–2026 历届期末真题完整补齐高等数学（上）第 1–5 章共 110 组公式与通法，同时明确保留与舍弃边界：</p>
       <table class="curation-table">
         <thead>
           <tr><th style="width:16%">章节</th><th style="width:42%">必背 & 活用（重点得分）</th><th style="width:42%">主动舍弃 / 仅作了解（减轻记忆负担）</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>第 1 章</strong><br><span style="color:var(--muted);font-size:12px;">极限与连续</span></td>
-            <td>10 条等价无穷小、两重要极限、1^∞ 通式、抓大头三分法、4 条数列极限、间断点四类判定、三角平方关系、arctan 无穷极限。</td>
+            <td><strong>第 1 章</strong><br><span style="color:var(--muted);font-size:12px;">极限与连续 · 17 组</span></td>
+            <td>10 条等价无穷小、两重要极限、1^∞ 通式、抓大头三分法、4 条数列极限、收敛有界与奇偶子列、分段连续拼接、间断点四类判定、三角平方关系、arctan 无穷极限。</td>
             <td>ε-N/ε-δ 形式证明、有界性/邻域定义、e 的二项展开证明、曲边梯形求和推导、和差化积 8 式（保留在抽屉速查）。</td>
           </tr>
           <tr>
-            <td><strong>第 2 章</strong><br><span style="color:var(--muted);font-size:12px;">导数与微分</span></td>
-            <td>三角 4 式 & 反三角 4 式导数、参数方程一/二阶导数、3 组 n 阶导数、莱布尼茨公式、可微/可导/连续关系链。</td>
+            <td><strong>第 2 章</strong><br><span style="color:var(--muted);font-size:12px;">导数与微分 · 18 组</span></td>
+            <td>三角 4 式 & 反三角 4 式导数、导数定义与分段点可导、二阶复合/隐式/对数求导、切法线（含零斜率）、反函数与参数方程一/二阶导、含 ln(ax+b) 在内的 4 组 n 阶导与莱布尼茨公式。</td>
             <td>微分四则运算（与导数同形）、复杂线性近似推导（只记一阶切线公式即可）。</td>
           </tr>
           <tr>
-            <td><strong>第 3 章</strong><br><span style="color:var(--muted);font-size:12px;">中值与泰勒</span></td>
-            <td>5 大麦克劳林展开式、三大中值定理选型与辅助函数构造、曲率与曲率半径公式。</td>
+            <td><strong>第 3 章</strong><br><span style="color:var(--muted);font-size:12px;">中值与性态 · 15 组</span></td>
+            <td>三大中值定理选型与辅助函数构造、曲率公式、5 大有限麦克劳林展开与双余项、洛必达与失效条件、极值最值与方程根数、凹凸拐点变号判据、三类渐近线。</td>
             <td>费马引理长文字、各定理严谨证明过程、繁琐高次泰勒展开手工计算。</td>
           </tr>
           <tr>
-            <td><strong>第 4 章</strong><br><span style="color:var(--muted);font-size:12px;">核心重点</span></td>
-            <td>补充积分表 (12)–(20)+根式+sec³x、变上限求导、5 类根式代换、分部口诀、华里士公式、对称/周期/[0,π]消x、极坐标面积/弧长/旋转体体积。</td>
-            <td>最基础 (1)–(11) 逆求导表（折叠温习）、定积分直觉性质、万能代换繁琐计算、半球抽水/阻尼正弦面积（选填余力再背）。</td>
+            <td><strong>第 4 章</strong><br><span style="color:var(--muted);font-size:12px;">积分核心 · 35 组</span></td>
+            <td>补充积分表 (12)–(20)+根式+sec³x、变上限求导、常数方程与导数上界估计、5 类根式代换、分部口诀、华里士/对称/反射/消 x、无穷限与瑕点 p-判别、面积/垫片柱壳/参数弧长与极坐标面积。</td>
+            <td>最基础 (1)–(11) 逆求导表（折叠温习）、定积分直觉性质、万能代换繁琐计算、变力做功/静水压力与半球抽水/阻尼正弦面积（了解微元思路即可）。</td>
           </tr>
           <tr>
-            <td><strong>第 5 章</strong><br><span style="color:var(--muted);font-size:12px;">已更新至 5.4</span></td>
-            <td>三大基准级数（含对数 p-级数）、正项三大判别法、莱布尼茨与绝对/条件收敛、阿贝尔与 4 类收敛域标尺、收敛半径（含缺项）、逐项求导/积分、常用底牌 1/(1-x) 与 ln(1+u)。</td>
-            <td>5.5（其余展开与欧拉公式）及 5.6（傅里叶级数）已预留扩展位，记完新笔记后随时继续合入。</td>
+            <td><strong>第 5 章</strong><br><span style="color:var(--muted);font-size:12px;">5.1–5.6 全覆盖 · 25 组</span></td>
+            <td>三大基准级数、正项审敛、裂项与泰勒估阶、莱布尼茨（含最终单调）与绝对/条件收敛、平移中心阿贝尔与缺项半径、分子/分母带 n 求和、8 大无穷展开、非零点间接展开、截断误差、2π/2l 傅里叶系数、半区间延拓与狄利克雷接缝。</td>
+            <td>欧拉公式与三角正交范数归入「了解」速查；微分方程通解、空间解析几何及下册多元重积分/曲面积分不纳入上册 1–5 章主线。</td>
           </tr>
         </tbody>
       </table>
