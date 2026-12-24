@@ -1,0 +1,6 @@
+# Orca 项目配置：放在仓库根目录并提交，新建 worktree 时自动生效。
+# StudyHub 是静态站，无需安装依赖；默认打开智能体标签和 git 状态标签。
+defaultTabs:
+  - title: Agent
+  - title: Git status
+    command: git status --short
