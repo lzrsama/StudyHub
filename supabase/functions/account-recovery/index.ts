@@ -21,6 +21,10 @@ export interface RecoveryEnv {
   supabaseUrl: string;
   serviceRoleKey: string;
   anonKey?: string;
+  emailProvider?: string;
+  brevoApiKey?: string;
+  brevoSenderEmail?: string;
+  brevoSenderName?: string;
   resendApiKey?: string;
   resendFromEmail?: string;
   emailCodePepper?: string;
@@ -92,10 +96,48 @@ function readEnv(override?: RecoveryEnv): RecoveryEnv {
     supabaseUrl: get('SUPABASE_URL').replace(/\/+$/, ''),
     serviceRoleKey: get('SUPABASE_SERVICE_ROLE_KEY'),
     anonKey: get('SUPABASE_ANON_KEY') || undefined,
+    emailProvider: get('EMAIL_PROVIDER') || undefined,
+    brevoApiKey: get('BREVO_API_KEY') || undefined,
+    brevoSenderEmail: get('BREVO_SENDER_EMAIL') || undefined,
+    brevoSenderName: get('BREVO_SENDER_NAME') || undefined,
     resendApiKey: get('RESEND_API_KEY') || undefined,
     resendFromEmail: get('RESEND_FROM_EMAIL') || undefined,
     emailCodePepper: get('EMAIL_CODE_PEPPER') || undefined,
   };
+}
+
+export function parseSender(
+  rawSenderEmail?: string,
+  rawSenderName?: string
+): { name: string; email: string } | null {
+  const raw = String(rawSenderEmail ?? '').trim();
+  if (!raw) return null;
+  const fallbackName = String(rawSenderName ?? '').trim() || 'StudyHub';
+  const bracketMatch = raw.match(/^(.+?)\s*<([^<>\s]+@[^<>\s]+)>$/);
+  if (bracketMatch) {
+    const parsedName = bracketMatch[1].trim().replace(/^["']|["']$/g, '').trim() || fallbackName;
+    const parsedEmail = bracketMatch[2].trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(parsedEmail)) return null;
+    return { name: parsedName, email: parsedEmail };
+  }
+  const plainEmail = raw.toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(plainEmail)) return null;
+  return { name: fallbackName, email: plainEmail };
+}
+
+export function resolveEmailProvider(env: RecoveryEnv): 'brevo' | 'resend' | null {
+  const explicit = String(env.emailProvider ?? '').trim().toLowerCase();
+  const hasBrevo = Boolean(
+    env.brevoApiKey && env.brevoApiKey.trim() && parseSender(env.brevoSenderEmail, env.brevoSenderName)
+  );
+  const hasResend = Boolean(
+    env.resendApiKey && env.resendApiKey.trim() && env.resendFromEmail && env.resendFromEmail.trim()
+  );
+  if (explicit === 'brevo') return hasBrevo ? 'brevo' : null;
+  if (explicit === 'resend') return hasResend ? 'resend' : null;
+  if (hasBrevo) return 'brevo';
+  if (hasResend) return 'resend';
+  return null;
 }
 
 export function normalizeEmail(raw: unknown): string {
@@ -310,13 +352,14 @@ async function resolveRecoveryTarget(
   };
 }
 
-async function sendResendEmail(
+async function sendVerificationEmail(
   env: RecoveryEnv,
   fetchImpl: typeof fetch,
   params: { to: string; code: string; purpose: 'bind' | 'reset'; username: string }
-): Promise<{ ok: boolean; error?: string }> {
-  if (!env.resendApiKey || !env.resendFromEmail) {
-    return { ok: false, error: 'RESEND_NOT_CONFIGURED' };
+): Promise<{ ok: boolean; provider?: 'brevo' | 'resend'; error?: string }> {
+  const provider = resolveEmailProvider(env);
+  if (!provider) {
+    return { ok: false, error: 'MAIL_NOT_CONFIGURED' };
   }
   const isBind = params.purpose === 'bind';
   const actionLabel = isBind ? '绑定找回邮箱' : '重置登录密码';
@@ -341,14 +384,40 @@ async function sendResendEmail(
     </div>
   `.trim();
 
+  if (provider === 'brevo') {
+    const sender = parseSender(env.brevoSenderEmail, env.brevoSenderName);
+    if (!sender || !env.brevoApiKey) {
+      return { ok: false, error: 'MAIL_NOT_CONFIGURED' };
+    }
+    const res = await fetchImpl('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': env.brevoApiKey.trim(),
+      },
+      body: JSON.stringify({
+        sender: { name: sender.name, email: sender.email },
+        to: [{ email: params.to }],
+        subject,
+        htmlContent: html,
+        textContent: text,
+      }),
+    });
+    if (!res.ok) {
+      return { ok: false, provider: 'brevo', error: `BREVO_HTTP_${res.status}` };
+    }
+    return { ok: true, provider: 'brevo' };
+  }
+
   const res = await fetchImpl('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${env.resendApiKey}`,
+      Authorization: `Bearer ${env.resendApiKey!.trim()}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: env.resendFromEmail,
+      from: env.resendFromEmail!.trim(),
       to: [params.to],
       subject,
       text,
@@ -356,9 +425,9 @@ async function sendResendEmail(
     }),
   });
   if (!res.ok) {
-    return { ok: false, error: `RESEND_HTTP_${res.status}` };
+    return { ok: false, provider: 'resend', error: `RESEND_HTTP_${res.status}` };
   }
-  return { ok: true };
+  return { ok: true, provider: 'resend' };
 }
 
 function escapeHtml(s: string): string {
@@ -597,8 +666,8 @@ export async function handleAccountRecoveryRequest(
         return errorResponse(msg, 429, 'RATE_LIMITED');
       }
 
-      if (!env.resendApiKey || !env.resendFromEmail) {
-        return errorResponse('邮箱发信服务尚未配置完成，请联系管理员', 503, 'MAIL_NOT_CONFIGURED');
+      if (!resolveEmailProvider(env)) {
+        return errorResponse('邮件发信服务尚未配置，请联系管理员处理', 503, 'MAIL_NOT_CONFIGURED');
       }
 
       const code = generateSixDigitCode();
@@ -624,7 +693,7 @@ export async function handleAccountRecoveryRequest(
       }
       const inserted = insRes.data[0] as { id: string };
 
-      const mail = await sendResendEmail(env, fetchImpl, {
+      const mail = await sendVerificationEmail(env, fetchImpl, {
         to: email,
         code,
         purpose: 'bind',
@@ -749,8 +818,8 @@ export async function handleAccountRecoveryRequest(
         return errorResponse('请求过于频繁，请稍后再试', 429, 'RATE_LIMITED');
       }
 
-      if (!env.resendApiKey || !env.resendFromEmail) {
-        return errorResponse('邮箱找回服务尚未配置完成，请联系管理员协助重置', 503, 'MAIL_NOT_CONFIGURED');
+      if (!resolveEmailProvider(env)) {
+        return errorResponse('邮件发信服务尚未配置，请联系管理员处理', 503, 'MAIL_NOT_CONFIGURED');
       }
 
       const target = await resolveRecoveryTarget(identifier, env, fetchImpl);
@@ -791,7 +860,7 @@ export async function handleAccountRecoveryRequest(
       }
       const inserted = insRes.data[0] as { id: string };
 
-      const mail = await sendResendEmail(env, fetchImpl, {
+      const mail = await sendVerificationEmail(env, fetchImpl, {
         to: target.email,
         code,
         purpose: 'reset',

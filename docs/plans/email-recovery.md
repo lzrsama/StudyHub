@@ -6,7 +6,7 @@ Status: READY_FOR_AGY
 
 ## 1. 目标与边界
 
-- **范围**：全套实现可选绑定/换绑/解绑邮箱、6 位验证码找回密码、已登录自主改密、管理后台一键重置密码；发信采用个人域名 + Resend HTTP API。
+- **范围**：全套实现可选绑定/换绑/解绑邮箱、6 位验证码找回密码、已登录自主改密、管理后台一键重置密码；发信默认支持 **Brevo 单邮箱 HTTP API**，同时保留 **Resend HTTP API** 兼容（日后有个人域名可无缝切换）。
 - **不变式与兼容**：
   - 保留 **3 秒免邮箱纯用户名注册**（`<username>@users.studyhub.app`），老用户与未绑邮箱用户 100% 无感兼容。
   - **零外部 CDN**（全站离线静态 HTML/CSS/JS，Edge Function 仅用 Deno 原生 API）。
@@ -39,12 +39,15 @@ Status: READY_FOR_AGY
 - **运行时与安全**：纯 Deno 原生 `Deno.serve` + `fetch` + Web Crypto（零外部 npm 依赖），完整 CORS（含 `OPTIONS` 预检及 `apikey, authorization, content-type`）。
 - **鉴权规则**：需登录动作在函数内调 `${SUPABASE_URL}/auth/v1/user` 校验真实 Bearer JWT；管理员动作再查 `public.studyhub_admins`（不信任 `user_metadata`），且**禁止重置管理员账号**。
 - **验证码与频控**：6 位数字、10 分钟有效、单次消费（`consumed_at`）、最多 5 次验证失败即失效；重发使同 `(user_id, purpose)` 未消费旧码作废；60s 发送冷却 + 单账号每小时最多 5 次 + 匿名找回单 IP 哈希每小时最多 10 次；HMAC-SHA256 密钥优先 `EMAIL_CODE_PEPPER`，未设时回退 `SUPABASE_SERVICE_ROLE_KEY`，常量时间比对。
-- **Secrets**：仅需手动配置 `RESEND_API_KEY`、`RESEND_FROM_EMAIL`（可选 `EMAIL_CODE_PEPPER`）；复用内置 `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_ANON_KEY`。
+- **发信通道与 Secrets**：支持双通道自动路由（优先 `EMAIL_PROVIDER` 显式指定，未指定时有 Brevo 配置优先 Brevo、否则回退 Resend）：
+  - **Brevo 单邮箱 HTTP API（默认推荐，无需个人域名）**：`BREVO_API_KEY`、`BREVO_SENDER_EMAIL`（兼容纯邮箱与 `StudyHub <xxx@gmail.com>` 格式）、可选 `BREVO_SENDER_NAME`（默认 `StudyHub`）。
+  - **Resend HTTP API（保留兼容）**：`RESEND_API_KEY`、`RESEND_FROM_EMAIL`。
+  - 可选 `EMAIL_PROVIDER`（`brevo` / `resend`）、`EMAIL_CODE_PEPPER`；复用内置 `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_ANON_KEY`。
 - **动作契约**（统一 `POST /functions/v1/account-recovery`，响应 `{ ok: true, ... }` 或 `{ ok: false, error, code? }`）：
 
 | `action` | 鉴权 | 请求字段 | 行为与关键返回 |
 | --- | --- | --- | --- |
-| `bind_send_code` | 用户 JWT | `current_password`, `email` | 验当前密码 + 邮箱格式/未占用 + 频控 → 存哈希并经 Resend 发 6 位码 → `{ ok, cooldown_sec, masked_email }` |
+| `bind_send_code` | 用户 JWT | `current_password`, `email` | 验当前密码 + 邮箱格式/未占用 + 频控 → 存哈希并经 Brevo/Resend 发 6 位码 → `{ ok, cooldown_sec, masked_email }` |
 | `bind_verify` | 用户 JWT | `email`, `code` | 验码哈希与 `attempts < 5` → 消费码 → `upsert studyhub_user_recovery`（支持首绑与换绑）→ `{ ok, masked_email }` |
 | `unbind_email` | 用户 JWT | `current_password` | 验当前密码 → 删除本人 `studyhub_user_recovery` 行 → `{ ok }` |
 | `forgot_send_code` | 匿名 | `identifier`（用户名或邮箱） | 调内部 RPC 解析 + 账号/IP 双频控；匹配已绑邮箱则发码；**一律返回统一防枚举文案** `{ ok, message }` |
@@ -84,6 +87,6 @@ Status: READY_FOR_AGY
 - [ ] 安全边界核验：两表 RLS 正确、`forgot_send_code` 防枚举、管理员禁止重置管理员、管理看板无明文邮箱。
 - [ ] 三主题（`#f4f2ec` / `#e6ede3` / `#1a1917`）与 1440 / 390 / 320 宽度下弹窗、表单与管理表格无错位溢出。
 
-**上线前验证（依赖真实 Supabase 迁移、Edge Function 部署与 Resend 发信）：**
-- [ ] 线上应用迁移 SQL、部署 `account-recovery` 并配置 `RESEND_API_KEY` 与 `RESEND_FROM_EMAIL`。
+**上线前验证（依赖真实 Supabase 迁移、Edge Function 部署与 Brevo/Resend 发信）：**
+- [ ] 线上应用迁移 SQL、部署 `account-recovery` 并配置 Brevo（`BREVO_API_KEY`、`BREVO_SENDER_EMAIL`，可选 `BREVO_SENDER_NAME`）或 Resend（`RESEND_API_KEY`、`RESEND_FROM_EMAIL`）。
 - [ ] 真实邮箱端到端验证：绑定 → 找回改密 → 新密码登录且云端进度完整保留 → 管理后台重置非管理员密码。

@@ -2652,7 +2652,8 @@ function initAccountCenter() {
     showModalMsg('正在发送 6 位找回验证码…', 'ok');
     try {
       const res = await sync.sendForgotCode(ident);
-      showModalMsg(res.message || '如果该账号存在且已绑定找回邮箱，验证码已发送。', 'ok');
+      const baseMsg = res.message || '如果该账号存在且已绑定找回邮箱，验证码已发送。';
+      showModalMsg(baseMsg.includes('垃圾箱') ? baseMsg : `${baseMsg} 如 1 分钟内未收到，请检查垃圾箱/广告邮件夹。`, 'ok');
       startButtonCooldown('btn-forgot-send', res.cooldown_sec || 60, '发送验证码');
       document.getElementById('forgot-code')?.focus();
     } catch (err) {
@@ -2748,7 +2749,8 @@ function initAccountCenter() {
     showModalMsg('正在校验密码并发送验证码…', 'ok');
     try {
       const res = await sync.sendBindEmailCode(curPwd, email);
-      showModalMsg(res.message || '验证码已发送，请查收邮箱。', 'ok');
+      const baseMsg = res.message || '验证码已发送，请查收邮箱。';
+      showModalMsg(baseMsg.includes('垃圾箱') ? baseMsg : `${baseMsg} 如 1 分钟内未收到，请检查垃圾箱/广告邮件夹。`, 'ok');
       startButtonCooldown('btn-bind-send', res.cooldown_sec || 60, '发送验证码');
       document.getElementById('bind-email-code')?.focus();
     } catch (err) {
