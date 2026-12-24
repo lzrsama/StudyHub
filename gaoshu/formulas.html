@@ -662,9 +662,14 @@ math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-b
 .flashcard-prompt { text-align: center; padding: 16px 10px; }
 .flashcard-prompt h2 { margin: 0 0 18px; font-size: 22px; font-weight: 800; color: var(--text); }
 .flashcard-math-box {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 12px;
   padding: 18px 26px; background: var(--bg); border-left: 3px solid var(--border-strong);
   max-width: 100%; overflow-x: auto;
+}
+.flashcard-math-box > .math-row {
+  margin-inline: auto;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 .flashcard-answer {
   margin-top: 20px; padding-top: 20px;
@@ -716,8 +721,9 @@ kbd {
 .quiz-stem-math {
   background: var(--bg); border-left: 3px solid var(--border-strong);
   padding: 14px 18px; margin-bottom: 18px;
-  overflow-x: auto; display: flex; justify-content: center;
+  overflow-x: auto; display: flex; justify-content: flex-start;
 }
+.quiz-stem-math > math { margin-inline: auto; flex-shrink: 0; }
 .quiz-options { display: flex; flex-direction: column; gap: 10px; }
 .quiz-option {
   width: 100%; text-align: left;
@@ -886,6 +892,7 @@ kbd {
   .paper-title { font-size: 19px; }
   .formula-card { padding: 18px 0; }
   .math-stage { padding: 12px 14px; }
+  .flashcard-math-box { padding: 14px 14px; }
   .mode-tab { padding: 0 10px; font-size: 13px; }
   .sheet-toolbar { gap: 8px; }
 }
@@ -1362,9 +1369,9 @@ const BASE_CHAPTERS = [
             source: '真题高频 · 2024-2025上A',
             lines: [
               { lhs: 'f\'(x_0)', sep: '=', rhs: '\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0)}{h} = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}' },
-              { lhs: 'f \\text{ 在分段点 } x_0 \\text{ 可导}', sep: '\\iff', rhs: 'f\'_{-}(x_0) = f\'_{+}(x_0) \\quad (\\text{先验连续 } f(x_0^{-})=f(x_0^{+})=f(x_0))' }
+              { lhs: 'f \\text{ 在分段点 } x_0 \\text{ 可导}', sep: '\\iff', rhs: 'f\'_{-}(x_0) = f\'_{+}(x_0) \\text{（两侧导数均存在且有限；先验连续）}' }
             ],
-            tip: '分段点可导必须先验连续再用定义核对左右差商相等（如 2024-2025上A 第四题先证 x=1 连续且 f\'_-(1)=f\'_+(1)=-1）；遇抽象极限如 lim n·f(2/n)（已知 f(0)=0）直接凑导数定义得 2f\'(0)。'
+            tip: '分段点可导必须先验连续，再用定义核对左右差商极限均存在且有限并相等（如 2024-2025上A 第四题先证 x=1 连续且 f\'_-(1)=f\'_+(1)=-1）；遇抽象极限如 lim n·f(2/n)（已知 f(0)=0）直接凑导数定义得 2f\'(0)。'
           },
           {
             id: 'f2-chain2',
@@ -1412,12 +1419,12 @@ const BASE_CHAPTERS = [
           },
           {
             id: 'f2-inv-rule',
-            name: '反函数求导法则（导数非零条件）',
+            name: '反函数求导法则（倒数公式适用条件）',
             tier: 'must',
             lines: [
-              { lhs: 'y=f(x) \\text{ 严格单调且 } f\'(x)\\neq 0 \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)} \\quad (f\'(x)\\neq 0)' }
+              { lhs: 'y=f(x) \\text{ 严格单调连续、在 } x \\text{ 可导且 } f\'(x)\\neq 0 \\implies x\'(y)', sep: '=', rhs: '\\frac{1}{f\'(x)} \\quad (f\'(x)\\neq 0)' }
             ],
-            tip: '反函数在 y=f(x) 处可导须满足原函数严格单调连续且 f\'(x) ≠ 0；若题目要求反函数二阶导 x\'\'(y) = -f\'\'(x)/[f\'(x)]³，别忘对 x 求导后再乘 dx/dy = 1/f\'(x)！'
+            tip: 'f\'(x) ≠ 0 是使用倒数公式 x\'(y)=1/f\'(x) 的充分条件，不能笼统当作反函数可导的必要条件（反例：y=∛x 在 x=0 不可导，但其反函数 x=y³ 在 y=0 可导且导数为 0）；求反函数二阶导 x\'\'(y)=-f\'\'(x)/[f\'(x)]³ 时，别忘对 x 求导后再乘 dx/dy=1/f\'(x)。'
           },
           {
             id: 'f2-param-1',
@@ -1515,10 +1522,10 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '真题高频 · 2010-2011上',
             lines: [
-              { lhs: '\\big[\\ln(ax+b)\\big]^{(n)} \\quad (n \\ge 1)', sep: '=', rhs: '\\frac{(-1)^{n-1} a^n (n-1)!}{(ax+b)^n}' },
-              { lhs: '(\\ln x)^{(n)}', sep: '=', rhs: '\\frac{(-1)^{n-1}(n-1)!}{x^n} \\implies (\\ln x)^{(n)}\\big|_{x=1} = (-1)^{n-1}(n-1)!' }
+              { lhs: '\\big[\\ln(ax+b)\\big]^{(n)} \\ (ax+b>0,\\ n\\text{ 为正整数})', sep: '=', rhs: '\\frac{(-1)^{n-1} a^n (n-1)!}{(ax+b)^n}' },
+              { lhs: '(\\ln x)^{(n)} \\ (x>0,\\ n\\text{ 为正整数})', sep: '=', rhs: '\\frac{(-1)^{n-1}(n-1)!}{x^n} \\implies (\\ln x)^{(n)}\\big|_{x=1} = (-1)^{n-1}(n-1)!' }
             ],
-            tip: '切勿与 1/(ax+b) 的 n 阶导混淆：对数求 1 阶导变为 a/(ax+b) 后再求 n-1 阶导，因此符号是 (-1)^{n-1}、阶乘是 (n-1)!、分母次幂是 n（比有理分式整体退 1 阶）。'
+            tip: '须满足真数 ax+b > 0 且阶数 n 为正整数！切勿与 1/(ax+b) 的 n 阶导混淆：对数求 1 阶导变为 a/(ax+b) 后再求 n-1 阶导，因此符号是 (-1)^{n-1}、阶乘是 (n-1)!、分母次幂是 n（比有理分式整体退 1 阶）。'
           }
         ]
       }
@@ -1689,13 +1696,13 @@ const BASE_CHAPTERS = [
         examples: [
           {
             label: '极值与实根个数典型例题（2025-2026上A）',
-            latex: 'g(x)=\\ln x-ax\\ (x>0),\\quad g\'(x)=\\frac{1-ax}{x} \\implies g_{\\max}=g\\left(\\frac{1}{a}\\right)=-\\ln(ae)',
-            explain: '两端极限 lim_{x→0^+}g(x)=lim_{x→+∞}g(x)=-∞；故 a>1/e 时无实根，a=1/e 时 1 根 (x=e)，0<a<1/e 时由零点定理与严格单调性有 2 根。'
+            latex: 'g(x)=\\ln x-ax\\ (x>0,\\ a>0),\\quad g\'(x)=\\frac{1-ax}{x} \\implies g_{\\max}=g\\left(\\frac{1}{a}\\right)=-\\ln(ae)',
+            explain: '已知 a > 0，两端极限 lim_{x→0⁺}g(x) = lim_{x→+∞}g(x) = -∞；故 a > 1/e 时无实根，a = 1/e 时有 1 根 (x = e)，0 < a < 1/e 时由零点定理与严格单调性有 2 根。'
           },
           {
             label: '二阶导不存在点成为拐点例题（2019-2020上 校注）',
             latex: 'y=(x-2)^{\\frac{5}{3}}-\\frac{5}{9}x^2 \\implies y\'\'=\\frac{10}{9}\\left(\\frac{1}{\\sqrt[3]{x-2}}-1\\right)\\ (x\\neq 2)',
-            explain: '分界点为 x=2（y\'\' 不存在但连续）和 x=3（y\'\'=0）；y\'\' 在 (-∞,2) 负、(2,3) 正、(3,+∞) 负，因此两处均变号，拐点为 (2, -20/9) 与 (3, -4)！'
+            explain: '分界点为 x=2（原函数 y 连续而 y\'\' 不存在）和 x=3（y\'\'=0）；y\'\' 在 (-∞,2) 负、(2,3) 正、(3,+∞) 负，因此两处均变号，拐点为 (2, -20/9) 与 (3, -4)！'
           }
         ],
         items: [
@@ -1705,10 +1712,10 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '真题高频 · 2025-2026上A',
             lines: [
-              { lhs: '\\frac{0}{0}\\text{ 或 }\\frac{\\infty}{\\infty}\\text{ 型且 }\\lim\\frac{f\'(x)}{g\'(x)}=A\\text{（或 }\\infty\\text{）}', sep: '\\implies', rhs: '\\lim\\frac{f(x)}{g(x)}=\\lim\\frac{f\'(x)}{g\'(x)}' },
+              { lhs: '\\frac{0}{0}\\text{ 或 }\\frac{\\infty}{\\infty}\\text{ 型，去心邻域可导、}g\'(x)\\neq 0\\text{ 且同向 }\\lim\\frac{f\'(x)}{g\'(x)}=A\\text{（或}\\infty\\text{）}', sep: '\\implies', rhs: '\\lim\\frac{f(x)}{g(x)}=\\lim\\frac{f\'(x)}{g\'(x)}' },
               { lhs: '\\text{其他未定式转化}', sep: '\\to', rhs: '0\\cdot\\infty\\text{ 取倒数};\\ \\infty-\\infty\\text{ 通分/提公因式};\\ 0^0,\\infty^0,1^\\infty\\text{ 化为 }e^{\\ln(\\cdot)}' }
             ],
-            tip: '三大失效避坑：①每次求导前必核对仍为 0/0 或 ∞/∞；②若 lim f\'/g\' 振荡不存在（如 (x+sin x)/x）不代表原极限不存在，改用抓大头；③含多步高次相消优先改用泰勒展开（如 2025-2026上A 第一题令 t=1/x 展开 ln(1+t) 得 1/2）。'
+            tip: '使用前提与三大避坑：①须在目标点同方向去心邻域内可导、分母导数 g\'(x)≠0，且每次求导前必核对仍为 0/0 或 ∞/∞；②若同方向 lim f\'/g\' 振荡不存在（如 (x+sin x)/x）不代表原极限不存在，改用抓大头；③多步高次相消优先改用泰勒展开（如 2025-2026上A 第一题令 t=1/x 展开 ln(1+t) 得 1/2）。'
           },
           {
             id: 'f3-extrema',
@@ -1716,22 +1723,22 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '真题高频 · 2025-2026上A',
             lines: [
-              { lhs: '\\text{极值候选点（须全查）}', sep: ':', rhs: '\\text{驻点 } f\'(x_0)=0 \\text{ 与不可导点，看 } f\' \\text{ 左右变号}' },
-              { lhs: '\\text{二阶导判别与闭区间最值}', sep: ':', rhs: 'f\'(x_0)=0,\\ f\'\'(x_0)>0\\text{ 极小（}<0\\text{ 极大）};\\ [a,b]\\text{ 最值必并入端点 } f(a),f(b)' },
+              { lhs: '\\text{极值第一判别（须 } f \\text{ 在 } x_0 \\text{ 连续）}', sep: ':', rhs: '\\text{查驻点 } f\'(x_0)=0 \\text{ 与不可导点，看 } f\' \\text{ 在去心邻域左右变号}' },
+              { lhs: '\\text{二阶导判别与闭区间 } f\\in C[a,b] \\text{ 最值}', sep: ':', rhs: 'f\'(x_0)=0,\\ f\'\'(x_0)>0\\text{ 极小（}<0\\text{ 极大）};\\ [a,b]\\text{ 最值必并入端点 } f(a),f(b)' },
               { lhs: '\\text{讨论方程 } g(x)=0 \\text{ 根数}', sep: '\\to', rhs: '\\text{划单调区间} + \\text{比较极值与端点/无穷极限符号} + \\text{零点定理}' }
             ],
-            tip: '务必分辨驻点、不可导点（如 |x| 在 0 点取极小）与区间端点（端点不叫极值点但可能是最值点）；当 f\'\'(x_0)=0 时二阶判别法失效，须回退一阶导左右变号判定。'
+            tip: '一阶变号判极值以 f 在 x_0 处连续为前提（不连续点即使两侧导数变号也可能非所判极值）；务必分辨驻点、不可导点（如 |x| 在 0 点取极小）与闭区间端点（闭区间最值须 f∈C[a,b]）；f\'\'(x_0)=0 时二阶判别法失效，须回退一阶导左右变号。'
           },
           {
             id: 'f3-inflection',
-            name: '凹凸区间与拐点的变号判据',
+            name: '凹凸区间与拐点的定义及变号判据',
             tier: 'apply',
             source: '真题高频 · 2019-2020上',
             lines: [
-              { lhs: 'f\'\'(x)>0\\text{（下凹）};\\quad f\'\'(x)<0\\text{（上凸）}', sep: '\\implies', rhs: '\\text{分界点同时查 } f\'\'(x)=0 \\text{ 与 } f\'\'(x) \\text{ 不存在点}' },
-              { lhs: '(x_0, f(x_0)) \\text{ 为曲线拐点}', sep: '\\iff', rhs: 'f \\text{ 在 } x_0 \\text{ 连续，且 } f\'\'(x) \\text{ 在 } x_0 \\text{ 两侧异号}' }
+              { lhs: '(x_0, f(x_0)) \\text{ 为曲线拐点（定义）}', sep: '\\iff', rhs: 'f \\text{ 在 } x_0 \\text{ 连续，且曲线凹凸性在 } x_0 \\text{ 两侧发生改变}' },
+              { lhs: 'f\\text{ 在 }x_0\\text{ 连续，}f\'\'(x)\\text{ 在 }x_0\\text{ 左右去心邻域异号（充分判据）}', sep: '\\implies', rhs: '(x_0, f(x_0))\\text{ 为拐点（候选点查 }f\'\'=0\\text{ 与 }f\'\'\\text{ 不存在点）}' }
             ],
-            tip: '不能仅凭 f\'\'(x_0)=0 定拐点（如 y=x⁴ 在 x=0 处二阶导不变号，不是拐点）；也绝不能漏查二阶导不存在但函数连续的点（见上方 2019-2020上 例题），拐点必须写成坐标形式 (x_0, f(x_0))。'
+            tip: '拐点由“函数连续且两侧凹凸性改变”定义，二阶导左右异号仅是充分判据而非充要条件；既不能仅凭 f\'\'(x_0)=0 定拐点（如 y=x⁴ 在 0 点不变号，非拐点），也不能漏查原函数连续但二阶导不存在的点（见上方 2019-2020上 例题），拐点须写坐标 (x_0, f(x_0))。'
           },
           {
             id: 'f3-asymptote',
@@ -1739,11 +1746,11 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '真题高频 · 2023-2024上B',
             lines: [
-              { lhs: '\\text{铅直（查无定义点）}', sep: ':', rhs: '\\lim_{x\\to x_0^{+}} f(x)=\\infty \\text{ 或 } \\lim_{x\\to x_0^{-}} f(x)=\\infty \\implies x=x_0' },
-              { lhs: '\\text{水平（分 } \\pm\\infty \\text{）}', sep: ':', rhs: '\\lim_{x\\to +\\infty\\text{ 或 }-\\infty} f(x)=c \\implies y=c' },
-              { lhs: '\\text{斜渐近线 } y=kx+b', sep: ':', rhs: 'k=\\lim_{x\\to \\pm\\infty}\\frac{f(x)}{x}\\ (\\neq 0),\\quad b=\\lim_{x\\to \\pm\\infty}[f(x)-kx]' }
+              { lhs: '\\text{铅直渐近线（查无定义点、分段点等）}', sep: ':', rhs: '\\lim_{x\\to x_0^{+}} f(x)=\\infty \\text{ 或 } \\lim_{x\\to x_0^{-}} f(x)=\\infty \\implies x=x_0' },
+              { lhs: '\\text{水平渐近线（分 } +\\infty,-\\infty \\text{ 各验）}', sep: ':', rhs: '\\lim_{x\\to +\\infty\\text{ 或 }-\\infty} f(x)=c\\text{（有限）} \\implies y=c' },
+              { lhs: '\\text{斜渐近线 } y=kx+b\\text{（同方向且均有限）}', sep: ':', rhs: 'k=\\lim_{x\\to +\\infty\\text{（或}-\\infty\\text{）}}\\frac{f(x)}{x}\\ (k\\neq 0),\\quad b=\\lim_{\\text{同方向}}[f(x)-kx]' }
             ],
-            tip: '遇 e^x、arctan x、√(x²) 时务必分 x→+∞ 与 x→-∞ 两侧分别求；同一方向已有水平渐近线则无斜渐近线（如 2023-2024上B 求 y=x ln(e+1/x) 得 k=1, b=1/e，斜渐近线 y=x+1/e）。'
+            tip: '铅直渐近线不限于无定义点（分段函数在有定义处若单侧趋无穷同样存在铅直渐近线）；水平与斜渐近线必须分别考察 x→+∞ 与 x→-∞，且斜渐近线的 k (≠0) 与 b 须取同一趋向且均为有限值（如 2023-2024上B 求 y=x ln(e+1/x) 得 k=1, b=1/e，斜渐近线 y=x+1/e）。'
           }
         ]
       }
@@ -1917,10 +1924,10 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '真题高频 · 2024-2025上B',
             lines: [
-              { lhs: 'f(x)=g(x)+\\int_a^b f(t)w(t)\\,dt', sep: '\\to', rhs: '\\text{令常数 } C=\\int_a^b f(t)w(t)\\,dt,\\quad f(x)=g(x)+C' },
-              { lhs: '\\text{两边乘 } w(x) \\text{ 再在 } [a,b] \\text{ 积分}', sep: '\\implies', rhs: 'C = \\int_a^b [g(t)+C]w(t)\\,dt \\implies \\text{解线性方程得 } C' }
+              { lhs: 'f(x)=g(x)+\\int_a^b f(t)w(t)\\,dt\\ (\\text{定限且被积式不含 }x)', sep: '\\to', rhs: '\\text{令常数 } C=\\int_a^b f(t)w(t)\\,dt,\\quad f(x)=g(x)+C' },
+              { lhs: '\\text{两边乘 } w(x) \\text{ 再在 } [a,b] \\text{ 积分}', sep: '\\implies', rhs: '\\left(1-\\int_a^b w(t)\\,dt\\right)C = \\int_a^b g(t)w(t)\\,dt' }
             ],
-            tip: '定积分上下限均为常数时，整个积分只是待定常数 C！回代进定义式即可列出关于 C 的一元一次方程（如 2024-2025上B 第八题令 a=∫_0^π f(x)cos(x/2)dx，解得 a=-π/2）。'
+            tip: '须同时满足上下限为常数且被积函数不含外变量 x（反例：∫_0^1 x dt = x 不是常数！）才能设为待定常数 C；求解 (1-∫_a^b w)C = ∫_a^b gw 时须讨论 1-∫_a^b w = 0 的退化情形（右端为 0 则 C 任意有无穷解，右端非 0 则无解；2024-2025上B 第八题解得 C=-π/2）。'
           },
           {
             id: 'f4-bound',
@@ -2084,7 +2091,7 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{无穷限 } \\int_a^{+\\infty} \\frac{dx}{x^p}\\ (a>0)', sep: ':', rhs: 'p > 1 \\text{ 收敛};\\quad p \\le 1 \\text{ 发散}' },
               { lhs: '\\text{瑕积分 } \\int_a^b \\frac{dx}{(x-a)^p} \\text{ 或 } \\int_a^b \\frac{dx}{(b-x)^p}', sep: ':', rhs: 'p < 1 \\text{ 收敛};\\quad p \\ge 1 \\text{ 发散（与无穷限相反!）}' }
             ],
-            tip: '口诀：无穷远 p>1 收，有限瑕点 p<1 收！算 ∫_0^1 ln(1-x²)dx 等端点瑕积分必先取 c→1^- 的极限再凑 (c-1)ln(1-c)→0（2021-2022上 正确结果为 2 ln 2 - 2，原函数莫漏 -x 负号）。'
+            tip: '口诀：无穷远 p>1 收，有限瑕点 p<1 收！算 ∫_0^1 ln(1-x²)dx 等端点瑕积分必先取 c→1⁻ 的极限再凑 (c-1)ln(1-c)→0（2021-2022上 正确结果为 2 ln 2 - 2，原函数莫漏 -x 负号）。'
           }
         ]
       },
@@ -2154,7 +2161,7 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{垫片法（绕 } x \\text{ 轴，} 0\\le y_1\\le y_2\\text{）}', sep: ':', rhs: 'V_x = \\pi\\int_a^b \\big(y_2^2 - y_1^2\\big)\\,dx' },
               { lhs: '\\text{柱壳法（绕 } y \\text{ 轴，} 0\\le a<b\\text{）}', sep: ':', rhs: 'V_y = 2\\pi\\int_a^b x\\,|y_2(x)-y_1(x)|\\,dx = \\pi\\int_c^d \\big(x_2^2 - x_1^2\\big)\\,dy' }
             ],
-            tip: '旋转截面必防跨轴重复！若图形跨越旋转轴（如 2013-2014上 第八题跨 y 轴），左右旋转体会重叠，绝不能把两侧直接相加，须按 y 取最大外半径包络；绕直线 x=x_0 旋转时柱壳半径改为 |x-x_0|。'
+            tip: '旋转截面必防跨轴重复！若图形跨旋转轴，绝不能把两侧直接相加：仅当垂直于旋转轴的每个切片连通且包含旋转轴时，才可直接取最大外半径包络（如 2013-2014上 第八题）；否则须对该切片两侧到轴的径向区间取并集并扣去空心孔洞；绕直线 x=x_0 时柱壳半径改为 |x-x_0|。'
           },
           {
             id: 'f4-parametric',
@@ -2163,9 +2170,9 @@ const BASE_CHAPTERS = [
             source: '真题高频 · 2009-2010上',
             lines: [
               { lhs: '\\text{参数弧长 } (\\alpha\\le t\\le \\beta)', sep: ':', rhs: 'L = \\int_\\alpha^\\beta \\sqrt{[\\varphi\'(t)]^2 + [\\psi\'(t)]^2}\\,dt' },
-              { lhs: '\\text{参数面积与绕 } x \\text{ 轴体积}', sep: ':', rhs: 'S = \\int_\\alpha^\\beta |y(t)\\,x\'(t)|\\,dt,\\qquad V_x = \\pi\\int_\\alpha^\\beta y^2(t)\\,|x\'(t)|\\,dt' }
+              { lhs: '\\text{单值图形与 }x\\text{ 轴围成（}x(t)\\text{ 单调覆盖一次）}', sep: ':', rhs: 'S = \\int_\\alpha^\\beta |y(t)\\,x\'(t)|\\,dt,\\quad V_x = \\pi\\int_\\alpha^\\beta y^2(t)\\,|x\'(t)|\\,dt\\ (y\\text{ 不变号})' }
             ],
-            tip: '用 dx=x\'(t)dt 代换时务必核对下限对应较小 x、上限对应较大 x（避免面积或体积算负）；经典摆线 x=a(t-sin t), y=a(1-cos t) 第一拱 (0≤t≤2π) 弧长为 8a，绕 x 轴体积为 5π²a³（2009-2010上）。'
+            tip: '面积与绕 x 轴体积式仅适用于单值曲线与 x 轴围成、x(t) 在 [α,β] 上单调覆盖底边一次且绕轴不跨轴的情形（否则如整圆绕 x 轴用 |x\'(t)| 会上下重复双计体积；闭曲线须拆上下单值段相减）。摆线第一拱 (0≤t≤2π) 满足 x\'(t)=a(1-cos t)≥0 单调增且 y≥0，弧长 8a，绕 x 轴体积 5π²a³（2009-2010上）。'
           },
           {
             id: 'f4-physics',
@@ -2236,8 +2243,8 @@ const BASE_CHAPTERS = [
           },
           {
             label: '递推放缩出几何上界（2024-2025上A 第九题）',
-            latex: 'g(x)=\\ln f(x),\\ |g\'(x)|<m<1 \\implies |a_n-a_{n-1}|\\le m|a_{n-1}-a_{n-2}|\\le m^{n-1}|a_1-a_0|',
-            explain: '由拉格朗日中值定理递推放缩到公比 0<m<1 的收敛等比级数，立刻由比较审敛法证得 ∑(a_n - a_{n-1}) 绝对收敛。'
+            latex: 'g(x)=\\ln f(x),\\ a_n=g(a_{n-1}),\\ |g\'(x)|<m<1 \\implies |a_n-a_{n-1}|\\le m|a_{n-1}-a_{n-2}|\\le m^{n-1}|a_1-a_0|',
+            explain: '由递推关系 a_n = g(a_{n-1}) 与拉格朗日中值定理，放缩到公比 0 < m < 1 的收敛等比级数，立刻由比较审敛法证得 ∑(a_n - a_{n-1}) 绝对收敛。'
           }
         ],
         items: [
@@ -2342,12 +2349,13 @@ const BASE_CHAPTERS = [
         items: [
           {
             id: 'f5-leibniz-alt',
-            name: '交错级数莱布尼茨判别法（最终单调与余项界）',
+            name: '交错级数莱布尼茨判别法（最终单调与首舍项界）',
             tier: 'must',
             lines: [
-              { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n \\text{ 满足：① 最终 } u_n \\ge u_{n+1} > 0 \\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛，且余项 } |R_n| \\le u_{n+1}' }
+              { lhs: '\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n:\\ \\text{① 最终 } u_n \\ge u_{n+1} > 0\\ (n\\ge N)\\quad \\text{② } \\lim_{n\\to\\infty} u_n = 0', sep: '\\implies', rhs: '\\text{级数收敛}' },
+              { lhs: '\\text{若从首舍项 } u_{n+1} \\text{ 起满足 } u_k \\ge u_{k+1} > 0\\ (k\\ge n+1)\\text{ 且 }\\lim u_k=0', sep: '\\implies', rhs: '\\text{余项 } |R_n| \\le u_{n+1}\\text{（且与首舍项同号）}' }
             ],
-            tip: '遇到 (-1)^n 或 (-1)^{n-1} 立刻验这两条！前有限项不单调不影响收敛，只需证 n 充分大时正且单减（如 2016-2017上 第六题用 f\'(0)>0 及导数连续保号证 f(1/n) 最终单减，再配调和级数证条件收敛）。'
+            tip: '区分两件事：①判收敛只需“最终”单减趋零，前有限项不单调不影响收敛（如 2016-2017上 第六题用 f\'(0)>0 及导数连续保号证 f(1/n) 最终正且单减，配调和级数证条件收敛）；②用首舍项界 |R_n| ≤ u_{n+1} 时，必须从首舍项 u_{n+1} 起单调递减趋零。'
           },
           {
             id: 'f5-abs-cond',
@@ -2390,7 +2398,7 @@ const BASE_CHAPTERS = [
               { lhs: '\\text{不缺项 } \\sum a_n(x-x_0)^n\\text{，若 } \\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} \\text{ 存在}', sep: '\\implies', rhs: 'R = \\begin{cases} \\frac{1}{\\rho}, & 0 < \\rho < +\\infty \\\\ +\\infty, & \\rho = 0 \\\\ 0, & \\rho = +\\infty \\end{cases}' },
               { lhs: '\\text{缺项（如 } x^{2n}\\text{）按实际指数整项判}', sep: ':', rhs: '\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1 \\text{ 或 } \\lim_{n\\to\\infty}\\sqrt[n]{|u_n(x)|} < 1' }
             ],
-            tip: '比值/根值公式前提是极限 ρ 存在（如含 e^n-(-1)^n 时比值振荡不存在，改用根值法得 ρ=e, R=1/e）；缺项不可硬套 1/ρ，直接对整项 u_n(x) 解不等式 < 1，并分别验中心与两端点！'
+            tip: '比值/根值公式前提是极限 ρ 存在：2023-2024上B 一(4) 系数 a_n = e^n[1-(-1/e)^n]/n² 因 (-1/e)^n→0，相邻比值极限仍趋于 e，根值法亦同得 R = 1/e；若相邻比真正振荡不存在（如 a_n=[2+(-1)^n]·3^n），则改用根值法得 ρ=3, R=1/3。缺项不可硬套 1/ρ，直接对整项 u_n(x) 解不等式 < 1，并分别验中心与两端点！'
           },
           {
             id: 'f5-power-ops-base',
@@ -2409,10 +2417,10 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '系统课 L3 · 2015-2016上',
             lines: [
-              { lhs: '\\sum_{n=1}^{\\infty} n x^n = x\\left(\\frac{1}{1-x}\\right)\'', sep: '=', rhs: '\\frac{x}{(1-x)^2} \\quad (-1 < x < 1)' },
-              { lhs: '\\sum_{n=1}^{\\infty} n^2 x^n = x\\left(\\frac{x}{(1-x)^2}\\right)\'', sep: '=', rhs: '\\frac{x(1+x)}{(1-x)^3},\\qquad \\sum_{n=2}^{\\infty} n(n-1)x^n = \\frac{2x^2}{(1-x)^3}' }
+              { lhs: '\\sum_{n=1}^{\\infty} n x^n = x\\left(\\frac{1}{1-x}\\right)\'', sep: '=', rhs: '\\frac{x}{(1-x)^2} \\quad (|x| < 1)' },
+              { lhs: '\\sum_{n=1}^{\\infty} n^2 x^n = x\\left(\\frac{x}{(1-x)^2}\\right)\'', sep: '=', rhs: '\\frac{x(1+x)}{(1-x)^3},\\quad \\sum_{n=2}^{\\infty} n(n-1)x^n = \\frac{2x^2}{(1-x)^3} \\ (|x| < 1)' }
             ],
-            tip: '分子为二次多项式时按 n(n-1)、n、1 拆项最快；若原级数从 n=2 开始（如 2015-2016上 第四题 ∑(n²-n+1)x^n），补齐首项套公式后别忘减去补进的 n=0,1 项（正确答案 (x⁴-2x³+3x²)/(1-x)³，代 x=-1/2 得 17/54）。'
+            tip: '以上各式均在 |x| < 1 内成立；分子为二次多项式时按 n(n-1)、n、1 拆项最快。若原级数从 n=2 开始（如 2015-2016上 第四题 ∑(n²-n+1)x^n），补齐首项套公式后别忘减去补进的 n=0,1 项（正确答案 (x⁴-2x³+3x²)/((1-x)³)，|x| < 1，代 x = -1/2 得 17/54）。'
           },
           {
             id: 'f5-log-sum',
@@ -2420,10 +2428,10 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '系统课 L3 · 2020-2021上 / 2025-2026上A',
             lines: [
-              { lhs: '\\text{分母含 } n+k:\\quad x^k S(x)', sep: '\\to', rhs: '\\text{先逐项求导消去 } n+k,\\text{ 再从 } 0 \\text{ 积回 } \\int_0^x \\cdots\\,dt \\text{ 并除以 } x^k' },
-              { lhs: '\\text{除 } x \\text{ 后与收敛端点补值}', sep: ':', rhs: 'S(0)\\text{ 直接代原级数首项};\\quad \\text{收敛端点用单侧极限或直接求和}' }
+              { lhs: '\\text{对 } \\sum \\frac{x^n}{n+k}\\ (n+k\\ge 1):\\ \\text{乘 } x^k \\text{ 凑 } x^k S(x)', sep: '\\to', rhs: '\\text{使幂次与分母对齐后再逐项求导，从 } 0 \\text{ 积回 } \\int_0^x \\cdots\\,dt \\text{ 并除以 } x^k' },
+              { lhs: '\\text{除 } x^k \\text{ 后与收敛端点补值}', sep: ':', rhs: 'S(0)\\text{ 直接代原级数首项};\\quad \\text{收敛端点用单侧极限或直接求和}' }
             ],
-            tip: '凡变形中除以过 x 或出现 ln(1-x) 在端点 x=1 无定义时，必须写成分段函数逐点补值：如 2020-2021上 补 S(0)=1；2025-2026上A 裂项 1/[n(n+1)] 后补 S(0)=1/2、S(1)=1，且左端点满足 S(-1)=2 ln 2 - 1。'
+            tip: '注意乘 x^k 仅针对通项含 x^n/(n+k)（且 n+k ≥ 1）的情形，一般原则是乘适当幂次使 x 的指数与分母对齐：如 2025-2026上A 裂项成 x^{n-1}/n - x^{n-1}/(n+1)，前者乘 x 对齐 x^n/n，后者须乘 x² 才对齐 x^{n+1}/(n+1)！除过 x 或端点无定义时须逐点补值（2020-2021上 补 S(0)=1；2025-2026上A 补 S(0)=1/2, S(1)=1，且 S(-1)=2 ln 2 - 1）。'
           }
         ]
       },
@@ -2499,9 +2507,9 @@ const BASE_CHAPTERS = [
             source: '系统课 L4',
             lines: [
               { lhs: '(1+x)^\\alpha', sep: '=', rhs: '1 + \\sum_{n=1}^{\\infty}\\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}x^n \\quad (-1<x<1)' },
-              { lhs: '\\text{非整数 } \\alpha \\text{ 端点 } x=\\pm 1 \\text{ 收敛域}', sep: ':', rhs: '\\alpha>0\\text{ 时 }[-1,1];\\ -1<\\alpha<0\\text{ 时 }(-1,1];\\ \\alpha\\le -1\\text{ 时 }(-1,1)' }
+              { lhs: '\\text{收敛域（非负整数 } \\alpha \\text{ 为有限多项式，全实轴成立）}', sep: ':', rhs: '\\alpha>0\\text{ 时 }[-1,1];\\ -1<\\alpha<0\\text{ 时 }(-1,1];\\ \\alpha\\le -1\\text{（含负整数）时 }(-1,1)' }
             ],
-            tip: 'α 为非负整数时退化为有限多项式（全实轴成立）；α=1/2 得 √(1+x) 在 [-1,1] 收敛，α=-1/2 得 1/√(1+x) 在 (-1,1] 收敛（令 x→-x² 再逐项积分可得 arcsin x 展开）。'
+            tip: 'α 为非负整数时退化为有限多项式（全实轴成立）；α 为负整数（如 -1, -2）属 α ≤ -1 情形，不截断且仅在 (-1, 1) 收敛；α = 1/2 得 √(1+x) 在 [-1, 1] 收敛，α = -1/2 得 1/√(1+x) 在 (-1, 1] 收敛（令 x→-x² 再逐项积分可得 arcsin x 展开）。'
           },
           {
             id: 'f5-shift',
@@ -2509,10 +2517,10 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '系统课 L5 · 2019-2020上 / 2023-2024上B',
             lines: [
-              { lhs: '\\text{令 } t=x-x_0 \\text{ 提常数凑 } 1', sep: '\\to', rhs: '\\frac{1}{a+bt}=\\frac{1}{a}\\cdot\\frac{1}{1+\\frac{b}{a}t},\\quad \\ln(a+bt)=\\ln a+\\ln\\left(1+\\frac{b}{a}t\\right)' },
-              { lhs: '\\text{多式相加减的收敛域}', sep: ':', rhs: '\\text{先在公共收敛域内合并；若高次项抵消则须重新判定合并后的收敛域}' }
+              { lhs: '\\text{令 } t=x-x_0 \\text{ 提常数凑 } 1', sep: '\\to', rhs: '\\frac{1}{a+bt}=\\frac{1}{a}\\cdot\\frac{1}{1+\\frac{b}{a}t}\\ (a\\neq 0),\\quad \\ln(a+bt)=\\ln a+\\ln\\left(1+\\frac{b}{a}t\\right)\\ (a>0)' },
+              { lhs: '\\text{多式合并与端点验算}', sep: ':', rhs: '\\text{先在公共收敛域合并；抵消须重判收敛域，边界端点逐一另验}' }
             ],
-            tip: '有理分式先部分分式裂项，对数先用 ln(A/B)=ln A - ln B 拆分，再统一令 t=x-x_0 提常数凑基准式；切记收敛不等式 |u(t)|<1 施于 t 而非直接施于 x（见上方两道真题）。'
+            tip: '有理分式提常数须满足 a ≠ 0；对数拆分 ln(A/B)=ln A - ln B 须确保各真数 A > 0, B > 0（若在展开点附近同负则先改写为 (-A)/(-B)），提常数凑 ln a 须 a > 0；收敛条件施于 t=x-x_0，且左右端点须逐一单独检验（见上方两道真题）。'
           },
           {
             id: 'f5-euler',
@@ -2531,10 +2539,11 @@ const BASE_CHAPTERS = [
             tier: 'apply',
             source: '系统课 L6 · 2014-2015上',
             lines: [
-              { lhs: '\\text{莱布尼茨交错级数截断误差}', sep: ':', rhs: '|R_n| \\le |u_{n+1}| \\quad (\\text{满足单减趋零时，找首个 } |u_{n+1}|<\\varepsilon)' },
-              { lhs: '\\text{非交错/正项级数误差估尾}', sep: ':', rhs: '|R_n(x)|=\\frac{|f^{(n+1)}(\\xi)|}{(n+1)!}|x-x_0|^{n+1} \\text{ 或用等比级数放大余项}' }
+              { lhs: '\\text{交错级数首舍项界（从 } u_{n+1} \\text{ 起单减趋零）}', sep: ':', rhs: '|R_n| \\le |u_{n+1}| \\quad (\\text{仅最终单调只能判收敛，须从首舍项起单减才可用})' },
+              { lhs: '\\text{泰勒拉格朗日余项（} f \\text{ 在 } x_0,x \\text{ 间 } n+1 \\text{ 阶可导）}', sep: ':', rhs: '|R_n(x)|=\\frac{|f^{(n+1)}(\\xi)|}{(n+1)!}|x-x_0|^{n+1} \\quad (\\xi\\text{ 介于 }x_0\\text{ 与 }x\\text{ 之间})' },
+              { lhs: '\\text{正项尾项等比放大（} u_k>0,\\ \\frac{u_{k+1}}{u_k}\\le q<1,\\ k\\ge n+1\\text{）}', sep: ':', rhs: '0 < R_n = \\sum_{k=n+1}^{\\infty} u_k \\le \\frac{u_{n+1}}{1-q}' }
             ],
-            tip: '严防误用：正项级数绝不能直接拿第一个舍去项 u_{n+1} 当误差上界！不可积定积分（如 ∫_0^{0.5} e^{-x²}dx）先展开再逐项积分；精确到小数点后 k 位通常控制误差小于 0.5×10^{-k}。'
+            tip: '严防误用：正项级数绝不能直接拿首舍项 u_{n+1} 当误差界，须用后续比值 ≤ q < 1 放大为 u_{n+1}/(1-q)，或对满足可导条件的泰勒截断用拉格朗日余项（注明 ξ 介于 x_0 与 x 之间）。遇到无初等原函数的定积分（如 e^{-x²} 无初等原函数，算 ∫_0^{0.5} e^{-x²}dx）先展开再逐项积分；精确到小数点后 k 位常控制误差 < 0.5×10^{-k}。'
           }
         ]
       },
@@ -2554,8 +2563,8 @@ const BASE_CHAPTERS = [
           },
           {
             label: '真题完整计算 2：半区间偶延拓与跳点求值（2019-2020上 一(5)）',
-            latex: 'S\\left(-\\frac{5}{2}\\right)=S\\left(-\\frac{1}{2}\\right)=S\\left(\\frac{1}{2}\\right)=\\frac{1}{2}\\left[f\\left(\\frac{1}{2}-0\\right)+f\\left(\\frac{1}{2}+0\\right)\\right]=\\frac{1}{2}\\left(\\frac{1}{2}+1\\right)=\\frac{3}{4}',
-            explain: '余弦级数 a_n=2∫_0^1 f(x)cos(nπx)dx 对应 l=1、周期 2 的偶延拓；先加周期 2 移入 [-1,1]，再借偶性翻到 1/2，最后按跳点取左右极限均值 3/4！'
+            latex: 'f(x)=\\begin{cases}x, & 0\\le x\\le \\frac{1}{2}\\\\ 2-2x, & \\frac{1}{2}<x<1\\end{cases} \\implies S\\left(-\\frac{5}{2}\\right)=S\\left(-\\frac{1}{2}\\right)=S\\left(\\frac{1}{2}\\right)=\\frac{\\frac{1}{2}+1}{2}=\\frac{3}{4}',
+            explain: '原分段函数在 [0, 1/2] 取 x、在 (1/2, 1) 取 2-2x；余弦级数 a_n=2∫_0^1 f(x)cos(nπx)dx 对应 l=1、周期 2 的偶延拓，先加周期 2 移入 [-1,1]，再借偶性翻到 1/2，最后按跳点取左右极限均值 3/4！'
           },
           {
             label: '真题完整计算 3：偶延拓在 π 取值反求积分级数和（2020-2021上 十）',
@@ -2565,7 +2574,7 @@ const BASE_CHAPTERS = [
           {
             label: '一般周期 2l 完整计算：f(x)=x (0≤x≤1) 偶延拓余弦级数（L9）',
             latex: 'a_0=2\\int_0^1 x\\,dx=1,\\quad a_n=2\\int_0^1 x\\cos(n\\pi x)\\,dx=\\frac{2[(-1)^n-1]}{n^2\\pi^2} \\implies x=\\frac{1}{2}-\\frac{4}{\\pi^2}\\sum_{k=1}^{\\infty}\\frac{\\cos[(2k-1)\\pi x]}{(2k-1)^2}',
-            explain: '此处 l=1、延拓周期 2l=2；分部积分原函数带系数 l/(nπ)=1/(nπ)，延拓后为 [-1,1] 上的 |x| 处处连续，故整个 [0,1] 精确相等（令 x=0 顺手得 ∑ 1/(2k-1)² = π²/8）。'
+            explain: '此处 l=1、延拓周期 2l=2；分部积分原函数带系数 l/(nπ)=1/(nπ)，延拓后为 [-1,1] 上的 |x| 处处连续，故整个 [0,1] 精确相等（令 x=0 顺手得 ∑ 1/((2k-1)²) = π²/8）。'
           }
         ],
         items: [
@@ -2575,10 +2584,10 @@ const BASE_CHAPTERS = [
             tier: 'skim',
             source: '系统课 L7',
             lines: [
-              { lhs: '\\int_{-\\pi}^{\\pi}\\cos mx\\cos nx\\,dx = \\int_{-\\pi}^{\\pi}\\sin mx\\sin nx\\,dx = \\int_{-\\pi}^{\\pi}\\cos mx\\sin nx\\,dx', sep: '=', rhs: '0 \\quad (\\text{前两式 } m\\neq n,\\ \\text{第三式任意 } m,n)' },
-              { lhs: '\\int_{-\\pi}^{\\pi} 1^2\\,dx = 2\\pi,\\qquad \\int_{-\\pi}^{\\pi}\\cos^2 nx\\,dx = \\int_{-\\pi}^{\\pi}\\sin^2 nx\\,dx', sep: '=', rhs: '\\pi \\quad (n\\ge 1;\\ 2l \\text{ 周期对应 } 2l \\text{ 与 } l)' }
+              { lhs: '\\int_{-\\pi}^{\\pi}\\cos mx\\cos nx\\,dx = \\int_{-\\pi}^{\\pi}\\sin mx\\sin nx\\,dx = \\int_{-\\pi}^{\\pi}\\cos mx\\sin nx\\,dx', sep: '=', rhs: '0 \\quad (m,n\\text{ 为正整数；前两式 }m\\neq n,\\text{ 第三式任意正整数})' },
+              { lhs: '\\text{零频 } 1 \\text{ 与正频模平方（} l>0,\\ n=1,2,\\dots\\text{）}', sep: ':', rhs: '\\int_{-l}^{l} 1^2\\,dx=2l,\\quad \\int_{-l}^{l}\\cos^2\\frac{n\\pi x}{l}\\,dx=\\int_{-l}^{l}\\sin^2\\frac{n\\pi x}{l}\\,dx=l' }
             ],
-            tip: '常数 1 的模平方是 2π（2l 周期为 2l），而正频率 cos nx、sin nx 的模平方是 π（2l 周期为 l），恰好相差 2 倍，这正是展开式常数项写成 a_0/2 以统一系数公式的原因。'
+            tip: '须明确 l > 0 且 m, n 为正整数（1 与各正频 cos、sin 亦正交）；余弦零频（n=0 即常数 1）模平方为 2l（l=π 时为 2π），正整数频次模平方为 l（l=π 时为 π），相差 2 倍，故常数项写成 a_0/2 另计以统一系数公式。'
           },
           {
             id: 'f5-fourier',
@@ -2586,11 +2595,11 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '系统课 L7、L9 · 2015-2016上',
             lines: [
-              { lhs: 'T=2\\pi:\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}(a_n\\cos nx+b_n\\sin nx)', sep: ',', rhs: 'a_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx,\\ b_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx' },
-              { lhs: 'T=2l:\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left(a_n\\cos\\frac{n\\pi x}{l}+b_n\\sin\\frac{n\\pi x}{l}\\right)', sep: ',', rhs: 'a_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\cos\\frac{n\\pi x}{l}\\,dx,\\ b_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\sin\\frac{n\\pi x}{l}\\,dx' },
-              { lhs: '\\text{常数项与分部积分系数}', sep: ':', rhs: '\\frac{a_0}{2}=\\frac{1}{2l}\\int_{-l}^{l} f(x)\\,dx;\\quad \\int\\cos\\frac{n\\pi x}{l}\\,dx=\\frac{l}{n\\pi}\\sin\\frac{n\\pi x}{l}+C' }
+              { lhs: 'T=2\\pi:\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}(a_n\\cos nx+b_n\\sin nx)', sep: ',', rhs: 'a_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx\\ (n\\ge 0),\\ b_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx\\ (n\\ge 1)' },
+              { lhs: 'T=2l\\ (l>0):\\ f(x)\\sim \\frac{a_0}{2}+\\sum_{n=1}^{\\infty}\\left(a_n\\cos\\frac{n\\pi x}{l}+b_n\\sin\\frac{n\\pi x}{l}\\right)', sep: ',', rhs: 'a_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\cos\\frac{n\\pi x}{l}\\,dx\\ (n\\ge 0),\\ b_n=\\frac{1}{l}\\int_{-l}^{l} f(x)\\sin\\frac{n\\pi x}{l}\\,dx\\ (n\\ge 1)' },
+              { lhs: '\\text{余弦零频均值与分部积分系数（} l>0,\\ n\\ge 1\\text{）}', sep: ':', rhs: '\\frac{a_0}{2}=\\frac{1}{2l}\\int_{-l}^{l} f(x)\\,dx;\\quad \\int\\cos\\frac{n\\pi x}{l}\\,dx=\\frac{l}{n\\pi}\\sin\\frac{n\\pi x}{l}+C' }
             ],
-            tip: '2l 只需将 2π 公式中的 π→l、nx→nπx/l，整周期因子 1/l、频率 nπ/l；分部积分时原函数带 l/(nπ)，求导才带 nπ/l！分段函数算系数切记按非零段写积分限（如 2015-2016上 仅在 [0,π) 取 x）。'
+            tip: '须明确 l > 0，a_n 对非负整数 n=0,1,2,…（余弦零频 a_0 另计并除 2 得周期平均值），b_n 对正整数 n=1,2,…。2l 对照 2π 只需 π→l、nx→nπx/l，整周期因子 1/l；分部积分时原函数带 l/(nπ)，求导才带 nπ/l！分段函数算系数切记按非零段写积分限（如 2015-2016上 仅在 [0,π) 取 x）。'
           },
           {
             id: 'f5-half',
@@ -2598,10 +2607,10 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '系统课 L8–L9 · 2019-2020上 / 2020-2021上',
             lines: [
-              { lhs: '\\text{奇函数 / } [0,l] \\text{ 奇延拓（正弦级数）}', sep: ':', rhs: 'a_n=0,\\quad b_n = \\frac{2}{l}\\int_0^l f(x)\\sin\\frac{n\\pi x}{l}\\,dx \\quad (l=\\pi\\text{ 时因子 }\\frac{2}{\\pi})' },
-              { lhs: '\\text{偶函数 / } [0,l] \\text{ 偶延拓（余弦级数）}', sep: ':', rhs: 'b_n=0,\\quad a_n = \\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\,dx \\quad (n=0,1,2,\\dots)' }
+              { lhs: '\\text{奇函数 / } [0,l]\\ (l>0)\\text{ 奇延拓（正弦级数）}', sep: ':', rhs: 'a_n=0,\\quad b_n = \\frac{2}{l}\\int_0^l f(x)\\sin\\frac{n\\pi x}{l}\\,dx \\quad (n=1,2,\\dots)' },
+              { lhs: '\\text{偶函数 / } [0,l]\\ (l>0)\\text{ 偶延拓（余弦级数）}', sep: ':', rhs: 'b_n=0,\\quad a_n = \\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\,dx \\quad (n=0,1,2,\\dots)' }
             ],
-            tip: '半区间 [0, l] 延拓后周期为 2l（半周期 l），系数因子为 2/l！端点差别牢记：奇延拓在 x=0, l 处和函数恒为 0；偶延拓在 x=0 收敛于 f(0^+)、在 x=l 收敛于 f(l^-)（别忘单算 a_0 且常数项是 a_0/2）。'
+            tip: '前提：l > 0 且 f 在 [0, l] 上满足狄利克雷充分条件（如分段光滑，或仅有有限个第一类间断点与极值点），延拓后周期为 2l、半区间系数因子为 2/l（l=π 时为 2/π）。端点差别：奇延拓在 x=0, l 处和函数恒为 0；偶延拓在 x=0 收敛于 f(0⁺)、在 x=l 收敛于 f(l⁻)（端点连续时等于 f(0), f(l)，别忘单算 a_0 且常数项是 a_0/2）。'
           },
           {
             id: 'f5-dirichlet',
@@ -2609,10 +2618,10 @@ const BASE_CHAPTERS = [
             tier: 'must',
             source: '系统课 L8–L9 · 2015-2016上 / 2019-2020上',
             lines: [
-              { lhs: '\\text{周期 } 2l \\text{ 函数满足狄利克雷条件} \\implies S(x)', sep: '=', rhs: '\\begin{cases} f(x), & x\\text{ 为连续点} \\\\ \\frac{f(x^{-})+f(x^{+})}{2}, & x\\text{ 为区间内间断点} \\\\ \\frac{f(-l^{+})+f(l^{-})}{2}, & x=\\pm l\\text{（周期拼接端点）} \\end{cases}' },
-              { lhs: '\\text{周期外远点求值}', sep: '\\to', rhs: 'S(x+2kl)=S(x)\\text{ 先平移入 }[-l,l]\\text{（偶延拓再用 }S(-x)=S(x)\\text{）}' }
+              { lhs: '\\text{周期 } 2l\\ (l>0)\\text{ 函数满足狄利克雷充分条件} \\implies S(x)', sep: '=', rhs: '\\begin{cases} f(x), & x\\text{ 为连续点} \\\\ \\frac{f(x^{-})+f(x^{+})}{2}, & x\\text{ 为区间内间断点} \\\\ \\frac{f(-l^{+})+f(l^{-})}{2}, & x=\\pm l\\text{（周期拼接端点）} \\end{cases}' },
+              { lhs: '\\text{充分条件与周期外远点求值}', sep: ':', rhs: '\\text{一周期内分段光滑（或有限个第一类间断点与极值点）};\\quad S(x+2kl)=S(x)' }
             ],
-            tip: '高频必考坑：周期拼接端点 x=±l 收敛于 [f(-l^+)+f(l^-)]/2，绝不直接等于 f(l)！先用周期 2l 移回主周期，再区分连续点、内跳点或接缝（如 2015-2016上 S(-81π)=π/2；2019-2020上 S(-5/2)=3/4）。'
+            tip: '高频必考坑：周期拼接端点 x = ±l 收敛于周期延拓后的左右极限均值 [f(-l⁺)+f(l⁻)]/2，不能未经检验直接代 f(l)（仅当周期延拓在该点连续，即 f(-l⁺)=f(l⁻)=f(l) 时才等于原值 f(l)）。远点先用周期 2l 移入 [-l, l]（偶延拓再用 S(-x)=S(x)），如 2015-2016上 S(-81π)=π/2、2019-2020上 S(-5/2)=3/4。'
           }
         ]
       }
@@ -3508,7 +3517,7 @@ function stripOuterGroup(str) {
 }
 
 function convertInlineFractions(text) {
-  const isMathCh = ch => /[A-Za-z0-9_^{}′'·×πρ∞αβξθμ□√!₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻]/.test(ch);
+  const isMathCh = ch => /[A-Za-z0-9_^{}′'·×πρ∞αβξθμ□√!₀-₉ₙₖᵢₓ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻]/.test(ch);
   const isCN = ch => /[\u4e00-\u9fa5]/.test(ch);
   const matchOpen = { ')': '(', ']': '[', '}': '{' };
   const matchClose = { '(': ')', '[': ']', '{': '}' };
@@ -3560,7 +3569,7 @@ function convertInlineFractions(text) {
         i++; continue;
       }
       let l = i - 1;
-      while (l >= 0 && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[l])) l--;
+      while (l >= 0 && /[₀-₉ₙₖᵢₓ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻!′']/.test(str[l])) l--;
       if (l >= 0 && str[l] === '}') {
         const bStart = scanBackGroup(str, l);
         if (bStart > 0 && (str[bStart - 1] === '^' || str[bStart - 1] === '_')) l = bStart - 2;
@@ -3593,7 +3602,7 @@ function convertInlineFractions(text) {
         const gEnd = scanFwdGroup(str, r);
         if (gEnd >= 0) {
           r = gEnd + 1;
-          while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′'^_]/.test(str[r])) {
+          while (r < str.length && /[₀-₉ₙₖᵢₓ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻!′'^_]/.test(str[r])) {
             if (str[r] === '^' || str[r] === '_') {
               if (str[r + 1] === '{') {
                 const bEnd = scanFwdGroup(str, r + 1);
@@ -3616,7 +3625,7 @@ function convertInlineFractions(text) {
           const gEnd = scanFwdGroup(str, r);
           if (gEnd >= 0) {
             r = gEnd + 1;
-            while (r < str.length && /[₀-₉ₙₖᵢₓ⁰-⁹ⁿˣᶻ⁺⁻!′']/.test(str[r])) r++;
+            while (r < str.length && /[₀-₉ₙₖᵢₓ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣᶻ⁺⁻!′']/.test(str[r])) r++;
           }
         }
       }
@@ -3638,9 +3647,9 @@ function convertInlineFractions(text) {
 
 function formatProse(str) {
   if (!str) return '';
-  return String(str).split(/(<[^>]+>)/g).map(part => {
-    if (part.startsWith('<')) return part;
-    return convertInlineFractions(part);
+  return String(str).split(/(<\/?(?:strong|em|b|i|code|br|span|sub|sup|math)\b[^>]*>)/gi).map(part => {
+    if (/^<\/?(?:strong|em|b|i|code|br|span|sub|sup|math)\b/i.test(part)) return part;
+    return convertInlineFractions(part.replace(/</g, '&lt;'));
   }).join('');
 }
 
