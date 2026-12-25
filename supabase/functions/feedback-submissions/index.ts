@@ -75,6 +75,7 @@ export interface FeedbackAttachment {
 
 export const FEEDBACK_BUCKET = 'studyhub-feedback';
 export const MAX_FILES_PER_SUBMISSION = 5;
+export const MAX_UPLOAD_TICKETS_PER_DRAFT = 15;
 export const MAX_SINGLE_FILE_BYTES = 20 * 1024 * 1024; // 20 MB (20,971,520)
 export const MAX_TOTAL_FILE_BYTES = 50 * 1024 * 1024; // 50 MB (52,428,800)
 export const SIGNED_URL_TTL_SEC = 300; // 5 minutes
@@ -129,10 +130,10 @@ const KNOWN_MATERIALS: Record<string, { subject_id: string; title: string }> = {
   'gaoshu-formulas': { subject_id: 'gaoshu', title: '第 1–5 章公式速记手册' },
   'gaoshu-series-course': { subject_id: 'gaoshu', title: '5.4–5.6 幂级数与傅里叶级数系统课' },
   'gaoshu-past-exams': { subject_id: 'gaoshu', title: '东北大学高数历届期末真题刷题库' },
-  'clang-ch6-8-tutorial': { subject_id: 'clang', title: 'C 语言第 6–8 章数组指针结构体微课' },
-  'clang-past-exams': { subject_id: 'clang', title: 'C 语言期末历年真题刷题库' },
-  'xigai-quiz-728': { subject_id: 'xigai', title: '习概 728 题智能刷题库' },
-  'academic-english-vocab': { subject_id: 'academic-english', title: '新时代大学生学术英语 904 词精背' },
+  'clang-ch6-8-tutorial': { subject_id: 'clang', title: 'C语言第 6–8 章系统学习教程' },
+  'clang-past-exams': { subject_id: 'clang', title: 'C语言期末历年真题汇编' },
+  'xigai-quiz-728': { subject_id: 'xigai', title: '习概 728 题离线刷题神器' },
+  'academic-english-vocab': { subject_id: 'academic-english', title: '新时代大学生学术英语 · 高效复习工作台' },
   __new_material__: { subject_id: '', title: '该学科新增整份资料 / 通用补充' },
 };
 
@@ -979,24 +980,21 @@ export async function handleFeedbackSubmissionsRequest(
         return errorResponse(uploadRate.error || '上传过于频繁，请稍后再试', 429, 'RATE_LIMITED');
       }
 
-      // Check existing uploads under this draft_id
+      // Allow up to 15 unbound upload tickets per draft_id as retry/replacement headroom;
+      // IP rate limits guard against abuse, and submit strictly enforces <= 5 files & <= 50 MB actual total.
       const existingRes = await serviceRest(
         env,
         fetchImpl,
-        `/rest/v1/studyhub_feedback_uploads?draft_id=eq.${encodeURIComponent(draftId)}&feedback_id=is.null&select=id,file_size&limit=${MAX_FILES_PER_SUBMISSION + 1}`
+        `/rest/v1/studyhub_feedback_uploads?draft_id=eq.${encodeURIComponent(draftId)}&feedback_id=is.null&select=id&limit=${MAX_UPLOAD_TICKETS_PER_DRAFT + 1}`
       );
       if (!existingRes.ok) {
         return errorResponse('校验上传配额失败，请稍后重试', 500, 'QUOTA_CHECK_FAILED');
       }
       const existingRows = Array.isArray(existingRes.data)
-        ? (existingRes.data as Array<{ id: string; file_size: number }>)
+        ? (existingRes.data as Array<{ id: string }>)
         : [];
-      if (existingRows.length >= MAX_FILES_PER_SUBMISSION) {
-        return errorResponse('单次提交最多上传 5 个附件', 400, 'TOO_MANY_FILES');
-      }
-      const existingTotalBytes = existingRows.reduce((acc, r) => acc + (Number(r.file_size) || 0), 0);
-      if (existingTotalBytes + fileCheck.fileSize > MAX_TOTAL_FILE_BYTES) {
-        return errorResponse('单次提交附件总大小不能超过 50 MB', 400, 'TOTAL_SIZE_EXCEEDED');
+      if (existingRows.length >= MAX_UPLOAD_TICKETS_PER_DRAFT) {
+        return errorResponse('当前表单会话上传重试次数已达上限，请刷新页面后重试', 400, 'TOO_MANY_UPLOAD_ATTEMPTS');
       }
 
       const user = await verifyBearerUser(req, env, fetchImpl);
@@ -1282,24 +1280,26 @@ export async function handleFeedbackSubmissionsRequest(
           if (!Number.isFinite(size) || size <= 0 || size > MAX_SINGLE_FILE_BYTES) {
             return errorResponse('附件大小超出限制（单文件上限 20 MB）', 400, 'FILE_TOO_LARGE');
           }
-          totalBytes += size;
-          if (totalBytes > MAX_TOTAL_FILE_BYTES) {
-            return errorResponse('附件总大小超出限制（上限 50 MB）', 400, 'TOTAL_SIZE_EXCEEDED');
-          }
 
           const objCheck = await verifyStorageObjectExists(env, fetchImpl, row.storage_path);
           if (!objCheck.exists) {
             return errorResponse(`附件「${row.original_name}」尚未完成上传，请重试上传后再提交`, 400, 'ATTACHMENT_NOT_UPLOADED');
           }
-          if (objCheck.contentLength && objCheck.contentLength > MAX_SINGLE_FILE_BYTES) {
+          const actualSize =
+            objCheck.contentLength && objCheck.contentLength > 0 ? objCheck.contentLength : size;
+          if (actualSize > MAX_SINGLE_FILE_BYTES) {
             return errorResponse(`附件「${row.original_name}」实际大小超过 20 MB 限制`, 400, 'FILE_TOO_LARGE');
+          }
+          totalBytes += actualSize;
+          if (totalBytes > MAX_TOTAL_FILE_BYTES) {
+            return errorResponse('附件总大小超出限制（上限 50 MB）', 400, 'TOTAL_SIZE_EXCEEDED');
           }
 
           verifiedAttachments.push({
             upload_id: row.id,
             path: row.storage_path,
             name: row.original_name,
-            size: objCheck.contentLength && objCheck.contentLength > 0 ? objCheck.contentLength : size,
+            size: actualSize,
             mime: row.mime_type,
             ext: row.ext,
           });
