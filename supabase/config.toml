@@ -1,2 +1,5 @@
 [functions.account-recovery]
 verify_jwt = false
+
+[functions.feedback-submissions]
+verify_jwt = false
