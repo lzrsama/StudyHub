@@ -55,6 +55,7 @@
   const origRemoveItem = Storage.prototype.removeItem;
 
   let isApplyingRemote = false;
+  let clearEpoch = 0;
   let pushTimer = null;
   let syncStatus = 'idle'; // 'idle' | 'syncing' | 'synced' | 'error' | 'offline'
   let syncErrorMsg = '';
@@ -123,7 +124,8 @@
       ownerId: null,
       ownerName: null,
       lastSyncedAt: null,
-      dirty: false
+      dirty: false,
+      needsMergeBeforePush: false
     });
   }
 
@@ -427,42 +429,51 @@
     }
   }
 
-  function clearLocalProgressOnly() {
+  function clearLocalKeysOnly(keys) {
+    const rawList = Array.isArray(keys) ? keys : [keys];
+    const targetKeys = [];
+    const seen = new Set();
+    for (const item of rawList) {
+      const k = String(item || '');
+      if (!k || seen.has(k) || !SYNC_KEY_SET.has(k) || THEME_KEY_SET.has(k)) continue;
+      seen.add(k);
+      targetKeys.push(k);
+    }
+    if (!targetKeys.length) return 0;
+
+    clearEpoch += 1;
     clearTimeout(pushTimer);
     pushTimer = null;
     let cleared = 0;
     isApplyingRemote = true;
     try {
-      for (const k of SYNC_KEYS) {
-        if (THEME_KEY_SET.has(k)) continue;
+      for (const k of targetKeys) {
         if (rawGet(k) !== null) {
           rawRemove(k);
           cleared++;
         }
       }
-      saveSyncMeta({ dirty: false });
+      saveSyncMeta({ dirty: false, needsMergeBeforePush: true });
     } finally {
       isApplyingRemote = false;
     }
-    emit('local-cleared', { clearedKeys: cleared });
+    emit('local-keys-cleared', { keys: targetKeys, clearedKeys: cleared, clearEpoch });
+    return cleared;
+  }
+
+  function clearLocalProgressOnly() {
+    const progressKeys = SYNC_KEYS.filter((k) => !THEME_KEY_SET.has(k));
+    const cleared = clearLocalKeysOnly(progressKeys);
+    emit('local-cleared', { clearedKeys: cleared, clearEpoch });
     return cleared;
   }
 
   function clearLocalKeyOnly(key) {
     const k = String(key || '');
     if (!k || !SYNC_KEY_SET.has(k) || THEME_KEY_SET.has(k)) return false;
-    clearTimeout(pushTimer);
-    pushTimer = null;
-    let existed = false;
-    isApplyingRemote = true;
-    try {
-      existed = rawGet(k) !== null;
-      rawRemove(k);
-      saveSyncMeta({ dirty: false });
-    } finally {
-      isApplyingRemote = false;
-    }
-    emit('local-key-cleared', { key: k, existed });
+    const cleared = clearLocalKeysOnly([k]);
+    const existed = cleared > 0;
+    emit('local-key-cleared', { key: k, existed, clearEpoch });
     return existed;
   }
 
@@ -616,7 +627,8 @@
         ownerId: session.user_id,
         ownerName: session.username,
         lastSyncedAt: updatedAt,
-        dirty: false
+        dirty: false,
+        needsMergeBeforePush: false
       });
 
       syncStatus = 'synced';
@@ -676,7 +688,8 @@
         ownerId: session.user_id,
         ownerName: session.username,
         lastSyncedAt: updatedAt,
-        dirty: false
+        dirty: false,
+        needsMergeBeforePush: false
       });
 
       syncStatus = 'synced';
@@ -709,7 +722,7 @@
     saveSession(null);
     if (clearLocal) {
       clearAllStudyKeys();
-      saveSyncMeta({ ownerId: null, ownerName: null, lastSyncedAt: null, dirty: false });
+      saveSyncMeta({ ownerId: null, ownerName: null, lastSyncedAt: null, dirty: false, needsMergeBeforePush: false });
     }
     syncStatus = 'idle';
     syncErrorMsg = '';
@@ -722,20 +735,41 @@
      ======================================================================== */
   async function pushNow(opts) {
     if (pushInFlight && !(opts && opts.keepalive)) return pushInFlight;
+    const isKeepalive = Boolean(opts && opts.keepalive);
     const run = async () => {
-      const session = await ensureFreshSession();
-      if (!session) return false;
-      syncStatus = 'syncing';
-      syncErrorMsg = '';
-      emit('sync-start');
       try {
+        const epochAtStart = clearEpoch;
+        if (getSyncMeta().needsMergeBeforePush) {
+          if (isKeepalive) return false;
+          const res = await syncNow();
+          return Boolean(res && res.synced);
+        }
+        const session = await ensureFreshSession();
+        if (!session) return false;
+        if (clearEpoch !== epochAtStart) return false;
+        if (getSyncMeta().needsMergeBeforePush) {
+          if (isKeepalive) return false;
+          const res = await syncNow();
+          return Boolean(res && res.synced);
+        }
+        syncStatus = 'syncing';
+        syncErrorMsg = '';
+        emit('sync-start');
         const snap = captureLocalSnapshot();
-        const updatedAt = await upsertCloudRow(session, snap, Boolean(opts && opts.keepalive));
+        if (clearEpoch !== epochAtStart || getSyncMeta().needsMergeBeforePush) {
+          syncStatus = 'idle';
+          return false;
+        }
+        const updatedAt = await upsertCloudRow(session, snap, isKeepalive);
+        if (clearEpoch !== epochAtStart) {
+          return false;
+        }
         saveSyncMeta({
           ownerId: session.user_id,
           ownerName: session.username,
           lastSyncedAt: updatedAt,
-          dirty: false
+          dirty: false,
+          needsMergeBeforePush: false
         });
         syncStatus = 'synced';
         emit('sync-done', { direction: 'push', updatedAt });
@@ -746,43 +780,58 @@
         emit('sync-error', e);
         return false;
       } finally {
-        pushInFlight = null;
+        if (!isKeepalive) pushInFlight = null;
       }
     };
     const p = run();
-    if (!(opts && opts.keepalive)) pushInFlight = p;
+    if (!isKeepalive) pushInFlight = p;
     return p;
   }
 
   async function syncNow(opts) {
     if (pullInFlight) return pullInFlight;
     const run = async () => {
-      const session = await ensureFreshSession();
-      if (!session) return { synced: false, changed: false };
-      syncStatus = 'syncing';
-      syncErrorMsg = '';
-      emit('sync-start');
       try {
+        const epochAtStart = clearEpoch;
+        const session = await ensureFreshSession();
+        if (!session) return { synced: false, changed: false };
+        if (clearEpoch !== epochAtStart) return { synced: false, changed: false, aborted: true };
+        syncStatus = 'syncing';
+        syncErrorMsg = '';
+        emit('sync-start');
         const cloudRow = await fetchCloudRow(session);
+        if (clearEpoch !== epochAtStart) {
+          syncStatus = 'idle';
+          return { synced: false, changed: false, aborted: true };
+        }
         const cloudSnap = (cloudRow && cloudRow.payload && typeof cloudRow.payload === 'object') ? cloudRow.payload : {};
         const localSnap = captureLocalSnapshot();
         const merged = mergeSnapshots(localSnap, cloudSnap);
         const changed = applySnapshotToLocal(merged, false);
 
-        const needPush = getSyncMeta().dirty ||
+        const metaNow = getSyncMeta();
+        const needPush = metaNow.dirty ||
           !cloudRow ||
           !flatMapsEqual(merged, cloudSnap);
 
         let updatedAt = (cloudRow && cloudRow.updated_at) || new Date().toISOString();
         if (needPush) {
+          if (clearEpoch !== epochAtStart) {
+            syncStatus = 'idle';
+            return { synced: false, changed: false, aborted: true };
+          }
           updatedAt = await upsertCloudRow(session, merged, false);
         }
 
+        if (clearEpoch !== epochAtStart) {
+          return { synced: false, changed: false, aborted: true };
+        }
         saveSyncMeta({
           ownerId: session.user_id,
           ownerName: session.username,
           lastSyncedAt: updatedAt,
-          dirty: false
+          dirty: false,
+          needsMergeBeforePush: false
         });
 
         syncStatus = 'synced';
@@ -1509,9 +1558,10 @@
     }
   }
 
-  // Flush dirty progress cleanly on page hide / tab close
+  // Flush dirty progress cleanly on page hide / tab close (skip blind keepalive push when merge is required)
   function flushOnExit() {
-    if (getSession() && getSyncMeta().dirty) {
+    const meta = getSyncMeta();
+    if (getSession() && meta.dirty && !meta.needsMergeBeforePush) {
       clearTimeout(pushTimer);
       pushNow({ keepalive: true });
     }
@@ -1569,6 +1619,7 @@
     exportSyncCode,
     importSyncCode,
     clearLocalProgressOnly,
+    clearLocalKeysOnly,
     clearLocalKeyOnly
   };
 })(window);

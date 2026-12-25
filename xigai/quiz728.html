@@ -157,7 +157,7 @@ button, a, input { touch-action: manipulation; }
   min-height: 64px;
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
-.topbar-left { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; }
+.topbar-left { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 
 .home-back {
   display: inline-flex; align-items: center; gap: 6px;
@@ -193,7 +193,7 @@ button, a, input { touch-action: manipulation; }
   color: #bdb9af; padding: 2px 7px; background: #26282c; border: 1px solid #35383e;
 }
 
-.nav-tabs { display: inline-flex; align-items: stretch; gap: 4px; height: 64px; flex-wrap: nowrap; overflow-x: auto; }
+.nav-tabs { display: inline-flex; align-items: stretch; gap: 4px; height: 64px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
 .nav-tab {
   position: relative;
   border: none; background: transparent; color: #c6c8ca;
@@ -701,10 +701,17 @@ table.hat-tbl th { background: var(--bg); font-weight: 800; }
         <button class="chip active" id="mbTabWrong" onclick="setMbTab('wrong')">错题本</button>
         <button class="chip" id="mbTabStar" onclick="setMbTab('star')">收藏夹</button>
       </div>
-      <select id="mbChFilter" class="chip" onchange="renderMistakesView()" style="background:var(--surface)"></select>
+      <select id="mbChFilter" class="chip" onchange="renderMistakesView()" style="background:var(--surface);max-width:100%"></select>
       <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-primary" onclick="startMbQuiz()">一键刷当前列表 →</button>
-        <button class="btn-secondary" onclick="clearWrongBook()">清空错题本</button>
+        <button class="btn-secondary" id="mbClearWrongBtn" onclick="clearWrongBook()">清空错题本</button>
+      </div>
+    </div>
+    <div id="mbClearConfirm" hidden style="margin:0 0 14px;padding:12px 14px;background:var(--surface);border:1px solid var(--border-strong);border-left:4px solid var(--red);font-size:13px;line-height:1.6;">
+      <p id="mbClearConfirmDesc" style="margin:0 0 10px;color:var(--text-body);"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="mbClearCancelBtn" onclick="cancelClearWrongBook()">取消</button>
+        <button type="button" class="btn-secondary" id="mbClearConfirmBtn" onclick="confirmClearWrongBook()" style="background:var(--red);color:#fff;border-color:var(--red);">确认清空错题本</button>
       </div>
     </div>
     <div id="mbListContainer"></div>
@@ -1395,6 +1402,7 @@ function setMbTab(t) {
   mbTab = t;
   document.getElementById('mbTabWrong').classList.toggle('active', t === 'wrong');
   document.getElementById('mbTabStar').classList.toggle('active', t === 'star');
+  cancelClearWrongBook();
   renderMistakesView();
 }
 
@@ -1449,13 +1457,29 @@ function removeMbItem(id) {
   saveState();
   renderMistakesView();
 }
+function cancelClearWrongBook() {
+  const box = document.getElementById('mbClearConfirm');
+  if (box) box.hidden = true;
+}
 function clearWrongBook() {
   if (!state.wrongIds.length) return;
-  if (confirm(`确定清空全部 ${state.wrongIds.length} 道错题吗？`)) {
-    state.wrongIds = [];
-    saveState();
-    renderMistakesView();
-  }
+  const box = document.getElementById('mbClearConfirm');
+  const desc = document.getElementById('mbClearConfirmDesc');
+  if (!box || !desc) return;
+  const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+    ? window.StudyHubSync.getSession()
+    : null;
+  desc.textContent = sess
+    ? `确认清空错题本中的全部 ${state.wrongIds.length} 道错题吗？（不影响已掌握进度与收藏夹；当前已登录账号「${sess.username}」，确认后将同步清空云端错题本。）`
+    : `确认清空本机错题本中的全部 ${state.wrongIds.length} 道错题吗？（不影响已掌握进度与收藏夹；当前未登录云同步，清空后无法恢复。）`;
+  box.hidden = false;
+  document.getElementById('mbClearCancelBtn')?.focus({ preventScroll: true });
+}
+function confirmClearWrongBook() {
+  state.wrongIds = [];
+  saveState();
+  cancelClearWrongBook();
+  renderMistakesView();
 }
 function startMbQuiz() {
   const list = getMbFiltered();

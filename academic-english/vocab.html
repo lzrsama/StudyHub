@@ -2534,8 +2534,16 @@
           '</select></label>' +
           '<button class="btn" id="expBtn">导出进度与笔记 JSON</button>' +
           '<label class="btn" style="cursor:pointer;">导入 JSON<input type="file" id="impInput" accept=".json" style="display:none"></label>' +
-          '<button class="btn" id="clrBtn" style="color:var(--bad);margin-left:auto;">清空全部进度</button>' +
-        '</div></div>';
+          '<button class="btn" id="clrBtn" style="color:var(--bad);margin-left:auto;">清空本机进度</button>' +
+        '</div>' +
+        '<div id="clrConfirmBox" hidden style="margin-top:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--bad);font-size:12.5px;line-height:1.6;">' +
+          '<p id="clrConfirmDesc" style="margin:0 0 10px;color:var(--text);"></p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button class="btn" id="clrCancelBtn" type="button">取消</button>' +
+            '<button class="btn" id="clrConfirmBtn" type="button" style="background:var(--bad);color:#fff;border-color:var(--bad);">确认清空本机进度</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
     document.getElementById('examDateInp').onchange = e => { prefs.examDate = e.target.value; savePrefs(); renderDash(); };
     document.getElementById('spTriage').onclick = () => applyQuickSprint({ tags: ['core'], statuses: ['unseen'], view: 'triage' });
@@ -2567,12 +2575,39 @@
       };
       r.readAsText(f);
     };
+    const clrBox = document.getElementById('clrConfirmBox');
+    const clrDesc = document.getElementById('clrConfirmDesc');
     document.getElementById('clrBtn').onclick = () => {
-      if (confirm('确定清空全部学习进度、打卡记录、笔记与模考成绩吗？建议先导出备份。')) {
-        progress = {}; daily = {}; examHistory = [];
-        try { localStorage.removeItem(DAILY_KEY); localStorage.removeItem(EXAMS_KEY); } catch {}
-        saveProgress(); renderDash(); showToast('已清空全部进度');
+      if (!clrBox) return;
+      const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+        ? window.StudyHubSync.getSession()
+        : null;
+      clrDesc.textContent = sess
+        ? `确认清空本机保存的全部学习进度、打卡记录、笔记与模考成绩吗？仅清空本机学习进度，不影响云端账号（${sess.username}）已保存存档（刷新页面或重新同步可拉取云端进度）。`
+        : '确认清空本机保存的全部学习进度、打卡记录、笔记与模考成绩吗？仅清空本机学习进度，不影响云端已保存存档；当前未登录云同步，清空后无法恢复，建议先导出 JSON 备份。';
+      clrBox.hidden = false;
+      document.getElementById('clrCancelBtn')?.focus({ preventScroll: true });
+    };
+    document.getElementById('clrCancelBtn').onclick = () => {
+      if (clrBox) clrBox.hidden = true;
+    };
+    document.getElementById('clrConfirmBtn').onclick = () => {
+      const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+        ? window.StudyHubSync.getSession()
+        : null;
+      progress = {}; daily = {}; examHistory = [];
+      if (window.StudyHubSync && typeof window.StudyHubSync.clearLocalKeysOnly === 'function') {
+        window.StudyHubSync.clearLocalKeysOnly([STORAGE_KEY, DAILY_KEY, EXAMS_KEY]);
+      } else {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(DAILY_KEY);
+          localStorage.removeItem(EXAMS_KEY);
+        } catch {}
       }
+      updateBadges();
+      renderDash();
+      showToast(sess ? '已清空本机进度（云端存档不受影响）' : '已清空本机全部进度');
     };
   }
 

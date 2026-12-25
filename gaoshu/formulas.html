@@ -4875,7 +4875,14 @@ function renderGuide() {
           <div class="drawer-body">
             <div class="toolbar-group" style="margin-bottom:12px;">
               <button class="btn" id="btn-export-json">◇ 复制当前进度与新增公式 JSON</button>
-              <button class="btn" id="btn-reset-progress">○ 重置已背进度</button>
+              <button class="btn" id="btn-reset-progress">○ 重置本机已背进度</button>
+            </div>
+            <div id="reset-progress-confirm" hidden style="margin:0 0 12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--danger);font-size:12.8px;line-height:1.6;">
+              <p id="reset-progress-desc" style="margin:0 0 10px;color:var(--text-body);"></p>
+              <div class="toolbar-group">
+                <button class="btn" id="btn-reset-cancel" type="button">取消</button>
+                <button class="btn" id="btn-reset-confirm" type="button" style="background:var(--danger);color:#fff;border-color:var(--danger);">确认重置本机进度</button>
+              </div>
             </div>
             <p style="margin:0 0 8px;">若需永久写入 HTML 源码，打开本文件找到顶部的 <code>BASE_CHAPTERS</code> 数组，在对应章节追加如下对象即可：</p>
 <pre class="code-pre"><span class="tok-cm">// 在对应章节 modules[i].items 中追加一条公式：</span>
@@ -4951,13 +4958,37 @@ function renderGuide() {
     }
   });
 
+  const resetConfirmBox = document.getElementById('reset-progress-confirm');
+  const resetConfirmDesc = document.getElementById('reset-progress-desc');
   document.getElementById('btn-reset-progress').addEventListener('click', () => {
-    if (!confirm('确定要清空所有“已记住”标记吗？（自定义的公式会保留）')) return;
+    if (!resetConfirmBox) return;
+    const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+      ? window.StudyHubSync.getSession()
+      : null;
+    resetConfirmDesc.textContent = sess
+      ? `确认清空本机保存的所有“已记住”标记吗？（自定义公式会保留）此操作仅清空本机学习进度，不影响云端账号（${sess.username}）已保存存档（刷新或重新同步可拉取云端进度）。`
+      : '确认清空本机保存的所有“已记住”标记吗？（自定义公式会保留）此操作仅清空本机学习进度，不影响云端已保存存档；当前未登录云同步，清空后无法恢复，建议先复制上方 JSON 备份。';
+    resetConfirmBox.hidden = false;
+    document.getElementById('btn-reset-cancel')?.focus({ preventScroll: true });
+  });
+
+  document.getElementById('btn-reset-cancel')?.addEventListener('click', () => {
+    if (resetConfirmBox) resetConfirmBox.hidden = true;
+  });
+
+  document.getElementById('btn-reset-confirm')?.addEventListener('click', () => {
+    const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+      ? window.StudyHubSync.getSession()
+      : null;
     state.mastered.clear();
-    saveMastered();
+    if (window.StudyHubSync && typeof window.StudyHubSync.clearLocalKeyOnly === 'function') {
+      window.StudyHubSync.clearLocalKeyOnly(STORAGE_KEYS.mastered);
+    } else {
+      try { localStorage.removeItem(STORAGE_KEYS.mastered); } catch (_) {}
+    }
     updateTopProgress();
     renderGuide();
-    showToast('已重置背诵进度');
+    showToast(sess ? '已重置本机背诵进度（云端存档不受影响）' : '已重置本机背诵进度');
   });
 }
 
