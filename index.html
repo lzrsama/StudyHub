@@ -4436,9 +4436,20 @@ const adminFbState = {
   q: '',
   expandedId: null,
   draftStatusById: {},
+  draftNoteById: {},
+  draftUrlById: {},
   previewsByKey: {},
   loading: false
 };
+
+function captureExpandedFeedbackDraft() {
+  const id = adminFbState.expandedId;
+  if (!id) return;
+  const noteEl = document.getElementById(`fb-note-${id}`);
+  const urlEl = document.getElementById(`fb-puburl-${id}`);
+  if (noteEl) adminFbState.draftNoteById[id] = noteEl.value;
+  if (urlEl) adminFbState.draftUrlById[id] = urlEl.value;
+}
 
 function isSafeFeedbackUrl(raw) {
   const s = String(raw || '').trim();
@@ -4645,6 +4656,8 @@ function renderFeedbackDetailHtml(item) {
   ` : '';
 
   const draftStatus = adminFbState.draftStatusById[item.id] || item.status || 'received';
+  const draftNote = item.id in adminFbState.draftNoteById ? adminFbState.draftNoteById[item.id] : (item.admin_note || '');
+  const draftUrl = item.id in adminFbState.draftUrlById ? adminFbState.draftUrlById[item.id] : (item.published_url || '');
 
   return `
     <div class="fb-detail" data-fb-detail="${escHtml(item.id)}">
@@ -4688,11 +4701,11 @@ function renderFeedbackDetailHtml(item) {
         <div class="fb-handle-grid">
           <div>
             <label for="fb-note-${escHtml(item.id)}">处理备注（仅管理员可见，≤ 2000 字）</label>
-            <textarea id="fb-note-${escHtml(item.id)}" maxlength="2000" placeholder="记录核对结论、修正说明或联系记录…">${escHtml(item.admin_note || '')}</textarea>
+            <textarea id="fb-note-${escHtml(item.id)}" maxlength="2000" placeholder="记录核对结论、修正说明或联系记录…">${escHtml(draftNote)}</textarea>
           </div>
           <div>
             <label for="fb-puburl-${escHtml(item.id)}">上线链接（选填，仅允许 https://、http:// 或 ./ / 站内路径）</label>
-            <input id="fb-puburl-${escHtml(item.id)}" type="text" maxlength="500" placeholder="例如：./gaoshu/formulas.html 或 https://..." value="${escHtml(item.published_url || '')}" />
+            <input id="fb-puburl-${escHtml(item.id)}" type="text" maxlength="500" placeholder="例如：./gaoshu/formulas.html 或 https://..." value="${escHtml(draftUrl)}" />
           </div>
         </div>
         <div class="fb-handle-foot">
@@ -4902,6 +4915,9 @@ function initAdminConsole() {
     adminDashboardData = null;
     adminFbState.items = [];
     adminFbState.expandedId = null;
+    adminFbState.draftStatusById = {};
+    adminFbState.draftNoteById = {};
+    adminFbState.draftUrlById = {};
     adminFbState.previewsByKey = {};
     adminActiveTab = 'overview';
     hideAdminResetPanel();
@@ -4985,6 +5001,7 @@ function initAdminConsole() {
   document.getElementById('adm-fb-list')?.addEventListener('click', async (e) => {
     const toggleBtn = e.target.closest('[data-fb-toggle]');
     if (toggleBtn) {
+      captureExpandedFeedbackDraft();
       const id = toggleBtn.getAttribute('data-fb-toggle');
       adminFbState.expandedId = adminFbState.expandedId === id ? null : id;
       renderAdminFeedbackList();
@@ -5011,6 +5028,7 @@ function initAdminConsole() {
     if (closePrevBtn) {
       const pKey = closePrevBtn.getAttribute('data-fb-close-preview');
       if (pKey) {
+        captureExpandedFeedbackDraft();
         delete adminFbState.previewsByKey[pKey];
         renderAdminFeedbackList();
       }
@@ -5034,6 +5052,7 @@ function initAdminConsole() {
         if (!res || !res.signed_url || !isSafeFeedbackUrl(res.signed_url)) {
           throw new Error('未能获取安全的附件预览链接');
         }
+        captureExpandedFeedbackDraft();
         adminFbState.previewsByKey[`${fid}::${path}`] = res;
         renderAdminFeedbackList();
       } catch (err) {
@@ -5117,6 +5136,8 @@ function initAdminConsole() {
         const idx = adminFbState.items.findIndex((x) => x.id === id);
         if (idx >= 0) adminFbState.items[idx] = updated;
         delete adminFbState.draftStatusById[id];
+        delete adminFbState.draftNoteById[id];
+        delete adminFbState.draftUrlById[id];
         showAdminMsg(`已保存工单 ${updated.tracking_code || ''} 的处理结果。`, 'ok');
         await loadAdminFeedbackInbox();
       } catch (err) {

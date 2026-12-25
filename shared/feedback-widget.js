@@ -1961,6 +1961,8 @@
         status: 'pending', // 'pending' | 'uploading' | 'uploaded' | 'error'
         progress: 0,
         upload_id: null,
+        signed_url: null,
+        signed_mime: null,
         error: ''
       });
     }
@@ -2074,7 +2076,9 @@
           if (typeof onProgress === 'function') onProgress(100);
           resolve();
         } else {
-          reject(new Error(`附件直传失败（HTTP ${xhr.status}）`));
+          const err = new Error(`附件直传失败（HTTP ${xhr.status}）`);
+          err.status = xhr.status;
+          reject(err);
         }
       };
       xhr.onerror = () => reject(new Error('附件直传网络中断，请点击重试'));
@@ -2091,12 +2095,7 @@
       throw new Error('反馈上传服务尚未就绪，请刷新页面后重试');
     }
 
-    item.status = 'uploading';
-    item.progress = 2;
-    item.error = '';
-    renderFileList();
-
-    try {
+    const requestAndCacheSignedUrl = async () => {
       const signed = await sync.requestFeedbackUploadUrl({
         draft_id: state.draftId,
         file_name: item.name,
@@ -2106,23 +2105,71 @@
       if (!signed || !signed.signed_url || !signed.upload_id) {
         throw new Error('未能获取有效的附件上传链接');
       }
+      item.upload_id = signed.upload_id;
+      item.signed_url = signed.signed_url;
+      item.signed_mime = signed.normalized_mime || item.normalizedMime;
+    };
 
-      await xhrUploadBinary(
-        signed.signed_url,
-        item.file,
-        signed.normalized_mime || item.normalizedMime,
-        (pct) => {
-          item.progress = pct;
-          updateFileProgressDom(item);
+    const clearCachedSignature = () => {
+      item.upload_id = null;
+      item.signed_url = null;
+      item.signed_mime = null;
+    };
+
+    item.status = 'uploading';
+    item.progress = 2;
+    item.error = '';
+    renderFileList();
+
+    try {
+      const reusedCached = Boolean(item.signed_url && item.upload_id);
+      if (!reusedCached) {
+        await requestAndCacheSignedUrl();
+      }
+
+      try {
+        await xhrUploadBinary(
+          item.signed_url,
+          item.file,
+          item.signed_mime || item.normalizedMime,
+          (pct) => {
+            item.progress = pct;
+            updateFileProgressDom(item);
+          }
+        );
+      } catch (uploadErr) {
+        const isSignatureExpired = Boolean(uploadErr && (uploadErr.status === 400 || uploadErr.status === 403));
+        if (isSignatureExpired) {
+          clearCachedSignature();
+          if (reusedCached) {
+            item.progress = 2;
+            updateFileProgressDom(item);
+            await requestAndCacheSignedUrl();
+            await xhrUploadBinary(
+              item.signed_url,
+              item.file,
+              item.signed_mime || item.normalizedMime,
+              (pct) => {
+                item.progress = pct;
+                updateFileProgressDom(item);
+              }
+            );
+          } else {
+            throw uploadErr;
+          }
+        } else {
+          throw uploadErr;
         }
-      );
+      }
 
       item.status = 'uploaded';
       item.progress = 100;
-      item.upload_id = signed.upload_id;
       renderFileList();
       return item.upload_id;
     } catch (err) {
+      if (err && (err.status === 400 || err.status === 403)) {
+        clearCachedSignature();
+      }
       item.status = 'error';
       item.error = (err && err.message) || '上传失败，请重试';
       renderFileList();
