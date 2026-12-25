@@ -1004,10 +1004,11 @@
       .sh-sync-chip.ok .sh-sync-dot{background:#2D6A4F;}
       .sh-sync-chip.busy .sh-sync-dot{background:#C96442;}
       .sh-sync-chip.err .sh-sync-dot{background:#AE3E30;}
-      .sh-reload-toast{position:fixed;right:20px;bottom:20px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#23221F;color:#FAF9F5;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.24);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+      .sh-reload-toast{position:fixed;right:20px;bottom:72px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#23221F;color:#FAF9F5;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.24);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
       .sh-reload-toast button{border:none;background:#C96442;color:#FAF9F5;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;}
       .sh-reload-toast button.dismiss{background:transparent;color:#BBB5AA;padding:4px 6px;}
       @media (max-width:720px){.sh-sync-chip .sh-sync-text-extra{display:none;}}
+      @media (max-width:640px){.sh-reload-toast{right:12px;bottom:62px;max-width:calc(100vw - 24px);}}
     `;
     document.head.appendChild(style);
   }
@@ -1541,6 +1542,132 @@
     return callAccountRecovery('admin_reset_password', { target_user_id: uid }, { authMode: 'admin' });
   }
 
+  /* ========================================================================
+     Feedback & Contribution Submissions API (Zero-CDN Edge Function Wrapper)
+     ======================================================================== */
+  async function callFeedbackApi(action, payload, opts) {
+    const authMode = (opts && opts.authMode) || 'optional';
+    const headers = {
+      apikey: CONFIG.publishableKey,
+      'Content-Type': 'application/json'
+    };
+
+    if (authMode === 'admin') {
+      const session = await getActiveAdminSession();
+      if (!session || !session.access_token) {
+        const err = new Error('请先登录管理员账号');
+        err.code = 'UNAUTHENTICATED';
+        throw err;
+      }
+      headers.Authorization = `Bearer ${session.access_token}`;
+    } else if (authMode === 'optional') {
+      if (getSession()) {
+        try {
+          const session = await ensureFreshSession();
+          if (session && session.access_token) {
+            headers.Authorization = `Bearer ${session.access_token}`;
+          }
+        } catch (_) {}
+      }
+    }
+
+    if (navigator.onLine === false) {
+      const err = new Error('反馈服务暂未连通或当前处于离线状态，不影响正常学习与本地存档');
+      err.code = 'OFFLINE';
+      throw err;
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutMs = (opts && opts.timeoutMs) || 15000;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      const res = await fetch(`${CONFIG.url}/functions/v1/feedback-submissions`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(Object.assign({ action }, payload || {})),
+        signal: controller ? controller.signal : undefined
+      });
+      const text = await res.text();
+      const json = safeParse(text, null);
+
+      if (!res.ok) {
+        if (res.status === 404 && (!json || !json.error)) {
+          const err = new Error('反馈服务暂未连通或当前处于离线状态，不影响正常学习与本地存档');
+          err.status = 404;
+          err.code = 'SERVICE_UNAVAILABLE';
+          throw err;
+        }
+        const rawMsg = json && (json.error || json.message || json.msg);
+        const err = new Error(rawMsg ? String(rawMsg) : `反馈服务请求失败（HTTP ${res.status}）`);
+        err.status = res.status;
+        err.code = (json && json.code) || (res.status === 401 ? 'UNAUTHORIZED' : res.status === 403 ? 'FORBIDDEN' : 'FEEDBACK_ERROR');
+        err.raw = rawMsg || text;
+        throw err;
+      }
+
+      if (!json || typeof json !== 'object') {
+        const err = new Error('反馈服务返回格式异常，请稍后重试');
+        err.code = 'INVALID_RESPONSE';
+        throw err;
+      }
+      if (json.ok === false) {
+        const err = new Error(json.error || '操作失败，请稍后重试');
+        err.status = res.status;
+        err.code = json.code || 'FEEDBACK_ERROR';
+        throw err;
+      }
+      return json;
+    } catch (e) {
+      if (e && (e.status || e.code)) throw e;
+      const err = new Error('反馈服务暂未连通或当前处于离线状态，不影响正常学习与本地存档');
+      err.code = 'NETWORK_ERROR';
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function requestFeedbackUploadUrl(params) {
+    const p = params && typeof params === 'object' ? params : {};
+    return callFeedbackApi('create_upload_url', {
+      draft_id: p.draft_id,
+      file_name: p.file_name,
+      file_size: p.file_size,
+      mime_type: p.mime_type
+    }, { authMode: 'optional', timeoutMs: 15000 });
+  }
+
+  async function submitFeedback(payload) {
+    return callFeedbackApi('submit', payload || {}, { authMode: 'optional', timeoutMs: 20000 });
+  }
+
+  async function adminListFeedback(params) {
+    return callFeedbackApi('admin_list', params || {}, { authMode: 'admin', timeoutMs: 15000 });
+  }
+
+  async function adminUpdateFeedback(params) {
+    const p = params && typeof params === 'object' ? params : {};
+    const body = { id: p.id, status: p.status };
+    if ('admin_note' in p) body.admin_note = p.admin_note;
+    if ('published_url' in p) body.published_url = p.published_url;
+    return callFeedbackApi('admin_update', body, { authMode: 'admin', timeoutMs: 15000 });
+  }
+
+  async function adminSignFeedbackAttachment(params) {
+    const p = params && typeof params === 'object' ? params : {};
+    return callFeedbackApi('admin_sign_attachment', {
+      feedback_id: p.feedback_id,
+      storage_path: p.storage_path,
+      mode: p.mode || 'download'
+    }, { authMode: 'admin', timeoutMs: 15000 });
+  }
+
+  async function adminCleanupFeedbackOrphans(limit) {
+    const body = limit !== undefined && limit !== null ? { limit: Number(limit) } : {};
+    return callFeedbackApi('admin_cleanup_orphans', body, { authMode: 'admin', timeoutMs: 20000 });
+  }
+
   function initSubpageIntegration() {
     startPresenceHeartbeat();
     const homeBack = document.querySelector('.home-back');
@@ -1614,6 +1741,13 @@
     sendForgotCode,
     resetPasswordWithCode,
     adminResetUserPassword,
+    callFeedbackApi,
+    requestFeedbackUploadUrl,
+    submitFeedback,
+    adminListFeedback,
+    adminUpdateFeedback,
+    adminSignFeedbackAttachment,
+    adminCleanupFeedbackOrphans,
     downloadBackupFile,
     importBackupObject,
     exportSyncCode,

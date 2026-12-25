@@ -750,7 +750,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 
 /* Admin login & dashboard modal */
 #admin-modal { width:min(470px,calc(100% - 28px)); }
-#admin-modal.is-dashboard { width:min(880px,calc(100% - 28px)); }
+#admin-modal.is-dashboard { width:min(960px,calc(100% - 28px)); }
 #admin-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
 .admin-eyebrow {
   font:700 10.5px/1.2 var(--mono); letter-spacing:2px; color:var(--muted);
@@ -906,8 +906,200 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 }
 .admin-reset-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .admin-privacy-foot { margin-top:12px; }
+
+/* Admin segmented tabs & Feedback Inbox */
+.admin-tabs {
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin-bottom:14px; padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.admin-tab {
+  min-height:36px; padding:0 14px;
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:700;
+  background:var(--bg); color:var(--text-body);
+  border:1px solid var(--border-strong); cursor:pointer;
+}
+.admin-tab:hover { border-color:var(--text); color:var(--text); }
+.admin-tab.active {
+  background:var(--ink); color:#ffffff; border-color:var(--ink);
+  border-bottom:3px solid var(--signal);
+}
+.admin-tab-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:2px 6px; min-width:20px;
+  background:var(--signal); color:var(--ink);
+  font:700 11px/1.1 var(--mono);
+}
+.fb-status-bar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:10px;
+}
+.fb-status-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.fb-pill {
+  min-height:30px; padding:0 10px;
+  font-size:12px; font-weight:650;
+  background:var(--bg); color:var(--text-body);
+  border:1px solid var(--border-strong); cursor:pointer;
+  font-variant-numeric:tabular-nums;
+}
+.fb-pill:hover { border-color:var(--text); color:var(--text); }
+.fb-pill.active {
+  background:var(--signal); color:var(--ink); border-color:var(--ink);
+}
+.fb-filter-bar {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(180px,1.5fr); gap:8px;
+  margin-bottom:12px;
+}
+.fb-select {
+  height:36px; padding:0 9px; font-size:12.5px;
+  background:var(--bg); border:1px solid var(--border); color:var(--text);
+  min-width:0; width:100%;
+}
+.fb-select:focus { outline:none; background:var(--surface); border-color:var(--text); }
+.fb-list {
+  display:flex; flex-direction:column; gap:8px;
+}
+.fb-item {
+  border:1px solid var(--border); background:var(--surface);
+}
+.fb-item.expanded { border-color:var(--text); }
+.fb-row-btn {
+  width:100%; text-align:left; background:transparent; border:none;
+  padding:10px 12px; cursor:pointer; color:var(--text);
+  display:flex; flex-direction:column; gap:6px;
+}
+.fb-row-btn:hover { background:var(--bg); }
+.fb-row-top {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
+}
+.fb-code {
+  font:700 12px/1.1 var(--mono); color:var(--text);
+  padding:3px 6px; background:var(--surface-2); border:1px solid var(--border);
+}
+.fb-cat-tag {
+  font-size:11px; font-weight:700; padding:2px 6px;
+  border:1px solid var(--border-strong); background:var(--bg); color:var(--text-body);
+}
+.fb-st-tag {
+  font-size:11px; font-weight:750; padding:2px 7px;
+  border:1px solid var(--border-strong);
+}
+.fb-st-tag.st-received { background:var(--signal); color:var(--ink); border-color:var(--ink); }
+.fb-st-tag.st-reviewing { background:var(--surface-2); color:var(--text); border-color:var(--text); }
+.fb-st-tag.st-accepted { background:rgba(29,107,71,.14); color:var(--ok); border-color:var(--ok); }
+.fb-st-tag.st-published { background:var(--ink); color:var(--signal); border-color:var(--ink); }
+.fb-subj-tag {
+  font-size:11.5px; color:var(--muted); max-width:280px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.fb-row-right {
+  margin-left:auto; display:inline-flex; align-items:center; gap:8px;
+  font:500 11.5px var(--mono); color:var(--muted);
+}
+.fb-att-pill {
+  padding:2px 6px; background:var(--bg); border:1px solid var(--border);
+  font-size:11px; color:var(--text-body);
+}
+.fb-row-summary {
+  font-size:13px; color:var(--text-body); line-height:1.45;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.fb-detail {
+  padding:14px; border-top:1px solid var(--border); background:var(--bg);
+  display:flex; flex-direction:column; gap:12px;
+}
+.fb-meta-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 14px;
+  font-size:12px; color:var(--text-body);
+}
+.fb-meta-item { min-width:0; word-break:break-word; }
+.fb-meta-k { color:var(--muted); margin-right:6px; font-weight:600; }
+.fb-meta-link { color:var(--text); text-decoration:underline; word-break:break-all; }
+.fb-desc-box {
+  padding:11px 12px; background:var(--surface); border:1px solid var(--border);
+  font-size:13px; line-height:1.65; color:var(--text);
+  white-space:pre-wrap; word-break:break-word;
+}
+.fb-extra-box {
+  padding:9px 11px; background:var(--surface); border:1px solid var(--border);
+  border-left:3px solid var(--signal); font-size:12.5px; color:var(--text-body);
+  display:flex; flex-direction:column; gap:5px;
+}
+.fb-extra-row { white-space:pre-wrap; word-break:break-word; }
+.fb-client-meta {
+  font-size:11.5px; color:var(--muted); background:var(--surface);
+  border:1px solid var(--border); padding:7px 10px;
+}
+.fb-client-meta summary { cursor:pointer; font-weight:650; color:var(--text-body); }
+.fb-client-meta-body {
+  margin-top:6px; font-family:var(--mono); font-size:11px;
+  line-height:1.55; word-break:break-all;
+}
+.fb-att-list { display:flex; flex-direction:column; gap:6px; }
+.fb-att-row {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; background:var(--surface); border:1px solid var(--border);
+  font-size:12.5px;
+}
+.fb-att-info { min-width:0; flex:1 1 180px; }
+.fb-att-name { font-weight:650; color:var(--text); word-break:break-all; }
+.fb-att-sub { font:500 11px var(--mono); color:var(--muted); }
+.fb-att-btns { display:flex; flex-wrap:wrap; gap:6px; }
+.fb-preview-box {
+  margin-top:6px; padding:10px; background:var(--surface); border:1px solid var(--border-strong);
+}
+.fb-preview-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom:8px; font-size:12px; color:var(--muted);
+}
+.fb-preview-img {
+  display:block; max-width:100%; max-height:360px; object-fit:contain;
+  border:1px solid var(--border); background:var(--bg);
+}
+.fb-preview-pdf {
+  width:100%; height:360px; border:1px solid var(--border); background:#ffffff;
+}
+.fb-handle-box {
+  padding:12px; background:var(--surface); border:1px solid var(--border-strong);
+  border-top:2px solid var(--signal);
+}
+.fb-handle-title { font-size:12.5px; font-weight:750; color:var(--text); margin-bottom:8px; }
+.fb-stage-btns { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.fb-stage-btn {
+  min-height:32px; padding:0 11px; font-size:12px; font-weight:650;
+  background:var(--bg); color:var(--text-body);
+  border:1px solid var(--border-strong); cursor:pointer;
+}
+.fb-stage-btn.active {
+  background:var(--ink); color:var(--signal); border-color:var(--ink);
+}
+.fb-handle-grid {
+  display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:10px;
+}
+.fb-handle-grid label { display:block; font-size:12px; font-weight:650; color:var(--text); margin-bottom:4px; }
+.fb-handle-grid textarea,
+.fb-handle-grid input {
+  width:100%; padding:7px 10px; font-size:12.5px;
+  background:var(--bg); color:var(--text); border:1px solid var(--border-strong);
+}
+.fb-handle-grid textarea { min-height:66px; resize:vertical; font-family:inherit; }
+.fb-handle-foot {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.fb-pager {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  margin-top:12px; font-size:12px; color:var(--muted);
+}
+@media (max-width:760px) {
+  .fb-filter-bar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fb-meta-grid { grid-template-columns:1fr; }
+}
 @media (max-width:700px) {
   .admin-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:480px) {
+  .fb-filter-bar { grid-template-columns:1fr; }
 }
 @media (max-width:420px) {
   .code-row { flex-direction:column; }
@@ -989,6 +1181,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .drawer summary { font-size:14px; }
   .drawer-hint { font-size:11px; }
   .roadmap-note { display:block; }
+  footer.site-footer { padding-bottom:64px; }
 }
 @media (max-width:500px) {
   .brand { font-size:17px; gap:6px; }
@@ -1548,6 +1741,15 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
         </div>
       </div>
 
+      <div class="admin-tabs" role="tablist" aria-label="控制台功能切换">
+        <button type="button" class="admin-tab active" role="tab" aria-selected="true" id="admin-tab-btn-overview" data-admin-tab="overview">站点概览与用户</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" id="admin-tab-btn-feedback" data-admin-tab="feedback">
+          <span>反馈 / 投稿收件箱</span>
+          <span class="admin-tab-badge" id="admin-fb-unread-badge" hidden>已收到 0</span>
+        </button>
+      </div>
+
+      <div id="admin-tab-overview">
       <div class="admin-kpi-grid" aria-label="核心统计指标">
         <div class="admin-kpi admin-kpi--total">
           <div class="admin-kpi-label">累计注册人数</div>
@@ -1617,11 +1819,68 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
         </div>
         <p>控制台仅展示账号统计、活跃时间、存档键数量与脱敏找回邮箱状态，<strong>不返回任何用户密码、哈希、明文邮箱或个人学习笔记</strong>；管理员重置仅生成一次性临时密码，不留存明文。</p>
       </div>
+      </div>
+
+      <div id="admin-tab-feedback" hidden>
+        <div class="fb-status-bar">
+          <div class="fb-status-pills" id="adm-fb-status-pills" aria-label="按状态快速筛选">
+            <button type="button" class="fb-pill active" data-fb-st="all">全部 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="received">已收到 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="reviewing">评估中 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="accepted">已采纳 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="published">已上线 (0)</button>
+          </div>
+          <button type="button" class="btn admin-btn-sm" id="adm-fb-cleanup-btn" hidden>清理过期附件 (0)</button>
+        </div>
+
+        <div class="admin-reset-panel" id="adm-fb-cleanup-panel" hidden></div>
+
+        <div class="fb-filter-bar">
+          <select class="fb-select" id="adm-fb-filter-category" aria-label="按反馈类型筛选">
+            <option value="all">全部类型</option>
+            <option value="content_error">内容纠错</option>
+            <option value="material_supplement">补充现有学科</option>
+            <option value="new_subject">未收录科目投稿</option>
+            <option value="feature_request">功能建议</option>
+            <option value="bug_report">Bug 反馈</option>
+          </select>
+          <select class="fb-select" id="adm-fb-filter-subject" aria-label="按学科筛选">
+            <option value="all">全部学科</option>
+            <option value="gaoshu">高等数学</option>
+            <option value="clang">C语言</option>
+            <option value="xigai">习概</option>
+            <option value="academic-english">学术英语</option>
+            <option value="__unlisted__">未收录科目投稿</option>
+            <option value="__none__">未指定学科</option>
+          </select>
+          <select class="fb-select" id="adm-fb-filter-status" aria-label="按处理状态筛选">
+            <option value="all">全部状态</option>
+            <option value="received">已收到</option>
+            <option value="reviewing">评估中</option>
+            <option value="accepted">已采纳</option>
+            <option value="published">已上线</option>
+          </select>
+          <input type="search" class="admin-search" id="adm-fb-filter-q" placeholder="搜索编号、正文、学科、联系方式、署名…" aria-label="搜索反馈记录" />
+        </div>
+
+        <div class="fb-list" id="adm-fb-list">
+          <div class="admin-empty-hint">点击上方标签或刷新加载反馈收件箱…</div>
+        </div>
+
+        <div class="fb-pager" id="adm-fb-pager" hidden>
+          <span id="adm-fb-pager-info">第 1 页</span>
+          <div class="admin-toolbar-actions">
+            <button type="button" class="btn admin-btn-sm" id="adm-fb-prev">上一页</button>
+            <button type="button" class="btn admin-btn-sm" id="adm-fb-next">下一页</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </dialog>
 
 <script src="./shared/cloud-sync.js"></script>
+<script src="./shared/feedback-widget.js"></script>
 <script>
 /* ==========================================================================
    1. 站点配置区 — 后续新增学科或资料，只需在下方数组新增一条对象即可
@@ -1844,6 +2103,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-26',
+    version: 'v3.6',
+    subject: '反馈与投稿',
+    summary: '上线全站「反馈与投稿」第一期闭环：全站右下角常驻悬浮入口并在 7 份在架资料页横幅新增「纠错 / 补充这份」快捷入口（自动带出学科、资料、当前章节与 URL）；支持内容纠错、补充现有学科、未收录科目投稿、功能建议、Bug 反馈 5 类动态表单，支持多文件点击/拖拽/Ctrl+V 粘贴截图直传与进度条、可选匿名与署名及唯一编号回执；管理后台同步集成「反馈 / 投稿收件箱」（待处理角标、组合筛选、图片/PDF 在线预览与安全下载、4 态流转与孤儿附件清理）。'
+  },
   {
     date: '2026-12-25',
     version: 'v3.5',
@@ -3913,7 +4178,14 @@ function refreshAdminShortcut(session) {
   sync.checkIsAdmin().then((isAdmin) => {
     adminCheckCache = { userId: session.user_id, isAdmin: Boolean(isAdmin) };
     const current = sync.getSession();
-    btn.hidden = !(current && current.user_id === session.user_id && isAdmin);
+    const visible = Boolean(current && current.user_id === session.user_id && isAdmin);
+    btn.hidden = !visible;
+    if (visible && typeof sync.adminListFeedback === 'function') {
+      sync.adminListFeedback({ summary_only: true }).then((res) => {
+        const pending = Number(res && res.counts && res.counts.received) || 0;
+        btn.textContent = pending > 0 ? `进入站点管理控制台（待处理反馈 ${pending}）` : '进入站点管理控制台';
+      }).catch(() => {});
+    }
   }).finally(() => {
     adminCheckInFlight = null;
   });
@@ -4124,6 +4396,401 @@ function renderAdminDashboard(data) {
 
   renderAdminUsersTable();
   setAdminView('dashboard');
+  if (adminActiveTab === 'feedback') {
+    loadAdminFeedbackInbox();
+  } else {
+    refreshAdminFeedbackSummary();
+  }
+}
+
+/* ==========================================================================
+   Admin Feedback / Contribution Inbox (Tabs, Filters, Detail, Preview/Download)
+   ========================================================================== */
+const FB_CATEGORY_LABELS = {
+  content_error: '内容纠错',
+  material_supplement: '补充现有学科',
+  new_subject: '未收录科目投稿',
+  feature_request: '功能建议',
+  bug_report: 'Bug 反馈'
+};
+const FB_STATUS_LABELS = {
+  received: '已收到',
+  reviewing: '评估中',
+  accepted: '已采纳',
+  published: '已上线'
+};
+const FB_STATUS_ORDER = ['received', 'reviewing', 'accepted', 'published'];
+
+let adminActiveTab = 'overview';
+let fbSearchTimer = null;
+const adminFbState = {
+  items: [],
+  counts: { total: 0, received: 0, reviewing: 0, accepted: 0, published: 0 },
+  orphanCount: 0,
+  page: 1,
+  pageSize: 20,
+  filteredTotal: 0,
+  status: 'all',
+  category: 'all',
+  subject_id: 'all',
+  q: '',
+  expandedId: null,
+  draftStatusById: {},
+  previewsByKey: {},
+  loading: false
+};
+
+function isSafeFeedbackUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s.length > 500 || /[\u0000-\u001F\u007F\s]/.test(s)) return false;
+  if (s.startsWith('./')) return true;
+  if (s === '/' || (s.startsWith('/') && !s.startsWith('//'))) return true;
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const u = new URL(s);
+      return u.protocol === 'https:' || u.protocol === 'http:';
+    } catch (_) {
+      return false;
+    }
+  }
+  return false;
+}
+
+function formatFbBytes(n) {
+  const num = Number(n) || 0;
+  if (num < 1024) return `${num} B`;
+  if (num < 1024 * 1024) return `${(num / 1024).toFixed(1)} KB`;
+  return `${(num / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function isPreviewableAttachment(att) {
+  const mime = String((att && att.mime) || '').toLowerCase();
+  return mime === 'application/pdf' || mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/webp' || mime === 'image/gif';
+}
+
+function updateAdminFeedbackBadges() {
+  const badge = document.getElementById('admin-fb-unread-badge');
+  const received = Number(adminFbState.counts.received) || 0;
+  if (badge) {
+    badge.textContent = `已收到 ${received}`;
+    badge.hidden = received <= 0;
+  }
+
+  const pills = document.querySelectorAll('#adm-fb-status-pills [data-fb-st]');
+  const labelMap = {
+    all: `全部 (${Number(adminFbState.counts.total) || 0})`,
+    received: `已收到 (${received})`,
+    reviewing: `评估中 (${Number(adminFbState.counts.reviewing) || 0})`,
+    accepted: `已采纳 (${Number(adminFbState.counts.accepted) || 0})`,
+    published: `已上线 (${Number(adminFbState.counts.published) || 0})`
+  };
+  pills.forEach((p) => {
+    const st = p.getAttribute('data-fb-st');
+    p.textContent = labelMap[st] || st;
+    p.classList.toggle('active', adminFbState.status === st);
+  });
+
+  const cleanBtn = document.getElementById('adm-fb-cleanup-btn');
+  if (cleanBtn) {
+    const orphans = Number(adminFbState.orphanCount) || 0;
+    cleanBtn.textContent = `清理过期附件 (${orphans})`;
+    cleanBtn.hidden = orphans <= 0;
+  }
+
+  const shortcutBtn = document.getElementById('btn-account-open-admin');
+  if (shortcutBtn && !shortcutBtn.hidden) {
+    shortcutBtn.textContent = received > 0 ? `进入站点管理控制台（待处理反馈 ${received}）` : '进入站点管理控制台';
+  }
+}
+
+function setAdminActiveTab(tab) {
+  adminActiveTab = tab === 'feedback' ? 'feedback' : 'overview';
+  const overviewPanel = document.getElementById('admin-tab-overview');
+  const feedbackPanel = document.getElementById('admin-tab-feedback');
+  const btnOverview = document.getElementById('admin-tab-btn-overview');
+  const btnFeedback = document.getElementById('admin-tab-btn-feedback');
+
+  if (overviewPanel) overviewPanel.hidden = adminActiveTab !== 'overview';
+  if (feedbackPanel) feedbackPanel.hidden = adminActiveTab !== 'feedback';
+  if (btnOverview) {
+    btnOverview.classList.toggle('active', adminActiveTab === 'overview');
+    btnOverview.setAttribute('aria-selected', String(adminActiveTab === 'overview'));
+  }
+  if (btnFeedback) {
+    btnFeedback.classList.toggle('active', adminActiveTab === 'feedback');
+    btnFeedback.setAttribute('aria-selected', String(adminActiveTab === 'feedback'));
+  }
+
+  if (adminActiveTab === 'feedback') {
+    loadAdminFeedbackInbox();
+  }
+}
+
+async function refreshAdminFeedbackSummary() {
+  const sync = window.StudyHubSync;
+  if (!sync || typeof sync.adminListFeedback !== 'function') return;
+  try {
+    const res = await sync.adminListFeedback({ summary_only: true });
+    if (res && res.counts) adminFbState.counts = res.counts;
+    adminFbState.orphanCount = Number(res && res.orphan_uploads_count) || 0;
+    updateAdminFeedbackBadges();
+  } catch (_) {}
+}
+
+async function loadAdminFeedbackInbox() {
+  const sync = window.StudyHubSync;
+  const listEl = document.getElementById('adm-fb-list');
+  if (!sync || typeof sync.adminListFeedback !== 'function' || !listEl) return;
+
+  adminFbState.loading = true;
+  listEl.innerHTML = '<div class="admin-empty-hint">正在加载反馈收件箱…</div>';
+
+  try {
+    const res = await sync.adminListFeedback({
+      status: adminFbState.status,
+      category: adminFbState.category,
+      subject_id: adminFbState.subject_id,
+      q: adminFbState.q,
+      page: adminFbState.page,
+      page_size: adminFbState.pageSize
+    });
+    adminFbState.items = Array.isArray(res.items) ? res.items : [];
+    adminFbState.counts = res.counts || { total: 0, received: 0, reviewing: 0, accepted: 0, published: 0 };
+    adminFbState.orphanCount = Number(res.orphan_uploads_count) || 0;
+    adminFbState.filteredTotal = Number(res.filtered_total) || adminFbState.items.length;
+    updateAdminFeedbackBadges();
+    renderAdminFeedbackList();
+  } catch (err) {
+    listEl.innerHTML = `<div class="admin-empty-hint">${escHtml((err && err.message) || '加载反馈收件箱失败')}</div>`;
+    if (err && (err.code === 'FORBIDDEN' || err.code === 'UNAUTHORIZED' || err.code === 'UNAUTHENTICATED')) {
+      showAdminMsg(err.message || '管理员会话已失效，请重新登录', 'err');
+      setAdminView('login');
+    }
+  } finally {
+    adminFbState.loading = false;
+  }
+}
+
+function renderFeedbackDetailHtml(item) {
+  const extra = item.extra_fields && typeof item.extra_fields === 'object' ? item.extra_fields : {};
+  const extraEntries = [];
+  if (extra.suggested_fix) extraEntries.push(['建议修正', extra.suggested_fix]);
+  if (extra.subject_name_custom) extraEntries.push(['投稿科目', extra.subject_name_custom]);
+  if (extra.exam_time) extraEntries.push(['考试时间', extra.exam_time]);
+  if (extra.resource_type) extraEntries.push(['资料类型', extra.resource_type]);
+
+  const locationParts = [item.subject_name, item.material_title, item.section_ref].filter(Boolean);
+  const pageUrlSafe = item.page_url && isSafeFeedbackUrl(item.page_url) ? item.page_url : '';
+  const contactText = item.is_anonymous
+    ? '匿名提交'
+    : `${String(item.contact_type || '').toUpperCase()}：${item.contact_value || ''}`;
+  const creditText = item.credit_opt_in && item.credit_name ? `愿意署名 · ${item.credit_name}` : '不署名';
+  const submitterText = item.username ? `${item.username}` : '未登录访客';
+
+  const cm = item.client_meta && typeof item.client_meta === 'object' ? item.client_meta : {};
+  const cmParts = [
+    cm.source_entry ? `来源入口：${cm.source_entry}` : '',
+    cm.theme ? `主题：${cm.theme}` : '',
+    cm.screen ? `屏幕：${cm.screen}${cm.dpr ? ` (DPR ${cm.dpr})` : ''}` : '',
+    cm.viewport ? `视口：${cm.viewport}` : '',
+    cm.ua ? `UA：${cm.ua}` : ''
+  ].filter(Boolean);
+
+  const atts = Array.isArray(item.attachments) ? item.attachments : [];
+  const attHtml = atts.length ? `
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;">附件列表（${atts.length}）</div>
+      <div class="fb-att-list">
+        ${atts.map((att, idx) => {
+          const previewable = isPreviewableAttachment(att);
+          const pKey = `${item.id}::${att.path}`;
+          const preview = adminFbState.previewsByKey[pKey];
+          let previewBoxHtml = '';
+          if (preview && preview.signed_url && isSafeFeedbackUrl(preview.signed_url)) {
+            const isPdf = String(preview.mime || att.mime || '').toLowerCase() === 'application/pdf';
+            previewBoxHtml = `
+              <div class="fb-preview-box">
+                <div class="fb-preview-head">
+                  <span>在线预览（短效签名 5 分钟）</span>
+                  <div class="fb-att-btns">
+                    <a class="btn adm-reset-btn" href="${escHtml(preview.signed_url)}" target="_blank" rel="noopener noreferrer">${isPdf ? '新标签打开 PDF' : '新标签看原图'}</a>
+                    <button type="button" class="btn adm-reset-btn" data-fb-close-preview="${escHtml(pKey)}">收起预览</button>
+                  </div>
+                </div>
+                ${isPdf
+                  ? `<iframe class="fb-preview-pdf" src="${escHtml(preview.signed_url)}" title="${escHtml(att.name || 'PDF 预览')}"></iframe>`
+                  : `<img class="fb-preview-img" src="${escHtml(preview.signed_url)}" alt="${escHtml(att.name || '附件预览')}" />`
+                }
+              </div>
+            `;
+          }
+          return `
+            <div>
+              <div class="fb-att-row">
+                <div class="fb-att-info">
+                  <div class="fb-att-name">${escHtml(att.name || `附件 ${idx + 1}`)}</div>
+                  <div class="fb-att-sub">${escHtml(String(att.ext || '').toUpperCase())} · ${escHtml(formatFbBytes(att.size))}</div>
+                </div>
+                <div class="fb-att-btns">
+                  ${previewable ? `<button type="button" class="btn adm-reset-btn" data-fb-att-preview="${escHtml(item.id)}" data-fb-att-path="${escHtml(att.path || '')}">在线预览</button>` : ''}
+                  <button type="button" class="btn adm-reset-btn" data-fb-att-download="${escHtml(item.id)}" data-fb-att-path="${escHtml(att.path || '')}">安全下载</button>
+                </div>
+              </div>
+              ${previewBoxHtml}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const draftStatus = adminFbState.draftStatusById[item.id] || item.status || 'received';
+
+  return `
+    <div class="fb-detail" data-fb-detail="${escHtml(item.id)}">
+      <div class="fb-meta-grid">
+        <div class="fb-meta-item"><span class="fb-meta-k">学科 / 资料 / 位置</span>${escHtml(locationParts.join(' / ') || '未指定')}</div>
+        <div class="fb-meta-item"><span class="fb-meta-k">提交时间</span>${escHtml(formatDateTimeShort(item.created_at))}</div>
+        <div class="fb-meta-item"><span class="fb-meta-k">联系方式</span>${escHtml(contactText)}</div>
+        <div class="fb-meta-item"><span class="fb-meta-k">署名致谢</span>${escHtml(creditText)}</div>
+        <div class="fb-meta-item"><span class="fb-meta-k">提交账号</span>${escHtml(submitterText)}</div>
+        <div class="fb-meta-item"><span class="fb-meta-k">来源页面</span>${pageUrlSafe
+          ? `<a class="fb-meta-link" href="${escHtml(pageUrlSafe)}" target="_blank" rel="noopener noreferrer">${escHtml(pageUrlSafe)}</a>`
+          : escHtml(item.page_url || '未记录')
+        }</div>
+      </div>
+
+      ${item.title ? `<div style="font-size:13.5px;font-weight:750;color:var(--text);">标题：${escHtml(item.title)}</div>` : ''}
+      <div class="fb-desc-box">${escHtml(item.description || '')}</div>
+
+      ${extraEntries.length ? `
+        <div class="fb-extra-box">
+          ${extraEntries.map(([k, v]) => `<div class="fb-extra-row"><strong>${escHtml(k)}：</strong>${escHtml(v)}</div>`).join('')}
+        </div>
+      ` : ''}
+
+      ${cmParts.length ? `
+        <details class="fb-client-meta" ${item.category === 'bug_report' ? 'open' : ''}>
+          <summary>客户端环境元信息</summary>
+          <div class="fb-client-meta-body">${cmParts.map((p) => `<div>${escHtml(p)}</div>`).join('')}</div>
+        </details>
+      ` : ''}
+
+      ${attHtml}
+
+      <div class="fb-handle-box">
+        <div class="fb-handle-title">工单处理与状态流转</div>
+        <div class="fb-stage-btns" role="group" aria-label="选择状态">
+          ${FB_STATUS_ORDER.map((st) => `
+            <button type="button" class="fb-stage-btn ${draftStatus === st ? 'active' : ''}" data-fb-set-st="${st}" data-fb-id="${escHtml(item.id)}">${escHtml(FB_STATUS_LABELS[st])}</button>
+          `).join('')}
+        </div>
+        <div class="fb-handle-grid">
+          <div>
+            <label for="fb-note-${escHtml(item.id)}">处理备注（仅管理员可见，≤ 2000 字）</label>
+            <textarea id="fb-note-${escHtml(item.id)}" maxlength="2000" placeholder="记录核对结论、修正说明或联系记录…">${escHtml(item.admin_note || '')}</textarea>
+          </div>
+          <div>
+            <label for="fb-puburl-${escHtml(item.id)}">上线链接（选填，仅允许 https://、http:// 或 ./ / 站内路径）</label>
+            <input id="fb-puburl-${escHtml(item.id)}" type="text" maxlength="500" placeholder="例如：./gaoshu/formulas.html 或 https://..." value="${escHtml(item.published_url || '')}" />
+          </div>
+        </div>
+        <div class="fb-handle-foot">
+          <span class="adm-muted">${item.reviewed_at ? `最近处理：${escHtml(formatDateTimeShort(item.reviewed_at))}` : '尚未处理'}</span>
+          <button type="button" class="btn primary admin-btn-sm" data-fb-save="${escHtml(item.id)}">保存处理结果</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminFeedbackList() {
+  const listEl = document.getElementById('adm-fb-list');
+  const pagerEl = document.getElementById('adm-fb-pager');
+  const pagerInfo = document.getElementById('adm-fb-pager-info');
+  const prevBtn = document.getElementById('adm-fb-prev');
+  const nextBtn = document.getElementById('adm-fb-next');
+  if (!listEl) return;
+
+  if (!adminFbState.items.length) {
+    listEl.innerHTML = '<div class="admin-empty-hint">当前筛选条件下暂无反馈或投稿记录</div>';
+    if (pagerEl) pagerEl.hidden = true;
+    return;
+  }
+
+  listEl.innerHTML = adminFbState.items.map((item) => {
+    const isExp = adminFbState.expandedId === item.id;
+    const catLabel = FB_CATEGORY_LABELS[item.category] || item.category || '反馈';
+    const stLabel = FB_STATUS_LABELS[item.status] || item.status || '已收到';
+    const subjLabel = [item.subject_name, item.material_title].filter(Boolean).join(' · ') || '未指定学科';
+    const summaryText = item.title ? `${item.title} — ${item.description || ''}` : (item.description || '');
+    const attCount = Array.isArray(item.attachments) ? item.attachments.length : 0;
+
+    return `
+      <div class="fb-item ${isExp ? 'expanded' : ''}" data-fb-item="${escHtml(item.id)}">
+        <button type="button" class="fb-row-btn" data-fb-toggle="${escHtml(item.id)}" aria-expanded="${isExp}">
+          <div class="fb-row-top">
+            <span class="fb-code">${escHtml(item.tracking_code || '')}</span>
+            <span class="fb-cat-tag">${escHtml(catLabel)}</span>
+            <span class="fb-st-tag st-${escHtml(item.status || 'received')}">${escHtml(stLabel)}</span>
+            <span class="fb-subj-tag">${escHtml(subjLabel)}</span>
+            <span class="fb-row-right">
+              ${attCount > 0 ? `<span class="fb-att-pill">附件 ${attCount}</span>` : ''}
+              <span title="${escHtml(formatDateTimeShort(item.created_at))}">${escHtml(formatRelativeTime(item.created_at))}</span>
+            </span>
+          </div>
+          <div class="fb-row-summary">${escHtml(summaryText)}</div>
+        </button>
+        ${isExp ? renderFeedbackDetailHtml(item) : ''}
+      </div>
+    `;
+  }).join('');
+
+  if (pagerEl && pagerInfo && prevBtn && nextBtn) {
+    const totalPages = Math.max(1, Math.ceil(adminFbState.filteredTotal / adminFbState.pageSize));
+    pagerEl.hidden = adminFbState.filteredTotal <= adminFbState.pageSize && adminFbState.page === 1;
+    pagerInfo.textContent = `第 ${adminFbState.page} / ${totalPages} 页 · 共 ${adminFbState.filteredTotal} 条`;
+    prevBtn.disabled = adminFbState.page <= 1;
+    nextBtn.disabled = adminFbState.page >= totalPages;
+  }
+}
+
+function openOrphanCleanupConfirm() {
+  const panel = document.getElementById('adm-fb-cleanup-panel');
+  if (!panel) return;
+  const count = Number(adminFbState.orphanCount) || 0;
+  panel.innerHTML = `
+    <div class="admin-reset-head">确认清理过期未提交附件（共 ${count} 个）</div>
+    <p class="admin-reset-desc">将删除超过 24 小时且未关联任何正式提交工单的孤儿存储对象与临时记录，不会影响已提交反馈的附件。</p>
+    <div class="admin-reset-actions">
+      <button type="button" class="btn primary sec-btn-sm" id="adm-fb-cleanup-confirm">确认清理</button>
+      <button type="button" class="btn sec-btn-sm" id="adm-fb-cleanup-cancel">取消</button>
+    </div>
+  `;
+  panel.hidden = false;
+  panel.querySelector('#adm-fb-cleanup-cancel')?.addEventListener('click', () => {
+    panel.hidden = true;
+    panel.innerHTML = '';
+  });
+  panel.querySelector('#adm-fb-cleanup-confirm')?.addEventListener('click', async (ev) => {
+    const sync = window.StudyHubSync;
+    if (!sync || typeof sync.adminCleanupFeedbackOrphans !== 'function') return;
+    const btn = ev.currentTarget;
+    btn.disabled = true;
+    btn.textContent = '正在清理…';
+    try {
+      const res = await sync.adminCleanupFeedbackOrphans(50);
+      adminFbState.orphanCount = Number(res.remaining_count) || 0;
+      panel.hidden = true;
+      panel.innerHTML = '';
+      updateAdminFeedbackBadges();
+      showAdminMsg(`已清理 ${Number(res.deleted_count) || 0} 个过期孤儿附件，剩余 ${adminFbState.orphanCount} 个。`, 'ok');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '确认清理';
+      showAdminMsg((err && err.message) || '清理失败，请稍后重试', 'err');
+    }
+  });
 }
 
 async function openAdminModal() {
@@ -4233,7 +4900,14 @@ function initAdminConsole() {
     if (!sync) return;
     const res = await sync.logoutAdmin();
     adminDashboardData = null;
+    adminFbState.items = [];
+    adminFbState.expandedId = null;
+    adminFbState.previewsByKey = {};
+    adminActiveTab = 'overview';
     hideAdminResetPanel();
+    const cleanupPanel = document.getElementById('adm-fb-cleanup-panel');
+    if (cleanupPanel) { cleanupPanel.hidden = true; cleanupPanel.innerHTML = ''; }
+    setAdminActiveTab('overview');
     setAdminView('login');
     if (res && res.hadOverride) {
       showAdminMsg('已退出管理员会话。', 'ok');
@@ -4241,6 +4915,215 @@ function initAdminConsole() {
       showAdminMsg('已返回登录界面（如需彻底退出当前账号，请前往右上角「账号与存档中心」）。', 'ok');
     } else {
       showAdminMsg('已退出管理视图。', 'ok');
+    }
+  });
+
+  // Admin tabs switch
+  document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setAdminActiveTab(btn.getAttribute('data-admin-tab'));
+    });
+  });
+
+  // Feedback Inbox filters & pagination
+  document.getElementById('adm-fb-status-pills')?.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-fb-st]');
+    if (!pill) return;
+    const st = pill.getAttribute('data-fb-st') || 'all';
+    adminFbState.status = st;
+    adminFbState.page = 1;
+    const stSel = document.getElementById('adm-fb-filter-status');
+    if (stSel) stSel.value = st;
+    updateAdminFeedbackBadges();
+    loadAdminFeedbackInbox();
+  });
+
+  document.getElementById('adm-fb-filter-status')?.addEventListener('change', (e) => {
+    adminFbState.status = e.target.value || 'all';
+    adminFbState.page = 1;
+    updateAdminFeedbackBadges();
+    loadAdminFeedbackInbox();
+  });
+
+  document.getElementById('adm-fb-filter-category')?.addEventListener('change', (e) => {
+    adminFbState.category = e.target.value || 'all';
+    adminFbState.page = 1;
+    loadAdminFeedbackInbox();
+  });
+
+  document.getElementById('adm-fb-filter-subject')?.addEventListener('change', (e) => {
+    adminFbState.subject_id = e.target.value || 'all';
+    adminFbState.page = 1;
+    loadAdminFeedbackInbox();
+  });
+
+  document.getElementById('adm-fb-filter-q')?.addEventListener('input', (e) => {
+    adminFbState.q = String(e.target.value || '').trim();
+    adminFbState.page = 1;
+    clearTimeout(fbSearchTimer);
+    fbSearchTimer = setTimeout(() => loadAdminFeedbackInbox(), 300);
+  });
+
+  document.getElementById('adm-fb-prev')?.addEventListener('click', () => {
+    if (adminFbState.page > 1) {
+      adminFbState.page -= 1;
+      loadAdminFeedbackInbox();
+    }
+  });
+
+  document.getElementById('adm-fb-next')?.addEventListener('click', () => {
+    const totalPages = Math.max(1, Math.ceil(adminFbState.filteredTotal / adminFbState.pageSize));
+    if (adminFbState.page < totalPages) {
+      adminFbState.page += 1;
+      loadAdminFeedbackInbox();
+    }
+  });
+
+  document.getElementById('adm-fb-cleanup-btn')?.addEventListener('click', openOrphanCleanupConfirm);
+
+  // Feedback list delegation (expand, stage select, save, attachment preview/download)
+  document.getElementById('adm-fb-list')?.addEventListener('click', async (e) => {
+    const toggleBtn = e.target.closest('[data-fb-toggle]');
+    if (toggleBtn) {
+      const id = toggleBtn.getAttribute('data-fb-toggle');
+      adminFbState.expandedId = adminFbState.expandedId === id ? null : id;
+      renderAdminFeedbackList();
+      return;
+    }
+
+    const stageBtn = e.target.closest('[data-fb-set-st]');
+    if (stageBtn) {
+      const id = stageBtn.getAttribute('data-fb-id');
+      const st = stageBtn.getAttribute('data-fb-set-st');
+      if (id && st) {
+        adminFbState.draftStatusById[id] = st;
+        const container = stageBtn.closest('.fb-stage-btns');
+        if (container) {
+          container.querySelectorAll('[data-fb-set-st]').forEach((b) => {
+            b.classList.toggle('active', b === stageBtn);
+          });
+        }
+      }
+      return;
+    }
+
+    const closePrevBtn = e.target.closest('[data-fb-close-preview]');
+    if (closePrevBtn) {
+      const pKey = closePrevBtn.getAttribute('data-fb-close-preview');
+      if (pKey) {
+        delete adminFbState.previewsByKey[pKey];
+        renderAdminFeedbackList();
+      }
+      return;
+    }
+
+    const prevBtn = e.target.closest('[data-fb-att-preview]');
+    if (prevBtn) {
+      if (!sync || typeof sync.adminSignFeedbackAttachment !== 'function') return;
+      const fid = prevBtn.getAttribute('data-fb-att-preview');
+      const path = prevBtn.getAttribute('data-fb-att-path');
+      if (!fid || !path) return;
+      prevBtn.disabled = true;
+      prevBtn.textContent = '签发中…';
+      try {
+        const res = await sync.adminSignFeedbackAttachment({
+          feedback_id: fid,
+          storage_path: path,
+          mode: 'preview'
+        });
+        if (!res || !res.signed_url || !isSafeFeedbackUrl(res.signed_url)) {
+          throw new Error('未能获取安全的附件预览链接');
+        }
+        adminFbState.previewsByKey[`${fid}::${path}`] = res;
+        renderAdminFeedbackList();
+      } catch (err) {
+        prevBtn.disabled = false;
+        prevBtn.textContent = '在线预览';
+        showAdminMsg((err && err.message) || '获取附件预览链接失败', 'err');
+      }
+      return;
+    }
+
+    const dlBtn = e.target.closest('[data-fb-att-download]');
+    if (dlBtn) {
+      if (!sync || typeof sync.adminSignFeedbackAttachment !== 'function') return;
+      const fid = dlBtn.getAttribute('data-fb-att-download');
+      const path = dlBtn.getAttribute('data-fb-att-path');
+      if (!fid || !path) return;
+      dlBtn.disabled = true;
+      dlBtn.textContent = '签发中…';
+      try {
+        const res = await sync.adminSignFeedbackAttachment({
+          feedback_id: fid,
+          storage_path: path,
+          mode: 'download'
+        });
+        if (!res || !res.signed_url || !isSafeFeedbackUrl(res.signed_url)) {
+          throw new Error('未能获取安全的附件下载链接');
+        }
+        const a = document.createElement('a');
+        a.href = res.signed_url;
+        a.download = res.name || 'attachment';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showAdminMsg(`已开始下载附件：${res.name || ''}`, 'ok');
+      } catch (err) {
+        showAdminMsg((err && err.message) || '获取附件下载链接失败', 'err');
+      } finally {
+        dlBtn.disabled = false;
+        dlBtn.textContent = '安全下载';
+      }
+      return;
+    }
+
+    const saveBtn = e.target.closest('[data-fb-save]');
+    if (saveBtn) {
+      if (!sync || typeof sync.adminUpdateFeedback !== 'function') return;
+      const id = saveBtn.getAttribute('data-fb-save');
+      const item = adminFbState.items.find((x) => x.id === id);
+      if (!id || !item) return;
+
+      const nextStatus = adminFbState.draftStatusById[id] || item.status || 'received';
+      const noteEl = document.getElementById(`fb-note-${id}`);
+      const urlEl = document.getElementById(`fb-puburl-${id}`);
+      const adminNote = noteEl ? noteEl.value.trim() : '';
+      const publishedUrl = urlEl ? urlEl.value.trim() : '';
+
+      if (publishedUrl && !isSafeFeedbackUrl(publishedUrl)) {
+        showAdminMsg('上线链接仅允许 https://、http:// 或站内 ./ / 相对路径', 'err');
+        urlEl?.focus();
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = '保存中…';
+      showAdminMsg('', '');
+      try {
+        const res = await sync.adminUpdateFeedback({
+          id,
+          status: nextStatus,
+          admin_note: adminNote,
+          published_url: publishedUrl
+        });
+        const updated = res && res.item ? res.item : Object.assign({}, item, {
+          status: nextStatus,
+          admin_note: adminNote || null,
+          published_url: publishedUrl || null,
+          reviewed_at: new Date().toISOString()
+        });
+        const idx = adminFbState.items.findIndex((x) => x.id === id);
+        if (idx >= 0) adminFbState.items[idx] = updated;
+        delete adminFbState.draftStatusById[id];
+        showAdminMsg(`已保存工单 ${updated.tracking_code || ''} 的处理结果。`, 'ok');
+        await loadAdminFeedbackInbox();
+      } catch (err) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '保存处理结果';
+        showAdminMsg((err && err.message) || '保存处理结果失败', 'err');
+      }
     }
   });
 
