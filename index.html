@@ -116,11 +116,17 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .hero h1 { margin:12px 0 15px -3px; font-weight:900; font-size:clamp(52px,4.8vw,76px); line-height:1.14; letter-spacing:.01em; -webkit-text-stroke:.018em; }
 .hero h1::after { content:''; display:inline-block; width:.21em; height:.21em; background:var(--signal); margin-left:.14em; vertical-align:.015em; }
 .summary,#top-summary-val,.save-state { display:flex; align-items:center; }
-.summary { font-size:14px; line-height:20px; font-weight:500; color:var(--text-body); }
+.summary { flex-wrap:wrap; row-gap:7px; font-size:14px; line-height:20px; font-weight:500; color:var(--text-body); }
 .summary b { color:var(--text); font:700 18px/1 var(--mono); margin:2px 5px 0 0; }
-.summary i { width:1px; height:13px; background:currentColor; opacity:.36; margin:0 16px; transform:skew(-15deg); }
+.summary i { width:1px; height:13px; background:currentColor; opacity:.36; margin:0 14px; transform:skew(-15deg); }
+.summary-prog-btn {
+  display:inline-flex; align-items:center; gap:2px; padding:0;
+  color:var(--text-body); font:inherit; cursor:pointer;
+  border-bottom:1px dashed var(--border-strong); transition:color .15s, border-color .15s;
+}
+.summary-prog-btn:hover { color:var(--text); border-bottom-color:var(--text); }
 .save-state { gap:7px; }
-.save-state .ic { width:16px; height:16px; }
+.save-state .ic { width:16px; height:16px; flex:none; }
 .live-metrics {
   display:flex; flex-wrap:wrap; align-items:center; gap:10px;
   margin-top:12px;
@@ -239,6 +245,24 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .type-chip.active::after { content:''; position:absolute; bottom:6px; height:3px; width:100%; background:var(--signal); }
 #result-meta { color:var(--muted); font-size:13px; }
 #result-meta b { color:var(--text); font:600 15px var(--mono); }
+.search-status-bar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px;
+  padding:10px 14px; margin:2px 0 16px;
+  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--signal);
+  font-size:12.8px; color:var(--text-body); line-height:1.5;
+}
+.search-status-text { min-width:0; overflow-wrap:anywhere; }
+.search-status-text b { color:var(--text); font-family:var(--mono); }
+.search-status-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:none; }
+.search-status-actions .btn { min-height:32px; padding:0 11px; font-size:12px; }
+.card-match-hint {
+  margin-top:9px; padding:5px 8px;
+  background:var(--bg); border-left:2px solid var(--signal);
+  font-size:11.8px; color:var(--text-body); line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.card-match-hint b { color:var(--text); font-weight:650; }
+.empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:18px; }
 .entry-card { padding:23px; gap:32px; justify-content:space-between; }
 .card-copy { min-width:0; }
@@ -384,10 +408,65 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 .modal-title { margin:0; font-weight:800; font-size:21px; }
 .modal-close { background:var(--bg); width:34px; height:34px; font-size:20px; }
 .modal-close:hover { background:var(--signal); color:var(--ink); }
-#progress-modal { width:min(560px,calc(100% - 28px)); }
+#progress-modal { width:min(580px,calc(100% - 28px)); }
+#progress-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
 #account-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
-#progress-info { padding:10px 12px; background:var(--bg); display:flex; justify-content:space-around; align-items:center; font-size:13px; }
-#progress-info b { display:block; text-align:center; font:700 21px/1.4 var(--mono); }
+#progress-info { padding:14px 16px; background:var(--bg); border:1px solid var(--border); font-size:13px; }
+.prog-overall-head {
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px;
+  margin-bottom:8px;
+}
+.prog-overall-main { display:inline-flex; align-items:baseline; gap:8px; font-size:13px; font-weight:700; color:var(--text); }
+.prog-overall-main b { font:800 26px/1 var(--mono); color:var(--text); }
+.prog-overall-formula { font-size:11.8px; color:var(--muted); }
+.prog-counts-row {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+  margin-top:12px; padding-top:11px; border-top:1px solid var(--border);
+  text-align:center;
+}
+.prog-counts-row span { font-size:12px; color:var(--muted); }
+.prog-counts-row b { display:block; text-align:center; font:700 20px/1.35 var(--mono); color:var(--text); }
+.prog-storage-note {
+  margin-top:10px; padding:8px 12px;
+  background:var(--bg); border:1px solid var(--border); border-left:3px solid var(--signal);
+  font-size:12px; line-height:1.55; color:var(--text-body);
+}
+.prog-manage {
+  margin-top:16px; padding-top:16px; border-top:1px solid var(--border-strong);
+}
+.prog-manage-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px;
+  margin-bottom:10px;
+}
+.prog-manage-title {
+  font-size:13.5px; font-weight:750; color:var(--text);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.prog-manage-title::before { content:''; width:4px; height:12px; background:var(--signal); }
+.prog-code-box {
+  margin-top:10px; border:1px solid var(--border); background:var(--bg);
+}
+.prog-code-box > summary {
+  list-style:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:9px 12px; font-size:12.5px; font-weight:650; color:var(--text);
+}
+.prog-code-box > summary::-webkit-details-marker { display:none; }
+.prog-code-body { padding:0 12px 12px; border-top:1px solid var(--border); background:var(--surface); }
+.prog-code-body .field { margin-top:10px; margin-bottom:10px; }
+.prog-danger-row {
+  margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;
+}
+.prog-danger-hint { font-size:11.8px; color:var(--muted); line-height:1.5; flex:1 1 200px; }
+.confirm-panel {
+  margin-top:10px; padding:12px 14px;
+  background:var(--bg); border:1px solid var(--border-strong); border-left:4px solid var(--danger);
+}
+.confirm-panel-title { font-size:13px; font-weight:750; color:var(--danger); margin-bottom:5px; }
+.confirm-panel-desc { font-size:12.3px; line-height:1.6; color:var(--text-body); margin:0 0 11px; }
+.confirm-panel-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.confirm-panel-actions .btn { min-height:34px; padding:0 13px; font-size:12.5px; }
 .progress-item { display:block; padding:14px 6px; border-bottom:1px solid var(--border); }
 .progress-item:last-child { border-bottom:none; padding-bottom:0; }
 .progress-item:hover { background:var(--bg); }
@@ -599,17 +678,27 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 }
 .reg-bind-summary strong { color:var(--text); font-family:var(--mono); }
 #reg-bind-code { font-family:var(--mono); letter-spacing:2px; }
-#email-remind-modal { width:min(440px,calc(100% - 28px)); }
-#email-remind-modal .modal-sheet { max-height:92dvh; overflow-y:auto; }
+.email-remind-wrap { margin-top:16px; }
+.email-remind-banner {
+  display:flex; align-items:center; justify-content:space-between; gap:14px 20px;
+  padding:13px 16px; background:var(--surface);
+  border:1px solid var(--border-strong); border-left:4px solid var(--signal);
+}
+.email-remind-body { min-width:0; flex:1 1 auto; }
+.email-remind-top {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:4px;
+}
+.email-remind-title { font-size:14px; font-weight:800; color:var(--text); }
 .remind-desc {
-  font-size:13.5px; line-height:1.65; color:var(--text-body);
-  margin:0 0 13px; overflow-wrap:anywhere;
+  font-size:12.8px; line-height:1.6; color:var(--text-body);
+  margin:0; overflow-wrap:anywhere;
 }
 .remind-desc strong { color:var(--text); font-family:var(--mono); }
 .remind-actions {
-  display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:none;
 }
-.remind-actions .btn { flex:1 1 140px; text-align:center; }
+.remind-actions .btn { min-height:36px; padding:0 13px; font-size:12.5px; white-space:nowrap; }
+.email-remind-close { flex:none; width:34px; height:34px; }
 
 .security-box {
   margin-top:14px; border:1px solid var(--border);
@@ -874,6 +963,10 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .modal-sheet { padding:18px; }
   .modal-title { font-size:18px; }
   .radio-row { gap:6px; }
+  .email-remind-banner { flex-direction:column; align-items:stretch; padding:12px 13px; gap:10px; }
+  .remind-actions { justify-content:flex-start; }
+  .remind-actions .btn { flex:1 1 auto; text-align:center; }
+  .email-remind-close { align-self:flex-start; }
 }
 @media (max-width:640px) {
   :root { --gutter:16px; }
@@ -881,9 +974,11 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .hero h1 { font-size:clamp(32px,8.9vw,44px); }
   .terrain { object-position:64% center; }
   .hero::before { background:linear-gradient(90deg,#faf8f4f5 4%,#faf8f4bd 35%,transparent 66%); }
-  .save-state,#top-summary-val i:last-child { display:none; }
+  #top-summary-val i:last-child { display:none; }
+  .save-state { flex-basis:100%; font-size:11.8px; line-height:1.45; }
   .summary { font-size:12px; }
-  .summary b { font-size:16px; }
+  .summary b { font-size:15px; }
+  .summary i { margin:0 9px; }
   .live-metrics { gap:7px; margin-top:10px; }
   .live-chip { padding:5px 9px; font-size:11.5px; }
   .live-num { font-size:14px; }
@@ -980,7 +1075,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       <h1 id="hero-title">复习资料库</h1>
       <div class="summary" id="top-summary">
         <span id="top-summary-val"></span>
-        <span class="save-state"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span id="save-label">进度自动保存在本地</span></span>
+        <span class="save-state"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span id="save-label">未登录：进度仅保存在本机 · 登录账号可云端同步</span></span>
       </div>
       <div class="live-metrics" id="live-metrics" data-live-state="loading" aria-label="站点实时数据">
         <div class="live-chip live-chip--online" id="live-online-chip" title="近 2 分钟内全站任意页面正在复习的人数（含访客与登录用户）">
@@ -998,7 +1093,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       </div>
       <form class="search-wrap" id="search-wrap" role="search">
         <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="search-input" type="search" placeholder="搜索学科、章节、公式或关键词" aria-label="搜索复习资料" autocomplete="off" aria-keyshortcuts="/" />
+        <input id="search-input" type="search" placeholder="搜索全站资料（学科、标题或考点关键词）" aria-label="搜索复习资料" autocomplete="off" aria-keyshortcuts="/" />
         <kbd aria-hidden="true">/</kbd>
         <button id="search-clear" type="button" aria-label="清空搜索">×</button>
         <button class="search-go" type="submit" title="查看搜索结果" aria-label="查看搜索结果"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
@@ -1008,6 +1103,26 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       </div>
     </div>
   </section>
+
+  <!-- Non-modal Recovery Email Bind Reminder Banner -->
+  <div class="wrap email-remind-wrap" id="email-remind-wrap" hidden>
+    <section class="email-remind-banner" id="email-remind-banner" role="region" aria-labelledby="email-remind-title">
+      <div class="email-remind-body">
+        <div class="email-remind-top">
+          <span class="admin-eyebrow" style="margin:0;">ACCOUNT SECURITY</span>
+          <span class="email-remind-title" id="email-remind-title">建议绑定找回邮箱（可选）</span>
+        </div>
+        <p class="remind-desc">
+          当前账号 <strong id="email-remind-username">—</strong> 尚未绑定找回邮箱。绑定后忘记密码可通过 6 位验证码自助重置，绝不公开展示，也不影响云端存档。
+        </p>
+      </div>
+      <div class="remind-actions">
+        <button type="button" class="btn" id="btn-email-remind-later">暂不绑定（7天内不提醒）</button>
+        <button type="button" class="btn primary" id="btn-email-remind-now">去绑定邮箱</button>
+        <button type="button" class="modal-close email-remind-close" id="email-remind-close-btn" aria-label="关闭并在 7 天内不再提醒">×</button>
+      </div>
+    </section>
+  </div>
 
   <div class="wrap library" id="library" tabindex="-1">
     <section id="subject-picker" aria-labelledby="picker-title">
@@ -1027,6 +1142,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
         <div id="type-filters" role="group" aria-label="资料类型筛选"></div>
         <div id="result-meta" role="status"></div>
       </div>
+      <div class="search-status-bar" id="search-status-bar" role="status" hidden></div>
     </section>
     <section class="card-grid" id="card-grid" aria-label="资料列表" tabindex="-1" hidden></section>
     <details class="drawer" id="archive-drawer">
@@ -1055,11 +1171,57 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 <dialog id="progress-modal" class="modal-backdrop" aria-labelledby="progress-title">
   <div class="modal-sheet">
     <div class="modal-head">
-      <h2 class="modal-title" id="progress-title">学习进度</h2>
+      <h2 class="modal-title" id="progress-title">学习进度与本地备份</h2>
       <form method="dialog"><button class="modal-close" type="submit" aria-label="关闭">×</button></form>
     </div>
     <div id="progress-info"></div>
+    <div class="prog-storage-note" id="progress-storage-note"></div>
     <div id="progress-list"></div>
+
+    <section class="prog-manage" aria-label="本地备份与数据管理">
+      <div class="prog-manage-head">
+        <span class="prog-manage-title">本地备份与恢复</span>
+      </div>
+      <div class="modal-msg" id="progress-msg" role="status"></div>
+      <div class="radio-row">
+        <label><input type="radio" name="prog-import-mode" value="merge" checked /> 智能合并（推荐）</label>
+        <label><input type="radio" name="prog-import-mode" value="replace" /> 完全覆盖本机</label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="prog-btn-export-json">导出全站存档 (.json)</button>
+        <button type="button" class="btn" id="prog-btn-import-json">导入 JSON 存档</button>
+        <input type="file" id="prog-import-json-file" accept=".json,application/json" style="display:none;" />
+      </div>
+
+      <details class="prog-code-box" id="prog-code-box">
+        <summary>
+          <span>跨设备同步口令（生成 / 导入）</span>
+          <span class="drawer-hint">展开 ▾</span>
+        </summary>
+        <div class="prog-code-body">
+          <div class="field">
+            <textarea id="prog-sync-code-box" placeholder="点「生成并复制口令」导出当前进度，或把其他设备生成的 SHZ1:... 口令粘贴到这里"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="prog-btn-gen-code">生成并复制口令</button>
+            <button type="button" class="btn primary" id="prog-btn-apply-code">导入上方口令</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="prog-danger-row">
+        <span class="prog-danger-hint">仅清空当前浏览器中的学习进度缓存，不会删除已登录账号的云端存档。</span>
+        <button type="button" class="btn danger" id="prog-btn-clear-local">清空本机进度</button>
+      </div>
+      <div class="confirm-panel" id="prog-clear-confirm" hidden>
+        <div class="confirm-panel-title">二次确认：清空本机学习进度</div>
+        <p class="confirm-panel-desc" id="prog-clear-confirm-desc"></p>
+        <div class="confirm-panel-actions">
+          <button type="button" class="btn" id="prog-clear-cancel">取消</button>
+          <button type="button" class="btn danger" id="prog-clear-execute">确认清空本机进度</button>
+        </div>
+      </div>
+    </section>
   </div>
 </dialog>
 
@@ -1297,6 +1459,14 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <input type="checkbox" id="logout-clear-local" />
           <span>退出时同时清空本机浏览器进度（在公共电脑 / 图书馆电脑上建议勾选）</span>
         </label>
+        <div class="confirm-panel" id="logout-clear-confirm" hidden>
+          <div class="confirm-panel-title">二次确认：退出并清空本机进度</div>
+          <p class="confirm-panel-desc" id="logout-clear-confirm-desc">确认退出登录并清空本机浏览器进度吗？仅清空本机缓存，你的云端存档将安全保留，下次登录即可恢复。</p>
+          <div class="confirm-panel-actions">
+            <button type="button" class="btn" id="btn-logout-confirm-cancel">取消</button>
+            <button type="button" class="btn danger" id="btn-logout-confirm-go">确认退出并清空本机</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1329,29 +1499,6 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           <button type="button" class="btn primary" id="btn-apply-code">导入上方口令</button>
         </div>
       </div>
-    </div>
-  </div>
-</dialog>
-
-<!-- Recovery Email Bind Reminder Modal -->
-<dialog class="modal-backdrop" id="email-remind-modal" aria-labelledby="email-remind-title">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <div>
-        <div class="admin-eyebrow">ACCOUNT SECURITY</div>
-        <h2 class="modal-title" id="email-remind-title">是否现在绑定找回邮箱？</h2>
-      </div>
-      <button type="button" class="modal-close" id="email-remind-close-btn" aria-label="关闭">×</button>
-    </div>
-    <p class="remind-desc">
-      当前账号 <strong id="email-remind-username">—</strong> 尚未绑定找回邮箱，是否现在绑定？
-    </p>
-    <div class="modal-tip">
-      绑定后忘记密码时可通过 6 位邮箱验证码自助重置，不影响云端学习存档；邮箱仅用于安全验证，绝不公开展示，后续也可随时更换或解绑。
-    </div>
-    <div class="remind-actions">
-      <button type="button" class="btn primary" id="btn-email-remind-now">立即去绑定</button>
-      <button type="button" class="btn" id="btn-email-remind-later">暂不绑定 / 稍后再说</button>
     </div>
   </div>
 </dialog>
@@ -1483,7 +1630,7 @@ const SITE_CONFIG = {
   brand: 'STUDYHUB',
   eyebrow: 'STUDY ARCHIVE',
   title: '复习资料库',
-  footer: '学习进度自动保存在当前浏览器。登录账号可跨设备同步，也可在账号与存档中心导出本地备份。'
+  footer: '未登录时进度仅保存在本机；登录账号可自动云端同步，也可在「学习进度」或「账号与存档中心」导出本地备份。'
 };
 
 // 资料类型徽章定义（支持自由扩展）
@@ -1698,22 +1845,28 @@ const MATERIALS = [
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
   {
+    date: '2026-12-25',
+    version: 'v3.5',
+    subject: '体验修复',
+    summary: '完成首批 P0 体验修复：1）统一学科内实时搜索反馈、命中提示与空状态一键清除（占位文案与资料筛选能力对齐）；2）统一全站总进度口径，仅统计当前在架 7 份资料并在进度面板明确标出「按 7 份在架资料进度平均」；3）未绑邮箱提醒改为非模态顶部横幅，点击「暂不绑定」后 7 天内不再提醒且默认安全焦点防误触；4）首页明示「未登录仅存本机 / 登录云同步」，将本地备份入口同步提到「学习进度」弹窗，并为清空本机进度增加二次确认与不删云端说明。'
+  },
+  {
     date: '2026-12-24',
     version: 'v3.4',
     subject: '账号安全',
-    summary: '上线完整账号安全与找回体系：注册表单保留 3 秒免邮箱注册同时新增可选绑定找回邮箱（填邮箱后自动发 6 位验证码并支持跳过），未绑邮箱的已登录账号每次登录及打开首页时友好提醒绑定；支持 6 位邮箱验证码自助找回密码、已登录自主改密与换绑/解绑邮箱，管理后台同步新增管理员一键生成一次性临时密码协助重置功能。'
+    summary: '上线完整账号安全与找回体系：注册表单保留 3 秒免邮箱注册同时新增可选绑定找回邮箱（填邮箱后自动发 6 位验证码并支持跳过），未绑邮箱的已登录账号会在首页提醒绑定；支持 6 位邮箱验证码自助找回密码、已登录自主改密与换绑/解绑邮箱，管理后台同步新增管理员一键生成一次性临时密码协助重置功能。'
   },
   {
     date: '2026-12-23',
     version: 'v3.3',
     subject: '管理与统计',
-    summary: '首页新增「现在正在学习人数」与「累计注册人数」两项实时数据（覆盖总站与全部 8 份复习子页，离线自动降级）；页脚新增受服务端管理员白名单保护的「管理员入口」，可实时查看活跃分布与注册用户概况，不暴露任何用户密码。'
+    summary: '首页新增「现在正在学习人数」与「累计注册人数」两项实时数据（覆盖总站与当前在架 7 份复习子页，含暂隐四级页共 8 页，离线自动降级）；页脚新增受服务端管理员白名单保护的「管理员入口」，可实时查看活跃分布与注册用户概况，不暴露任何用户密码。'
   },
   {
     date: '2026-12-23',
     version: 'v3.2',
     subject: '门户调整',
-    summary: '四级考试已结束，暂隐首页「四级」入口以聚焦期末核心学科（原页面与云端存档完整保留，后续备考季可随时恢复）。'
+    summary: '四级考试已结束，暂隐首页「四级」入口以聚焦期末核心学科（当前在架 4 学科 · 7 份资料；四级原页面与云端存档完整保留，后续备考季可随时恢复）。'
   },
   {
     date: '2026-12-23',
@@ -1725,7 +1878,7 @@ const CHANGELOG = [
     date: '2026-12-23',
     version: 'v3.0',
     subject: '全站视觉',
-    summary: '全站 8 份复习子页统一升级为终末地工业极简风（米白 / 护眼 / 深褐三主题跨页联动），每页配置专属场景横幅与移动端侧滑目录抽屉；高数公式与级数课行内根号升级为原生 MathML 排版，全面清理个人考期与本地路径文案，并在注册弹窗补充 bcrypt 密码加密与管理员不可见说明。'
+    summary: '全站复习子页（当时 8 份，含现暂隐四级页）统一升级为终末地工业极简风（米白 / 护眼 / 深褐三主题跨页联动），每页配置专属场景横幅与移动端侧滑目录抽屉；高数公式与级数课行内根号升级为原生 MathML 排版，全面清理个人考期与本地路径文案，并在注册弹窗补充 bcrypt 密码加密与管理员不可见说明。'
   },
   {
     date: '2026-12-23',
@@ -1737,7 +1890,7 @@ const CHANGELOG = [
     date: '2026-12-22',
     version: 'v2.2',
     subject: '云端同步',
-    summary: '上线免费云端账号系统（用户名 + 密码 3 秒注册，RLS 行级安全隔离），全站 8 份资料自动增量同步、跨设备智能合并，并内置 JSON 备份与同步口令兜底。'
+    summary: '上线免费云端账号系统（用户名 + 密码 3 秒注册，RLS 行级安全隔离），全站资料（当前在架 7 份及暂隐四级存档）自动增量同步、跨设备智能合并，并内置 JSON 备份与同步口令兜底。'
   },
   {
     date: '2026-12-22',
@@ -2024,10 +2177,26 @@ function renderSubjectPicker() {
     </a>`).join('');
 }
 
+function getOnShelfProgressSummary() {
+  const entries = MATERIALS.map(m => ({ m, p: readMaterialProgress(m) })).filter(item => item.p);
+  const totalCount = entries.length;
+  const finished = entries.filter(({ p }) => p.done === p.total).length;
+  const pending = entries.filter(({ p }) => !p.done).length;
+  const inProgress = totalCount - pending - finished;
+  const avgPct = totalCount
+    ? Math.round(entries.reduce((sum, { p }) => sum + (p.done / p.total) * 100, 0) / totalCount)
+    : 0;
+  return { entries, totalCount, pending, inProgress, finished, avgPct };
+}
+
 function renderTopSummary() {
   const subjects = getActiveSubjects();
-  document.getElementById('top-summary-val').innerHTML =
-    `<b>${twoDigits(subjects.length)}</b> 门学科<i></i><b>${twoDigits(MATERIALS.length)}</b> 份资料<i></i>`;
+  const sum = getOnShelfProgressSummary();
+  const valEl = document.getElementById('top-summary-val');
+  valEl.innerHTML =
+    `<b>${twoDigits(subjects.length)}</b> 门学科<i></i><b>${twoDigits(sum.totalCount)}</b> 份在架资料<i></i>` +
+    `<button type="button" class="summary-prog-btn" id="hero-progress-btn" title="按 ${sum.totalCount} 份在架资料进度平均，点击查看详情">总进度 <b>${sum.avgPct}%</b></button><i></i>`;
+  document.getElementById('hero-progress-btn')?.addEventListener('click', openProgressModal);
 }
 
 function renderTypeFilters() {
@@ -2053,17 +2222,104 @@ function progressMarkup(prog) {
     </div>`;
 }
 
+function showProgressMsg(text, kind) {
+  const el = document.getElementById('progress-msg');
+  if (!el) return;
+  if (!text) {
+    el.className = 'modal-msg';
+    el.textContent = '';
+    return;
+  }
+  el.textContent = text;
+  el.className = `modal-msg show ${kind === 'err' ? 'err' : 'ok'}`;
+}
+
+function openProgressModal() {
+  const progress = document.getElementById('progress-modal');
+  showProgressMsg('', '');
+  const clearPanel = document.getElementById('prog-clear-confirm');
+  if (clearPanel) clearPanel.hidden = true;
+  renderProgress();
+  if (!progress.open) progress.showModal();
+  progress.scrollTop = 0;
+}
+
 function renderProgress() {
-  const entries = MATERIALS.map(m => ({m, p:readMaterialProgress(m)})).filter(item => item.p);
-  const finished = entries.filter(({p}) => p.done === p.total).length;
-  const pending = entries.filter(({p}) => !p.done).length;
-  document.getElementById('progress-info').innerHTML =
-    `<span><b>${pending}</b>未开始</span><span><b>${entries.length - pending - finished}</b>进行中</span><span><b>${finished}</b>已完成</span>`;
-  document.getElementById('progress-list').innerHTML = entries.map(({m,p}) => `
+  const sum = getOnShelfProgressSummary();
+  document.getElementById('progress-info').innerHTML = `
+    <div class="prog-overall-head">
+      <span class="prog-overall-main">总体进度 <b>${sum.avgPct}%</b></span>
+      <span class="prog-overall-formula">按 ${sum.totalCount} 份在架资料进度平均</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill ${sum.avgPct === 100 ? 'done' : ''}" style="width:${sum.avgPct}%"></div>
+    </div>
+    <div class="prog-counts-row">
+      <span><b>${sum.pending}</b>未开始</span>
+      <span><b>${sum.inProgress}</b>进行中</span>
+      <span><b>${sum.finished}</b>已完成</span>
+    </div>`;
+
+  const noteEl = document.getElementById('progress-storage-note');
+  if (noteEl) {
+    const sess = window.StudyHubSync && window.StudyHubSync.getSession ? window.StudyHubSync.getSession() : null;
+    noteEl.textContent = sess
+      ? `当前已登录（${sess.username}）：学习进度已开启云端同步；下方可随时导出本地备份或仅清本机缓存。`
+      : '当前未登录：进度仅保存在本机浏览器，建议登录云同步或在下方导出本地备份。';
+  }
+
+  document.getElementById('progress-list').innerHTML = sum.entries.map(({ m, p }) => `
     <a class="progress-item" href="${escHtml(m.href)}">
       <h3>${icon('open')}${escHtml(m.title)}</h3>
       ${progressMarkup(p)}
     </a>`).join('');
+}
+
+function getCardMatchHint(m, rawQuery) {
+  const tokens = rawQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return '';
+  const visibleBase = `${m.title} ${m.subtitle}`.toLowerCase();
+  const allInVisible = tokens.every(t => visibleBase.includes(t));
+  const matchedTags = (m.tags || []).filter(tag => tokens.some(t => tag.toLowerCase().includes(t)));
+  const kwTokens = String(m.keywords || '').split(/\s+/).filter(kw => kw && tokens.some(t => kw.toLowerCase().includes(t)));
+  if (matchedTags.length) {
+    return `<div class="card-match-hint">匹配标签：<b>${escHtml(matchedTags.slice(0, 3).join(' · '))}</b></div>`;
+  }
+  if (kwTokens.length) {
+    const uniq = Array.from(new Set(kwTokens)).slice(0, 4);
+    return `<div class="card-match-hint">匹配考点：<b>${escHtml(uniq.join(' · '))}</b></div>`;
+  }
+  if (!allInVisible && m.description) {
+    return `<div class="card-match-hint">简介命中关键词 <b>「${escHtml(rawQuery.trim())}」</b></div>`;
+  }
+  return '';
+}
+
+function clearSearchOnly(focusInput = true) {
+  const input = document.getElementById('search-input');
+  uiState.query = '';
+  if (input) input.value = '';
+  document.getElementById('search-wrap')?.classList.remove('has-value');
+  renderCards();
+  if (focusInput && input) input.focus({ preventScroll: true });
+}
+
+function searchAcrossAllSubjects() {
+  const keepQuery = uiState.query;
+  if (location.hash.startsWith('#subject/')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  uiState.subject = 'all';
+  uiState.type = 'all';
+  uiState.query = keepQuery;
+  const input = document.getElementById('search-input');
+  if (input) {
+    input.value = keepQuery;
+    input.placeholder = '搜索全站资料（学科、标题或考点关键词）';
+  }
+  document.getElementById('search-wrap')?.classList.toggle('has-value', Boolean(keepQuery.trim()));
+  renderTypeFilters();
+  renderCards();
 }
 
 function renderCards() {
@@ -2071,30 +2327,83 @@ function renderCards() {
     uiState.type = 'all';
     renderTypeFilters();
   }
+  renderTopSummary();
   const list = filterMaterials();
   const grid = document.getElementById('card-grid');
   const meta = document.getElementById('result-meta');
+  const statusBar = document.getElementById('search-status-bar');
+  const q = uiState.query.trim();
   const focused = grid.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
-  meta.innerHTML = `共 <b>${twoDigits(list.length)}</b> 份资料`;
+  const scopeTotal = uiState.subject === 'all'
+    ? MATERIALS.length
+    : MATERIALS.filter(m => m.subject === uiState.subject).length;
+  meta.innerHTML = q
+    ? `命中 <b>${twoDigits(list.length)}</b> / ${twoDigits(scopeTotal)} 份资料`
+    : `共 <b>${twoDigits(list.length)}</b> 份资料`;
   if (document.getElementById('progress-modal').open) renderProgress();
-  const picking = uiState.subject === 'all' && !uiState.query.trim();
+  const picking = uiState.subject === 'all' && !q;
   document.getElementById('subject-picker').hidden = !picking;
   document.getElementById('filter-panel').hidden = picking;
   grid.hidden = picking;
   if (picking) {
+    if (statusBar) { statusBar.hidden = true; statusBar.innerHTML = ''; }
     grid.replaceChildren();
     return;
   }
-  document.getElementById('selected-title').textContent = subjectMap.get(uiState.subject)?.name || '搜索结果';
+
+  const subjName = subjectMap.get(uiState.subject)?.name || '';
+  document.getElementById('selected-title').textContent = subjName || '搜索结果';
+
+  if (statusBar) {
+    if (q) {
+      const scopeLabel = subjName ? `当前在「${escHtml(subjName)}」内筛选` : '全站资料搜索';
+      statusBar.innerHTML = `
+        <span class="search-status-text">${scopeLabel}「<b>${escHtml(q)}</b>」：命中 <b>${list.length}</b> / ${scopeTotal} 份资料</span>
+        <span class="search-status-actions">
+          <button type="button" class="btn" id="inline-clear-search-btn">清除搜索</button>
+          ${subjName ? `<button type="button" class="btn" id="inline-search-all-btn">全站搜索该词</button>` : ''}
+        </span>`;
+      statusBar.hidden = false;
+      document.getElementById('inline-clear-search-btn')?.addEventListener('click', () => clearSearchOnly(true));
+      document.getElementById('inline-search-all-btn')?.addEventListener('click', searchAcrossAllSubjects);
+    } else {
+      statusBar.hidden = true;
+      statusBar.innerHTML = '';
+    }
+  }
+
   grid.classList.toggle('single', list.length === 1);
   if (!list.length) {
+    const emptyTitle = q
+      ? (subjName ? `在「${escHtml(subjName)}」中未找到匹配「${escHtml(q)}」的资料` : `未找到匹配「${escHtml(q)}」的复习资料`)
+      : '当前筛选条件下暂无资料';
+    const emptyDesc = q
+      ? (subjName
+        ? '当前仅在所选学科的资料标题、标签与考点关键词中检索；你可以一键清除搜索，或切换至全站搜索。'
+        : '可一键清除当前搜索词，或更换更简短的学科/考点关键词。')
+      : '试试切换回「全部类型」，或返回全部学科。';
     grid.innerHTML = `
       <div class="empty-state">
-        <h3>未找到匹配的复习资料</h3>
-        <p>试试其他关键词，或重置学科与类型筛选。</p>
-        <button type="button" class="btn primary" id="reset-filters-btn">重置全部筛选</button>
+        <h3>${emptyTitle}</h3>
+        <p>${emptyDesc}</p>
+        <div class="empty-actions">
+          ${q ? `<button type="button" class="btn primary" id="empty-clear-search-btn">一键清除搜索</button>` : `<button type="button" class="btn primary" id="empty-reset-type-btn">显示本学科全部资料</button>`}
+          ${q && subjName ? `<button type="button" class="btn" id="empty-search-all-btn">全站搜索「${escHtml(q)}」</button>` : ''}
+          <button type="button" class="btn" id="reset-filters-btn">返回全部学科</button>
+        </div>
       </div>`;
-    document.getElementById('reset-filters-btn').addEventListener('click', chooseSubject);
+    document.getElementById('empty-clear-search-btn')?.addEventListener('click', () => {
+      uiState.type = 'all';
+      renderTypeFilters();
+      clearSearchOnly(true);
+    });
+    document.getElementById('empty-reset-type-btn')?.addEventListener('click', () => {
+      uiState.type = 'all';
+      renderTypeFilters();
+      renderCards();
+    });
+    document.getElementById('empty-search-all-btn')?.addEventListener('click', searchAcrossAllSubjects);
+    document.getElementById('reset-filters-btn')?.addEventListener('click', chooseSubject);
     return;
   }
 
@@ -2102,6 +2411,7 @@ function renderCards() {
   grid.innerHTML = list.map(m => {
     const subject = subjectMap.get(m.subject)?.name || m.subject;
     const label = MATERIAL_TYPES[m.type]?.label || '学习资料';
+    const matchHint = q && !detailed ? getCardMatchHint(m, q) : '';
 
     return `
       <a class="entry-card" href="${escHtml(m.href)}">
@@ -2115,7 +2425,7 @@ function renderCards() {
           ${detailed ? `<div class="card-details">
             <p class="card-desc">${escHtml(m.subtitle)}。${escHtml(m.description)}</p>
             <p class="card-tags">${(m.tags || []).map(escHtml).join('　 / 　')}</p>
-          </div>` : `<div class="card-subtitle">${escHtml(m.subtitle)}</div>`}
+          </div>` : `<div class="card-subtitle">${escHtml(m.subtitle)}</div>${matchHint}`}
         </div>
         <div class="card-foot">
           ${progressMarkup(readMaterialProgress(m))}
@@ -2134,7 +2444,9 @@ function showLibraryFromHash() {
   uiState.query = '';
   const input = document.getElementById('search-input');
   input.value = '';
-  input.placeholder = target ? `在${target.name}中搜索章节或关键词` : '搜索学科、章节、公式或关键词';
+  input.placeholder = target
+    ? `在${target.name}中筛选资料标题、标签或考点关键词`
+    : '搜索全站资料（学科、标题或考点关键词）';
   document.getElementById('search-wrap').classList.remove('has-value');
   renderTypeFilters();
   renderCards();
@@ -2194,11 +2506,7 @@ function bindLibrary() {
     renderCards();
   }));
   const progress = document.getElementById('progress-modal');
-  document.getElementById('progress-btn').addEventListener('click', () => {
-    renderProgress();
-    progress.showModal();
-    progress.scrollTop = 0;
-  });
+  document.getElementById('progress-btn').addEventListener('click', openProgressModal);
   progress.addEventListener('click', e => { if (e.target === progress) progress.close(); });
   document.getElementById('history-btn').addEventListener('click', () => {
     const drawer = document.getElementById('archive-drawer');
@@ -2208,6 +2516,12 @@ function bindLibrary() {
   });
   document.getElementById('search-wrap').addEventListener('submit', event => {
     event.preventDefault();
+    const input = document.getElementById('search-input');
+    if (input && uiState.query !== input.value) {
+      uiState.query = input.value;
+      document.getElementById('search-wrap')?.classList.toggle('has-value', Boolean(uiState.query));
+      renderCards();
+    }
     if (!grid.hidden) grid.focus({preventScroll:true});
     document.getElementById('library').scrollIntoView({block:'start'});
   });
@@ -2312,6 +2626,12 @@ function initSite() {
     drawerHint.textContent = drawer.open ? '收起 ▴' : '展开查看 ▾';
   });
 
+  const progCodeBox = document.getElementById('prog-code-box');
+  progCodeBox?.addEventListener('toggle', () => {
+    const hint = progCodeBox.querySelector('.drawer-hint');
+    if (hint) hint.textContent = progCodeBox.open ? '收起 ▴' : '展开 ▾';
+  });
+
   renderTopSummary();
   renderSubjectPicker();
   showLibraryFromHash();
@@ -2374,10 +2694,12 @@ function refreshAccountUi() {
   btn.classList.remove('signed-in', 'busy', 'err');
 
   const saveLabel = document.getElementById('save-label');
-  saveLabel.textContent = !session ? '进度自动保存在本地'
-    : (st.status === 'error' || st.status === 'offline') ? '本地保存，等待同步'
-    : st.status === 'syncing' ? '正在同步进度' : '已开启云同步';
+  saveLabel.textContent = !session ? '未登录：进度仅保存在本机 · 登录账号可云端同步'
+    : (st.status === 'error' || st.status === 'offline') ? '已登录（离线待同步）：暂存本机，联网后自动云端同步'
+    : st.status === 'syncing' ? '已登录，正在云端同步 · 未登录仅保存在本机'
+    : '已登录云同步 · 未登录时进度仅保存在本机';
   saveLabel.previousElementSibling.querySelector('use').setAttribute('href', session ? '#i-cloud' : '#i-save');
+  if (document.getElementById('progress-modal')?.open) renderProgress();
 
   const outBox = document.getElementById('cloud-signed-out');
   const regBindBox = document.getElementById('cloud-register-bind');
@@ -2422,8 +2744,39 @@ let recoveryCache = { userId: null, status: null };
 let recoveryInFlight = null;
 let pendingRegisterBind = null;
 let emailRemindDismissedInPage = false;
+const EMAIL_REMIND_SNOOZE_KEY = 'studyhub_email_remind_snooze_v1';
+const EMAIL_REMIND_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const codeCooldownTimers = {};
+
+function readEmailRemindSnoozeMap() {
+  try {
+    const raw = localStorage.getItem(EMAIL_REMIND_SNOOZE_KEY);
+    if (!raw) return {};
+    const obj = JSON.parse(raw);
+    return obj && typeof obj === 'object' ? obj : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function isEmailRemindSnoozed(userId) {
+  if (emailRemindDismissedInPage) return true;
+  const map = readEmailRemindSnoozeMap();
+  const now = Date.now();
+  const key = userId || '_global';
+  return Number(map[key] || 0) > now;
+}
+
+function snoozeEmailRemind(userId, durationMs = EMAIL_REMIND_SNOOZE_MS) {
+  emailRemindDismissedInPage = true;
+  try {
+    const map = readEmailRemindSnoozeMap();
+    const key = userId || '_global';
+    map[key] = Date.now() + durationMs;
+    localStorage.setItem(EMAIL_REMIND_SNOOZE_KEY, JSON.stringify(map));
+  } catch (_) {}
+}
 
 function stopButtonCooldown(btnId, defaultLabel) {
   if (codeCooldownTimers[btnId]) {
@@ -2557,24 +2910,30 @@ function exitRegisterBindState(opts) {
   }
 }
 
-function closeEmailRemindModal(markDismissed) {
-  const modal = document.getElementById('email-remind-modal');
-  if (modal && modal.open) modal.close();
-  if (markDismissed) emailRemindDismissedInPage = true;
+function hideEmailRemindBanner(persistSnooze) {
+  const wrap = document.getElementById('email-remind-wrap');
+  if (wrap) wrap.hidden = true;
+  if (persistSnooze) {
+    const sess = window.StudyHubSync && window.StudyHubSync.getSession ? window.StudyHubSync.getSession() : null;
+    snoozeEmailRemind(sess && sess.user_id ? sess.user_id : null);
+  }
 }
 
-function openEmailRemindModal(session) {
-  const modal = document.getElementById('email-remind-modal');
-  if (!modal || !session) return;
+function showEmailRemindBanner(session, opts) {
+  const wrap = document.getElementById('email-remind-wrap');
+  if (!wrap || !session) return;
   const userEl = document.getElementById('email-remind-username');
   if (userEl) userEl.textContent = session.username || '当前账号';
-  if (!modal.open) modal.showModal();
-  modal.scrollTop = 0;
-  document.getElementById('btn-email-remind-now')?.focus({ preventScroll: true });
+  wrap.hidden = false;
+  // Never auto-focus "立即去绑定"; only place safe focus on "暂不绑定" when explicitly requested (after closing login dialog).
+  if (opts && opts.focusSafeAction) {
+    document.getElementById('btn-email-remind-later')?.focus({ preventScroll: true });
+  }
 }
 
 function openBindEmailFromRemind() {
-  closeEmailRemindModal(true);
+  hideEmailRemindBanner(false);
+  emailRemindDismissedInPage = true;
   openAccountModal('cloud');
   const box = document.getElementById('account-security-box');
   if (box) box.open = true;
@@ -2595,27 +2954,39 @@ async function maybePromptBindEmail(trigger) {
   const sync = window.StudyHubSync;
   if (!sync) return;
   const session = sync.getSession();
-  if (!session || !session.user_id) return;
-  if (emailRemindDismissedInPage || pendingRegisterBind) return;
+  if (!session || !session.user_id) {
+    hideEmailRemindBanner(false);
+    return;
+  }
+  if (pendingRegisterBind || isEmailRemindSnoozed(session.user_id)) {
+    hideEmailRemindBanner(false);
+    return;
+  }
   if (location.hash === '#admin' || document.getElementById('admin-modal')?.open) return;
-  if (trigger === 'session-restore' && (location.hash === '#account' || document.getElementById('account-modal')?.open)) {
+
+  const status = await refreshRecoveryStatus(session, trigger === 'login');
+  if (!isExplicitlyUnboundRecovery(status)) {
+    hideEmailRemindBanner(false);
     return;
   }
 
-  const status = await refreshRecoveryStatus(session, trigger === 'login');
-  if (!isExplicitlyUnboundRecovery(status)) return;
-
   const latest = sync.getSession();
-  if (!latest || latest.user_id !== session.user_id) return;
-  if (emailRemindDismissedInPage || pendingRegisterBind) return;
+  if (!latest || latest.user_id !== session.user_id) {
+    hideEmailRemindBanner(false);
+    return;
+  }
+  if (pendingRegisterBind || isEmailRemindSnoozed(latest.user_id)) {
+    hideEmailRemindBanner(false);
+    return;
+  }
   if (location.hash === '#admin' || document.getElementById('admin-modal')?.open) return;
-  if (trigger === 'session-restore' && document.getElementById('account-modal')?.open) return;
 
+  const focusSafeAction = trigger === 'login';
   if (trigger === 'login') {
     const accModal = document.getElementById('account-modal');
     if (accModal && accModal.open) closeAccountModal();
   }
-  openEmailRemindModal(latest);
+  showEmailRemindBanner(latest, { focusSafeAction });
 }
 
 function setForgotView(show) {
@@ -2756,6 +3127,8 @@ const GUEST_DISMISSED_KEY = 'studyhub_guest_dismissed_v1';
 function closeAccountModal() {
   document.getElementById('account-modal').close();
   document.getElementById('account-btn').classList.remove('first-visit');
+  const logoutConfirm = document.getElementById('logout-clear-confirm');
+  if (logoutConfirm) logoutConfirm.hidden = true;
   setForgotView(false);
   exitRegisterBindState();
   clearAccountSecurityForms();
@@ -2963,18 +3336,10 @@ function initAccountCenter() {
     showModalMsg('已跳过邮箱绑定，账号已登录并同步进度；随时可在下方「账号安全」中补充绑定。', 'ok');
   });
 
-  // Unbound email reminder modal handlers
-  const remindModal = document.getElementById('email-remind-modal');
-  document.getElementById('email-remind-close-btn')?.addEventListener('click', () => closeEmailRemindModal(true));
-  document.getElementById('btn-email-remind-later')?.addEventListener('click', () => closeEmailRemindModal(true));
+  // Unbound email reminder non-modal banner handlers
+  document.getElementById('email-remind-close-btn')?.addEventListener('click', () => hideEmailRemindBanner(true));
+  document.getElementById('btn-email-remind-later')?.addEventListener('click', () => hideEmailRemindBanner(true));
   document.getElementById('btn-email-remind-now')?.addEventListener('click', openBindEmailFromRemind);
-  remindModal?.addEventListener('click', (e) => {
-    if (e.target === remindModal) closeEmailRemindModal(true);
-  });
-  remindModal?.addEventListener('cancel', (e) => {
-    e.preventDefault();
-    closeEmailRemindModal(true);
-  });
 
   document.getElementById('btn-sync-now').addEventListener('click', async () => {
     const btn = document.getElementById('btn-sync-now');
@@ -2992,16 +3357,17 @@ function initAccountCenter() {
     refreshAccountUi();
   });
 
-  document.getElementById('btn-logout').addEventListener('click', async () => {
-    const clearLocal = document.getElementById('logout-clear-local').checked;
+  const logoutConfirmBox = document.getElementById('logout-clear-confirm');
+  const executeLogout = async (clearLocal) => {
     const btn = document.getElementById('btn-logout');
+    if (logoutConfirmBox) logoutConfirmBox.hidden = true;
     btn.disabled = true;
     await sync.logout({ clearLocal });
     btn.disabled = false;
     document.getElementById('logout-clear-local').checked = false;
     exitRegisterBindState();
     emailRemindDismissedInPage = false;
-    closeEmailRemindModal(false);
+    hideEmailRemindBanner(false);
     recoveryCache = { userId: null, status: null };
     recoveryInFlight = null;
     clearAccountSecurityForms();
@@ -3009,7 +3375,34 @@ function initAccountCenter() {
     applyTheme(getSavedTheme(), false);
     renderCards();
     refreshAccountUi();
-    showModalMsg(clearLocal ? '已退出登录并清空本机进度。' : '已退出登录，云端进度已安全保留。', 'ok');
+    showModalMsg(clearLocal ? '已退出登录并清空本机进度，云端存档已安全保留。' : '已退出登录，云端进度已安全保留。', 'ok');
+  };
+
+  document.getElementById('logout-clear-local')?.addEventListener('change', (e) => {
+    if (!e.target.checked && logoutConfirmBox) logoutConfirmBox.hidden = true;
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    const clearLocal = document.getElementById('logout-clear-local').checked;
+    if (clearLocal && logoutConfirmBox) {
+      const sess = sync.getSession();
+      const desc = document.getElementById('logout-clear-confirm-desc');
+      if (desc) {
+        desc.textContent = `确认退出账号「${sess ? sess.username : '当前账号'}」并清空本机浏览器进度吗？此操作仅清空本机缓存，云端存档将安全保留，下次登录即可恢复。`;
+      }
+      logoutConfirmBox.hidden = false;
+      document.getElementById('btn-logout-confirm-cancel')?.focus({ preventScroll: true });
+      return;
+    }
+    await executeLogout(false);
+  });
+
+  document.getElementById('btn-logout-confirm-cancel')?.addEventListener('click', () => {
+    if (logoutConfirmBox) logoutConfirmBox.hidden = true;
+  });
+
+  document.getElementById('btn-logout-confirm-go')?.addEventListener('click', async () => {
+    await executeLogout(true);
   });
 
   // Forgot password flow (signed out)
@@ -3160,7 +3553,7 @@ function initAccountCenter() {
         }
       };
       emailRemindDismissedInPage = true;
-      closeEmailRemindModal(false);
+      hideEmailRemindBanner(false);
       renderRecoveryState(recoveryCache.status);
       document.getElementById('bind-email-input').value = '';
       clearAccountSecurityForms();
@@ -3271,6 +3664,99 @@ function initAccountCenter() {
     } catch (err) {
       showModalMsg(err.message || '口令解析失败', 'err');
     }
+  });
+
+  // Progress modal: local backup & two-step clear local progress handlers
+  const getProgImportMode = () => {
+    const checked = document.querySelector('input[name="prog-import-mode"]:checked');
+    return checked ? checked.value : 'merge';
+  };
+
+  document.getElementById('prog-btn-export-json')?.addEventListener('click', () => {
+    sync.downloadBackupFile();
+    showProgressMsg('已下载全站存档 JSON 文件，可发至微信或网盘保存。', 'ok');
+  });
+
+  const progFileInput = document.getElementById('prog-import-json-file');
+  document.getElementById('prog-btn-import-json')?.addEventListener('click', () => progFileInput?.click());
+  progFileInput?.addEventListener('change', async () => {
+    const file = progFileInput.files && progFileInput.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const cnt = await sync.importBackupObject(JSON.parse(text), getProgImportMode());
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      renderProgress();
+      showProgressMsg(`导入成功！已恢复 ${cnt} 项全站进度数据。`, 'ok');
+    } catch (err) {
+      showProgressMsg(err.message || '文件解析失败，请确认是 StudyHub 导出的 JSON', 'err');
+    } finally {
+      progFileInput.value = '';
+    }
+  });
+
+  document.getElementById('prog-btn-gen-code')?.addEventListener('click', async () => {
+    try {
+      const code = await sync.exportSyncCode();
+      const box = document.getElementById('prog-sync-code-box');
+      if (box) {
+        box.value = code;
+        box.select();
+      }
+      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      showProgressMsg(`已生成同步口令（${code.length} 字符）并复制到剪贴板，发给另一台设备粘贴导入即可。`, 'ok');
+    } catch (err) {
+      showProgressMsg(err.message || '生成口令失败', 'err');
+    }
+  });
+
+  document.getElementById('prog-btn-apply-code')?.addEventListener('click', async () => {
+    const code = document.getElementById('prog-sync-code-box')?.value || '';
+    try {
+      const cnt = await sync.importSyncCode(code, getProgImportMode());
+      applyTheme(getSavedTheme(), false);
+      renderCards();
+      renderProgress();
+      showProgressMsg(`口令导入成功！已合并/恢复 ${cnt} 项进度数据。`, 'ok');
+    } catch (err) {
+      showProgressMsg(err.message || '口令解析失败', 'err');
+    }
+  });
+
+  const progClearPanel = document.getElementById('prog-clear-confirm');
+  document.getElementById('prog-btn-clear-local')?.addEventListener('click', () => {
+    if (!progClearPanel) return;
+    const sess = sync.getSession();
+    const desc = document.getElementById('prog-clear-confirm-desc');
+    if (desc) {
+      desc.textContent = sess
+        ? `确认清空当前浏览器中的学习进度缓存吗？此操作仅清除本机缓存，不会删除云端账号（${sess.username}）的云端存档（刷新页面或再次同步时会自动从云端恢复）。`
+        : '确认清空本机浏览器中的全部学习进度吗？当前未登录，本地清空后无法恢复，建议先点击上方「导出全站存档 (.json)」备份。';
+    }
+    showProgressMsg('', '');
+    progClearPanel.hidden = false;
+    document.getElementById('prog-clear-cancel')?.focus({ preventScroll: true });
+  });
+
+  document.getElementById('prog-clear-cancel')?.addEventListener('click', () => {
+    if (progClearPanel) progClearPanel.hidden = true;
+  });
+
+  document.getElementById('prog-clear-execute')?.addEventListener('click', () => {
+    const sess = sync.getSession();
+    if (typeof sync.clearLocalProgressOnly === 'function') {
+      sync.clearLocalProgressOnly();
+    }
+    if (progClearPanel) progClearPanel.hidden = true;
+    renderCards();
+    renderProgress();
+    showProgressMsg(
+      sess
+        ? `已清空本机浏览器进度缓存，云端账号（${sess.username}）的存档未受影响。`
+        : '已清空本机浏览器中的全部学习进度。',
+      'ok'
+    );
   });
 
   // Subscribe to background sync updates
@@ -3645,7 +4131,7 @@ async function openAdminModal() {
   const sync = window.StudyHubSync;
   if (!modal) return;
 
-  closeEmailRemindModal(false);
+  hideEmailRemindBanner(false);
   showAdminMsg('', '');
   setAdminView('login');
   if (!modal.open) modal.showModal();

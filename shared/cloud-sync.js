@@ -41,6 +41,12 @@
   ];
 
   const SYNC_KEY_SET = new Set(SYNC_KEYS);
+  const THEME_KEY_SET = new Set([
+    'studyhub_theme_v1',
+    'gaoshu_claude_theme_v1',
+    'series_course_theme_v1',
+    'neu-calc-editorial-theme-v1'
+  ]);
   const AUTH_SESSION_KEY = 'studyhub_auth_session_v1';
   const SYNC_META_KEY = 'studyhub_sync_meta_v1';
   const CLIENT_ID_KEY = 'studyhub_client_id_v1';
@@ -419,6 +425,45 @@
     } finally {
       isApplyingRemote = false;
     }
+  }
+
+  function clearLocalProgressOnly() {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    let cleared = 0;
+    isApplyingRemote = true;
+    try {
+      for (const k of SYNC_KEYS) {
+        if (THEME_KEY_SET.has(k)) continue;
+        if (rawGet(k) !== null) {
+          rawRemove(k);
+          cleared++;
+        }
+      }
+      saveSyncMeta({ dirty: false });
+    } finally {
+      isApplyingRemote = false;
+    }
+    emit('local-cleared', { clearedKeys: cleared });
+    return cleared;
+  }
+
+  function clearLocalKeyOnly(key) {
+    const k = String(key || '');
+    if (!k || !SYNC_KEY_SET.has(k) || THEME_KEY_SET.has(k)) return false;
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    let existed = false;
+    isApplyingRemote = true;
+    try {
+      existed = rawGet(k) !== null;
+      rawRemove(k);
+      saveSyncMeta({ dirty: false });
+    } finally {
+      isApplyingRemote = false;
+    }
+    emit('local-key-cleared', { key: k, existed });
+    return existed;
   }
 
   function flatMapsEqual(a, b) {
@@ -1522,6 +1567,8 @@
     downloadBackupFile,
     importBackupObject,
     exportSyncCode,
-    importSyncCode
+    importSyncCode,
+    clearLocalProgressOnly,
+    clearLocalKeyOnly
   };
 })(window);

@@ -1309,6 +1309,13 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
             '<button class="btn" id="resetProgressBtn" type="button">清空本地进度</button>' +
           '</div>' +
         '</div>' +
+        '<div id="resetConfirmBox" hidden style="margin:10px 0 14px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--danger,#a52d1e);font-size:13px;line-height:1.6;">' +
+          '<p id="resetConfirmDesc" style="margin:0 0 10px;color:var(--text-body);"></p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button class="btn" id="resetCancelBtn" type="button">取消</button>' +
+            '<button class="btn" id="resetConfirmBtn" type="button" style="background:var(--danger,#a52d1e);color:#fff;border-color:var(--danger,#a52d1e);">确认清空本机进度</button>' +
+          '</div>' +
+        '</div>' +
         (list.length
           ? list.map((x) => renderQuestionCard(x.q, x.origin)).join('')
           : '<div class="empty-state"><div class="empty-state-mark">EMPTY</div>' +
@@ -1321,13 +1328,32 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     bindQuestionActions(container);
     document.getElementById('tabFlagged').addEventListener('click', () => { state.reviewTab = 'flagged'; renderReviewView(); });
     document.getElementById('tabErrata').addEventListener('click', () => { state.reviewTab = 'errata'; renderReviewView(); });
+    const resetBox = document.getElementById('resetConfirmBox');
+    const resetDesc = document.getElementById('resetConfirmDesc');
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
-      if (confirm('确定清空本地保存的所有「已掌握」与「重点标记」记录吗？')) {
-        progress = { done: {}, flagged: {} };
-        saveProgress();
-        renderSidebar();
-        renderReviewView();
+      if (!resetBox) return;
+      const sess = window.StudyHubSync && typeof window.StudyHubSync.getSession === 'function'
+        ? window.StudyHubSync.getSession()
+        : null;
+      resetDesc.textContent = sess
+        ? `确认清空本页在本机浏览器保存的「已掌握」与「重点标记」吗？此操作仅清除本机缓存，不会删除云端账号（${sess.username}）的云端存档（刷新页面或下次同步时将自动从云端恢复）。`
+        : '确认清空本页在本机保存的所有「已掌握」与「重点标记」记录吗？当前未登录云同步，清空后无法恢复，建议先在首页「学习进度」导出 JSON 备份。';
+      resetBox.hidden = false;
+      document.getElementById('resetCancelBtn')?.focus({ preventScroll: true });
+    });
+    document.getElementById('resetCancelBtn')?.addEventListener('click', () => {
+      if (resetBox) resetBox.hidden = true;
+    });
+    document.getElementById('resetConfirmBtn')?.addEventListener('click', () => {
+      progress = { done: {}, flagged: {} };
+      if (window.StudyHubSync && typeof window.StudyHubSync.clearLocalKeyOnly === 'function') {
+        window.StudyHubSync.clearLocalKeyOnly(STATE_KEY);
+      } else {
+        try { localStorage.removeItem(STATE_KEY); } catch (_) {}
       }
+      updateGlobalProgress();
+      renderSidebar();
+      renderReviewView();
     });
   }
 
