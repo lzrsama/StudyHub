@@ -108,6 +108,43 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 [data-theme=dark] .terrain { filter:brightness(.68) saturate(.85); }
 [data-theme=dark] .hero::after { background-image:radial-gradient(circle,#fff6 .75px,transparent .9px); }
 .hero-inner { position:relative; min-height:clamp(320px,25vw,405px); height:auto; padding:26px 0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.hero-head-row { display:contents; }
+.hero-subject-back {
+  display:inline-flex; align-items:center; gap:7px; flex:none;
+  height:36px; padding:0 13px; background:var(--signal); color:var(--ink);
+  font-size:13px; font-weight:700; white-space:nowrap;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%);
+  transition:background .15s;
+}
+.hero-subject-back:hover { background:#f4c800; }
+.hero-subject-back:focus-visible { outline-color:var(--ink); outline-offset:-3px; }
+.hero-subject-back .ic { width:16px; height:16px; transform:rotate(180deg); stroke-width:2.2; }
+.hero-subject-meta {
+  display:inline-flex; align-items:center; gap:7px; flex:none;
+  padding:5px 10px; background:color-mix(in srgb, var(--surface) 90%, transparent);
+  border:1px solid var(--border-strong); color:var(--text-body);
+  font-size:12.5px; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.hero-subject-meta b { color:var(--text); font:700 13.5px/1 var(--mono); }
+.hero-subject-meta i { width:1px; height:11px; background:currentColor; opacity:.35; transform:skew(-15deg); }
+.hero.is-subject-compact .hero-inner {
+  min-height:0; padding:14px 0; flex-direction:row; align-items:center; justify-content:space-between; gap:12px 18px;
+}
+.hero.is-subject-compact .hero-head-row {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; min-width:0; flex:1 1 auto;
+}
+.hero.is-subject-compact :is(.hero-eyebrow, .summary, .live-metrics, .telemetry) { display:none; }
+.hero.is-subject-compact h1 {
+  margin:0; font-size:clamp(22px,2.1vw,28px); line-height:1.2; letter-spacing:0; -webkit-text-stroke:0;
+}
+.hero.is-subject-compact h1::after { width:.24em; height:.24em; margin-left:.16em; }
+.hero.is-subject-compact .search-wrap {
+  margin-top:0; width:min(380px,38%); flex:0 1 380px; height:42px;
+}
+.hero.is-subject-compact .search-wrap > .ic { width:18px; height:18px; margin:0 10px 0 13px; }
+.hero.is-subject-compact .search-go { width:48px; }
+.hero.is-subject-compact .search-go .ic { width:20px; height:20px; }
+.hero.is-subject-compact .search-wrap kbd { margin:0 10px 0 4px; }
 .hero-eyebrow { display:flex; align-items:center; gap:12px; font:700 12px/1.2 var(--mono); letter-spacing:2.6px; }
 .hero-eyebrow::before {
   content:''; width:36px; height:13px; transform:skew(-29deg); margin-left:4px;
@@ -182,9 +219,130 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .telemetry i { height:10px; width:1px; background:currentColor; opacity:.7; }
 .telemetry .ic { color:var(--signal); filter:drop-shadow(0 1px 2px #000); }
 
-/* Subject selection */
+/* Subject selection & Pre-finals Sprint Bar */
 [hidden] { display:none !important; }
 .library { padding-top:34px; scroll-margin-top:var(--bar-height); }
+.library.is-subject-view { padding-top:16px; }
+.sprint-bar {
+  position:relative; margin-bottom:22px; padding:10px 14px; min-height:64px;
+  background:var(--surface); border:1px solid var(--border-strong); border-left:4px solid var(--signal);
+  display:flex; align-items:center; justify-content:space-between; gap:10px 14px;
+}
+.sprint-resume {
+  display:flex; align-items:center; gap:10px; min-width:0; flex:0 1 360px;
+  padding:5px 10px 5px 8px; background:var(--bg); border:1px solid var(--border);
+  transition:border-color .15s, background .15s;
+}
+.sprint-resume:hover, .sprint-resume:focus-visible { border-color:var(--text); background:var(--surface-hover); }
+.sprint-tag {
+  flex:none; padding:4px 7px; background:var(--signal); color:var(--ink);
+  font:700 11px/1.1 var(--sans); letter-spacing:.3px; white-space:nowrap;
+}
+.sprint-resume-body { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; }
+.sprint-resume-top { display:flex; align-items:center; gap:6px; min-width:0; }
+.sprint-resume-title {
+  font-size:13px; font-weight:750; color:var(--text); line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sprint-resume-pct {
+  flex:none; font:700 12px/1 var(--mono); color:var(--text);
+  padding:2px 5px; background:var(--surface-2); border:1px solid var(--border);
+}
+.sprint-resume-sub {
+  font-size:11.5px; color:var(--muted); line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.sprint-resume-go { flex:none; width:16px; height:16px; color:var(--text); transition:transform .15s; }
+.sprint-resume:hover .sprint-resume-go { transform:translateX(3px); }
+.sprint-sep { width:1px; height:30px; background:var(--border); flex:none; }
+.sprint-todos {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; flex:1 1 auto;
+}
+.sprint-chip {
+  display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:4px 9px;
+  background:var(--bg); border:1px solid var(--border); color:var(--text-body);
+  font-size:12px; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums;
+  transition:border-color .15s, background .15s, color .15s;
+}
+.sprint-chip:hover, .sprint-chip:focus-visible { border-color:var(--text); background:var(--surface-hover); color:var(--text); }
+.sprint-chip.has-due { border-left:3px solid var(--danger); }
+.sprint-chip.is-clear { background:var(--ok-bg); border-color:var(--ok-border); color:var(--ok); font-weight:600; }
+.sprint-chip.is-clear:hover { border-color:var(--ok); background:var(--ok-bg); color:var(--ok); }
+.sprint-num { font:700 13px/1 var(--mono); color:var(--text); }
+.sprint-chip.has-due .sprint-num { color:var(--danger); }
+.sprint-sub { font:600 11.5px/1 var(--mono); color:var(--muted); }
+.sprint-chip.is-clear .sprint-sub { color:var(--ok); opacity:.9; }
+.sprint-countdown {
+  position:relative; flex:none; display:flex; align-items:center; gap:5px;
+}
+.sprint-cd-btn {
+  display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:4px 10px;
+  background:var(--surface-2); border:1px solid var(--border-strong); color:var(--text);
+  font-size:12px; font-weight:650; white-space:nowrap; font-variant-numeric:tabular-nums;
+  transition:border-color .15s, background .15s;
+}
+.sprint-cd-btn:hover { border-color:var(--text); background:var(--surface-hover); }
+.sprint-cd-btn b { font:800 15px/1 var(--mono); color:var(--text); }
+.sprint-cd-hide {
+  width:28px; height:34px; display:grid; place-items:center;
+  border:1px solid var(--border); background:var(--bg); color:var(--muted);
+  font-size:16px; line-height:1;
+}
+.sprint-cd-hide:hover { border-color:var(--text); color:var(--text); background:var(--surface-hover); }
+.sprint-cd-restore {
+  min-height:30px; padding:0 9px; border:1px dashed var(--border-strong); background:var(--bg);
+  color:var(--muted); font-size:11.5px; font-weight:600; white-space:nowrap;
+}
+.sprint-cd-restore:hover { border-style:solid; border-color:var(--text); color:var(--text); }
+.sprint-cd-pop {
+  position:absolute; right:0; top:calc(100% + 8px); z-index:25; width:min(286px, calc(100vw - 32px));
+  padding:12px 13px; background:var(--surface); border:1px solid var(--border-strong);
+  border-top:3px solid var(--signal); box-shadow:0 10px 24px rgba(15,18,22,.16);
+}
+.sprint-cd-pop-head {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;
+  font-size:12.5px; font-weight:750; color:var(--text);
+}
+.sprint-cd-pop-input {
+  width:100%; height:36px; padding:0 9px; margin-bottom:9px;
+  border:1px solid var(--border-strong); background:var(--bg); color:var(--text);
+  font:600 13px var(--mono);
+}
+.sprint-cd-pop-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.sprint-cd-pop-actions .btn { min-height:32px; padding:0 10px; font-size:12px; flex:1 1 auto; text-align:center; }
+.card-vocab-meta {
+  margin-top:9px; padding:5px 9px; background:var(--bg); border:1px solid var(--border);
+  border-left:3px solid var(--signal); font-size:12px; color:var(--text-body);
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-variant-numeric:tabular-nums;
+}
+.card-vocab-meta b { font:700 13px/1 var(--mono); color:var(--text); }
+.card-vocab-meta .vocab-due-warn { color:var(--danger); }
+.card-vocab-meta .vocab-due-ok { color:var(--ok); }
+.prog-countdown-row {
+  margin-top:10px; padding:9px 12px; background:var(--bg); border:1px solid var(--border);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px;
+  font-size:12.2px; color:var(--text-body);
+}
+.prog-countdown-left { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+.prog-countdown-left b { font-family:var(--mono); color:var(--text); }
+.prog-countdown-ctrl { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.prog-countdown-ctrl input[type="date"] {
+  height:32px; padding:0 8px; border:1px solid var(--border-strong); background:var(--surface);
+  color:var(--text); font:600 12px var(--mono);
+}
+.prog-countdown-ctrl .btn { min-height:32px; padding:0 10px; font-size:12px; }
+#filter-panel.is-compact-subject {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:6px 14px; border-bottom:1px solid var(--border-strong); margin-bottom:14px; padding-bottom:4px;
+}
+#filter-panel.is-compact-subject .control-row,
+#filter-panel.is-compact-subject .sub-row { display:contents; }
+#filter-panel.is-compact-subject #choose-subject,
+#filter-panel.is-compact-subject #selected-title { display:none; }
+#filter-panel.is-compact-subject #type-filters { order:1; }
+#filter-panel.is-compact-subject #result-meta { order:2; margin-left:auto; }
+#filter-panel.is-compact-subject .layout-switch { order:3; margin-left:0; }
+#filter-panel.is-compact-subject .search-status-bar { order:4; flex:1 0 100%; margin:4px 0 8px; }
 .picker-head { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
 .picker-head h2, #selected-title { font-size:24px; font-weight:850; line-height:1.3; }
 .picker-head h2::before { content:''; display:inline-block; vertical-align:-1px; width:5px; height:.9em; background:var(--signal); margin-right:12px; }
@@ -1119,6 +1277,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .hero::before { background:linear-gradient(90deg,#f8f7f4ec 8%,#f8f7f4c2 32%,transparent 63%); }
   .brand { font-size:21px; gap:7px; }
   .brand svg { width:36px; }
+  .sprint-bar { flex-wrap:wrap; }
+  .sprint-sep { display:none; }
+  .sprint-resume { flex:1 1 280px; }
 }
 @media (max-width:930px) {
   .nav-item { font-size:13px; gap:5px; }
@@ -1126,6 +1287,12 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .nav-item .ic { display:none; }
   .search-wrap { width:52%; }
   .hero h1 { font-size:48px; }
+  .hero.is-subject-compact .hero-inner { flex-direction:column; align-items:stretch; padding:10px 0; gap:8px; }
+  .hero.is-subject-compact .hero-head-row { gap:6px 10px; }
+  .hero.is-subject-compact .hero-subject-back { height:32px; padding:0 10px; font-size:12px; gap:5px; }
+  .hero.is-subject-compact h1 { font-size:20px; }
+  .hero.is-subject-compact .hero-subject-meta { font-size:11.5px; padding:3px 8px; }
+  .hero.is-subject-compact .search-wrap { width:100%; height:38px; flex:none; }
   .summary { font-size:13px; }
   .summary i { margin:0 12px; }
   .drawer-body { grid-template-columns:1fr; }
@@ -1164,6 +1331,15 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   :root { --gutter:16px; }
   .hero-inner { min-height:256px; height:auto; padding:20px 0; }
   .hero h1 { font-size:clamp(32px,8.9vw,44px); }
+  .hero.is-subject-compact h1 { font-size:19px; }
+  .library.is-subject-view { padding-top:10px; }
+  #filter-panel.is-compact-subject { margin-bottom:10px; gap:4px 8px; }
+  .sprint-bar { flex-direction:column; align-items:stretch; padding:10px 12px; gap:8px; margin-bottom:16px; }
+  .sprint-resume { flex:none; width:100%; }
+  .sprint-todos { gap:5px; }
+  .sprint-chip { min-height:32px; padding:4px 8px; font-size:11.5px; }
+  .sprint-countdown { justify-content:space-between; flex-wrap:wrap; }
+  .sprint-cd-pop { position:static; width:100%; margin-top:4px; box-shadow:none; }
   .terrain { object-position:64% center; }
   .hero::before { background:linear-gradient(90deg,#faf8f4f5 4%,#faf8f4bd 35%,transparent 66%); }
   #top-summary-val i:last-child { display:none; }
@@ -1207,6 +1383,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .live-chip { padding:5px 7px; gap:4px; font-size:11px; }
   .live-num { font-size:13px; }
   .live-unit { display:none; }
+  .hero.is-subject-compact .hero-meta-prog { display:none; }
+  .sprint-chip { font-size:11px; padding:4px 7px; }
+  .sprint-sub { font-size:10.5px; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none !important; animation:none !important; }
@@ -1261,11 +1440,15 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero-section" aria-labelledby="hero-title">
     <img src="./shared/studyhub-alpine.webp" width="2172" height="724" class="terrain" alt="" fetchpriority="high">
     <div class="wrap hero-inner">
       <div class="hero-eyebrow" id="hero-eyebrow">STUDY ARCHIVE</div>
-      <h1 id="hero-title">复习资料库</h1>
+      <div class="hero-head-row">
+        <button type="button" class="hero-subject-back" id="hero-subject-back" hidden><svg aria-hidden="true" class="ic"><use href="#i-right"/></svg>全部学科</button>
+        <h1 id="hero-title" tabindex="-1">复习资料库</h1>
+        <div class="hero-subject-meta" id="hero-subject-meta" hidden></div>
+      </div>
       <div class="summary" id="top-summary">
         <span id="top-summary-val"></span>
         <span class="save-state"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span id="save-label">未登录：进度仅保存在本机 · 登录账号可云端同步</span></span>
@@ -1318,6 +1501,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   </div>
 
   <div class="wrap library" id="library" tabindex="-1">
+    <section class="sprint-bar" id="sprint-bar" aria-label="考前冲刺快捷条" hidden></section>
     <section id="subject-picker" aria-labelledby="picker-title">
       <div class="picker-head"><h2 id="picker-title">选择学科</h2><span>SUBJECTS</span><i></i></div>
       <div id="subject-filters" class="subjects"></div>
@@ -1369,6 +1553,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
     </div>
     <div id="progress-info"></div>
     <div class="prog-storage-note" id="progress-storage-note"></div>
+    <div class="prog-countdown-row" id="prog-countdown-row"></div>
     <div id="progress-list"></div>
 
     <section class="prog-manage" aria-label="本地备份与数据管理">
@@ -2105,6 +2290,12 @@ const MATERIALS = [
 const CHANGELOG = [
   {
     date: '2026-12-26',
+    version: 'v3.7',
+    subject: '考前冲刺',
+    summary: '上线考前冲刺 Batch A 升级（覆盖全站当前在架 7 份资料）：1）云同步底盘加固：切为 UTF-8 真实字节校验与 400KB 预警、>60KB 自动跳过 keepalive 并缩短防抖保底不丢数据、升级字段级时间戳合并并统一子页终末地深色同步状态条；2）习概 728 题冲刺闭环：错题本默认防剧透且连对 2 次自动移出、激活限时真模考（延迟批改、分母修正、4 题型与 18 章诊断）、新增 728 题内存秒搜与本地时区日期，修复窄屏悬浮钮遮挡与页签裁切；3）首页与高数公式提效：首页新增紧凑「考前冲刺条」（一键断点续学、跨科今日待清、可自定义/关闭的期末倒计时），切入学科视图自动折叠紧凑 Hero 直达资料卡；高数公式手册默认覆盖第 1–5 章全库（110 组公式 / 33 题自测）并自动记住上次精读模块。'
+  },
+  {
+    date: '2026-12-26',
     version: 'v3.6',
     subject: '反馈与投稿',
     summary: '上线全站「反馈与投稿」第一期闭环：全站右下角常驻悬浮入口并在 7 份在架资料页横幅新增「纠错 / 补充这份」快捷入口（自动带出学科、资料、当前章节与 URL）；支持内容纠错、补充现有学科、未收录科目投稿、功能建议、Bug 反馈 5 类动态表单，支持多文件点击/拖拽/Ctrl+V 粘贴截图直传与进度条、可选匿名与署名及唯一编号回执；管理后台同步集成「反馈 / 投稿收件箱」（待处理角标、组合筛选、图片/PDF 在线预览与安全下载、4 态流转与孤儿附件清理）。'
@@ -2533,11 +2724,557 @@ function renderProgress() {
       : '当前未登录：进度仅保存在本机浏览器，建议登录云同步或在下方导出本地备份。';
   }
 
+  renderProgressCountdownControl();
+
   document.getElementById('progress-list').innerHTML = sum.entries.map(({ m, p }) => `
     <a class="progress-item" href="${escHtml(m.href)}">
       <h3>${icon('open')}${escHtml(m.title)}</h3>
       ${progressMarkup(p)}
     </a>`).join('');
+}
+
+/* ==========================================================================
+   4.5 首页考前冲刺条（续学 / 跨科今日待清 / 可关闭倒计时）与学科紧凑 Hero
+   ========================================================================== */
+const COUNTDOWN_PREF_KEY = 'studyhub_countdown_pref_v1';
+const DEFAULT_EXAM_DATE = '2027-01-07';
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+let sprintCountdownPopOpen = false;
+
+function getLocalTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${twoDigits(d.getMonth() + 1)}-${twoDigits(d.getDate())}`;
+}
+
+function readCountdownPref() {
+  const raw = readJson(COUNTDOWN_PREF_KEY, null);
+  if (!raw || typeof raw !== 'object') return { hidden: false, customDate: '', enabled: false };
+  const customDate = typeof raw.customDate === 'string' && ISO_DATE_RE.test(raw.customDate) ? raw.customDate : '';
+  return {
+    hidden: Boolean(raw.hidden),
+    customDate,
+    enabled: Boolean(raw.enabled || customDate)
+  };
+}
+
+function saveCountdownPref(patch) {
+  const next = Object.assign(readCountdownPref(), patch || {});
+  try {
+    localStorage.setItem(COUNTDOWN_PREF_KEY, JSON.stringify({
+      hidden: Boolean(next.hidden),
+      customDate: typeof next.customDate === 'string' && ISO_DATE_RE.test(next.customDate) ? next.customDate : '',
+      enabled: Boolean(next.enabled)
+    }));
+  } catch (_) {}
+  return next;
+}
+
+function getEffectiveExamDate() {
+  const pref = readCountdownPref();
+  if (pref.customDate) return { date: pref.customDate, source: 'custom' };
+  const engPrefs = readJson('ns_acad_eng_prefs_v1', null);
+  const engDate = engPrefs && typeof engPrefs.examDate === 'string' && ISO_DATE_RE.test(engPrefs.examDate.trim())
+    ? engPrefs.examDate.trim()
+    : '';
+  if (engDate) return { date: engDate, source: 'english' };
+  return { date: DEFAULT_EXAM_DATE, source: 'default' };
+}
+
+function getDaysUntilExam(dateStr) {
+  if (!ISO_DATE_RE.test(dateStr || '')) return null;
+  const parts = dateStr.split('-').map(Number);
+  const target = new Date(parts[0], parts[1] - 1, parts[2]);
+  if (Number.isNaN(target.getTime())) return null;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target.getTime() - today.getTime()) / 86400000);
+}
+
+function sanitizeSafeLocalHref(href, fallback) {
+  const s = String(href || '').trim();
+  if (/^\.\/[a-zA-Z0-9._/?#%&=-]+$/.test(s)) return s;
+  return fallback || './index.html';
+}
+
+function readEnglishDailyStats() {
+  const prog = readJson('ns_acad_eng_progress_v1', {});
+  const daily = readJson('ns_acad_eng_daily_v1', {});
+  const prefs = readJson('ns_acad_eng_prefs_v1', {});
+  const now = Date.now();
+  let due = 0;
+  let totalTracked = 0;
+  let latestTs = 0;
+  if (prog && typeof prog === 'object' && !Array.isArray(prog)) {
+    for (const item of Object.values(prog)) {
+      if (!item || typeof item !== 'object') continue;
+      totalTracked++;
+      const d = Number(item.due) || 0;
+      if (d > 0 && d <= now) due++;
+      const last = Number(item.last) || 0;
+      if (last > latestTs) latestTs = last;
+    }
+  }
+  const todayKey = getLocalTodayKey();
+  const todayCnt = (daily && typeof daily === 'object') ? (Number(daily[todayKey]) || 0) : 0;
+  const goal = Math.max(1, Number(prefs && prefs.dailyGoal) || 50);
+  const examDate = prefs && typeof prefs.examDate === 'string' && ISO_DATE_RE.test(prefs.examDate.trim())
+    ? prefs.examDate.trim()
+    : '';
+  return { due, todayCnt, goal, totalTracked, latestTs, examDate };
+}
+
+function readSprintTodos() {
+  const eng = readEnglishDailyStats();
+
+  const xigaiObj = readJson('xigai_728_study_v1', {});
+  const xigaiWrong = Array.isArray(xigaiObj.wrongIds) ? xigaiObj.wrongIds.length : 0;
+  const xigaiProgMap = xigaiObj && typeof xigaiObj.progress === 'object' ? xigaiObj.progress : {};
+  const xigaiHasActivity = xigaiWrong > 0 || Object.keys(xigaiProgMap).length > 0;
+
+  const gsExamObj = readJson('neu-calc-editorial-progress-v1', {});
+  const gsExamFlagged = countTruthyEntries(gsExamObj.flagged);
+  const gsWrongArr = readJson('gaoshu_claude_wrong_quiz_v1', []);
+  const gsFormulaWrong = Array.isArray(gsWrongArr) ? gsWrongArr.length : 0;
+  const gsMasteredArr = readJson('gaoshu_claude_mastered_v1', []);
+  const gsPending = gsExamFlagged + gsFormulaWrong;
+  const gsHasActivity = gsPending > 0 || countTruthyEntries(gsExamObj.done) > 0 || (Array.isArray(gsMasteredArr) && gsMasteredArr.length > 0);
+
+  const cExamObj = readJson('c_final_past_exams_v1', {});
+  const cPendingSet = new Set();
+  if (cExamObj && typeof cExamObj.flagged === 'object' && cExamObj.flagged) {
+    for (const [id, v] of Object.entries(cExamObj.flagged)) {
+      if (v) cPendingSet.add(id);
+    }
+  }
+  if (cExamObj && typeof cExamObj.level === 'object' && cExamObj.level) {
+    for (const [id, lv] of Object.entries(cExamObj.level)) {
+      const val = lv && typeof lv === 'object' ? lv.v : lv;
+      if (val === 'hard' || val === 'fuzzy') cPendingSet.add(id);
+    }
+  }
+  const cPending = cPendingSet.size;
+  const cHasLevelOrFlagged = Boolean(
+    (cExamObj && cExamObj.flagged && Object.keys(cExamObj.flagged).length > 0) ||
+    (cExamObj && cExamObj.level && Object.keys(cExamObj.level).length > 0)
+  );
+  const cHasActivity = cPending > 0 || countTruthyEntries(cExamObj.done) > 0 || cHasLevelOrFlagged;
+
+  return {
+    eng,
+    xigaiWrong,
+    xigaiHasActivity,
+    gsExamFlagged,
+    gsFormulaWrong,
+    gsPending,
+    gsHasActivity,
+    cPending,
+    cHasActivity,
+    cHasLevelOrFlagged
+  };
+}
+
+const C_TUTORIAL_LESSON_NAMES = {
+  intro: '导读与避坑总表',
+  l1: '第 1 课 · 一维数组',
+  l2: '第 2 课 · 二维数组',
+  l3: '第 3 课 · 指针本质',
+  l4: '第 4 课 · 指针与数组',
+  l5: '第 5 课 · 字符串与函数',
+  l6: '第 6 课 · 结构体与共用体',
+  l7: '第 7 课 · 动态内存分配',
+  l8: '第 8 课 · 单链表核心',
+  l9: '第 9 课 · 综合冲刺与真题'
+};
+
+function resolveResumeStudyEntry() {
+  const materialById = new Map(MATERIALS.map(m => [m.id, m]));
+  let recentList = [];
+  if (window.StudyHubSync && typeof window.StudyHubSync.getRecentStudies === 'function') {
+    recentList = window.StudyHubSync.getRecentStudies() || [];
+  } else {
+    const raw = readJson('studyhub_recent_v1', []);
+    recentList = Array.isArray(raw) ? raw : [];
+  }
+
+  if (recentList.length > 0) {
+    const top = recentList[0];
+    const mat = materialById.get(top.materialId);
+    const liveProg = mat ? readMaterialProgress(mat) : null;
+    const pct = (liveProg && liveProg.done > 0)
+      ? liveProg.pct
+      : (Number.isFinite(Number(top.pct)) ? Math.max(0, Math.min(100, Math.round(Number(top.pct)))) : (liveProg ? liveProg.pct : 0));
+    return {
+      materialId: top.materialId,
+      title: top.title || (mat ? mat.title : '继续学习'),
+      sectionRef: String(top.sectionRef || '').trim(),
+      href: sanitizeSafeLocalHref(top.href, mat ? mat.href : './index.html'),
+      pct,
+      source: 'recent'
+    };
+  }
+
+  // Fallback read-only inference from existing localStorage keys (e.g. after cross-device sync)
+  const candidates = [];
+
+  const xigaiObj = readJson('xigai_728_study_v1', null);
+  if (xigaiObj && typeof xigaiObj.progress === 'object' && xigaiObj.progress) {
+    let bestId = '';
+    let bestLast = 0;
+    for (const [qid, item] of Object.entries(xigaiObj.progress)) {
+      const ts = Number(item && item.last) || 0;
+      if (ts > bestLast) {
+        bestLast = ts;
+        bestId = qid;
+      }
+    }
+    if (bestLast > 0) {
+      const mat = materialById.get('xigai-quiz-728');
+      const prog = mat ? readMaterialProgress(mat) : null;
+      candidates.push({
+        materialId: 'xigai-quiz-728',
+        title: mat ? mat.title : '习概 728 题离线刷题神器',
+        sectionRef: bestId ? `最近刷题 · 第 ${bestId} 题` : '继续刷题',
+        href: './xigai/quiz728.html',
+        pct: prog ? prog.pct : 0,
+        ts: bestLast,
+        source: 'fallback'
+      });
+    }
+  }
+
+  const eng = readEnglishDailyStats();
+  if (eng.latestTs > 0 || eng.totalTracked > 0) {
+    const mat = materialById.get('academic-english-vocab');
+    const prog = mat ? readMaterialProgress(mat) : null;
+    candidates.push({
+      materialId: 'academic-english-vocab',
+      title: mat ? mat.title : '学术英语复习工作台',
+      sectionRef: eng.due > 0 ? `今日到期 ${eng.due} 词` : '继续背词',
+      href: eng.due > 0 ? './academic-english/vocab.html#flash' : './academic-english/vocab.html',
+      pct: prog ? prog.pct : 0,
+      ts: eng.latestTs || 3,
+      source: 'fallback'
+    });
+  }
+
+  const cTut = readJson('neu_c_ch6_8_tutorial_v1', null);
+  if (cTut && typeof cTut === 'object') {
+    const hasCTut = (cTut.active && cTut.active !== 'intro') ||
+      countTruthyEntries(cTut.done) > 0 ||
+      (cTut.ex && Object.keys(cTut.ex).length > 0) ||
+      (cTut.quiz && Object.keys(cTut.quiz).length > 0);
+    if (hasCTut) {
+      const mat = materialById.get('clang-ch6-8-tutorial');
+      const prog = mat ? readMaterialProgress(mat) : null;
+      const activeKey = String(cTut.active || 'intro');
+      candidates.push({
+        materialId: 'clang-ch6-8-tutorial',
+        title: mat ? mat.title : 'C语言第 6–8 章系统学习教程',
+        sectionRef: C_TUTORIAL_LESSON_NAMES[activeKey] || activeKey,
+        href: `./clang/ch6-8-tutorial.html#${encodeURIComponent(activeKey)}`,
+        pct: prog ? prog.pct : 0,
+        ts: 2,
+        source: 'fallback'
+      });
+    }
+  }
+
+  const cExam = readJson('c_final_past_exams_v1', null);
+  if (cExam && typeof cExam === 'object') {
+    const hasCExam = (cExam.activeId && cExam.activeId !== 'E01') ||
+      countTruthyEntries(cExam.done) > 0 ||
+      countTruthyEntries(cExam.flagged) > 0;
+    if (hasCExam) {
+      const mat = materialById.get('clang-past-exams');
+      const prog = mat ? readMaterialProgress(mat) : null;
+      candidates.push({
+        materialId: 'clang-past-exams',
+        title: mat ? mat.title : 'C语言期末历年真题汇编',
+        sectionRef: cExam.activeId ? `上次题号 ${cExam.activeId}` : '继续刷真题',
+        href: './clang/past-exams.html',
+        pct: prog ? prog.pct : 0,
+        ts: 1,
+        source: 'fallback'
+      });
+    }
+  }
+
+  if (!candidates.length) {
+    for (const mat of MATERIALS) {
+      const prog = readMaterialProgress(mat);
+      if (prog && (prog.done > 0 || prog.wrongCount > 0)) {
+        candidates.push({
+          materialId: mat.id,
+          title: mat.title,
+          sectionRef: `${prog.verb} ${prog.done}/${prog.total} ${prog.unit}`,
+          href: mat.href,
+          pct: prog.pct,
+          ts: 0,
+          source: 'fallback'
+        });
+        break;
+      }
+    }
+  }
+
+  candidates.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return candidates[0] || null;
+}
+
+function renderProgressCountdownControl() {
+  const row = document.getElementById('prog-countdown-row');
+  if (!row) return;
+  const pref = readCountdownPref();
+  const { date } = getEffectiveExamDate();
+  const days = getDaysUntilExam(date);
+  const daysText = days === null ? '' : (days > 0 ? `（距今 ${days} 天）` : days === 0 ? '（就是今天）' : `（已过 ${Math.abs(days)} 天）`);
+
+  row.innerHTML = `
+    <div class="prog-countdown-left">
+      <span>期末考期倒计时：<b>${escHtml(date)}</b>${escHtml(daysText)}</span>
+      <span>${pref.hidden ? '· 已隐藏' : '· 首页显示中'}</span>
+    </div>
+    <div class="prog-countdown-ctrl">
+      <input type="date" id="prog-cd-date" value="${escHtml(date)}" aria-label="期末考试日期" />
+      <button type="button" class="btn" id="prog-cd-toggle">${pref.hidden ? '恢复显示' : '隐藏倒计时'}</button>
+    </div>`;
+
+  document.getElementById('prog-cd-date')?.addEventListener('change', (e) => {
+    const val = String(e.target.value || '').trim();
+    if (ISO_DATE_RE.test(val)) {
+      saveCountdownPref({ customDate: val, hidden: false, enabled: true });
+      renderSprintBar();
+      renderProgressCountdownControl();
+    }
+  });
+  document.getElementById('prog-cd-toggle')?.addEventListener('click', () => {
+    const cur = readCountdownPref();
+    saveCountdownPref({ hidden: !cur.hidden, enabled: true });
+    renderSprintBar();
+    renderProgressCountdownControl();
+  });
+}
+
+function renderSprintBar() {
+  const bar = document.getElementById('sprint-bar');
+  if (!bar) return;
+
+  const isHomeRoot = uiState.subject === 'all' && !uiState.query.trim();
+  if (!isHomeRoot) {
+    sprintCountdownPopOpen = false;
+    bar.hidden = true;
+    bar.replaceChildren();
+    return;
+  }
+
+  const resume = resolveResumeStudyEntry();
+  const todos = readSprintTodos();
+  const cdPref = readCountdownPref();
+  const hasAnyPending = todos.eng.due > 0 || todos.xigaiWrong > 0 || todos.gsPending > 0 || todos.cPending > 0;
+  const hasAnyActivity = Boolean(
+    resume ||
+    hasAnyPending ||
+    todos.eng.todayCnt > 0 ||
+    todos.eng.totalTracked > 0 ||
+    todos.xigaiHasActivity ||
+    todos.gsHasActivity ||
+    todos.cHasActivity ||
+    Boolean(todos.eng.examDate) ||
+    (cdPref.enabled && !cdPref.hidden)
+  );
+
+  // Clean fresh visitor: do not occupy viewport height
+  if (!hasAnyActivity) {
+    sprintCountdownPopOpen = false;
+    bar.hidden = true;
+    bar.replaceChildren();
+    return;
+  }
+
+  const resumeHtml = resume ? `
+    <a class="sprint-resume" id="sprint-resume-link" href="${escHtml(resume.href)}" title="一键续学：${escHtml(resume.title)}${resume.sectionRef ? ' · ' + escHtml(resume.sectionRef) : ''}">
+      <span class="sprint-tag">继续学习</span>
+      <span class="sprint-resume-body">
+        <span class="sprint-resume-top">
+          <span class="sprint-resume-title">${escHtml(resume.title)}</span>
+          <span class="sprint-resume-pct">${resume.pct}%</span>
+        </span>
+        ${resume.sectionRef ? `<span class="sprint-resume-sub">${escHtml(resume.sectionRef)}</span>` : ''}
+      </span>
+      <svg aria-hidden="true" class="ic sprint-resume-go"><use href="#i-right"/></svg>
+    </a>
+    <span class="sprint-sep" aria-hidden="true"></span>
+  ` : '';
+
+  const todoChips = [];
+  if (todos.eng.due > 0) {
+    todoChips.push(`
+      <a class="sprint-chip has-due" data-sprint-todo="english" href="./academic-english/vocab.html#flash" title="前往学术英语闪卡清零今日到期词">
+        <span>英语到期</span><b class="sprint-num">${todos.eng.due}</b>
+        <span class="sprint-sub">今日 ${todos.eng.todayCnt}/${todos.eng.goal}</span>
+      </a>`);
+  } else if (todos.eng.todayCnt > 0 || todos.eng.totalTracked > 0) {
+    todoChips.push(`
+      <a class="sprint-chip is-clear" data-sprint-todo="english" href="./academic-english/vocab.html#flash" title="学术英语今日到期已清零">
+        <span>✓ 英语已清零</span>
+        <span class="sprint-sub">今日 ${todos.eng.todayCnt}/${todos.eng.goal}</span>
+      </a>`);
+  }
+
+  if (todos.xigaiWrong > 0) {
+    todoChips.push(`
+      <a class="sprint-chip has-due" data-sprint-todo="xigai" href="./xigai/quiz728.html" title="前往习概 728 题库清零错题">
+        <span>习概错题</span><b class="sprint-num">${todos.xigaiWrong}</b>
+      </a>`);
+  } else if (todos.xigaiHasActivity) {
+    todoChips.push(`
+      <a class="sprint-chip is-clear" data-sprint-todo="xigai" href="./xigai/quiz728.html" title="习概错题已清零">
+        <span>✓ 习概已清零</span>
+      </a>`);
+  }
+
+  const gsHref = todos.gsExamFlagged > 0 ? './gaoshu/past-exams.html?mode=review' : './gaoshu/formulas.html#quiz';
+  if (todos.gsPending > 0) {
+    todoChips.push(`
+      <a class="sprint-chip has-due" data-sprint-todo="gaoshu" href="${gsHref}" title="高数真题重点 ${todos.gsExamFlagged} 题 · 公式自测错题 ${todos.gsFormulaWrong} 题">
+        <span>高数待清</span><b class="sprint-num">${todos.gsPending}</b>
+      </a>`);
+  } else if (todos.gsHasActivity) {
+    todoChips.push(`
+      <a class="sprint-chip is-clear" data-sprint-todo="gaoshu" href="./gaoshu/past-exams.html?mode=review" title="高数重点与错题已清零">
+        <span>✓ 高数已清零</span>
+      </a>`);
+  }
+
+  if (todos.cPending > 0) {
+    todoChips.push(`
+      <a class="sprint-chip has-due" data-sprint-todo="clang" href="./clang/past-exams.html" title="前往 C 语言历年真题清零标记/待重刷题">
+        <span>C真题待清</span><b class="sprint-num">${todos.cPending}</b>
+      </a>`);
+  } else if (todos.cHasLevelOrFlagged) {
+    todoChips.push(`
+      <a class="sprint-chip is-clear" data-sprint-todo="clang" href="./clang/past-exams.html" title="C 语言真题待清已清零">
+        <span>✓ C真题已清零</span>
+      </a>`);
+  }
+
+  if (!todoChips.length) {
+    todoChips.push(`<span class="sprint-chip is-clear"><span>✓ 今日待清已清零</span></span>`);
+  }
+
+  const { date: examDate } = getEffectiveExamDate();
+  const days = getDaysUntilExam(examDate);
+  const cdLabel = days === null
+    ? '设置期末考期'
+    : days > 0
+      ? `距期末考 <b>${days}</b> 天`
+      : days === 0
+        ? '期末考 <b>就是今天</b>'
+        : `期末考已过 <b>${Math.abs(days)}</b> 天`;
+
+  const cdHtml = cdPref.hidden
+    ? `<div class="sprint-countdown">
+        <button type="button" class="sprint-cd-restore" id="sprint-cd-restore-btn" aria-label="恢复显示考期倒计时">显示考期</button>
+      </div>`
+    : `<div class="sprint-countdown">
+        <button type="button" class="sprint-cd-btn" id="sprint-cd-edit-btn" aria-expanded="${sprintCountdownPopOpen}" title="目标日期 ${escHtml(examDate)}，点击自定义">
+          ${cdLabel}
+        </button>
+        <button type="button" class="sprint-cd-hide" id="sprint-cd-hide-btn" aria-label="隐藏考期倒计时" title="一键隐藏倒计时（随时可在边角或学习进度恢复）">×</button>
+        <div class="sprint-cd-pop" id="sprint-cd-pop" ${sprintCountdownPopOpen ? '' : 'hidden'}>
+          <div class="sprint-cd-pop-head">
+            <span>自定义期末考期</span>
+            <button type="button" class="text-link-btn" id="sprint-cd-reset-btn">恢复 ${DEFAULT_EXAM_DATE.slice(5)}</button>
+          </div>
+          <input type="date" class="sprint-cd-pop-input" id="sprint-cd-date-input" value="${escHtml(examDate)}" aria-label="期末考试日期" />
+          <div class="sprint-cd-pop-actions">
+            <button type="button" class="btn primary" id="sprint-cd-save-btn">保存日期</button>
+            <button type="button" class="btn" id="sprint-cd-pop-hide-btn">隐藏倒计时</button>
+            <button type="button" class="btn" id="sprint-cd-cancel-btn">取消</button>
+          </div>
+        </div>
+      </div>`;
+
+  bar.innerHTML = `${resumeHtml}<div class="sprint-todos" aria-label="跨科今日待清汇总">${todoChips.join('')}</div>${cdHtml}`;
+  bar.hidden = false;
+
+  document.getElementById('sprint-cd-edit-btn')?.addEventListener('click', () => {
+    sprintCountdownPopOpen = !sprintCountdownPopOpen;
+    renderSprintBar();
+    if (sprintCountdownPopOpen) {
+      document.getElementById('sprint-cd-date-input')?.focus({ preventScroll: true });
+    }
+  });
+  document.getElementById('sprint-cd-hide-btn')?.addEventListener('click', () => {
+    sprintCountdownPopOpen = false;
+    saveCountdownPref({ hidden: true, enabled: true });
+    renderSprintBar();
+    if (document.getElementById('progress-modal')?.open) renderProgressCountdownControl();
+  });
+  document.getElementById('sprint-cd-pop-hide-btn')?.addEventListener('click', () => {
+    sprintCountdownPopOpen = false;
+    saveCountdownPref({ hidden: true, enabled: true });
+    renderSprintBar();
+    if (document.getElementById('progress-modal')?.open) renderProgressCountdownControl();
+  });
+  document.getElementById('sprint-cd-restore-btn')?.addEventListener('click', () => {
+    saveCountdownPref({ hidden: false, enabled: true });
+    renderSprintBar();
+    if (document.getElementById('progress-modal')?.open) renderProgressCountdownControl();
+  });
+  document.getElementById('sprint-cd-save-btn')?.addEventListener('click', () => {
+    const val = String(document.getElementById('sprint-cd-date-input')?.value || '').trim();
+    if (ISO_DATE_RE.test(val)) {
+      saveCountdownPref({ customDate: val, hidden: false, enabled: true });
+    }
+    sprintCountdownPopOpen = false;
+    renderSprintBar();
+    if (document.getElementById('progress-modal')?.open) renderProgressCountdownControl();
+  });
+  document.getElementById('sprint-cd-reset-btn')?.addEventListener('click', () => {
+    saveCountdownPref({ customDate: '', hidden: false, enabled: true });
+    sprintCountdownPopOpen = false;
+    renderSprintBar();
+    if (document.getElementById('progress-modal')?.open) renderProgressCountdownControl();
+  });
+  document.getElementById('sprint-cd-cancel-btn')?.addEventListener('click', () => {
+    sprintCountdownPopOpen = false;
+    renderSprintBar();
+  });
+}
+
+function syncHeroSubjectCompactMode() {
+  const hero = document.getElementById('hero-section');
+  const lib = document.getElementById('library');
+  const panel = document.getElementById('filter-panel');
+  const titleEl = document.getElementById('hero-title');
+  const backBtn = document.getElementById('hero-subject-back');
+  const metaEl = document.getElementById('hero-subject-meta');
+  if (!hero || !titleEl) return;
+
+  const isSubjectView = uiState.subject !== 'all';
+  hero.classList.toggle('is-subject-compact', isSubjectView);
+  lib?.classList.toggle('is-subject-view', isSubjectView);
+  panel?.classList.toggle('is-compact-subject', isSubjectView);
+
+  if (isSubjectView) {
+    const subj = subjectMap.get(uiState.subject);
+    const subjMats = MATERIALS.filter(m => m.subject === uiState.subject);
+    const progs = subjMats.map(m => readMaterialProgress(m)).filter(Boolean);
+    const avgPct = progs.length
+      ? Math.round(progs.reduce((acc, p) => acc + (p.done / p.total) * 100, 0) / progs.length)
+      : 0;
+    titleEl.textContent = subj ? subj.name : SITE_CONFIG.title;
+    if (backBtn) backBtn.hidden = false;
+    if (metaEl) {
+      metaEl.innerHTML = `<span><b>${twoDigits(subjMats.length)}</b> 份资料</span><i class="hero-meta-prog" aria-hidden="true"></i><span class="hero-meta-prog">进度 <b>${avgPct}%</b></span>`;
+      metaEl.hidden = false;
+    }
+  } else {
+    titleEl.textContent = SITE_CONFIG.title;
+    if (backBtn) backBtn.hidden = true;
+    if (metaEl) { metaEl.hidden = true; metaEl.innerHTML = ''; }
+  }
 }
 
 function getCardMatchHint(m, rawQuery) {
@@ -2592,7 +3329,9 @@ function renderCards() {
     uiState.type = 'all';
     renderTypeFilters();
   }
+  syncHeroSubjectCompactMode();
   renderTopSummary();
+  renderSprintBar();
   const list = filterMaterials();
   const grid = document.getElementById('card-grid');
   const meta = document.getElementById('result-meta');
@@ -2673,10 +3412,18 @@ function renderCards() {
   }
 
   const detailed = grid.classList.contains('list');
+  const engStats = list.some(m => m.id === 'academic-english-vocab') ? readEnglishDailyStats() : null;
   grid.innerHTML = list.map(m => {
     const subject = subjectMap.get(m.subject)?.name || m.subject;
     const label = MATERIAL_TYPES[m.type]?.label || '学习资料';
     const matchHint = q && !detailed ? getCardMatchHint(m, q) : '';
+    let vocabMetaHtml = '';
+    if (m.id === 'academic-english-vocab' && engStats && (engStats.due > 0 || engStats.todayCnt > 0 || engStats.totalTracked > 0)) {
+      const duePart = engStats.due > 0
+        ? `今日到期 <b class="vocab-due-warn">${engStats.due}</b> 词`
+        : `<span class="vocab-due-ok">✓ 今日到期已清零</span>`;
+      vocabMetaHtml = `<div class="card-vocab-meta"><span>${duePart}</span><span>/</span><span>今日已刷 <b>${engStats.todayCnt}</b> 词</span></div>`;
+    }
 
     return `
       <a class="entry-card" href="${escHtml(m.href)}">
@@ -2690,7 +3437,7 @@ function renderCards() {
           ${detailed ? `<div class="card-details">
             <p class="card-desc">${escHtml(m.subtitle)}。${escHtml(m.description)}</p>
             <p class="card-tags">${(m.tags || []).map(escHtml).join('　 / 　')}</p>
-          </div>` : `<div class="card-subtitle">${escHtml(m.subtitle)}</div>${matchHint}`}
+          </div>` : `<div class="card-subtitle">${escHtml(m.subtitle)}</div>${matchHint}`}${vocabMetaHtml}
         </div>
         <div class="card-foot">
           ${progressMarkup(readMaterialProgress(m))}
@@ -2733,6 +3480,7 @@ function bindLibrary() {
   const grid = document.getElementById('card-grid');
   const types = document.getElementById('type-filters');
   document.getElementById('choose-subject').addEventListener('click', chooseSubject);
+  document.getElementById('hero-subject-back')?.addEventListener('click', chooseSubject);
   document.querySelector('.nav-item.current').addEventListener('click', e => {
     e.preventDefault();
     chooseSubject();
@@ -2750,8 +3498,8 @@ function bindLibrary() {
     if (!location.hash.startsWith('#subject/') && !e.oldURL.includes('#subject/')) return;
     showLibraryFromHash();
     if (uiState.subject !== 'all') {
-      document.getElementById('selected-title').focus({preventScroll:true});
-      document.getElementById('library').scrollIntoView({block:'nearest'});
+      document.getElementById('hero-title')?.focus({preventScroll:true});
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   });
   types.addEventListener('click', event => {
@@ -2876,6 +3624,10 @@ function initSite() {
         e.preventDefault();
         searchInput.focus();
       }
+    } else if (e.key === 'Escape' && sprintCountdownPopOpen) {
+      sprintCountdownPopOpen = false;
+      renderSprintBar();
+      document.getElementById('sprint-cd-edit-btn')?.focus({ preventScroll: true });
     } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
       searchInput.value = '';
       uiState.query = '';
@@ -4030,6 +4782,8 @@ function initAccountCenter() {
     if (ev.event === 'sync-done' && ev.detail && ev.detail.changed) {
       applyTheme(getSavedTheme(), false);
       renderCards();
+    } else if (ev.event === 'recent-updated') {
+      renderSprintBar();
     }
   });
 

@@ -977,7 +977,7 @@ kbd {
         <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
         <span>目录</span>
       </button>
-      <span class="mobile-toc-current" id="mobile-toc-current">第 4 章</span>
+      <span class="mobile-toc-current" id="mobile-toc-current">第 1 章</span>
       <span class="mobile-toc-count" id="mobile-toc-count">0/0</span>
     </div>
 
@@ -990,8 +990,8 @@ kbd {
         </button>
       </div>
       <div class="sidebar-quick">
-        <button class="scope-chip" id="scope-all">全部 1–5 章</button>
-        <button class="scope-chip active" id="scope-ch4">积分重点 · 第4章</button>
+        <button class="scope-chip active" id="scope-all">全部 1–5 章</button>
+        <button class="scope-chip" id="scope-ch4">积分重点 · 第4章</button>
       </div>
       <div class="search-box">
         <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
@@ -2773,7 +2773,7 @@ const QUIZ_BANK = [
     explain: '分子有绝对值 |y\'\'|，分母是 (1+y\'²) 的 3/2 次方；曲率半径 R = 1/K 才是倒数。'
   },
 
-  // ---- 第 4 章（周六考试核心 14 题！） ----
+  // ---- 第 4 章（积分核心 14 题） ----
   {
     id: 'q4-tan', chapterId: 'ch4', formulaId: 'f4-tan-cot',
     stem: '【第 4 章必背】正切函数的不定积分等于：',
@@ -3662,13 +3662,15 @@ const STORAGE_KEYS = {
   custom: 'gaoshu_claude_custom_v1',
   wrongQuiz: 'gaoshu_claude_wrong_quiz_v1'
 };
+// Pure-local UI preference for resuming last study module (NOT in cloud SYNC_KEYS)
+const LAST_MODULE_KEY = 'gaoshu_formulas_last_mod_v1';
 
 const state = {
   mode: 'study',             // 'study' | 'drill' | 'guide'
-  scope: 'ch4',              // 'ch4' (周六考纲聚焦) | 'all'
+  scope: 'all',              // 'all' | 'ch4'
   tier: 'all',               // 'all' | 'must' | 'apply' | 'skim'
   search: '',
-  activeModuleId: 'ch4-basic-table',
+  activeModuleId: 'ch1-equivalents',
   recallMask: false,         // 遮盖默背开关
   onlyUnmastered: false,
   mastered: new Set(),
@@ -3676,13 +3678,13 @@ const state = {
   wrongQuizIds: new Set(),   // 自测考查错题本（持久化）
   // Drill & Quiz submode state
   drillSubmode: 'flash',     // 'flash' (闪卡记背) | 'quiz' (计分考查)
-  drillScope: 'ch4',
+  drillScope: 'all',
   drillTier: 'must',
   drillDeck: [],
   drillIndex: 0,
   drillRevealed: false,
   // Quiz session state
-  quizScope: 'ch4',          // 'ch4' | 'all' | 'wrong' | 'ch1'..'ch5'
+  quizScope: 'all',          // 'all' | 'wrong' | 'ch1'..'ch5'
   quizCount: 10,             // 5 | 10 | 99
   quizQueue: [],
   quizIndex: 0,
@@ -3724,6 +3726,54 @@ function saveMastered() {
 
 function saveCustomItems() {
   lsSet(STORAGE_KEYS.custom, JSON.stringify(state.customItems));
+}
+
+function reportRecentStudy() {
+  try {
+    if (!window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== 'function') return;
+    const chapters = getMergedChapters();
+    const allItems = getAllItems(chapters);
+    const total = allItems.length || 110;
+    const done = allItems.filter(x => state.mastered.has(x.item.id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    let sectionRef = '';
+    let href = './gaoshu/formulas.html';
+    if (state.mode === 'study') {
+      const flat = getAllModules(chapters);
+      const found = flat.find(x => x.module.id === state.activeModuleId) || flat[0];
+      if (found) {
+        sectionRef = `${found.chapter.num} · ${found.module.title}`;
+        href = `./gaoshu/formulas.html#mod=${encodeURIComponent(found.module.id)}`;
+      }
+    } else if (state.mode === 'drill') {
+      if (state.drillSubmode === 'quiz') {
+        sectionRef = '自测考查';
+        href = './gaoshu/formulas.html#quiz';
+      } else {
+        sectionRef = '闪卡记背';
+        href = './gaoshu/formulas.html#flash';
+      }
+    } else if (state.mode === 'guide') {
+      sectionRef = '考纲总览与扩充';
+      href = './gaoshu/formulas.html#guide';
+    }
+
+    window.StudyHubSync.recordRecentStudy({
+      materialId: 'gaoshu-formulas',
+      title: '第 1–5 章公式速记手册',
+      subjectId: 'gaoshu',
+      sectionRef,
+      href,
+      pct,
+      ts: Date.now()
+    });
+  } catch (_) {}
+}
+
+function saveLastModule(modId) {
+  if (modId) lsSet(LAST_MODULE_KEY, modId);
+  reportRecentStudy();
 }
 
 function applyTheme(theme, persist = true) {
@@ -3877,6 +3927,7 @@ function renderSidebar() {
         `<span class="nav-item-count">${done}/${countable.length}</span>`;
       btn.addEventListener('click', () => {
         state.activeModuleId = mod.id;
+        saveLastModule(mod.id);
         closeMobileDrawer();
         renderStudy();
         scrollToStudyTop();
@@ -4166,6 +4217,7 @@ function renderStudySheet() {
   prevBtn.addEventListener('click', () => {
     if (idx > 0) {
       state.activeModuleId = flat[idx - 1].module.id;
+      saveLastModule(state.activeModuleId);
       renderStudy();
       scrollToStudyTop();
     }
@@ -4178,6 +4230,7 @@ function renderStudySheet() {
   nextBtn.addEventListener('click', () => {
     if (idx < flat.length - 1) {
       state.activeModuleId = flat[idx + 1].module.id;
+      saveLastModule(state.activeModuleId);
       renderStudy();
       scrollToStudyTop();
     }
@@ -4283,14 +4336,16 @@ function renderQuizView(wrap, topBar) {
 
   const scSel = document.createElement('select');
   scSel.className = 'select-clean';
+  const cntAll = QUIZ_BANK.length;
+  const cntCh = (cid) => QUIZ_BANK.filter(q => q.chapterId === cid).length;
   scSel.innerHTML = `
-    <option value="ch4">第 4 章 · 积分核心 (14题)</option>
-    <option value="all">第 1–5 章综合考查 (33题)</option>
+    <option value="all">第 1–5 章综合考查 (${cntAll}题)</option>
     <option value="wrong">错题本专刷 (${state.wrongQuizIds.size}题)</option>
-    <option value="ch1">第 1 章 · 极限与连续</option>
-    <option value="ch2">第 2 章 · 导数与微分</option>
-    <option value="ch3">第 3 章 · 中值与泰勒</option>
-    <option value="ch5">第 5 章 · 无穷级数 (8题)</option>
+    <option value="ch1">第 1 章 · 极限与连续 (${cntCh('ch1')}题)</option>
+    <option value="ch2">第 2 章 · 导数与微分 (${cntCh('ch2')}题)</option>
+    <option value="ch3">第 3 章 · 中值与泰勒 (${cntCh('ch3')}题)</option>
+    <option value="ch4">第 4 章 · 积分核心 (${cntCh('ch4')}题)</option>
+    <option value="ch5">第 5 章 · 无穷级数 (${cntCh('ch5')}题)</option>
   `;
   scSel.value = state.quizScope;
   scSel.addEventListener('change', () => {
@@ -4328,7 +4383,7 @@ function renderQuizView(wrap, topBar) {
     const empty = document.createElement('div');
     empty.className = 'quiz-card empty-state';
     empty.innerHTML = state.quizScope === 'wrong'
-      ? '<p>太棒了，当前错题本为空！切换回「第 4 章 · 积分核心」或「综合考查」测验一下吧。</p>'
+      ? '<p>太棒了，当前错题本为空！切换回「第 1–5 章综合考查」或任意章节测验一下吧。</p>'
       : '<p>当前范围暂无题目，请切换其他章节。</p>';
     wrap.appendChild(empty);
     return;
@@ -4551,11 +4606,11 @@ function renderDrill() {
   const chSel = document.createElement('select');
   chSel.className = 'select-clean';
   chSel.innerHTML = `
-    <option value="ch4">第 4 章 · 积分核心</option>
     <option value="all">全部第 1–5 章</option>
     <option value="ch1">第 1 章 · 极限与连续</option>
     <option value="ch2">第 2 章 · 导数与微分</option>
     <option value="ch3">第 3 章 · 中值定理与泰勒</option>
+    <option value="ch4">第 4 章 · 积分核心</option>
     <option value="ch5">第 5 章 · 无穷级数</option>
   `;
   chSel.value = state.drillScope;
@@ -4746,7 +4801,7 @@ function stepDrill(delta) {
 }
 
 /* ==========================================================================
-   6. 模式三：周六考纲冲刺、取舍策略总览 & 持续更新面板
+   6. 模式三：考纲冲刺、取舍策略总览 & 持续更新面板
    ========================================================================== */
 function renderGuide() {
   const wrap = document.getElementById('view-guide');
@@ -4915,6 +4970,7 @@ function renderGuide() {
   document.getElementById('guide-jump-ch4').addEventListener('click', () => {
     state.scope = 'ch4';
     state.activeModuleId = 'ch4-basic-table';
+    saveLastModule(state.activeModuleId);
     switchMode('study');
   });
 
@@ -5011,6 +5067,7 @@ function switchMode(mode) {
     renderDrill();
   }
   else if (mode === 'guide') renderGuide();
+  reportRecentStudy();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -5037,6 +5094,7 @@ function init() {
   document.getElementById('scope-ch4').addEventListener('click', () => {
     state.scope = 'ch4';
     state.activeModuleId = 'ch4-basic-table';
+    saveLastModule(state.activeModuleId);
     renderStudy();
   });
 
@@ -5098,29 +5156,54 @@ function init() {
     }
   });
 
-  // Start with all 1-5 chapters visible in sidebar, while focusing active sheet on Chapter 4 (Saturday exam!)
+  // Default to full chapters 1-5; restore last visited module if saved, with URL #mod= taking highest priority
   state.scope = 'all';
-  state.activeModuleId = 'ch4-basic-table';
+  state.drillScope = 'all';
+  state.quizScope = 'all';
+  const allMods = getAllModules(getMergedChapters());
+  const defaultModId = allMods[0] ? allMods[0].module.id : 'ch1-equivalents';
+  const savedModId = lsGet(LAST_MODULE_KEY);
+  const hasValidSaved = Boolean(savedModId && allMods.some(x => x.module.id === savedModId));
+  state.activeModuleId = hasValidSaved ? savedModId : defaultModId;
   updateTopProgress();
 
   // Optional hash deep-links (#quiz, #flash, #mask, #guide, #dark, #eye, #mod=ch1-equivalents)
-  const h = (location.hash || '').toLowerCase();
-  const modMatch = h.match(/mod=([a-z0-9-]+)/);
-  if (modMatch) state.activeModuleId = modMatch[1];
-  if (h.includes('dark')) applyTheme('dark', false);
-  else if (h.includes('eye')) applyTheme('eye', false);
-  if (h.includes('mask')) state.recallMask = true;
-  if (h.includes('quiz')) {
-    state.drillSubmode = 'quiz';
-    switchMode('drill');
-  } else if (h.includes('flash')) {
-    state.drillSubmode = 'flash';
-    switchMode('drill');
-  } else if (h.includes('guide')) {
-    switchMode('guide');
-  } else {
-    renderStudy();
+  function applyHashRoute(rawHash, isHashChange) {
+    const nh = (rawHash || '').toLowerCase();
+    const modsNow = getAllModules(getMergedChapters());
+    const nm = nh.match(/mod=([a-z0-9-]+)/);
+    if (nm && modsNow.some(x => x.module.id === nm[1])) {
+      state.scope = 'all';
+      state.activeModuleId = nm[1];
+      if (isHashChange) saveLastModule(nm[1]);
+    }
+    if (nh.includes('dark')) applyTheme('dark', false);
+    else if (nh.includes('eye')) applyTheme('eye', false);
+    if (nh.includes('mask')) state.recallMask = true;
+    if (nh.includes('quiz')) {
+      state.drillSubmode = 'quiz';
+      switchMode('drill');
+    } else if (nh.includes('flash')) {
+      state.drillSubmode = 'flash';
+      switchMode('drill');
+    } else if (nh.includes('guide')) {
+      switchMode('guide');
+    } else {
+      if (isHashChange && state.mode !== 'study') switchMode('study');
+      else renderStudy();
+    }
   }
+
+  applyHashRoute(location.hash, false);
+
+  window.addEventListener('hashchange', () => {
+    applyHashRoute(location.hash, true);
+  });
+  window.addEventListener('load', () => {
+    reportRecentStudy();
+    setTimeout(reportRecentStudy, 60);
+  });
+  window.addEventListener('pagehide', () => reportRecentStudy());
 }
 
 init();
