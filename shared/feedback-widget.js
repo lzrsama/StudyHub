@@ -599,6 +599,23 @@
   .sh-fb-fab-full { display: none; }
   .sh-fb-fab-short { display: inline; }
 }
+@media (max-width: 960px) {
+  .sh-fb-fab.sh-fb-fab--quiz-avoid {
+    position: static;
+    right: auto;
+    bottom: auto;
+    display: flex;
+    width: fit-content;
+    max-width: none;
+    height: 32px;
+    padding: 0 11px 0 9px;
+    margin: 4px 14px calc(16px + env(safe-area-inset-bottom, 0px)) auto;
+    font-size: 12px;
+    box-shadow: none;
+  }
+  .sh-fb-fab.sh-fb-fab--quiz-avoid .sh-fb-fab-full { display: inline; }
+  .sh-fb-fab.sh-fb-fab--quiz-avoid .sh-fb-fab-short { display: none; }
+}
 
 /* Feedback modal dialog (Native Top Layer) */
 #sh-fb-dialog {
@@ -2503,6 +2520,31 @@
     document.body.appendChild(btn);
     fabEl = btn;
     setupAudioDockAvoidance();
+    setupQuizViewAvoidance();
+  }
+
+  function setupQuizViewAvoidance() {
+    if (!fabEl) return;
+    const quizView = document.getElementById('view-quiz');
+    const syncQuizAvoid = () => {
+      if (!fabEl) return;
+      const byView = Boolean(quizView && quizView.classList.contains('active'));
+      const byAttr = document.body && document.body.getAttribute('data-sh-quiz-active') === '1';
+      fabEl.classList.toggle('sh-fb-fab--quiz-avoid', byView || byAttr);
+    };
+
+    syncQuizAvoid();
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(syncQuizAvoid);
+      if (quizView) {
+        obs.observe(quizView, { attributes: true, attributeFilter: ['class', 'style'] });
+      }
+      if (document.body) {
+        obs.observe(document.body, { attributes: true, attributeFilter: ['data-sh-quiz-active'] });
+      }
+    }
+    global.addEventListener('studyhub:quiz-state', syncQuizAvoid);
+    global.addEventListener('resize', syncQuizAvoid);
   }
 
   function setupAudioDockAvoidance() {
