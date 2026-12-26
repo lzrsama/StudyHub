@@ -2790,10 +2790,40 @@ function getDaysUntilExam(dateStr) {
   return Math.round((target.getTime() - today.getTime()) / 86400000);
 }
 
+function isSafeLocalRelativeHref(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s.length > 220) return false;
+  if (!s.startsWith('./') || s.startsWith('//') || s.startsWith('.//')) return false;
+  if (/[\u0000-\u001f\u007f\s\\'"<>]/.test(s)) return false;
+  if (s.includes('..') || /%(?:2e|2f|5c|00|25)/i.test(s)) return false;
+  const match = s.match(/^(\.\/[^?#]*)(\?[^#]*)?(#.*)?$/);
+  if (!match) return false;
+  const pathPart = match[1];
+  const queryPart = match[2] || '';
+  const hashPart = match[3] || '';
+  const relPath = pathPart.slice(2);
+  if (!relPath) return false;
+  const segments = relPath.split('/');
+  for (const seg of segments) {
+    if (!seg || seg === '.' || seg === '..' || seg.includes('..')) return false;
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(seg)) return false;
+  }
+  if (queryPart && !/^\?[A-Za-z0-9._~:/@!$&()*+,;=%-]*$/.test(queryPart)) return false;
+  if (hashPart && !/^#[A-Za-z0-9._~:/@!$&()*+,;=%-]*$/.test(hashPart)) return false;
+  try {
+    const decodedPath = decodeURIComponent(pathPart);
+    if (decodedPath.includes('..') || decodedPath.includes('\\') || decodedPath.includes('//')) return false;
+  } catch (_) {
+    return false;
+  }
+  return true;
+}
+
 function sanitizeSafeLocalHref(href, fallback) {
   const s = String(href || '').trim();
-  if (/^\.\/[a-zA-Z0-9._/?#%&=-]+$/.test(s)) return s;
-  return fallback || './index.html';
+  if (isSafeLocalRelativeHref(s)) return s;
+  const fb = String(fallback || './index.html').trim();
+  return isSafeLocalRelativeHref(fb) ? fb : './index.html';
 }
 
 function readEnglishDailyStats() {

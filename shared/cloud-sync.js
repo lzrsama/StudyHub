@@ -130,6 +130,7 @@
   let quotaWarnShown = false;
   let toastAvoidanceObserver = null;
   let toastResizeBound = false;
+  let explicitRecentState = null;
   const listeners = new Set();
 
   function getUtf8ByteLength(str) {
@@ -1555,27 +1556,64 @@
     return 0;
   }
 
+  function isSafeLocalRelativeHref(raw) {
+    const s = String(raw || '').trim();
+    if (!s || s.length > 220) return false;
+    if (!s.startsWith('./') || s.startsWith('//') || s.startsWith('.//')) return false;
+    if (/[\u0000-\u001f\u007f\s\\'"<>]/.test(s)) return false;
+    if (s.includes('..') || /%(?:2e|2f|5c|00|25)/i.test(s)) return false;
+    const match = s.match(/^(\.\/[^?#]*)(\?[^#]*)?(#.*)?$/);
+    if (!match) return false;
+    const pathPart = match[1];
+    const queryPart = match[2] || '';
+    const hashPart = match[3] || '';
+    const relPath = pathPart.slice(2);
+    if (!relPath) return false;
+    const segments = relPath.split('/');
+    for (const seg of segments) {
+      if (!seg || seg === '.' || seg === '..' || seg.includes('..')) return false;
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(seg)) return false;
+    }
+    if (queryPart && !/^\?[A-Za-z0-9._~:/@!$&()*+,;=%-]*$/.test(queryPart)) return false;
+    if (hashPart && !/^#[A-Za-z0-9._~:/@!$&()*+,;=%-]*$/.test(hashPart)) return false;
+    try {
+      const decodedPath = decodeURIComponent(pathPart);
+      if (decodedPath.includes('..') || decodedPath.includes('\\') || decodedPath.includes('//')) return false;
+    } catch (_) {
+      return false;
+    }
+    return true;
+  }
+
   function sanitizeRecentHref(rawHref, fallbackHref) {
-    const fb = String(fallbackHref || '').trim();
+    const fbRaw = String(fallbackHref || '').trim();
+    const fb = isSafeLocalRelativeHref(fbRaw) ? fbRaw : '';
     const s = String(rawHref || '').trim();
     if (!s) return fb;
     if (/^(?:javascript|data|vbscript):/i.test(s)) return fb;
+    if (s.startsWith('//') || s.includes('\\')) return fb;
     // Strip file:// or http(s):// origin down to relative ./<materialPath><search><hash> when possible
     if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) {
       try {
         const u = new URL(s);
         const cat = findRecentCatalogByPath(u.pathname);
-        if (cat) return `${cat.href}${u.search || ''}${u.hash || ''}`.slice(0, 220);
+        if (cat) {
+          const candidate = `${cat.href}${u.search || ''}${u.hash || ''}`.slice(0, 220);
+          return isSafeLocalRelativeHref(candidate) ? candidate : (isSafeLocalRelativeHref(cat.href) ? cat.href : fb);
+        }
       } catch (_) {}
       return fb;
     }
-    return s.slice(0, 220);
+    return isSafeLocalRelativeHref(s) ? s.slice(0, 220) : fb;
   }
 
   function normalizeRecentEntry(raw) {
     if (!raw || typeof raw !== 'object') return null;
     const catById = findRecentCatalogById(raw.materialId || raw.material_id);
-    const catByHref = !catById ? findRecentCatalogByPath(String(raw.href || '').split(/[?#]/)[0]) : null;
+    const rawHrefStr = String(raw.href || '').trim();
+    const catByHref = (!catById && isSafeLocalRelativeHref(rawHrefStr))
+      ? findRecentCatalogByPath(rawHrefStr.split(/[?#]/)[0])
+      : null;
     const cat = catById || catByHref;
 
     const materialId = String(raw.materialId || raw.material_id || (cat && cat.materialId) || '').trim().slice(0, 80);
@@ -1625,10 +1663,29 @@
     return out.slice(0, RECENT_STUDY_MAX);
   }
 
-  function recordRecentStudy(entry) {
+  function getCurrentLocationKey() {
+    const search = String((global.location && global.location.search) || '').slice(0, 100);
+    const hash = String((global.location && global.location.hash) || '').slice(0, 100);
+    return `${search}${hash}`;
+  }
+
+  function recordRecentStudyInternal(entry, isAuto) {
     const input = entry && typeof entry === 'object' ? entry : buildCurrentPageRecentEntry();
     const norm = normalizeRecentEntry(input);
     if (!norm) return getRecentStudies();
+
+    if (!isAuto) {
+      const currentCat = findRecentCatalogByPath(String((global.location && global.location.pathname) || '').replace(/\\/g, '/'));
+      if (currentCat && currentCat.materialId === norm.materialId) {
+        explicitRecentState = {
+          materialId: norm.materialId,
+          href: norm.href,
+          sectionRef: norm.sectionRef,
+          locKey: getCurrentLocationKey(),
+          ts: norm.ts
+        };
+      }
+    }
 
     const existing = getRecentStudies();
     const prev = existing.find((item) => item.materialId === norm.materialId);
@@ -1645,6 +1702,10 @@
       emit('recent-updated', { recent: capped });
     } catch (_) {}
     return capped;
+  }
+
+  function recordRecentStudy(entry) {
+    return recordRecentStudyInternal(entry, false);
   }
 
   function fallbackSectionRefForSubpage() {
@@ -1688,14 +1749,24 @@
 
     const search = String((global.location && global.location.search) || '').slice(0, 100);
     const hash = String((global.location && global.location.hash) || '').slice(0, 100);
+    const currentLocKey = `${search}${hash}`;
     let href = `${cat.href}${search}${hash}`;
-    if (!search && !hash) {
+    let sectionRef = (fbCtx && (fbCtx.sectionRef || fbCtx.section_ref)) || fallbackSectionRefForSubpage();
+
+    // Never overwrite a newer explicit href/sectionRef written by the page with a stale location.hash on exit/timer
+    if (
+      explicitRecentState &&
+      explicitRecentState.materialId === cat.materialId &&
+      explicitRecentState.locKey === currentLocKey
+    ) {
+      if (explicitRecentState.href) href = explicitRecentState.href;
+      if (explicitRecentState.sectionRef) sectionRef = explicitRecentState.sectionRef;
+    } else if (!search && !hash) {
       const prev = getRecentStudies().find((item) => item.materialId === cat.materialId);
       if (prev && prev.href && prev.href.startsWith(cat.href) && (prev.href.includes('?') || prev.href.includes('#'))) {
         href = prev.href;
       }
     }
-    const sectionRef = (fbCtx && (fbCtx.sectionRef || fbCtx.section_ref)) || fallbackSectionRefForSubpage();
 
     return {
       materialId: cat.materialId,
@@ -1711,7 +1782,7 @@
   function recordCurrentSubpageVisit() {
     const entry = buildCurrentPageRecentEntry();
     if (!entry) return null;
-    return recordRecentStudy(entry);
+    return recordRecentStudyInternal(entry, true);
   }
 
   /* ========================================================================
@@ -2369,6 +2440,7 @@
   });
   window.addEventListener('pagehide', flushOnExit);
   window.addEventListener('hashchange', () => {
+    explicitRecentState = null;
     if (isSubpage()) recordCurrentSubpageVisit();
   });
   window.addEventListener('online', () => {

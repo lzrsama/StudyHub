@@ -3771,8 +3771,25 @@ function reportRecentStudy() {
   } catch (_) {}
 }
 
+function syncFormulaUrlHash(targetHash) {
+  if (!targetHash) return;
+  try {
+    if (window.history && typeof window.history.replaceState === 'function') {
+      const nextHash = targetHash.startsWith('#') ? targetHash : `#${targetHash}`;
+      if (location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    }
+  } catch (_) {}
+}
+
 function saveLastModule(modId) {
-  if (modId) lsSet(LAST_MODULE_KEY, modId);
+  if (modId) {
+    lsSet(LAST_MODULE_KEY, modId);
+    if (state.mode === 'study') {
+      syncFormulaUrlHash('#mod=' + encodeURIComponent(modId));
+    }
+  }
   reportRecentStudy();
 }
 
@@ -4310,8 +4327,10 @@ function renderDrillSubmodeBar(wrap) {
   bFlash.innerHTML = svgIcon('ic-cards') + '<span>闪卡记背</span>';
   bFlash.addEventListener('click', () => {
     state.drillSubmode = 'flash';
+    syncFormulaUrlHash('#flash');
     buildDrillDeck(false);
     renderDrill();
+    reportRecentStudy();
   });
 
   const wrongCnt = state.wrongQuizIds.size;
@@ -4320,8 +4339,10 @@ function renderDrillSubmodeBar(wrap) {
   bQuiz.innerHTML = svgIcon('ic-quiz') + '<span>自测考查</span>' + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
   bQuiz.addEventListener('click', () => {
     state.drillSubmode = 'quiz';
+    syncFormulaUrlHash('#quiz');
     startQuizSession();
     renderDrill();
+    reportRecentStudy();
   });
 
   sw.append(bFlash, bQuiz);
@@ -5060,13 +5081,22 @@ function switchMode(mode) {
   document.getElementById('view-drill').style.display = mode === 'drill' ? '' : 'none';
   document.getElementById('view-guide').style.display = mode === 'guide' ? '' : 'none';
 
-  if (mode === 'study') renderStudy();
-  else if (mode === 'drill') {
-    if (state.drillSubmode === 'quiz') startQuizSession();
-    else buildDrillDeck(false);
+  if (mode === 'study') {
+    renderStudy();
+    if (state.activeModuleId) syncFormulaUrlHash('#mod=' + encodeURIComponent(state.activeModuleId));
+  } else if (mode === 'drill') {
+    if (state.drillSubmode === 'quiz') {
+      syncFormulaUrlHash('#quiz');
+      startQuizSession();
+    } else {
+      syncFormulaUrlHash('#flash');
+      buildDrillDeck(false);
+    }
     renderDrill();
+  } else if (mode === 'guide') {
+    syncFormulaUrlHash('#guide');
+    renderGuide();
   }
-  else if (mode === 'guide') renderGuide();
   reportRecentStudy();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }

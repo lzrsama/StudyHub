@@ -1030,14 +1030,60 @@ function defaultState() {
   };
 }
 
+function toSafeInt(v, min = 0, max = Number.MAX_SAFE_INTEGER) {
+  const n = Math.floor(Number(v));
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+function sanitizeExamHistoryEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const ts = toSafeInt(raw.ts, 0);
+  const total = toSafeInt(raw.total, 0, 10000);
+  const right = toSafeInt(raw.right, 0, total || 10000);
+  const score = toSafeInt(raw.score, 0, 100);
+  const durSec = toSafeInt(raw.durSec, 0, 86400 * 7);
+  const seen = new Set();
+  const wrongIds = [];
+  if (Array.isArray(raw.wrongIds)) {
+    for (const id of raw.wrongIds) {
+      const s = String(id == null ? '' : id).trim();
+      if (!s || !/^[A-Za-z0-9_-]{1,32}$/.test(s)) continue;
+      if (!Object.prototype.hasOwnProperty.call(Q_MAP, s)) continue;
+      const canonical = Q_MAP[s].id;
+      if (!seen.has(canonical)) {
+        seen.add(canonical);
+        wrongIds.push(canonical);
+      }
+    }
+  }
+  return { ts, score, right, total, durSec, wrongIds };
+}
+
+function sanitizeExamHistory(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const out = [];
+  const seenTs = new Set();
+  for (const item of rawList) {
+    const clean = sanitizeExamHistoryEntry(item);
+    if (!clean) continue;
+    if (clean.ts > 0) {
+      if (seenTs.has(clean.ts)) continue;
+      seenTs.add(clean.ts);
+    }
+    out.push(clean);
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+
 function loadState() {
   try {
     const s = JSON.parse(localStorage.getItem(STORE_KEY));
     const merged = s ? { ...defaultState(), ...s } : defaultState();
     if (!Array.isArray(merged.wrongIds)) merged.wrongIds = [];
     if (!Array.isArray(merged.starIds)) merged.starIds = [];
-    if (!Array.isArray(merged.examHistory)) merged.examHistory = [];
-    else merged.examHistory = merged.examHistory.slice(0, 20);
+    merged.examHistory = sanitizeExamHistory(merged.examHistory);
     if (!merged.progress || typeof merged.progress !== 'object') merged.progress = {};
     const shared = localStorage.getItem('studyhub_theme_v1');
     if (shared === 'light' || shared === 'eye' || shared === 'dark') merged.theme = shared;
@@ -1578,8 +1624,13 @@ function startMockExam(opts) {
   });
 }
 
-function retryHistoryWrong(ts) {
-  const item = (state.examHistory || []).find(h => h.ts === ts);
+function retryHistoryWrong(ts, fallbackIdx) {
+  const safeTs = toSafeInt(ts, 0);
+  const hist = sanitizeExamHistory(state.examHistory);
+  let item = safeTs > 0 ? hist.find(h => h.ts === safeTs) : null;
+  if (!item && Number.isInteger(fallbackIdx) && fallbackIdx >= 0 && fallbackIdx < hist.length) {
+    item = hist[fallbackIdx];
+  }
   if (!item || !Array.isArray(item.wrongIds) || !item.wrongIds.length) return;
   const list = item.wrongIds.map(id => Q_MAP[id]).filter(Boolean);
   if (!list.length) return;
@@ -1588,19 +1639,26 @@ function retryHistoryWrong(ts) {
 
 function renderExamSetup(root) {
   const hasRunningExam = Boolean(quiz && quiz.isExam && !quiz.examGraded);
-  const hist = Array.isArray(state.examHistory) ? state.examHistory : [];
+  const hist = sanitizeExamHistory(state.examHistory);
   const histHtml = hist.length ? `
     <div class="exam-history-box">
       <div class="exam-diag-title">最近模考记录（最多保留 20 条 · 自动云同步）</div>
-      ${hist.slice(0, 6).map(h => {
-        const dt = new Date(h.ts);
-        const dtStr = `${getLocalDateStr(dt)} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
-        const wLen = Array.isArray(h.wrongIds) ? h.wrongIds.length : Math.max(0, (h.total || 0) - (h.right || 0));
+      ${hist.slice(0, 6).map((h, idx) => {
+        const safeTs = toSafeInt(h.ts, 0);
+        const safeScore = toSafeInt(h.score, 0, 100);
+        const safeRight = toSafeInt(h.right, 0, 10000);
+        const safeTotal = toSafeInt(h.total, 0, 10000);
+        const safeDur = toSafeInt(h.durSec, 0, 86400 * 7);
+        const dt = safeTs > 0 ? new Date(safeTs) : null;
+        const dtStr = (dt && !Number.isNaN(dt.getTime()))
+          ? `${getLocalDateStr(dt)} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`
+          : '未知时间';
+        const wLen = Array.isArray(h.wrongIds) ? h.wrongIds.length : Math.max(0, safeTotal - safeRight);
         return `
           <div class="exam-history-row">
             <span>${esc(dtStr)}</span>
-            <span>得分 <strong style="color:${h.score >= 80 ? 'var(--green)' : h.score >= 60 ? 'var(--orange)' : 'var(--red)'}">${h.score}%</strong>（${h.right}/${h.total}）· 用时 ${formatDuration(h.durSec)}</span>
-            ${wLen ? `<button type="button" class="btn-secondary" style="padding:4px 9px;font-size:12px" onclick="retryHistoryWrong(${h.ts})">刷这卷 ${wLen} 错题</button>` : '<span style="color:var(--green)">全对</span>'}
+            <span>得分 <strong style="color:${safeScore >= 80 ? 'var(--green)' : safeScore >= 60 ? 'var(--orange)' : 'var(--red)'}">${safeScore}%</strong>（${safeRight}/${safeTotal}）· 用时 ${esc(formatDuration(safeDur))}</span>
+            ${wLen ? `<button type="button" class="btn-secondary" style="padding:4px 9px;font-size:12px" data-ts="${safeTs}" data-hist-idx="${idx}">刷这卷 ${wLen} 错题</button>` : '<span style="color:var(--green)">全对</span>'}
           </div>
         `;
       }).join('')}
@@ -1638,6 +1696,16 @@ function renderExamSetup(root) {
       ${histHtml}
     </div>
   `;
+  const histBox = root.querySelector('.exam-history-box');
+  if (histBox) {
+    histBox.addEventListener('click', (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('button[data-ts]') : null;
+      if (!btn) return;
+      const tsNum = toSafeInt(btn.getAttribute('data-ts'), 0);
+      const idxNum = toSafeInt(btn.getAttribute('data-hist-idx'), -1);
+      retryHistoryWrong(tsNum, idxNum);
+    });
+  }
 }
 
 /* ==================== QUIZ ENGINE ==================== */
@@ -2755,8 +2823,7 @@ function importProgress(ev) {
       const data = JSON.parse(reader.result);
       if (!data.progress) throw new Error('无效文件');
       state = { ...defaultState(), ...data };
-      if (!Array.isArray(state.examHistory)) state.examHistory = [];
-      else state.examHistory = state.examHistory.slice(0, 20);
+      state.examHistory = sanitizeExamHistory(state.examHistory);
       saveState();
       applyTheme();
       renderHome();
