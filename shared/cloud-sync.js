@@ -14,7 +14,10 @@
     publishableKey: 'sb_publishable_S9eFP5GIpTIlcVqHwiPbJA_AR8WouGF',
     emailDomain: 'users.studyhub.app',
     table: 'studyhub_saves',
-    maxPayloadBytes: 480000
+    maxPayloadBytes: 480 * 1024,
+    warnPayloadBytes: 400 * 1024,
+    keepaliveMaxBytes: 60 * 1024,
+    pushDebounceMs: 1000
   };
 
   // Authoritative list of study progress & theme keys synced across devices.
@@ -50,6 +53,61 @@
   const AUTH_SESSION_KEY = 'studyhub_auth_session_v1';
   const SYNC_META_KEY = 'studyhub_sync_meta_v1';
   const CLIENT_ID_KEY = 'studyhub_client_id_v1';
+  // Pure-local resume store (MUST NEVER be added to SYNC_KEYS; 0 KB cloud payload)
+  const RECENT_STUDY_KEY = 'studyhub_recent_v1';
+  const RECENT_STUDY_MAX = 3;
+
+  const RECENT_MATERIAL_CATALOG = [
+    {
+      materialId: 'gaoshu-formulas',
+      subjectId: 'gaoshu',
+      title: '第 1–5 章公式速记手册',
+      path: 'gaoshu/formulas.html',
+      href: './gaoshu/formulas.html'
+    },
+    {
+      materialId: 'gaoshu-series-course',
+      subjectId: 'gaoshu',
+      title: '5.4–5.6 幂级数与傅里叶级数系统课',
+      path: 'gaoshu/series-course.html',
+      href: './gaoshu/series-course.html'
+    },
+    {
+      materialId: 'gaoshu-past-exams',
+      subjectId: 'gaoshu',
+      title: '东北大学高数历届期末真题刷题库',
+      path: 'gaoshu/past-exams.html',
+      href: './gaoshu/past-exams.html'
+    },
+    {
+      materialId: 'clang-ch6-8-tutorial',
+      subjectId: 'clang',
+      title: 'C语言第 6–8 章系统学习教程',
+      path: 'clang/ch6-8-tutorial.html',
+      href: './clang/ch6-8-tutorial.html'
+    },
+    {
+      materialId: 'clang-past-exams',
+      subjectId: 'clang',
+      title: 'C语言期末历年真题汇编',
+      path: 'clang/past-exams.html',
+      href: './clang/past-exams.html'
+    },
+    {
+      materialId: 'xigai-quiz-728',
+      subjectId: 'xigai',
+      title: '习概 728 题离线刷题神器',
+      path: 'xigai/quiz728.html',
+      href: './xigai/quiz728.html'
+    },
+    {
+      materialId: 'academic-english-vocab',
+      subjectId: 'academic-english',
+      title: '新时代大学生学术英语 · 高效复习工作台',
+      path: 'academic-english/vocab.html',
+      href: './academic-english/vocab.html'
+    }
+  ];
 
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
@@ -66,7 +124,74 @@
   let heartbeatTimer = null;
   let heartbeatInFlight = null;
   let adminSessionOverride = null;
+  let cachedTextEncoder = null;
+  let payloadWarnShown = false;
+  let payloadLimitToastShown = false;
+  let quotaWarnShown = false;
+  let toastAvoidanceObserver = null;
+  let toastResizeBound = false;
   const listeners = new Set();
+
+  function getUtf8ByteLength(str) {
+    const s = String(str == null ? '' : str);
+    if (typeof TextEncoder !== 'undefined') {
+      try {
+        if (!cachedTextEncoder) cachedTextEncoder = new TextEncoder();
+        return cachedTextEncoder.encode(s).length;
+      } catch (_) {}
+    }
+    if (typeof Blob !== 'undefined') {
+      try {
+        return new Blob([s]).size;
+      } catch (_) {}
+    }
+    let bytes = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) bytes += 1;
+      else if (c < 0x800) bytes += 2;
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        const next = s.charCodeAt(i + 1);
+        if (next >= 0xdc00 && next <= 0xdfff) {
+          bytes += 4;
+          i++;
+        } else {
+          bytes += 3;
+        }
+      } else {
+        bytes += 3;
+      }
+    }
+    return bytes;
+  }
+
+  function isQuotaExceededError(err) {
+    if (!err || typeof err !== 'object') return false;
+    const name = String(err.name || '');
+    const code = err.code;
+    return (
+      name === 'QuotaExceededError' ||
+      name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      name === 'QUOTA_EXCEEDED_ERR' ||
+      code === 22 ||
+      code === 1014
+    );
+  }
+
+  function handleQuotaExceeded(key, err) {
+    if (quotaWarnShown) return;
+    quotaWarnShown = true;
+    try {
+      showSyncNoticeToast(
+        'quota-exceeded',
+        '浏览器本地存储空间已满（或处于隐私模式受限），当前进度可能无法写入。请清理浏览器缓存或立即导出 JSON 备份。',
+        { level: 'danger', showBackupBtn: true }
+      );
+    } catch (_) {}
+    try {
+      emit('quota-exceeded', { key: String(key || ''), message: err && err.message ? String(err.message) : 'QuotaExceededError' });
+    } catch (_) {}
+  }
 
   function emit(eventName, detail) {
     const payload = { event: eventName, status: syncStatus, error: syncErrorMsg, session: getSession(), meta: getSyncMeta(), detail };
@@ -99,7 +224,13 @@
   function rawSet(key, val) {
     const st = getStorage();
     if (!st) return;
-    try { origSetItem.call(st, key, val); } catch (_) {}
+    try {
+      origSetItem.call(st, key, val);
+    } catch (err) {
+      if (isQuotaExceededError(err)) {
+        handleQuotaExceeded(key, err);
+      }
+    }
   }
 
   function rawRemove(key) {
@@ -271,6 +402,53 @@
     return out;
   }
 
+  function mergeTimedMap(cMap, lMap) {
+    const out = {};
+    const cObj = cMap && typeof cMap === 'object' && !Array.isArray(cMap) ? cMap : null;
+    const lObj = lMap && typeof lMap === 'object' && !Array.isArray(lMap) ? lMap : null;
+    if (cObj) {
+      for (const [k, v] of Object.entries(cObj)) {
+        if (v !== undefined && v !== null) out[k] = v;
+      }
+    }
+    if (lObj) {
+      for (const [k, lv] of Object.entries(lObj)) {
+        if (lv === undefined || lv === null) continue;
+        const cv = out[k];
+        if (cv === undefined || cv === null) {
+          out[k] = lv;
+        } else {
+          const lAt = (typeof lv === 'object' && Number.isFinite(Number(lv.at))) ? Number(lv.at) : 0;
+          const cAt = (typeof cv === 'object' && Number.isFinite(Number(cv.at))) ? Number(cv.at) : 0;
+          if (lAt >= cAt) {
+            out[k] = lv;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function mergeExamHistory(cList, lList, maxLen) {
+    const limit = maxLen || 20;
+    const combined = [
+      ...(Array.isArray(lList) ? lList : []),
+      ...(Array.isArray(cList) ? cList : [])
+    ];
+    const byKey = new Map();
+    for (const item of combined) {
+      if (!item || typeof item !== 'object') continue;
+      const ts = Number(item.ts);
+      const dedupKey = Number.isFinite(ts) && ts > 0 ? `ts:${ts}` : `raw:${JSON.stringify(item)}`;
+      if (!byKey.has(dedupKey)) {
+        byKey.set(dedupKey, item);
+      }
+    }
+    const list = Array.from(byKey.values());
+    list.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+    return list.slice(0, limit);
+  }
+
   function mergeKeyValue(key, localRaw, cloudRaw) {
     if (localRaw === undefined || localRaw === null) return cloudRaw;
     if (cloudRaw === undefined || cloudRaw === null) return localRaw;
@@ -299,12 +477,18 @@
       return JSON.stringify(mergeObjectById(cv, lv));
     }
 
-    // 3. Gaoshu past exams: { done: {}, flagged: {} }
+    // 3. Gaoshu past exams: preserve unknown fields + orMap(done/flagged) + LWW(level)
     if (key === 'neu-calc-editorial-progress-v1') {
-      return JSON.stringify({
-        done: orMap(cv.done, lv.done),
-        flagged: orMap(cv.flagged, lv.flagged)
+      const cObj = cv && typeof cv === 'object' && !Array.isArray(cv) ? cv : {};
+      const lObj = lv && typeof lv === 'object' && !Array.isArray(lv) ? lv : {};
+      const merged = Object.assign({}, cObj, lObj, {
+        done: orMap(cObj.done, lObj.done),
+        flagged: orMap(cObj.flagged, lObj.flagged)
       });
+      if (cObj.level !== undefined || lObj.level !== undefined) {
+        merged.level = mergeTimedMap(cObj.level, lObj.level);
+      }
+      return JSON.stringify(merged);
     }
 
     // 4. C ch6-8 tutorial
@@ -318,36 +502,66 @@
       }));
     }
 
-    // 5. C past exams 105
+    // 5. C past exams 105: orMap(done/flagged) + LWW(level) + shallow newer fields
     if (key === 'c_final_past_exams_v1') {
-      return JSON.stringify(Object.assign({}, cv, lv, {
-        done: orMap(cv.done, lv.done)
-      }));
+      const cObj = cv && typeof cv === 'object' && !Array.isArray(cv) ? cv : {};
+      const lObj = lv && typeof lv === 'object' && !Array.isArray(lv) ? lv : {};
+      const merged = Object.assign({}, cObj, lObj, {
+        done: orMap(cObj.done, lObj.done)
+      });
+      if (cObj.flagged !== undefined || lObj.flagged !== undefined) {
+        merged.flagged = orMap(cObj.flagged, lObj.flagged);
+      }
+      if (cObj.level !== undefined || lObj.level !== undefined) {
+        merged.level = mergeTimedMap(cObj.level, lObj.level);
+      }
+      return JSON.stringify(merged);
     }
 
-    // 6. Xigai 728
+    // 6. Xigai 728: field-level LWW for progress[id] (including streak) + deduped/capped examHistory
     if (key === 'xigai_728_study_v1') {
-      const mergedProg = Object.assign({}, cv.progress || {});
-      for (const [id, lp] of Object.entries(lv.progress || {})) {
+      const cObj = cv && typeof cv === 'object' && !Array.isArray(cv) ? cv : {};
+      const lObj = lv && typeof lv === 'object' && !Array.isArray(lv) ? lv : {};
+      const mergedProg = Object.assign({}, cObj.progress || {});
+      for (const [id, lp] of Object.entries(lObj.progress || {})) {
         const cp = mergedProg[id];
         if (!cp) {
           mergedProg[id] = lp;
         } else {
-          const newer = (lp.last || 0) >= (cp.last || 0) ? lp : cp;
-          mergedProg[id] = Object.assign({}, newer, {
-            right: Math.max(cp.right || 0, lp.right || 0),
-            wrong: Math.max(cp.wrong || 0, lp.wrong || 0),
-            mastered: Boolean(cp.mastered || lp.mastered)
+          const lpLast = Number(lp && lp.last) || 0;
+          const cpLast = Number(cp && cp.last) || 0;
+          const newer = lpLast >= cpLast ? lp : cp;
+          const older = lpLast >= cpLast ? cp : lp;
+          const mergedItem = Object.assign({}, older, newer, {
+            right: Math.max((cp && cp.right) || 0, (lp && lp.right) || 0),
+            wrong: Math.max((cp && cp.wrong) || 0, (lp && lp.wrong) || 0),
+            mastered: Boolean((cp && cp.mastered) || (lp && lp.mastered))
           });
+          if (newer && newer.streak !== undefined && newer.streak !== null) {
+            mergedItem.streak = Number(newer.streak) || 0;
+          } else if (older && older.streak !== undefined && older.streak !== null) {
+            mergedItem.streak = Number(older.streak) || 0;
+          }
+          mergedProg[id] = mergedItem;
         }
       }
-      const sameDay = cv.todayDate && cv.todayDate === lv.todayDate;
-      return JSON.stringify(Object.assign({}, cv, lv, {
+      const cDate = String(cObj.todayDate || '');
+      const lDate = String(lObj.todayDate || '');
+      const sameDay = Boolean(cDate && cDate === lDate);
+      const nextDate = cDate > lDate ? cDate : (lDate || cDate);
+      const merged = Object.assign({}, cObj, lObj, {
         progress: mergedProg,
-        wrongIds: unionArray(cv.wrongIds, lv.wrongIds),
-        starIds: unionArray(cv.starIds, lv.starIds),
-        todayCount: sameDay ? Math.max(cv.todayCount || 0, lv.todayCount || 0) : (lv.todayDate >= (cv.todayDate || '') ? (lv.todayCount || 0) : (cv.todayCount || 0))
-      }));
+        wrongIds: unionArray(cObj.wrongIds, lObj.wrongIds),
+        starIds: unionArray(cObj.starIds, lObj.starIds),
+        todayCount: sameDay
+          ? Math.max(cObj.todayCount || 0, lObj.todayCount || 0)
+          : (lDate >= cDate ? (lObj.todayCount || 0) : (cObj.todayCount || 0))
+      });
+      if (nextDate) merged.todayDate = nextDate;
+      if (Array.isArray(cObj.examHistory) || Array.isArray(lObj.examHistory)) {
+        merged.examHistory = mergeExamHistory(cObj.examHistory, lObj.examHistory, 20);
+      }
+      return JSON.stringify(merged);
     }
 
     // 7. Academic English SM-2 progress map
@@ -573,8 +787,31 @@
       payload: snap,
       updated_at: nowIso
     });
-    if (body.length > CONFIG.maxPayloadBytes) {
-      throw new Error('存档体积超过云端上限（480 KB），请导出本地 JSON 备份');
+    const utf8Bytes = getUtf8ByteLength(body);
+    if (utf8Bytes > CONFIG.maxPayloadBytes) {
+      const kb = (utf8Bytes / 1024).toFixed(1);
+      const errMsg = `存档体积（${kb} KB）超过云端上限（480 KB），请精简超长笔记或导出本地 JSON 备份`;
+      if (!payloadLimitToastShown) {
+        payloadLimitToastShown = true;
+        try {
+          showSyncNoticeToast('payload-limit', errMsg, { level: 'danger', showBackupBtn: true });
+        } catch (_) {}
+      }
+      throw new Error(errMsg);
+    }
+    if (utf8Bytes >= CONFIG.warnPayloadBytes && !payloadWarnShown) {
+      payloadWarnShown = true;
+      const kb = (utf8Bytes / 1024).toFixed(0);
+      try {
+        showSyncNoticeToast(
+          'payload-warn',
+          `云同步存档已达 ${kb} KB（上限 480 KB），建议精简超长笔记或及时导出本地 JSON 备份`,
+          { level: 'warn', showBackupBtn: true }
+        );
+      } catch (_) {}
+    }
+    if (keepalive && utf8Bytes > CONFIG.keepaliveMaxBytes) {
+      return { skippedKeepalive: true, updatedAt: null, utf8Bytes };
     }
     await apiFetch(`/rest/v1/${CONFIG.table}?on_conflict=user_id`, {
       method: 'POST',
@@ -585,7 +822,7 @@
       },
       body
     });
-    return nowIso;
+    return { skippedKeepalive: false, updatedAt: nowIso, utf8Bytes };
   }
 
   async function register(rawUsername, password) {
@@ -622,7 +859,8 @@
       saveSession(session);
 
       const snap = captureLocalSnapshot();
-      const updatedAt = await upsertCloudRow(session, snap, false);
+      const upsertRes = await upsertCloudRow(session, snap, false);
+      const updatedAt = upsertRes.updatedAt;
       saveSyncMeta({
         ownerId: session.user_id,
         ownerName: session.username,
@@ -683,7 +921,8 @@
         changed = applySnapshotToLocal(finalSnap, false);
       }
 
-      const updatedAt = await upsertCloudRow(session, finalSnap, false);
+      const upsertRes = await upsertCloudRow(session, finalSnap, false);
+      const updatedAt = upsertRes.updatedAt;
       saveSyncMeta({
         ownerId: session.user_id,
         ownerName: session.username,
@@ -752,6 +991,7 @@
           const res = await syncNow();
           return Boolean(res && res.synced);
         }
+        const prevStatus = syncStatus;
         syncStatus = 'syncing';
         syncErrorMsg = '';
         emit('sync-start');
@@ -760,10 +1000,18 @@
           syncStatus = 'idle';
           return false;
         }
-        const updatedAt = await upsertCloudRow(session, snap, isKeepalive);
+        const upsertRes = await upsertCloudRow(session, snap, isKeepalive);
         if (clearEpoch !== epochAtStart) {
           return false;
         }
+        if (upsertRes && upsertRes.skippedKeepalive) {
+          // Exceeded 60 KiB safe keepalive limit: skip doomed keepalive request and preserve dirty=true for next open/return
+          saveSyncMeta({ dirty: true });
+          syncStatus = prevStatus === 'syncing' ? 'idle' : prevStatus;
+          emit('keepalive-skipped', { utf8Bytes: upsertRes.utf8Bytes });
+          return false;
+        }
+        const updatedAt = upsertRes.updatedAt;
         saveSyncMeta({
           ownerId: session.user_id,
           ownerName: session.username,
@@ -820,7 +1068,8 @@
             syncStatus = 'idle';
             return { synced: false, changed: false, aborted: true };
           }
-          updatedAt = await upsertCloudRow(session, merged, false);
+          const upsertRes = await upsertCloudRow(session, merged, false);
+          updatedAt = upsertRes.updatedAt;
         }
 
         if (clearEpoch !== epochAtStart) {
@@ -858,14 +1107,21 @@
     if (!getSession()) return;
     saveSyncMeta({ dirty: true });
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushNow(); }, 2200);
+    pushTimer = setTimeout(() => { pushNow(); }, CONFIG.pushDebounceMs);
   }
 
   /* ========================================================================
      Transparent localStorage Write Watcher (Zero Changes Needed in Subpages!)
      ======================================================================== */
   Storage.prototype.setItem = function (key, value) {
-    origSetItem.call(this, key, value);
+    try {
+      origSetItem.call(this, key, value);
+    } catch (err) {
+      if (isQuotaExceededError(err)) {
+        handleQuotaExceeded(key, err);
+      }
+      throw err;
+    }
     const st = getStorage();
     if (st && this === st && !isApplyingRemote && SYNC_KEY_SET.has(String(key))) {
       schedulePush();
@@ -985,7 +1241,7 @@
   }
 
   /* ========================================================================
-     Quiet Editorial Status Chip & Reload Toast on Subpages
+     Endfield Industrial Status Chip & FAB-Aware Toasts (3 Themes · WCAG AA)
      ======================================================================== */
   function isSubpage() {
     return Boolean(document.querySelector('.home-back'));
@@ -998,19 +1254,175 @@
     const style = document.createElement('style');
     style.id = 'sh-cloud-sync-style';
     style.textContent = `
-      .sh-sync-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:var(--muted,var(--text-muted,var(--text-2,#666)));text-decoration:none;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#DFDBD0);background:var(--surface,var(--card,#FAF9F5));white-space:nowrap;flex-shrink:0;line-height:1.4;cursor:pointer;transition:all .15s ease;}
-      .sh-sync-chip:hover{color:var(--accent,var(--primary,#C96442));border-color:var(--accent,var(--primary,#C96442));background:var(--accent-soft,var(--primary-soft,rgba(201,100,66,.1)));}
-      .sh-sync-dot{width:6px;height:6px;border-radius:99px;background:var(--muted,#888);display:inline-block;}
-      .sh-sync-chip.ok .sh-sync-dot{background:#2D6A4F;}
-      .sh-sync-chip.busy .sh-sync-dot{background:#C96442;}
-      .sh-sync-chip.err .sh-sync-dot{background:#AE3E30;}
-      .sh-reload-toast{position:fixed;right:20px;bottom:72px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#23221F;color:#FAF9F5;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.24);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
-      .sh-reload-toast button{border:none;background:#C96442;color:#FAF9F5;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;}
-      .sh-reload-toast button.dismiss{background:transparent;color:#BBB5AA;padding:4px 6px;}
+      .sh-sync-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#f3f1ea;text-decoration:none;padding:4px 10px;border-radius:0;border:1px solid #3a3d42;background:#17181a;white-space:nowrap;flex-shrink:0;line-height:1.4;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+      .sh-sync-chip:hover,.sh-sync-chip:focus-visible{color:#171819;border-color:#ffdb00;background:#ffdb00;outline:none;}
+      .sh-sync-chip:focus-visible{box-shadow:0 0 0 2px #17181a,0 0 0 4px #ffdb00;}
+      .sh-sync-dot{width:6px;height:6px;border-radius:0;background:#9ca3af;display:inline-block;flex-shrink:0;box-shadow:0 0 0 1px rgba(23,24,25,.35);}
+      .sh-sync-chip.ok .sh-sync-dot{background:#6fe3a5;}
+      .sh-sync-chip.busy .sh-sync-dot{background:#ffdb00;}
+      .sh-sync-chip.err .sh-sync-dot{background:#ff8f80;}
+      .sh-sync-toast-stack{position:fixed;right:20px;bottom:calc(var(--sh-toast-bottom,74px) + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(400px,calc(100vw - 32px));pointer-events:none;}
+      .sh-reload-toast,.sh-sync-toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:0;background:#17181a;color:#f6f3eb;border:1px solid #3a3d42;border-left:3px solid #ffdb00;box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:12.5px;line-height:1.45;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:100%;}
+      .sh-sync-toast--danger{border-left-color:#ff6b5b;}
+      .sh-sync-toast--warn{border-left-color:#ffdb00;}
+      .sh-reload-toast .sh-toast-msg,.sh-sync-toast .sh-toast-msg{flex:1 1 auto;min-width:0;color:#f6f3eb;}
+      .sh-reload-toast .sh-toast-actions,.sh-sync-toast .sh-toast-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;}
+      .sh-reload-toast button,.sh-sync-toast button{border:1px solid #ffdb00;background:#ffdb00;color:#171819;padding:4px 10px;border-radius:0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.3;transition:background .15s ease,color .15s ease,border-color .15s ease;}
+      .sh-reload-toast button:hover,.sh-sync-toast button:hover,.sh-reload-toast button:focus-visible,.sh-sync-toast button:focus-visible{background:#f4c800;border-color:#f4c800;color:#171819;outline:none;}
+      .sh-reload-toast button.dismiss,.sh-sync-toast button.dismiss{background:transparent;color:#d0ccc2;border-color:#3a3d42;padding:3px 7px;font-weight:600;}
+      .sh-reload-toast button.dismiss:hover,.sh-sync-toast button.dismiss:hover,.sh-reload-toast button.dismiss:focus-visible,.sh-sync-toast button.dismiss:focus-visible{background:#2a2d32;color:#ffffff;border-color:#ffdb00;}
       @media (max-width:720px){.sh-sync-chip .sh-sync-text-extra{display:none;}}
-      @media (max-width:640px){.sh-reload-toast{right:12px;bottom:62px;max-width:calc(100vw - 24px);}}
+      @media (max-width:640px){.sh-sync-toast-stack{right:12px;bottom:calc(var(--sh-toast-bottom,64px) + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);}.sh-reload-toast,.sh-sync-toast{flex-wrap:wrap;padding:9px 11px;font-size:12px;}}
     `;
-    document.head.appendChild(style);
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function computeToastBottomOffset() {
+    const isMobile = (global.innerWidth || 1024) <= 640;
+    let minBottom = isMobile ? 64 : 74;
+    try {
+      const vh = global.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 0;
+      const fab = document.getElementById('sh-fb-fab');
+      if (fab && vh > 0) {
+        const rect = fab.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < vh) {
+          const fabTopFromBottom = Math.ceil(vh - rect.top);
+          minBottom = Math.max(minBottom, fabTopFromBottom + 12);
+        }
+        // Account for CSS transition target immediately when #sh-fb-fab is lifted (e.g. vocab.html AudioDock open)
+        if (fab.classList && fab.classList.contains('sh-fb-fab--lifted')) {
+          const liftRaw = (fab.style && fab.style.getPropertyValue('--sh-fb-lift')) ||
+            (global.getComputedStyle ? global.getComputedStyle(fab).getPropertyValue('--sh-fb-lift') : '');
+          const liftPx = parseFloat(liftRaw);
+          const targetLift = Number.isFinite(liftPx) && liftPx > 0 ? liftPx : 96;
+          const fabH = Math.ceil(fab.offsetHeight || (rect && rect.height) || (isMobile ? 36 : 40));
+          minBottom = Math.max(minBottom, Math.ceil(targetLift + fabH + 12));
+        }
+      }
+      const dock = document.getElementById('audioDock');
+      if (dock && dock.classList.contains('open') && vh > 0) {
+        const rect = dock.getBoundingClientRect();
+        if (rect.height > 0 && rect.top < vh) {
+          const dockTopFromBottom = Math.ceil(vh - rect.top);
+          minBottom = Math.max(minBottom, dockTopFromBottom + 12);
+        }
+      }
+    } catch (_) {}
+    return minBottom;
+  }
+
+  function syncToastBottomOffset() {
+    const stack = document.getElementById('sh-sync-toast-stack');
+    if (!stack) return;
+    stack.style.setProperty('--sh-toast-bottom', `${computeToastBottomOffset()}px`);
+  }
+
+  function setupToastFabAvoidance() {
+    syncToastBottomOffset();
+    if (!toastResizeBound && typeof global.addEventListener === 'function') {
+      toastResizeBound = true;
+      global.addEventListener('resize', syncToastBottomOffset);
+    }
+    if (typeof MutationObserver === 'undefined') return;
+    if (toastAvoidanceObserver) {
+      toastAvoidanceObserver.disconnect();
+      toastAvoidanceObserver = null;
+    }
+    let settleTimer = null;
+    const scheduleSync = () => {
+      syncToastBottomOffset();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(syncToastBottomOffset, 220);
+    };
+    const obs = new MutationObserver(scheduleSync);
+    const fab = document.getElementById('sh-fb-fab');
+    if (fab) {
+      obs.observe(fab, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+    const dock = document.getElementById('audioDock');
+    if (dock) {
+      obs.observe(dock, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+    if (!fab && document.body) {
+      obs.observe(document.body, { childList: true });
+    }
+    toastAvoidanceObserver = obs;
+    setTimeout(() => {
+      syncToastBottomOffset();
+      const lateFab = document.getElementById('sh-fb-fab');
+      if (lateFab && toastAvoidanceObserver) {
+        try {
+          toastAvoidanceObserver.observe(lateFab, { attributes: true, attributeFilter: ['class', 'style'] });
+        } catch (_) {}
+      }
+    }, 150);
+  }
+
+  function cleanupToastStackIfEmpty() {
+    const stack = document.getElementById('sh-sync-toast-stack');
+    if (stack && stack.childElementCount === 0) {
+      stack.remove();
+      if (toastAvoidanceObserver) {
+        toastAvoidanceObserver.disconnect();
+        toastAvoidanceObserver = null;
+      }
+    }
+  }
+
+  function ensureToastStack() {
+    if (!document.body) return null;
+    ensureSubpageStyles();
+    let stack = document.getElementById('sh-sync-toast-stack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'sh-sync-toast-stack';
+      stack.className = 'sh-sync-toast-stack';
+      document.body.appendChild(stack);
+    }
+    setupToastFabAvoidance();
+    return stack;
+  }
+
+  function showSyncNoticeToast(toastKey, message, opts) {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const render = () => {
+      const stack = ensureToastStack();
+      if (!stack) return;
+      const domId = `sh-sync-toast-${toastKey}`;
+      const existing = document.getElementById(domId);
+      if (existing) existing.remove();
+
+      const level = o.level === 'danger' ? 'danger' : 'warn';
+      const div = document.createElement('div');
+      div.id = domId;
+      div.className = `sh-sync-toast sh-sync-toast--${level}`;
+      div.setAttribute('role', level === 'danger' ? 'alert' : 'status');
+      const prefix = level === 'danger' ? '⚠ ' : '▲ ';
+      div.innerHTML = `
+        <span class="sh-toast-msg">${prefix}${escapeSimple(message)}</span>
+        <span class="sh-toast-actions">
+          ${o.showBackupBtn ? '<button type="button" class="sh-toast-backup">导出备份</button>' : ''}
+          <button type="button" class="dismiss" aria-label="关闭">×</button>
+        </span>
+      `;
+      const backupBtn = div.querySelector('.sh-toast-backup');
+      if (backupBtn) {
+        backupBtn.addEventListener('click', () => {
+          try { downloadBackupFile(); } catch (_) {}
+        });
+      }
+      div.querySelector('.dismiss').addEventListener('click', () => {
+        div.remove();
+        cleanupToastStackIfEmpty();
+      });
+      stack.appendChild(div);
+      syncToastBottomOffset();
+    };
+    if (!document.body && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', render, { once: true });
+    } else {
+      render();
+    }
   }
 
   function updateSubpageChip() {
@@ -1045,18 +1457,261 @@
 
   function showSubpageReloadBanner() {
     if (document.getElementById('sh-reload-toast')) return;
-    ensureSubpageStyles();
+    const stack = ensureToastStack();
+    if (!stack) return;
     const div = document.createElement('div');
     div.id = 'sh-reload-toast';
     div.className = 'sh-reload-toast';
+    div.setAttribute('role', 'status');
     div.innerHTML = `
-      <span>✦ 已合并其他设备的云端新进度</span>
-      <button type="button" id="sh-reload-now">刷新显示</button>
-      <button type="button" class="dismiss" id="sh-reload-dismiss" aria-label="关闭">×</button>
+      <span class="sh-toast-msg">✦ 已合并其他设备的云端新进度</span>
+      <span class="sh-toast-actions">
+        <button type="button" id="sh-reload-now">刷新显示</button>
+        <button type="button" class="dismiss" id="sh-reload-dismiss" aria-label="关闭">×</button>
+      </span>
     `;
-    document.body.appendChild(div);
+    stack.appendChild(div);
+    syncToastBottomOffset();
     div.querySelector('#sh-reload-now').addEventListener('click', () => location.reload());
-    div.querySelector('#sh-reload-dismiss').addEventListener('click', () => div.remove());
+    div.querySelector('#sh-reload-dismiss').addEventListener('click', () => {
+      div.remove();
+      cleanupToastStackIfEmpty();
+    });
+  }
+
+  /* ========================================================================
+     Pure-Local Recent Study Store (studyhub_recent_v1 · Never Synced)
+     ======================================================================== */
+  function findRecentCatalogByPath(rawPath) {
+    const norm = String(rawPath || '').replace(/\\/g, '/').toLowerCase();
+    if (!norm) return null;
+    for (const item of RECENT_MATERIAL_CATALOG) {
+      if (norm.endsWith('/' + item.path) || norm === item.path || norm.endsWith('/' + item.path.toLowerCase())) {
+        return item;
+      }
+    }
+    return null;
+  }
+
+  function findRecentCatalogById(materialId) {
+    const id = String(materialId || '').trim();
+    if (!id) return null;
+    return RECENT_MATERIAL_CATALOG.find((item) => item.materialId === id) || null;
+  }
+
+  function countTruthyMap(obj) {
+    if (!obj || typeof obj !== 'object') return 0;
+    let n = 0;
+    for (const v of Object.values(obj)) {
+      if (v) n++;
+    }
+    return n;
+  }
+
+  function estimateMaterialPct(materialId) {
+    try {
+      if (materialId === 'gaoshu-formulas') {
+        const done = safeParse(rawGet('gaoshu_claude_mastered_v1'), []);
+        const custom = safeParse(rawGet('gaoshu_claude_custom_v1'), []);
+        const total = Math.max(1, 110 + (Array.isArray(custom) ? custom.length : 0));
+        return Math.min(100, Math.round(((Array.isArray(done) ? done.length : 0) / total) * 100));
+      }
+      if (materialId === 'gaoshu-series-course') {
+        const done = safeParse(rawGet('series_course_done_v1'), []);
+        return Math.min(100, Math.round(((Array.isArray(done) ? done.length : 0) / 9) * 100));
+      }
+      if (materialId === 'gaoshu-past-exams') {
+        const obj = safeParse(rawGet('neu-calc-editorial-progress-v1'), {});
+        return Math.min(100, Math.round((countTruthyMap(obj && obj.done) / 555) * 100));
+      }
+      if (materialId === 'clang-ch6-8-tutorial') {
+        const obj = safeParse(rawGet('neu_c_ch6_8_tutorial_v1'), {});
+        return Math.min(100, Math.round((countTruthyMap(obj && obj.done) / 9) * 100));
+      }
+      if (materialId === 'clang-past-exams') {
+        const obj = safeParse(rawGet('c_final_past_exams_v1'), {});
+        return Math.min(100, Math.round((countTruthyMap(obj && obj.done) / 105) * 100));
+      }
+      if (materialId === 'xigai-quiz-728') {
+        const obj = safeParse(rawGet('xigai_728_study_v1'), {});
+        const prog = obj && obj.progress && typeof obj.progress === 'object' ? obj.progress : {};
+        let mastered = 0;
+        for (const item of Object.values(prog)) {
+          if (item && item.mastered === true) mastered++;
+        }
+        return Math.min(100, Math.round((mastered / 728) * 100));
+      }
+      if (materialId === 'academic-english-vocab') {
+        const obj = safeParse(rawGet('ns_acad_eng_progress_v1'), {});
+        let known = 0;
+        if (obj && typeof obj === 'object') {
+          for (const item of Object.values(obj)) {
+            if (item && item.s === 'known') known++;
+          }
+        }
+        return Math.min(100, Math.round((known / 904) * 100));
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  function sanitizeRecentHref(rawHref, fallbackHref) {
+    const fb = String(fallbackHref || '').trim();
+    const s = String(rawHref || '').trim();
+    if (!s) return fb;
+    if (/^(?:javascript|data|vbscript):/i.test(s)) return fb;
+    // Strip file:// or http(s):// origin down to relative ./<materialPath><search><hash> when possible
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) {
+      try {
+        const u = new URL(s);
+        const cat = findRecentCatalogByPath(u.pathname);
+        if (cat) return `${cat.href}${u.search || ''}${u.hash || ''}`.slice(0, 220);
+      } catch (_) {}
+      return fb;
+    }
+    return s.slice(0, 220);
+  }
+
+  function normalizeRecentEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const catById = findRecentCatalogById(raw.materialId || raw.material_id);
+    const catByHref = !catById ? findRecentCatalogByPath(String(raw.href || '').split(/[?#]/)[0]) : null;
+    const cat = catById || catByHref;
+
+    const materialId = String(raw.materialId || raw.material_id || (cat && cat.materialId) || '').trim().slice(0, 80);
+    if (!materialId) return null;
+
+    const fallbackHref = cat ? cat.href : '';
+    const href = sanitizeRecentHref(raw.href, fallbackHref);
+    if (!href) return null;
+
+    const title = String(raw.title || (cat && cat.title) || materialId).trim().slice(0, 120);
+    const subjectId = String(raw.subjectId || raw.subject_id || (cat && cat.subjectId) || '').trim().slice(0, 60);
+    const sectionRef = String(raw.sectionRef || raw.section_ref || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+
+    let pct = 0;
+    if (raw.pct !== undefined && raw.pct !== null && raw.pct !== '' && Number.isFinite(Number(raw.pct))) {
+      pct = Math.max(0, Math.min(100, Math.round(Number(raw.pct))));
+    } else if (cat) {
+      pct = estimateMaterialPct(cat.materialId);
+    }
+
+    const rawTs = Number(raw.ts);
+    const ts = Number.isFinite(rawTs) && rawTs > 0 ? Math.floor(rawTs) : Date.now();
+
+    return {
+      materialId,
+      title,
+      subjectId,
+      sectionRef,
+      href,
+      pct,
+      ts
+    };
+  }
+
+  function getRecentStudies() {
+    const parsed = safeParse(rawGet(RECENT_STUDY_KEY), []);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of parsed) {
+      const norm = normalizeRecentEntry(item);
+      if (!norm || seen.has(norm.materialId)) continue;
+      seen.add(norm.materialId);
+      out.push(norm);
+    }
+    out.sort((a, b) => b.ts - a.ts);
+    return out.slice(0, RECENT_STUDY_MAX);
+  }
+
+  function recordRecentStudy(entry) {
+    const input = entry && typeof entry === 'object' ? entry : buildCurrentPageRecentEntry();
+    const norm = normalizeRecentEntry(input);
+    if (!norm) return getRecentStudies();
+
+    const existing = getRecentStudies();
+    const prev = existing.find((item) => item.materialId === norm.materialId);
+    if (!norm.sectionRef && prev && prev.sectionRef) {
+      norm.sectionRef = prev.sectionRef;
+    }
+
+    const filtered = existing.filter((item) => item.materialId !== norm.materialId);
+    const next = [norm, ...filtered];
+    next.sort((a, b) => b.ts - a.ts);
+    const capped = next.slice(0, RECENT_STUDY_MAX);
+    rawSet(RECENT_STUDY_KEY, JSON.stringify(capped));
+    try {
+      emit('recent-updated', { recent: capped });
+    } catch (_) {}
+    return capped;
+  }
+
+  function fallbackSectionRefForSubpage() {
+    try {
+      const selectors = [
+        '#study-sheet .paper-title',
+        '#lesson-sheet .paper-title',
+        '#mainContainer .paper-title',
+        '#problemStage .paper-title',
+        'article.lesson.active h1, article.lesson.active h2',
+        '.nav-tab.active',
+        '.mode-tab.active'
+      ];
+      for (const sel of selectors) {
+        const el = document.querySelector(sel);
+        if (el && el.textContent) {
+          const txt = String(el.textContent).replace(/\s+/g, ' ').trim();
+          if (txt) return txt.slice(0, 120);
+        }
+      }
+      const hash = String((global.location && global.location.hash) || '').replace(/^#/, '').trim();
+      if (hash) return decodeURIComponent(hash).slice(0, 80);
+    } catch (_) {}
+    return '';
+  }
+
+  function buildCurrentPageRecentEntry() {
+    const locPath = String((global.location && global.location.pathname) || '').replace(/\\/g, '/');
+    const cat = findRecentCatalogByPath(locPath);
+    if (!cat) return null;
+
+    let fbCtx = null;
+    try {
+      const fb = global.StudyHubFeedback;
+      if (fb && typeof fb.getContext === 'function') {
+        fbCtx = fb.getContext();
+      } else if (fb && typeof fb.extractCurrentContext === 'function') {
+        fbCtx = fb.extractCurrentContext();
+      }
+    } catch (_) {}
+
+    const search = String((global.location && global.location.search) || '').slice(0, 100);
+    const hash = String((global.location && global.location.hash) || '').slice(0, 100);
+    let href = `${cat.href}${search}${hash}`;
+    if (!search && !hash) {
+      const prev = getRecentStudies().find((item) => item.materialId === cat.materialId);
+      if (prev && prev.href && prev.href.startsWith(cat.href) && (prev.href.includes('?') || prev.href.includes('#'))) {
+        href = prev.href;
+      }
+    }
+    const sectionRef = (fbCtx && (fbCtx.sectionRef || fbCtx.section_ref)) || fallbackSectionRefForSubpage();
+
+    return {
+      materialId: cat.materialId,
+      title: (fbCtx && (fbCtx.title || fbCtx.material_title)) || cat.title,
+      subjectId: (fbCtx && (fbCtx.subjectId || fbCtx.subject_id)) || cat.subjectId,
+      sectionRef,
+      href,
+      pct: estimateMaterialPct(cat.materialId),
+      ts: Date.now()
+    };
+  }
+
+  function recordCurrentSubpageVisit() {
+    const entry = buildCurrentPageRecentEntry();
+    if (!entry) return null;
+    return recordRecentStudy(entry);
   }
 
   /* ========================================================================
@@ -1680,13 +2335,19 @@
     subpageChipEl = chip;
     updateSubpageChip();
 
+    // Auto-record recent visit for the 7 active material subpages (pure local, 0 KB cloud)
+    recordCurrentSubpageVisit();
+    // Re-capture sectionRef after sibling feedback-widget.js finishes mounting
+    setTimeout(recordCurrentSubpageVisit, 0);
+
     if (getSession()) {
       syncNow({ notifySubpageReload: true });
     }
   }
 
-  // Flush dirty progress cleanly on page hide / tab close (skip blind keepalive push when merge is required)
+  // Flush dirty progress cleanly on page hide / tab close (skip blind keepalive push when merge is required or >60 KiB)
   function flushOnExit() {
+    recordCurrentSubpageVisit();
     const meta = getSyncMeta();
     if (getSession() && meta.dirty && !meta.needsMergeBeforePush) {
       clearTimeout(pushTimer);
@@ -1695,10 +2356,28 @@
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) flushOnExit();
-    else sendHeartbeat().catch(() => {});
+    if (document.hidden) {
+      flushOnExit();
+    } else {
+      sendHeartbeat().catch(() => {});
+      const meta = getSyncMeta();
+      if (getSession() && meta.dirty) {
+        clearTimeout(pushTimer);
+        pushNow();
+      }
+    }
   });
   window.addEventListener('pagehide', flushOnExit);
+  window.addEventListener('hashchange', () => {
+    if (isSubpage()) recordCurrentSubpageVisit();
+  });
+  window.addEventListener('online', () => {
+    const meta = getSyncMeta();
+    if (getSession() && meta.dirty) {
+      clearTimeout(pushTimer);
+      pushNow();
+    }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSubpageIntegration);
@@ -1709,6 +2388,8 @@
   global.StudyHubSync = {
     CONFIG,
     SYNC_KEYS,
+    RECENT_STUDY_KEY,
+    getUtf8ByteLength,
     getSession,
     getSyncMeta,
     getStatus: () => ({ status: syncStatus, error: syncErrorMsg }),
@@ -1754,6 +2435,8 @@
     importSyncCode,
     clearLocalProgressOnly,
     clearLocalKeysOnly,
-    clearLocalKeyOnly
+    clearLocalKeyOnly,
+    recordRecentStudy,
+    getRecentStudies
   };
 })(window);
