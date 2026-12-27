@@ -104,7 +104,23 @@
     overflow-x: hidden;
   }
   button, input, select, textarea { font-family: inherit; }
-  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; box-shadow: 0 0 0 4px var(--yellow); }
+  [data-theme="dark"] :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 219, 0, 0.22); }
+  main:focus:not(:focus-visible), .modal-box:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+  ::placeholder { color: var(--text-3); opacity: 1; }
+
+  .skip-link {
+    position: fixed; top: -120px; left: 12px; z-index: 200;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 38px; padding: 8px 14px;
+    background: var(--yellow); color: var(--ink) !important;
+    border: 2px solid var(--ink); font-size: 13px; font-weight: 800;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible { top: 10px; outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--ink), 0 8px 20px rgba(0, 0, 0, 0.28); }
 
   /* Fixed Dark Endfield Topbar */
   .topbar {
@@ -112,10 +128,17 @@
     background: var(--topbar-bg); border-bottom: 1px solid var(--topbar-bd);
     color: var(--topbar-text);
   }
+  .topbar :focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; box-shadow: none; }
+  .topbar .home-back:focus-visible { outline: 2px solid #ffffff; outline-offset: -3px; box-shadow: none; }
   .topbar-inner {
     max-width: 1320px; margin: 0 auto; padding: 8px 16px;
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
+  .topbar-top-row { display: contents; }
+  .topbar-inner > .nav-tabs { order: 3; }
+  .topbar-top-row > .sh-crumb { order: 1; }
+  .topbar-top-row > .brand { order: 2; }
+  .topbar-top-row > .top-actions { order: 4; }
   .home-back {
     display: inline-flex; align-items: center; gap: 6px;
     min-height: 36px; height: 36px; padding: 0 13px;
@@ -173,6 +196,8 @@
     background-color: rgba(255, 219, 0, 0.14);
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     .sh-deeplink-hit { animation: none; }
   }
 
@@ -180,7 +205,8 @@
   .brand-mark {
     width: 3px; height: 22px; background: var(--yellow); flex-shrink: 0;
   }
-  .brand h1 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--topbar-text); letter-spacing: .01em; }
+  .brand h1,
+  .brand .brand-title { display: block; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--topbar-text); letter-spacing: .01em; }
   .brand-sub { font-size: 11px; color: var(--topbar-muted); display: flex; align-items: center; gap: 7px; margin-top: 1px; font-family: var(--font-mono); }
   .today-pill {
     display: inline-flex; align-items: center; gap: 3px;
@@ -322,7 +348,8 @@
     width: 100%; min-height: 36px; padding: 6px 38px 6px 10px; border: 1px solid var(--border-strong);
     border-radius: 0; background: var(--bg); color: var(--text); font-size: 13px;
   }
-  .search-wrap input:focus { outline: none; border-color: var(--text); }
+  .search-wrap input:focus:not(:focus-visible) { outline: none; }
+  .search-wrap input:focus { border-color: var(--text); }
   .search-clear { position: absolute; right: 0; top: 50%; transform: translateY(-50%); min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; font-size: 16px; display: none; align-items: center; justify-content: center; }
   select.ctrl, input[type="date"].ctrl {
     min-height: 36px; padding: 5.5px 8px; border: 1px solid var(--border-strong);
@@ -340,7 +367,8 @@
   .chip.chip-st.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
   [data-theme="dark"] .chip.chip-st.active { color: var(--ink); }
   .chip.chip-core { border-color: var(--border-strong); }
-  .chip-count { opacity: .78; font-size: 10.5px; margin-left: 3px; font-weight: 400; font-family: var(--font-mono); }
+  .chip-count { color: var(--text-3); font-size: 10.5px; margin-left: 3px; font-weight: 500; font-family: var(--font-mono); }
+  .chip.active .chip-count { color: inherit; opacity: .92; }
   .mode-mini {
     border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2);
     border-radius: 0; min-height: 30px; padding: 2px 9px; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: auto;
@@ -405,6 +433,8 @@
     background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 700;
   }
   .btn-primary:hover:not(:disabled) { filter: brightness(.94); border-color: var(--yellow); }
+  .btn-danger-solid { background: var(--bad); color: #ffffff; border-color: var(--bad); }
+  [data-theme="dark"] .btn-danger-solid { color: var(--ink); }
   .toggle-btn {
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
     border-radius: 0; min-height: 36px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
@@ -484,7 +514,8 @@
   @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   .fc-def-en { font-family: var(--font-serif); font-size: 14.5px; color: var(--text-2); margin-top: 6px; }
   .fc-note-box { margin-top: 11px; text-align: left; background: var(--surface-warm); border: 1px solid var(--border); border-radius: 0; padding: 8px 10px; }
-  .fc-note-box input { width: 100%; border: 0; background: transparent; color: var(--text); font-size: 12.5px; outline: none; }
+  .fc-note-box input { width: 100%; border: 0; background: transparent; color: var(--text); font-size: 12.5px; }
+  .fc-note-box input:focus:not(:focus-visible) { outline: none; }
   .fc-hint { text-align: center; font-size: 11.5px; color: var(--text-3); }
 
   .triage-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
@@ -545,7 +576,8 @@
 
   /* Spelling */
   .spell-input { width: 100%; max-width: 430px; margin: 0 auto; display: block; font-family: var(--font-serif); font-size: 24px; text-align: center; padding: 10px 14px; border: 2px solid var(--border-strong); border-radius: 0; background: var(--bg); color: var(--text); }
-  .spell-input:focus { outline: none; border-color: var(--text); }
+  .spell-input:focus:not(:focus-visible) { outline: none; }
+  .spell-input:focus { border-color: var(--text); }
   .skeleton-box { font-family: var(--font-mono); font-size: 17px; letter-spacing: 3px; color: var(--text-2); margin-bottom: 11px; }
   .diff-box { font-family: var(--font-mono); font-size: 21px; letter-spacing: 1px; margin: 10px 0; }
   .diff-ok { color: var(--ok); font-weight: 700; }
@@ -620,8 +652,9 @@
 
   @media (max-width: 960px) {
     .topbar-inner { padding: 8px 12px; gap: 7px 8px; }
+    .topbar-inner > .nav-tabs,
     .nav-tabs {
-      order: 3; margin-left: 0; width: 100%;
+      order: 5; margin-left: 0; width: 100%;
       overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
       border-top: 1px solid #26282c; padding-top: 4px;
     }
@@ -648,22 +681,36 @@
     .scene-eyebrow, .scene-tag { display: none; }
     .scene-title { font-size: 15.5px; }
   }
+  @media (max-width: 768px) {
+    .topbar-inner { padding: 4px 8px; gap: 4px; flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+    .topbar-top-row {
+      display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0;
+      overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
+      overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    }
+    .topbar-top-row::-webkit-scrollbar { display: none; }
+    .brand { display: none; }
+    .sh-crumb { flex-wrap: nowrap; flex-shrink: 0; max-width: none; }
+    .home-back { min-height: 36px; height: 36px; padding: 0 9px; font-size: 12px; gap: 4px; }
+    .sh-crumb-sep { padding: 0 4px; font-size: 11px; }
+    .sh-crumb-sub { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; }
+    .topbar .sh-sync-chip { min-height: 36px !important; height: 36px !important; padding: 0 8px !important; font-size: 11.5px !important; }
+    .sh-crumb > .sh-sync-chip { margin-left: 5px; }
+    .top-actions { flex-wrap: nowrap; flex-shrink: 0; max-width: none; margin-left: auto; gap: 3px; }
+    .topbar .icon-btn { min-height: 36px; min-width: 36px; padding: 0 7px; font-size: 11.5px; flex-shrink: 0; }
+    .topbar .icon-btn .btn-lbl-sm { display: none; }
+    .theme-switcher { flex-shrink: 0; }
+    .theme-btn { width: 36px; height: 36px; flex-shrink: 0; }
+    .nav-tabs {
+      order: 2; padding-top: 3px; gap: 2px;
+      overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    }
+    .nav-tab { min-height: 36px; padding: 5px 10px; font-size: 12.5px; flex-shrink: 0; }
+  }
   @media (max-width: 540px) {
     .container { padding: 10px 10px 110px; }
-    .topbar-inner { padding: 7px 10px; gap: 6px; }
-    .home-back { min-height: 36px; height: 36px; padding: 0 10px; font-size: 12px; }
-    .sh-crumb-sep { padding: 0 5px; }
-    .sh-crumb-sub { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; }
-    .sh-crumb > .sh-sync-chip { margin-left: 6px; }
-    .brand-sub { display: none; }
-    .brand h1 { font-size: 13px; }
-    .top-actions { gap: 3px; }
-    .topbar .icon-btn { min-height: 36px; min-width: 36px; padding: 0 7px; font-size: 11.5px; }
-    .topbar .icon-btn .btn-lbl-sm { display: none; }
-    .theme-btn { width: 36px; height: 36px; }
     .sprint-grid { grid-template-columns: 1fr; }
     .flashcard, .quiz-card { padding: 16px 12px; }
-    .nav-tab { min-height: 38px; padding: 6px 10px; font-size: 12.5px; }
     .rate-btn { padding: 10px 4px; }
     .rate-btn strong { font-size: 13px; }
     .rate-btn span { font-size: 10.5px; }
@@ -685,48 +732,51 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">跳过导航直达正文</a>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <nav class="sh-crumb" aria-label="页面路径">
-      <a class="home-back" href="../index.html" title="返回复习资料总站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>首页</a>
-      <span class="sh-crumb-sep" aria-hidden="true">/</span>
-      <a class="sh-crumb-sub" href="../index.html#subject/academic-english" title="返回学术英语学科资料列表">学术英语</a>
-    </nav>
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"></div>
-      <div>
-        <h1>学术英语 · 复习工作台</h1>
-        <div class="brand-sub">
-          <span>904 词 · 离线</span>
-          <span class="today-pill" id="todayPill">今日 0 / 50</span>
+    <div class="topbar-top-row">
+      <nav class="sh-crumb" aria-label="页面路径">
+        <a class="home-back" href="../index.html" title="返回复习资料总站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>首页</a>
+        <span class="sh-crumb-sep" aria-hidden="true">/</span>
+        <a class="sh-crumb-sub" href="../index.html#subject/academic-english" title="返回学术英语学科资料列表">学术英语</a>
+      </nav>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <span class="brand-title">学术英语 · 复习工作台</span>
+          <div class="brand-sub">
+            <span>904 词 · 离线</span>
+            <span class="today-pill" id="todayPill">今日 0 / 50</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="cmdBtn" title="全局闪电查词 (Ctrl+K 或 /)" aria-label="全局闪电查词" aria-haspopup="dialog" aria-controls="cmdModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="btn-lbl-sm">查词</span></button>
+        <button type="button" class="icon-btn" id="listenLaunchBtn" title="磨耳朵自动连播当前筛选词表" aria-label="磨耳朵自动连播" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6"/><rect x="17" y="14" width="4" height="6"/></svg><span class="btn-lbl-sm">连播</span></button>
+        <button type="button" class="icon-btn" id="accentBtn" title="切换英音/美音" aria-label="切换英音或美音，当前英音">英音</button>
+        <button type="button" class="icon-btn" id="rateBtn" title="切换朗读语速" aria-label="切换朗读语速，当前 1.0 倍速">1.0x</button>
+        <button type="button" class="icon-btn" id="sfxBtn" title="开启/关闭微音效" aria-label="音效开关" aria-pressed="true"></button>
+        <button type="button" class="icon-btn" id="helpBtn" title="快捷键帮助 (?)" aria-label="快捷键帮助" aria-haspopup="dialog" aria-controls="helpModal">?</button>
+        <div class="theme-switcher" role="group" aria-label="界面主题">
+          <button class="theme-btn" type="button" data-set-theme="light" title="浅色主题" aria-label="浅色主题" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+          <button class="theme-btn" type="button" data-set-theme="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="theme-btn" type="button" data-set-theme="dark" title="深色主题" aria-label="深色主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
         </div>
       </div>
     </div>
 
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-view="browse">词表</button>
-      <button class="nav-tab" data-view="triage">速筛</button>
-      <button class="nav-tab" data-view="flash">闪卡 <span class="tab-badge" id="dueBadge" style="display:none">0</span></button>
-      <button class="nav-tab" data-view="quiz">刷题</button>
-      <button class="nav-tab" data-view="spell">听写</button>
-      <button class="nav-tab" data-view="exam">模考</button>
-      <button class="nav-tab" data-view="dash">看板</button>
+    <nav class="nav-tabs" role="tablist" aria-label="学习模式切换">
+      <button type="button" class="nav-tab active" data-view="browse" role="tab" aria-selected="true" aria-controls="view-browse">词表</button>
+      <button type="button" class="nav-tab" data-view="triage" role="tab" aria-selected="false" aria-controls="view-triage">速筛</button>
+      <button type="button" class="nav-tab" data-view="flash" role="tab" aria-selected="false" aria-controls="view-flash">闪卡 <span class="tab-badge" id="dueBadge" style="display:none">0</span></button>
+      <button type="button" class="nav-tab" data-view="quiz" role="tab" aria-selected="false" aria-controls="view-quiz">刷题</button>
+      <button type="button" class="nav-tab" data-view="spell" role="tab" aria-selected="false" aria-controls="view-spell">听写</button>
+      <button type="button" class="nav-tab" data-view="exam" role="tab" aria-selected="false" aria-controls="view-exam">模考</button>
+      <button type="button" class="nav-tab" data-view="dash" role="tab" aria-selected="false" aria-controls="view-dash">看板</button>
     </nav>
-
-    <div class="top-actions">
-      <button class="icon-btn" id="cmdBtn" title="全局闪电查词 (Ctrl+K 或 /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="btn-lbl-sm">查词</span></button>
-      <button class="icon-btn" id="listenLaunchBtn" title="磨耳朵自动连播当前筛选词表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6"/><rect x="17" y="14" width="4" height="6"/></svg><span class="btn-lbl-sm">连播</span></button>
-      <button class="icon-btn" id="accentBtn" title="切换英音/美音">英音</button>
-      <button class="icon-btn" id="rateBtn" title="切换朗读语速">1.0x</button>
-      <button class="icon-btn" id="sfxBtn" title="开启/关闭微音效" aria-label="音效开关"></button>
-      <button class="icon-btn" id="helpBtn" title="快捷键帮助 (?)">?</button>
-      <div class="theme-switcher" role="group" aria-label="界面主题">
-        <button class="theme-btn" type="button" data-set-theme="light" title="浅色主题" aria-label="浅色主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
-        <button class="theme-btn" type="button" data-set-theme="eye" title="护眼主题" aria-label="护眼主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <button class="theme-btn" type="button" data-set-theme="dark" title="深色主题" aria-label="深色主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -738,27 +788,27 @@
   <div class="scene-ribbon-inner">
     <div class="scene-ribbon-body">
       <div class="scene-eyebrow">ACADEMIC ENGLISH · 904 LEXICON</div>
-      <h2 class="scene-title">新时代大学生学术英语 · 高效复习工作台</h2>
+      <h1 class="scene-title">新时代大学生学术英语 · 高效复习工作台</h1>
       <div class="scene-desc">AWL 学术核心词 · 同根词族与形近防混 · SM-2 间隔重复与全真模考</div>
     </div>
     <div class="scene-tag">SCENE <b>06</b> / 雨林温室</div>
   </div>
 </section>
 
-<main class="container">
+<main class="container" id="mainContent" tabindex="-1">
   <div class="scope-bar" id="scopeBar" style="display:none">
     <div class="scope-tags" id="scopeTags"></div>
-    <button class="btn" id="toggleFilterBtn" type="button">调整范围 ▾</button>
+    <button class="btn" id="toggleFilterBtn" type="button" aria-expanded="false" aria-controls="filterPanel">调整范围 ▾</button>
   </div>
 
-  <section class="filter-panel" id="filterPanel">
+  <section class="filter-panel" id="filterPanel" aria-label="词表筛选">
     <div class="filter-row">
       <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="搜索英文、中文、英文释义、笔记或页码（按 / 可全局查词）">
+        <input id="searchInput" type="search" aria-label="搜索英文、中文、释义、笔记或页码" placeholder="搜索英文、中文、英文释义、笔记或页码（按 / 可全局查词）">
         <button class="search-clear" id="searchClear" type="button" title="清空" aria-label="清空搜索">×</button>
       </div>
       <div class="ms-wrap" id="passageMsWrap">
-        <button class="ms-btn" id="passageMsBtn" type="button">具体篇章（可多选）▾</button>
+        <button class="ms-btn" id="passageMsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="passageMsPop">具体篇章（可多选）▾</button>
         <div class="ms-pop" id="passageMsPop">
           <div class="ms-pop-head"><span>勾选要复习的篇章</span><button class="btn" id="passageMsClear" type="button">清空篇章</button></div>
           <div class="ms-pop-list" id="passageMsList"></div>
@@ -770,30 +820,30 @@
       <div class="filter-meta">
         <span>匹配 <b id="matchCount">0</b> 条</span>
         <button class="btn" id="resetFilterBtn" type="button">重置</button>
-        <button class="btn" id="collapseFilterBtn" type="button" style="display:none;">收起 ▴</button>
+        <button class="btn" id="collapseFilterBtn" type="button" aria-expanded="true" aria-controls="filterPanel" style="display:none;">收起 ▴</button>
       </div>
     </div>
     <div class="filter-row">
-      <span class="frow-lbl">单元</span><div class="chip-group" id="unitChips"></div>
-      <span class="v-sep"></span>
-      <span class="frow-lbl" style="min-width:auto;">板块</span><div class="chip-group" id="kindChips"></div>
+      <span class="frow-lbl">单元</span><div class="chip-group" id="unitChips" role="group" aria-label="按单元筛选"></div>
+      <span class="v-sep" aria-hidden="true"></span>
+      <span class="frow-lbl" style="min-width:auto;">板块</span><div class="chip-group" id="kindChips" role="group" aria-label="按板块筛选"></div>
     </div>
     <div class="filter-row">
-      <span class="frow-lbl">标签</span><div class="chip-group" id="tagChips"></div>
-      <button class="mode-mini" id="tagLogicBtn" title="多选标签时的组合方式">多选逻辑：任一满足 (OR)</button>
+      <span class="frow-lbl">标签</span><div class="chip-group" id="tagChips" role="group" aria-label="按标签筛选"></div>
+      <button type="button" class="mode-mini" id="tagLogicBtn" aria-pressed="false" title="多选标签时的组合方式">多选逻辑：任一满足 (OR)</button>
     </div>
     <div class="filter-row">
-      <span class="frow-lbl">状态</span><div class="chip-group" id="statusChips"></div>
+      <span class="frow-lbl">状态</span><div class="chip-group" id="statusChips" role="group" aria-label="按掌握状态筛选"></div>
     </div>
   </section>
 
-  <section id="view-browse"></section>
-  <section id="view-triage" style="display:none"></section>
-  <section id="view-flash" style="display:none"></section>
-  <section id="view-quiz" style="display:none"></section>
-  <section id="view-spell" style="display:none"></section>
-  <section id="view-exam" style="display:none"></section>
-  <section id="view-dash" style="display:none"></section>
+  <section id="view-browse" role="tabpanel" aria-label="词表"></section>
+  <section id="view-triage" role="tabpanel" aria-label="速筛" style="display:none"></section>
+  <section id="view-flash" role="tabpanel" aria-label="闪卡" style="display:none"></section>
+  <section id="view-quiz" role="tabpanel" aria-label="刷题" style="display:none"></section>
+  <section id="view-spell" role="tabpanel" aria-label="听写" style="display:none"></section>
+  <section id="view-exam" role="tabpanel" aria-label="模考" style="display:none"></section>
+  <section id="view-dash" role="tabpanel" aria-label="看板" style="display:none"></section>
 </main>
 
 <!-- Floating Audio Playlist Dock -->
@@ -806,9 +856,9 @@
     <button class="btn" id="adPrevBtn" type="button" aria-label="上一词">⏮</button>
     <button class="btn btn-primary" id="adPlayBtn" type="button">⏸ 暂停</button>
     <button class="btn" id="adNextBtn" type="button" aria-label="下一词">⏭</button>
-    <button class="toggle-btn" id="adBiBtn" type="button" title="英文后自动朗读中文释义">英+中</button>
+    <button class="toggle-btn" id="adBiBtn" type="button" aria-pressed="false" title="英文后自动朗读中文释义">英+中</button>
     <button class="toggle-btn" id="adRepBtn" type="button" title="每个英文词朗读遍数">英×1</button>
-    <button class="toggle-btn" id="adShufBtn" type="button" title="随机连播" aria-label="随机连播">🔀</button>
+    <button class="toggle-btn" id="adShufBtn" type="button" aria-pressed="false" title="随机连播" aria-label="随机连播">🔀</button>
     <button class="icon-btn" id="adCloseBtn" type="button" title="关闭播放器" aria-label="关闭播放器">×</button>
   </div>
 </div>
@@ -1534,13 +1584,25 @@
     try { localStorage.setItem(SHARED_THEME_KEY, t); } catch {}
     applyTheme();
   }
-  function applyAccent() { document.getElementById('accentBtn').textContent = prefs.accent === 'en-GB' ? '英音' : '美音'; }
-  function applyRate() { document.getElementById('rateBtn').textContent = (prefs.speechRate || 1.0).toFixed(1) + 'x'; }
+  function applyAccent() {
+    const btn = document.getElementById('accentBtn');
+    const lbl = prefs.accent === 'en-GB' ? '英音' : '美音';
+    btn.textContent = lbl;
+    btn.setAttribute('aria-label', '切换英音或美音，当前' + lbl);
+  }
+  function applyRate() {
+    const btn = document.getElementById('rateBtn');
+    const txt = (prefs.speechRate || 1.0).toFixed(1) + 'x';
+    btn.textContent = txt;
+    btn.setAttribute('aria-label', '切换朗读语速，当前 ' + txt);
+  }
   function applySfx() {
     const btn = document.getElementById('sfxBtn');
+    btn.setAttribute('aria-pressed', prefs.sfx ? 'true' : 'false');
+    btn.setAttribute('aria-label', prefs.sfx ? '微音效已开启，点击静音' : '微音效已静音，点击开启');
     btn.innerHTML = prefs.sfx
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
   }
 
   document.querySelectorAll('[data-set-theme]').forEach(btn => {
@@ -1609,7 +1671,11 @@
     const idx = modalStack.indexOf(modalEl);
     if (idx >= 0) modalStack.splice(idx, 1);
     if (options.restoreFocus !== false) {
-      const target = options.restoreEl || trigger;
+      let target = options.restoreEl || trigger;
+      if (!target || target === document.body || !target.isConnected) {
+        if (modalEl === helpModal) target = document.getElementById('helpBtn');
+        else if (modalEl === cmdModal) target = document.getElementById('cmdBtn');
+      }
       if (target && target.isConnected && typeof target.focus === 'function') {
         target.focus({ preventScroll: true });
       }
@@ -1665,17 +1731,21 @@
       renderRelationChips(it) +
       '<div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);align-items:center;flex-wrap:wrap;">' +
         '<span style="font-size:12px;color:var(--text-2);">标记：</span>' +
-        '<button type="button" class="st-btn s-known ' + (pr.s==='known'?'on':'') + '" data-pkst="known">会</button>' +
-        '<button type="button" class="st-btn s-fuzzy ' + (pr.s==='fuzzy'?'on':'') + '" data-pkst="fuzzy">糊</button>' +
-        '<button type="button" class="st-btn s-hard ' + (pr.s==='hard'?'on':'') + '" data-pkst="hard">难</button>' +
-        '<button type="button" class="st-btn s-star ' + (pr.star?'on':'') + '" id="pkStar" aria-label="收藏词条">★</button>' +
+        '<button type="button" class="st-btn s-known ' + (pr.s==='known'?'on':'') + '" data-pkst="known" aria-pressed="' + (pr.s==='known'?'true':'false') + '">会</button>' +
+        '<button type="button" class="st-btn s-fuzzy ' + (pr.s==='fuzzy'?'on':'') + '" data-pkst="fuzzy" aria-pressed="' + (pr.s==='fuzzy'?'true':'false') + '">糊</button>' +
+        '<button type="button" class="st-btn s-hard ' + (pr.s==='hard'?'on':'') + '" data-pkst="hard" aria-pressed="' + (pr.s==='hard'?'true':'false') + '">难</button>' +
+        '<button type="button" class="st-btn s-star ' + (pr.star?'on':'') + '" id="pkStar" aria-label="收藏词条" aria-pressed="' + (pr.star?'true':'false') + '">★</button>' +
         '<button type="button" class="btn" id="pkClose" style="margin-left:auto;">关闭</button>' +
       '</div>';
     const initialEl = refocusSel ? document.querySelector('#peekBody ' + refocusSel) : document.getElementById('peekSpeak');
     openModal(peekModal, { triggerEl: triggerEl || undefined, initialFocusEl: initialEl });
     document.getElementById('peekSpeak').onclick = () => speak(it.w);
     document.getElementById('pkClose').onclick = () => closeModal(peekModal);
-    document.getElementById('pkStar').onclick = e => { e.target.classList.toggle('on', toggleStar(it.key)); };
+    document.getElementById('pkStar').onclick = e => {
+      const starred = toggleStar(it.key);
+      e.currentTarget.classList.toggle('on', starred);
+      e.currentTarget.setAttribute('aria-pressed', starred ? 'true' : 'false');
+    };
     document.getElementById('peekBody').querySelectorAll('[data-pkst]').forEach(b => b.onclick = () => {
       const st = b.dataset.pkst;
       setStatus(it.key, st);
@@ -1733,6 +1803,7 @@
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     player.playing = false; player.active = false;
     document.getElementById('audioDock').classList.remove('open');
+    document.getElementById('listenLaunchBtn')?.setAttribute('aria-pressed', 'false');
   }
   function pauseAudioPlayer() {
     clearTimeout(player.timer);
@@ -1776,15 +1847,23 @@
   }
   function renderAudioBar() {
     const dock = document.getElementById('audioDock');
-    if (!player.active || !player.list.length) { dock.classList.remove('open'); return; }
+    const launchBtn = document.getElementById('listenLaunchBtn');
+    if (!player.active || !player.list.length) {
+      dock.classList.remove('open');
+      launchBtn?.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    launchBtn?.setAttribute('aria-pressed', 'true');
     const it = player.list[player.idx] || player.list[0];
     document.getElementById('adWord').textContent = it.w;
     document.getElementById('adMeta').textContent = (it.ipa ? it.ipa + ' · ' : '') + (it.pos ? it.pos + ' ' : '') + it.zh;
     document.getElementById('adCount').textContent = (player.idx + 1) + ' / ' + player.list.length;
     document.getElementById('adPlayBtn').textContent = player.playing ? '⏸ 暂停' : '▶ 继续';
     document.getElementById('adBiBtn').classList.toggle('active', prefs.listenBilingual);
+    document.getElementById('adBiBtn').setAttribute('aria-pressed', prefs.listenBilingual ? 'true' : 'false');
     document.getElementById('adRepBtn').textContent = '英×' + (prefs.listenRepeat || 1);
     document.getElementById('adShufBtn').classList.toggle('active', prefs.listenShuffle);
+    document.getElementById('adShufBtn').setAttribute('aria-pressed', prefs.listenShuffle ? 'true' : 'false');
     dock.classList.add('open');
     // Notify feedback-widget.js AudioDock avoidance after final height is painted
     requestAnimationFrame(() => {
@@ -1835,10 +1914,11 @@
   function renderUnitChips() {
     const el = document.getElementById('unitChips');
     el.innerHTML =
-      '<button class="chip chip-u ' + (state.units.size === 0 ? 'active' : '') + '" data-u="all">全部</button>' +
+      '<button type="button" class="chip chip-u ' + (state.units.size === 0 ? 'active' : '') + '" data-u="all" aria-pressed="' + (state.units.size === 0 ? 'true' : 'false') + '">全部</button>' +
       DATA.stats.byUnit.map(u => {
         const id = String(u.unit);
-        return '<button class="chip chip-u ' + (state.units.has(id) ? 'active' : '') + '" data-u="' + id + '" title="Unit ' + u.unit + ' · ' + esc(u.theme) + ' (' + u.entryCount + '词)">U' + u.unit + '</button>';
+        const on = state.units.has(id);
+        return '<button type="button" class="chip chip-u ' + (on ? 'active' : '') + '" data-u="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="Unit ' + u.unit + ' · ' + esc(u.theme) + ' (' + u.entryCount + '词)">U' + u.unit + '</button>';
       }).join('');
     el.querySelectorAll('.chip').forEach(btn => btn.onclick = () => {
       if (btn.dataset.u === 'all') state.units.clear(); else toggleSet(state.units, btn.dataset.u);
@@ -1855,8 +1935,11 @@
   function renderKindChips() {
     const el = document.getElementById('kindChips');
     el.innerHTML =
-      '<button class="chip chip-u ' + (state.kinds.size === 0 ? 'active' : '') + '" data-k="all">全部</button>' +
-      KINDS.map(k => '<button class="chip chip-u ' + (state.kinds.has(k.id) ? 'active' : '') + '" data-k="' + k.id + '">' + k.label + '</button>').join('');
+      '<button type="button" class="chip chip-u ' + (state.kinds.size === 0 ? 'active' : '') + '" data-k="all" aria-pressed="' + (state.kinds.size === 0 ? 'true' : 'false') + '">全部</button>' +
+      KINDS.map(k => {
+        const on = state.kinds.has(k.id);
+        return '<button type="button" class="chip chip-u ' + (on ? 'active' : '') + '" data-k="' + k.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + k.label + '</button>';
+      }).join('');
     el.querySelectorAll('.chip').forEach(btn => btn.onclick = () => {
       if (btn.dataset.k === 'all') state.kinds.clear(); else toggleSet(state.kinds, btn.dataset.k);
       if (state.kinds.size) {
@@ -1872,22 +1955,29 @@
   function renderTagChips() {
     const el = document.getElementById('tagChips');
     el.innerHTML =
-      '<button class="chip ' + (state.tags.size === 0 ? 'active' : '') + '" data-tag="all">全部<span class="chip-count">' + DATA.stats.totalEntries + '</span></button>' +
-      TAGS.map(t => '<button class="chip ' + (t.cls || '') + ' ' + (state.tags.has(t.id) ? 'active' : '') + '" data-tag="' + t.id + '">' + t.label + '<span class="chip-count">' + t.cnt + '</span></button>').join('');
+      '<button type="button" class="chip ' + (state.tags.size === 0 ? 'active' : '') + '" data-tag="all" aria-pressed="' + (state.tags.size === 0 ? 'true' : 'false') + '">全部<span class="chip-count">' + DATA.stats.totalEntries + '</span></button>' +
+      TAGS.map(t => {
+        const on = state.tags.has(t.id);
+        return '<button type="button" class="chip ' + (t.cls || '') + ' ' + (on ? 'active' : '') + '" data-tag="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t.label + '<span class="chip-count">' + t.cnt + '</span></button>';
+      }).join('');
     el.querySelectorAll('.chip').forEach(btn => btn.onclick = () => {
       if (btn.dataset.tag === 'all') state.tags.clear(); else toggleSet(state.tags, btn.dataset.tag);
       state.browsePage = 1; renderTagChips(); onFilterChange();
     });
     const lb = document.getElementById('tagLogicBtn');
     lb.classList.toggle('and-on', state.tagLogic === 'and');
+    lb.setAttribute('aria-pressed', state.tagLogic === 'and' ? 'true' : 'false');
     lb.textContent = state.tagLogic === 'and' ? '多选逻辑：同时满足 (AND)' : '多选逻辑：任一满足 (OR)';
   }
 
   function renderStatusChips() {
     const el = document.getElementById('statusChips');
     el.innerHTML =
-      '<button class="chip chip-st ' + (state.statuses.size === 0 ? 'active' : '') + '" data-st="all">全部状态</button>' +
-      STATUSES.map(s => '<button class="chip chip-st ' + (state.statuses.has(s.id) ? 'active' : '') + '" data-st="' + s.id + '">' + s.label + '</button>').join('');
+      '<button type="button" class="chip chip-st ' + (state.statuses.size === 0 ? 'active' : '') + '" data-st="all" aria-pressed="' + (state.statuses.size === 0 ? 'true' : 'false') + '">全部状态</button>' +
+      STATUSES.map(s => {
+        const on = state.statuses.has(s.id);
+        return '<button type="button" class="chip chip-st ' + (on ? 'active' : '') + '" data-st="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.label + '</button>';
+      }).join('');
     el.querySelectorAll('.chip').forEach(btn => btn.onclick = () => {
       if (btn.dataset.st === 'all') state.statuses.clear(); else toggleSet(state.statuses, btn.dataset.st);
       state.browsePage = 1; renderStatusChips(); onFilterChange();
@@ -1917,9 +2007,19 @@
     else { btn.textContent = '具体篇章（可多选）▾'; btn.classList.remove('has-sel'); }
   }
   const passagePop = document.getElementById('passageMsPop');
-  document.getElementById('passageMsBtn').onclick = e => { e.stopPropagation(); passagePop.classList.toggle('open'); };
+  const passageMsBtn = document.getElementById('passageMsBtn');
+  passageMsBtn.onclick = e => {
+    e.stopPropagation();
+    const isOpen = passagePop.classList.toggle('open');
+    passageMsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  };
   document.getElementById('passageMsClear').onclick = e => { e.stopPropagation(); state.passages.clear(); state.browsePage = 1; renderPassagePopover(); onFilterChange(); };
-  document.addEventListener('click', e => { if (!document.getElementById('passageMsWrap').contains(e.target)) passagePop.classList.remove('open'); });
+  document.addEventListener('click', e => {
+    if (!document.getElementById('passageMsWrap').contains(e.target)) {
+      passagePop.classList.remove('open');
+      passageMsBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
   document.getElementById('tagLogicBtn').onclick = () => { state.tagLogic = state.tagLogic === 'or' ? 'and' : 'or'; state.browsePage = 1; renderTagChips(); onFilterChange(); };
 
   function updateScopeChrome() {
@@ -1930,8 +2030,10 @@
     if (state.view === 'dash' || (state.view === 'exam' && ex.phase === 'running')) {
       filterPanel.style.display = 'none'; scopeBar.style.display = 'none'; return;
     }
+    const toggleBtn = document.getElementById('toggleFilterBtn');
     if (isFocus && !state.filterExpandedInFocus) {
       filterPanel.style.display = 'none'; scopeBar.style.display = 'flex';
+      toggleBtn?.setAttribute('aria-expanded', 'false');
       const parts = [];
       parts.push(state.units.size === 0 ? 'Unit 1–8' : [...state.units].sort((a,b)=>a-b).map(u => 'U' + u).join(', '));
       if (state.kinds.size) parts.push([...state.kinds].join(' + '));
@@ -1949,6 +2051,7 @@
         '<span>共 <b>' + poolForCnt.length + '</b> 词</span>';
     } else {
       filterPanel.style.display = 'block'; scopeBar.style.display = 'none';
+      toggleBtn?.setAttribute('aria-expanded', 'true');
       collapseBtn.style.display = isFocus ? 'inline-flex' : 'none';
     }
   }
@@ -1987,7 +2090,11 @@
   function switchView(v) {
     state.view = v;
     state.filterExpandedInFocus = false;
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      const on = b.dataset.view === v;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
     VIEWS.forEach(k => document.getElementById('view-' + k).style.display = k === v ? 'block' : 'none');
     document.getElementById('matchCount').textContent = getFiltered().length;
     updateScopeChrome();
@@ -2043,24 +2150,24 @@
     const slice = items.slice(start, start + pageSize);
 
     let html = '<div class="browse-toolbar">' +
-      '<button class="toggle-btn ' + (state.hideZh ? 'active' : '') + '" id="tHideZh">' + (state.hideZh ? '🙈 已遮中文' : '👁 遮中文') + '</button>' +
-      '<button class="toggle-btn ' + (state.hideEn ? 'active' : '') + '" id="tHideEn">' + (state.hideEn ? '🙈 已遮英文' : '👁 遮英文') + '</button>' +
-      '<button class="toggle-btn ' + (state.hideDef ? 'active' : '') + '" id="tHideDef">' + (state.hideDef ? '🙈 已遮英释' : '👁 遮英释') + '</button>' +
-      '<button class="toggle-btn" id="browseListenBtn">🎧 磨耳朵连播本列表</button>' +
-      '<select class="ctrl" id="sortSelect" style="margin-left:auto;">' +
+      '<button type="button" class="toggle-btn ' + (state.hideZh ? 'active' : '') + '" id="tHideZh" aria-pressed="' + (state.hideZh ? 'true' : 'false') + '">' + (state.hideZh ? '🙈 已遮中文' : '👁 遮中文') + '</button>' +
+      '<button type="button" class="toggle-btn ' + (state.hideEn ? 'active' : '') + '" id="tHideEn" aria-pressed="' + (state.hideEn ? 'true' : 'false') + '">' + (state.hideEn ? '🙈 已遮英文' : '👁 遮英文') + '</button>' +
+      '<button type="button" class="toggle-btn ' + (state.hideDef ? 'active' : '') + '" id="tHideDef" aria-pressed="' + (state.hideDef ? 'true' : 'false') + '">' + (state.hideDef ? '🙈 已遮英释' : '👁 遮英释') + '</button>' +
+      '<button type="button" class="toggle-btn" id="browseListenBtn">🎧 磨耳朵连播本列表</button>' +
+      '<select class="ctrl" id="sortSelect" aria-label="词表排序方式" style="margin-left:auto;">' +
         '<option value="book" ' + (state.sort==='book'?'selected':'') + '>排序：教材顺序</option>' +
         '<option value="priority" ' + (state.sort==='priority'?'selected':'') + '>排序：考试权重 (AWL→▲→★)</option>' +
         '<option value="alpha" ' + (state.sort==='alpha'?'selected':'') + '>排序：字母 A–Z</option>' +
         '<option value="random" ' + (state.sort==='random'?'selected':'') + '>排序：随机打乱</option>' +
         '<option value="wrong" ' + (state.sort==='wrong'?'selected':'') + '>排序：错题最多</option>' +
       '</select>' +
-      (state.sort === 'random' ? '<button class="toggle-btn" id="reshuffleBrowseBtn">🔀</button>' : '') +
-      '<select class="ctrl" id="pageSizeSel">' +
+      (state.sort === 'random' ? '<button type="button" class="toggle-btn" id="reshuffleBrowseBtn" aria-label="重新随机打乱" title="重新随机打乱">🔀</button>' : '') +
+      '<select class="ctrl" id="pageSizeSel" aria-label="每页显示条数">' +
         '<option value="60" ' + (String(state.browsePageSize)==='60'?'selected':'') + '>60条/页</option>' +
         '<option value="150" ' + (String(state.browsePageSize)==='150'?'selected':'') + '>150条/页</option>' +
         '<option value="all" ' + (String(state.browsePageSize)==='all'?'selected':'') + '>全部展开</option>' +
       '</select>' +
-      '<button class="toggle-btn" id="printListBtn">🖨</button>' +
+      '<button type="button" class="toggle-btn" id="printListBtn" aria-label="打印词表" title="打印词表">🖨</button>' +
       '</div>';
 
     const cls = (state.hideZh ? ' hide-zh' : '') + (state.hideEn ? ' hide-en' : '') + (state.hideDef ? ' hide-def' : '');
@@ -2087,7 +2194,7 @@
         '<td class="col-word"><div class="maskable">' +
           '<div class="vword-row">' +
             '<span class="vword ' + (it.b ? 'bold' : '') + '">' + esc(it.w) + '</span>' +
-            '<button class="speak-btn" data-speak="' + esc(it.w) + '" title="朗读">🔊</button>' +
+            '<button type="button" class="speak-btn" data-speak="' + esc(it.w) + '" title="朗读" aria-label="朗读 ' + esc(it.w) + '">🔊</button>' +
             badgeHtml(it) +
           '</div>' +
           '<div style="display:flex;gap:8px;align-items:center;margin-top:2px;">' +
@@ -2104,12 +2211,12 @@
         '</div></td>' +
         '<td class="col-def"><div class="maskable en-def">' + (it.en ? esc(it.en) : '<span style="color:var(--text-3)">—</span>') + '</div></td>' +
         '<td><div class="status-btns">' +
-          '<button class="st-btn s-known ' + (pr.s === 'known' ? 'on' : '') + '" data-st="known">会</button>' +
-          '<button class="st-btn s-fuzzy ' + (pr.s === 'fuzzy' ? 'on' : '') + '" data-st="fuzzy">糊</button>' +
-          '<button class="st-btn s-hard ' + (pr.s === 'hard' ? 'on' : '') + '" data-st="hard">难' + (wrongCnt > 0 ? '·' + wrongCnt : '') + '</button>' +
-          '<button class="st-btn s-star ' + (pr.star ? 'on' : '') + '" data-star="1" title="收藏">★</button>' +
-          '<button class="st-btn s-note ' + (pr.note ? 'on' : '') + '" data-note="1" title="个人笔记">✎</button>' +
-          (hasRel ? '<button class="st-btn ' + (isExp ? 's-known on' : '') + '" data-exp="1" title="展开词族与形近防混">🔗</button>' : '') +
+          '<button type="button" class="st-btn s-known ' + (pr.s === 'known' ? 'on' : '') + '" data-st="known" aria-pressed="' + (pr.s === 'known' ? 'true' : 'false') + '" aria-label="标记 ' + esc(it.w) + ' 为已掌握">会</button>' +
+          '<button type="button" class="st-btn s-fuzzy ' + (pr.s === 'fuzzy' ? 'on' : '') + '" data-st="fuzzy" aria-pressed="' + (pr.s === 'fuzzy' ? 'true' : 'false') + '" aria-label="标记 ' + esc(it.w) + ' 为模糊">糊</button>' +
+          '<button type="button" class="st-btn s-hard ' + (pr.s === 'hard' ? 'on' : '') + '" data-st="hard" aria-pressed="' + (pr.s === 'hard' ? 'true' : 'false') + '" aria-label="标记 ' + esc(it.w) + ' 为难词">难' + (wrongCnt > 0 ? '·' + wrongCnt : '') + '</button>' +
+          '<button type="button" class="st-btn s-star ' + (pr.star ? 'on' : '') + '" data-star="1" aria-pressed="' + (pr.star ? 'true' : 'false') + '" title="收藏" aria-label="收藏 ' + esc(it.w) + '">★</button>' +
+          '<button type="button" class="st-btn s-note ' + (pr.note ? 'on' : '') + '" data-note="1" aria-haspopup="dialog" aria-controls="noteModal" title="个人笔记" aria-label="编辑 ' + esc(it.w) + ' 的个人笔记">✎</button>' +
+          (hasRel ? '<button type="button" class="st-btn ' + (isExp ? 's-known on' : '') + '" data-exp="1" aria-expanded="' + (isExp ? 'true' : 'false') + '" title="展开词族与形近防混" aria-label="展开 ' + esc(it.w) + ' 的词族与形近词">🔗</button>' : '') +
         '</div></td>' +
       '</tr>';
       if (isExp && hasRel) {
@@ -2140,9 +2247,17 @@
       const trEl = b.closest('tr'); const k = trEl.dataset.key;
       setStatus(k, b.dataset.st); playSfx('tick');
       const pr = progress[k] || {};
-      trEl.querySelectorAll('.st-btn[data-st]').forEach(x => x.classList.toggle('on', x.dataset.st === pr.s));
+      trEl.querySelectorAll('.st-btn[data-st]').forEach(x => {
+        const on = x.dataset.st === pr.s;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     });
-    el.querySelectorAll('.st-btn[data-star]').forEach(b => b.onclick = () => { b.classList.toggle('on', toggleStar(b.closest('tr').dataset.key)); });
+    el.querySelectorAll('.st-btn[data-star]').forEach(b => b.onclick = () => {
+      const on = toggleStar(b.closest('tr').dataset.key);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     el.querySelectorAll('.st-btn[data-note]').forEach(b => b.onclick = () => { const it = ENTRY_BY_KEY.get(b.closest('tr').dataset.key); if (it) openNoteModal(it, b); });
     el.querySelectorAll('.st-btn[data-exp]').forEach(b => b.onclick = () => { const k = b.closest('tr').dataset.key; state.expandedKey = state.expandedKey === k ? null : k; renderBrowse(); });
     bindPeekButtons(el);
@@ -2230,7 +2345,7 @@
           ' · <span style="color:var(--ok)">会 ' + tr.cKnown + '</span> / <span style="color:var(--warn)">糊 ' + tr.cFuzzy + '</span> / <span style="color:var(--bad)">难 ' + tr.cHard + '</span>' + rate + '</div>' +
         '<div style="display:flex;gap:6px;">' +
           '<button class="toggle-btn" id="trUndoBtn" ' + (tr.history.length ? '' : 'disabled') + '>↩ 撤回 (Z)</button>' +
-          '<button class="toggle-btn ' + (prefs.autoSpeak ? 'active' : '') + '" id="trSpeakToggle">🔊 自动读</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.autoSpeak ? 'active' : '') + '" id="trSpeakToggle" aria-pressed="' + (prefs.autoSpeak ? 'true' : 'false') + '">🔊 自动读</button>' +
           '<button class="toggle-btn" id="trFinishEarly">结算并专攻盲区 →</button>' +
         '</div>' +
       '</div>' +
@@ -2312,8 +2427,8 @@
         '<div style="font-size:13px;color:var(--text-2);">第 <b>' + (fc.idx + 1) + '</b> / ' + fc.queue.length + ' 张 · 剩余 ' + (fc.queue.length - fc.idx) + '</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
           '<button class="toggle-btn" id="fcUndoBtn" ' + (fc.history.length ? '' : 'disabled') + '>↩ 撤回 (Z)</button>' +
-          '<button class="toggle-btn ' + (prefs.fcDir === 'zh2en' ? 'active' : '') + '" id="fcDirBtn">' + (prefs.fcDir === 'en2zh' ? '英 → 汉' : '汉 → 英') + '</button>' +
-          '<button class="toggle-btn ' + (prefs.autoSpeak ? 'active' : '') + '" id="fcAutoSpeak">🔊 自动读</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.fcDir === 'zh2en' ? 'active' : '') + '" id="fcDirBtn" aria-pressed="' + (prefs.fcDir === 'zh2en' ? 'true' : 'false') + '">' + (prefs.fcDir === 'en2zh' ? '英 → 汉' : '汉 → 英') + '</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.autoSpeak ? 'active' : '') + '" id="fcAutoSpeak" aria-pressed="' + (prefs.autoSpeak ? 'true' : 'false') + '">🔊 自动读</button>' +
           '<button class="toggle-btn" id="fcShuffleBtn">🔀 打乱</button>' +
         '</div>' +
       '</div>' +
@@ -2321,7 +2436,7 @@
       '<div class="progress-thin"><div style="width:' + pct + '%"></div></div>' +
       '<div class="flashcard" id="fcCard">' +
         '<div class="fc-top"><span class="fc-loc">' + esc(it.pt) + ' · ' + esc(it.pg) + '</span>' +
-          '<div style="display:flex;gap:5px;align-items:center;">' + badgeHtml(it) + '<button class="st-btn s-star ' + (pr.star ? 'on' : '') + '" id="fcStarBtn" aria-label="收藏词条">★</button></div></div>' +
+          '<div style="display:flex;gap:5px;align-items:center;">' + badgeHtml(it) + '<button type="button" class="st-btn s-star ' + (pr.star ? 'on' : '') + '" id="fcStarBtn" aria-label="收藏词条" aria-pressed="' + (pr.star ? 'true' : 'false') + '">★</button></div></div>' +
         '<div class="fc-center">' +
           (prefs.fcDir === 'en2zh'
             ? '<div class="fc-word">' + esc(it.w) + '</div>' +
@@ -2363,7 +2478,12 @@
     document.getElementById('fcDirBtn').onclick = () => { prefs.fcDir = prefs.fcDir === 'en2zh' ? 'zh2en' : 'en2zh'; savePrefs(); fc.revealed = false; renderFlash(); };
     document.getElementById('fcAutoSpeak').onclick = () => { prefs.autoSpeak = !prefs.autoSpeak; savePrefs(); renderFlash(); };
     document.getElementById('fcShuffleBtn').onclick = () => initFlashSession(true);
-    document.getElementById('fcStarBtn').onclick = e => { e.stopPropagation(); e.target.classList.toggle('on', toggleStar(it.key)); };
+    document.getElementById('fcStarBtn').onclick = e => {
+      e.stopPropagation();
+      const starred = toggleStar(it.key);
+      e.currentTarget.classList.toggle('on', starred);
+      e.currentTarget.setAttribute('aria-pressed', starred ? 'true' : 'false');
+    };
     if (document.getElementById('fcSpeakBtn')) document.getElementById('fcSpeakBtn').onclick = e => { e.stopPropagation(); speak(it.w); };
     if (document.getElementById('fcSpeakBack')) document.getElementById('fcSpeakBack').onclick = e => { e.stopPropagation(); speak(it.w); };
     if (document.getElementById('fcNoteWrap')) {
@@ -2471,8 +2591,8 @@
             '<option value="20" ' + (prefs.quizCount===20?'selected':'') + '>20题</option>' +
             '<option value="40" ' + (prefs.quizCount===40?'selected':'') + '>40题</option>' +
           '</select>' +
-          '<button class="toggle-btn ' + (prefs.quizHardDistract ? 'active' : '') + '" id="qzHardBtn" title="优先用形近词、同根词、同单元词做干扰项">🔥 易混干扰</button>' +
-          '<button class="toggle-btn ' + (prefs.quizAutoNext ? 'active' : '') + '" id="qzAutoNext">⚡ 自动下一题</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.quizHardDistract ? 'active' : '') + '" id="qzHardBtn" aria-pressed="' + (prefs.quizHardDistract ? 'true' : 'false') + '" title="优先用形近词、同根词、同单元词做干扰项">🔥 易混干扰</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.quizAutoNext ? 'active' : '') + '" id="qzAutoNext" aria-pressed="' + (prefs.quizAutoNext ? 'true' : 'false') + '">⚡ 自动下一题</button>' +
           '<button class="btn" id="qzRestartBtn" style="padding:5px 9px;font-size:12px;">换一组</button>' +
         '</div>' +
       '</div>' +
@@ -2590,9 +2710,9 @@
       '<div class="mode-bar">' +
         '<div style="font-size:13px;color:var(--text-2);">第 <b>' + (sp.idx + 1) + '</b> / ' + sp.items.length + ' 题 · 对 ' + sp.correct + '</div>' +
         '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-          '<button class="toggle-btn ' + (prefs.spellSingleOnly ? 'active' : '') + '" id="spSingleBtn">仅单词</button>' +
-          '<button class="toggle-btn ' + (prefs.spellSkeleton ? 'active' : '') + '" id="spSkelBtn">首尾骨架</button>' +
-          '<button class="toggle-btn ' + (prefs.spellAutoAudio ? 'active' : '') + '" id="spAutoAudio">🔊 自动读</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.spellSingleOnly ? 'active' : '') + '" id="spSingleBtn" aria-pressed="' + (prefs.spellSingleOnly ? 'true' : 'false') + '">仅单词</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.spellSkeleton ? 'active' : '') + '" id="spSkelBtn" aria-pressed="' + (prefs.spellSkeleton ? 'true' : 'false') + '">首尾骨架</button>' +
+          '<button type="button" class="toggle-btn ' + (prefs.spellAutoAudio ? 'active' : '') + '" id="spAutoAudio" aria-pressed="' + (prefs.spellAutoAudio ? 'true' : 'false') + '">🔊 自动读</button>' +
           '<button class="btn" id="spShuffleBtn" style="padding:5px 9px;font-size:12px;">🔀 重排</button>' +
         '</div>' +
       '</div>' +
@@ -2986,7 +3106,7 @@
           '<p id="clrConfirmDesc" style="margin:0 0 10px;color:var(--text);"></p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
             '<button class="btn" id="clrCancelBtn" type="button">取消</button>' +
-            '<button class="btn" id="clrConfirmBtn" type="button" style="background:var(--bad);color:#fff;border-color:var(--bad);">确认清空本机进度</button>' +
+            '<button class="btn btn-danger-solid" id="clrConfirmBtn" type="button">确认清空本机进度</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -3127,7 +3247,8 @@
     if (e.key === 'Escape') {
       if (passagePop.classList.contains('open')) {
         passagePop.classList.remove('open');
-        document.getElementById('passageMsBtn').focus();
+        passageMsBtn.setAttribute('aria-expanded', 'false');
+        passageMsBtn.focus();
       }
       return;
     }

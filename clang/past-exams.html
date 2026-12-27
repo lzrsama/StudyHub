@@ -116,11 +116,28 @@
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
   }
-  body.drawer-open { overflow: hidden; }
+  body.drawer-open,
+  body.modal-open { overflow: hidden; }
   button, input, select { font-family: inherit; border-radius: 0; }
   button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; box-shadow: 0 0 0 4px var(--signal); }
+  [data-theme="dark"] :focus-visible { outline-color: var(--signal); box-shadow: 0 0 0 4px rgba(255, 219, 0, 0.22); }
+  main:focus:not(:focus-visible), .sidebar:focus:not(:focus-visible), .kbd-modal:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+  ::placeholder { color: var(--muted); opacity: 1; }
   ::selection { background: var(--signal); color: var(--ink); }
+
+  .skip-link {
+    position: fixed; top: -120px; left: 12px; z-index: 200;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 38px; padding: 8px 14px;
+    background: var(--signal); color: var(--ink) !important;
+    border: 2px solid var(--ink); font-size: 13px; font-weight: 800;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible { top: 10px; outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--ink), 0 8px 20px rgba(0, 0, 0, 0.28); }
 
   .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
   .ic {
@@ -144,7 +161,8 @@
     padding: 0 clamp(16px, 3vw, 32px);
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   }
-  .topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+  .topbar :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; box-shadow: none; }
+  .topbar .home-back:focus-visible { outline: 2px solid #ffffff; outline-offset: -3px; box-shadow: none; }
 
   .home-back {
     display: inline-flex; align-items: center; gap: 6px;
@@ -332,9 +350,9 @@
   .search-input {
     width: 100%; height: 35px; padding: 0 30px 0 32px;
     border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    font-size: 12.6px; outline: none; transition: border-color .16s ease, box-shadow .16s ease;
+    font-size: 12.6px; transition: border-color .16s ease, box-shadow .16s ease;
   }
-  .search-input::placeholder { color: var(--muted); }
+  .search-input::placeholder { color: var(--muted); opacity: 1; }
   .search-input:focus { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent-ring); }
   .search-clear {
     position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
@@ -383,7 +401,7 @@
   .topic-select {
     flex: 1; min-width: 0; padding: 4.5px 7px;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    font-size: 11.8px; outline: none; cursor: pointer;
+    font-size: 11.8px; cursor: pointer;
   }
   .toggle-row {
     padding: 7px 10px; border-bottom: 1px solid var(--border);
@@ -473,7 +491,7 @@
     color: var(--text); padding: 1px 7px; background: var(--surface-2);
     border-left: 3px solid var(--signal); letter-spacing: .4px;
   }
-  .meta-dot { color: var(--border-strong); }
+  .meta-dot { color: var(--muted); }
   .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 8px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .tag.core { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); border-left: 3px solid var(--signal); font-weight: 700; }
   .tag.errata { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-weight: 700; }
@@ -620,7 +638,8 @@
     background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--text);
     padding: 24px 30px; margin-bottom: 22px;
   }
-  .doc-hero h1 { margin: 0 0 8px; font-size: 23px; font-weight: 850; line-height: 1.3; }
+  .doc-hero h1,
+  .doc-hero .doc-hero-title { margin: 0 0 8px; font-size: 23px; font-weight: 850; line-height: 1.3; }
   .doc-hero p { margin: 0; color: var(--muted); font-size: 14px; }
   .doc-toolbar {
     margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
@@ -839,6 +858,33 @@
     .paper-card, .doc-hero, .guide-card { padding: 20px 16px; }
     .slot-grid { grid-template-columns: 1fr; }
   }
+  @media (max-width: 768px) {
+    .topbar { min-height: 0; padding: 4px 10px 0; gap: 4px 6px; }
+    .brand { display: none; }
+    .sh-crumb { order: 1; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .sh-crumb::-webkit-scrollbar { display: none; }
+    .home-back { height: 32px; padding: 0 9px; font-size: 12px; }
+    .sh-crumb-sep { padding: 0 4px; font-size: 11px; }
+    .sh-crumb-sub { min-height: 32px; height: 32px; padding: 0 8px; font-size: 12px; }
+    .topbar .sh-sync-chip { height: 32px !important; padding: 0 8px !important; font-size: 11.5px !important; }
+    .sh-crumb > .sh-sync-chip { margin-left: 5px; }
+    .top-right { display: contents; }
+    .theme-group { order: 2; margin-left: auto; flex-shrink: 0; gap: 1px; }
+    .tbtn { width: 30px; height: 32px; }
+    .tbtn .ic { width: 16px; height: 16px; }
+    .mode-tabs {
+      order: 3; flex: 1 1 auto; min-width: 0; height: 34px; margin-left: 0;
+      border-top: 1px solid #26282c; gap: 2px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+    .mtab { padding: 0 9px; font-size: 12.5px; }
+    .prog-pill {
+      order: 4; height: 26px; padding: 0 7px; margin: 4px 0 4px auto;
+      font-size: 11px; border-top: 1px solid #26282c; flex-shrink: 0;
+    }
+    .prog-bar { display: none; }
+  }
   @media (max-width: 600px) {
     .scene-ribbon .scene-bg { object-position: 77% 50%; }
     .scene-ribbon::before {
@@ -854,8 +900,6 @@
     .scene-kicker, .scene-tag { display: none; }
     .scene-title { font-size: 16px; }
     .scene-meta { font-size: 11.5px; }
-    .top-right { width: 100%; justify-content: space-between; }
-    .mtab { padding: 0 10px; font-size: 13px; }
     .paper-title { font-size: 19px; }
     .eval-bar { padding: 9px 10px; gap: 8px; }
     .eval-btn { padding: 6px 9px; font-size: 12.2px; }
@@ -867,13 +911,16 @@
     .kbd-modal { padding: 15px 14px 14px; }
     .kbd-row { font-size: 12.3px; }
   }
+  @media (max-width: 400px) {
+    .prog-pill { display: none; }
+    .mode-tabs { width: 100%; flex-basis: 100%; }
+  }
   @media (max-width: 374px) {
-    .prog-bar { display: none; }
-    .brand { font-size: 14px; }
-    .home-back { padding: 0 9px; font-size: 12px; }
-    .sh-crumb-sep { padding: 0 5px; }
-    .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
-    .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+    .home-back { padding: 0 7px; font-size: 11.5px; gap: 4px; }
+    .sh-crumb-sep { padding: 0 3px; }
+    .sh-crumb-sub { padding: 0 6px; font-size: 11.5px; }
+    .sh-crumb > .sh-sync-chip { margin-left: 4px; padding: 0 6px !important; font-size: 11px !important; }
+    .tbtn { width: 28px; height: 32px; }
     .eval-label { display: none; }
     .stage-tools-badge { display: none; }
     .tool-btn { font-size: 11.4px; padding: 4px 7px; }
@@ -1200,6 +1247,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" id="skipToMain" href="#viewPractice">跳过导航直达正文</a>
 
 <svg class="symbols" aria-hidden="true">
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -1229,21 +1277,21 @@
     <span class="brand-sub">105 题</span>
   </div>
 
-  <nav class="mode-tabs" role="tablist">
-    <button class="mtab active" data-mode="practice">逐题精刷</button>
-    <button class="mtab" data-mode="overview">全卷总览</button>
-    <button class="mtab" data-mode="guide">考点与勘误</button>
+  <nav class="mode-tabs" role="tablist" aria-label="视图模式">
+    <button type="button" class="mtab active" data-mode="practice" role="tab" aria-selected="true" aria-controls="viewPractice">逐题精刷</button>
+    <button type="button" class="mtab" data-mode="overview" role="tab" aria-selected="false" aria-controls="viewOverview">全卷总览</button>
+    <button type="button" class="mtab" data-mode="guide" role="tab" aria-selected="false" aria-controls="viewGuide">考点与勘误</button>
   </nav>
 
   <div class="top-right">
     <div class="prog-pill" title="已掌握题目进度">
       <span id="progText">已掌握 0 / 105</span>
-      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-bar" aria-hidden="true"><div class="prog-fill" id="progFill"></div></div>
     </div>
     <div class="theme-group" role="group" aria-label="主题切换">
-      <button class="tbtn active" type="button" data-theme-val="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
-      <button class="tbtn" type="button" data-theme-val="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
-      <button class="tbtn" type="button" data-theme-val="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+      <button class="tbtn active" type="button" data-theme-val="light" title="米白主题" aria-label="米白主题" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="tbtn" type="button" data-theme-val="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="tbtn" type="button" data-theme-val="dark" title="深褐主题" aria-label="深褐主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -1264,7 +1312,7 @@
 </section>
 
 <!-- Mode 1: Single-Problem Focused Practice -->
-<main id="viewPractice" class="app">
+<main id="viewPractice" class="app" tabindex="-1">
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <aside class="sidebar" id="sidebar" aria-label="题目列表">
     <div class="sidebar-mobile-head">
@@ -1275,22 +1323,22 @@
     </div>
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
-      <input type="text" id="searchInput" class="search-input" placeholder="搜索题号、关键词或函数名…" autocomplete="off">
+      <input type="text" id="searchInput" class="search-input" aria-label="搜索题号、关键词或函数名" placeholder="搜索题号、关键词或函数名…" autocomplete="off">
       <button type="button" id="btnClearSearch" class="search-clear hidden" title="清空搜索" aria-label="清空搜索"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
     </div>
     <div class="filter-strip" id="volTabs" role="group" aria-label="按分卷筛选">
-      <button type="button" class="ftab active" data-vol="all">全部</button>
-      <button type="button" class="ftab" data-vol="v1">近两年</button>
-      <button type="button" class="ftab" data-vol="v2">机考30</button>
-      <button type="button" class="ftab" data-vol="v3">往年34</button>
-      <button type="button" class="ftab" data-vol="v4">题库35</button>
+      <button type="button" class="ftab active" data-vol="all" aria-pressed="true">全部</button>
+      <button type="button" class="ftab" data-vol="v1" aria-pressed="false">近两年</button>
+      <button type="button" class="ftab" data-vol="v2" aria-pressed="false">机考30</button>
+      <button type="button" class="ftab" data-vol="v3" aria-pressed="false">往年34</button>
+      <button type="button" class="ftab" data-vol="v4" aria-pressed="false">题库35</button>
     </div>
     <div class="slot-strip" id="slotTabs" role="group" aria-label="按小题位筛选">
       <span class="slot-label">题位</span>
-      <button type="button" class="stab active" data-slot="all">全部</button>
-      <button type="button" class="stab" data-slot="1">第1题</button>
-      <button type="button" class="stab" data-slot="2">第2题</button>
-      <button type="button" class="stab" data-slot="3">第3题</button>
+      <button type="button" class="stab active" data-slot="all" aria-pressed="true">全部</button>
+      <button type="button" class="stab" data-slot="1" aria-pressed="false">第1题</button>
+      <button type="button" class="stab" data-slot="2" aria-pressed="false">第2题</button>
+      <button type="button" class="stab" data-slot="3" aria-pressed="false">第3题</button>
     </div>
     <div class="subfilter-row">
       <select id="topicSelect" class="topic-select" aria-label="按知识点筛选">
@@ -1318,7 +1366,7 @@
 
   <section class="stage">
     <div class="mobile-toc-bar">
-      <button type="button" class="mobile-toc-btn" id="mobileListOpen" aria-label="打开题目列表">
+      <button type="button" class="mobile-toc-btn" id="mobileListOpen" aria-label="打开题目列表" aria-expanded="false" aria-controls="sidebar">
         <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
         <span>题目列表</span>
       </button>
@@ -1339,7 +1387,7 @@
           <svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg>
           <span id="btnPracticePrintFullLabel">打印完整卷 (105题)</span>
         </button>
-        <button type="button" class="tool-btn tool-btn-kbd" id="btnKbdHelp" aria-haspopup="dialog" aria-controls="kbdModal" title="查看全键盘刷题快捷键 (?)">
+        <button type="button" class="tool-btn tool-btn-kbd" id="btnKbdHelp" aria-haspopup="dialog" aria-controls="kbdModal" aria-expanded="false" title="查看全键盘刷题快捷键 (?)">
           <kbd>?</kbd>
           <span>快捷键</span>
         </button>
@@ -1350,20 +1398,20 @@
 </main>
 
 <!-- Mode 2: Full Re-Typeset Reader & Print View -->
-<main id="viewOverview" class="doc-container hidden">
+<main id="viewOverview" class="doc-container hidden" tabindex="-1">
   <div class="doc-hero">
-    <h1>C语言程序设计 · 期末历年真题全卷汇编（105 题）</h1>
+    <h2 class="doc-hero-title">C语言程序设计 · 期末历年真题全卷汇编（105 题）</h2>
     <p>整合近两年期末真题试卷、机考按题位分类 30 题、往年主观题 34 题及期末题库精选 35 题。全部 105 份标准 C 参考代码均已通过 GCC (C99) 语法校验并修正原卷已知笔误。</p>
     <div class="doc-toolbar">
-      <div class="pill-row" id="ovVolPills">
-        <button class="pill-btn active" data-ov="all">全部四卷</button>
-        <button class="pill-btn" data-ov="v1">分卷一 · 近两年真题</button>
-        <button class="pill-btn" data-ov="v2">分卷二 · 机考 30 题</button>
-        <button class="pill-btn" data-ov="v3">分卷三 · 往年主观 34 题</button>
-        <button class="pill-btn" data-ov="v4">分卷四 · 期末题库 35 题</button>
+      <div class="pill-row" id="ovVolPills" role="group" aria-label="按分卷筛选总览">
+        <button type="button" class="pill-btn active" data-ov="all" aria-pressed="true">全部四卷</button>
+        <button type="button" class="pill-btn" data-ov="v1" aria-pressed="false">分卷一 · 近两年真题</button>
+        <button type="button" class="pill-btn" data-ov="v2" aria-pressed="false">分卷二 · 机考 30 题</button>
+        <button type="button" class="pill-btn" data-ov="v3" aria-pressed="false">分卷三 · 往年主观 34 题</button>
+        <button type="button" class="pill-btn" data-ov="v4" aria-pressed="false">分卷四 · 期末题库 35 题</button>
       </div>
       <div class="doc-print-actions">
-        <button type="button" class="btn" id="btnToggleAllAns">展开全部参考代码</button>
+        <button type="button" class="btn" id="btnToggleAllAns" aria-pressed="false">展开全部参考代码</button>
         <button type="button" class="btn" id="btnOverviewPrintBlank" title="按当前套卷生成 A4 无答案空白模拟卷">
           <svg class="ic" aria-hidden="true"><use href="#ic-print"/></svg>
           <span id="btnOverviewPrintBlankLabel">打印空白卷（105 题）</span>
@@ -1379,7 +1427,7 @@
 </main>
 
 <!-- Mode 3: Exam Patterns, Errata & Core Templates -->
-<main id="viewGuide" class="doc-container hidden">
+<main id="viewGuide" class="doc-container hidden" tabindex="-1">
   <div class="guide-card">
     <h2>历年期末真题结构与考点分布</h2>
     <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">统计四份原始真题材料（共 105 题）的知识模块占比与机考三道大题的经典配比规律：</p>
@@ -1862,7 +1910,9 @@ function applyTheme(t) {
   if (t === 'light') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', t);
   document.querySelectorAll('.tbtn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themeVal === t);
+    const active = btn.dataset.themeVal === t;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
   saveState();
 }
@@ -1870,15 +1920,80 @@ function applyTheme(t) {
 function ic(id) {
   return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>';
 }
+
+let drawerLastFocus = null;
+function isMobileDrawerOpen() {
+  return Boolean(document.getElementById('sidebar')?.classList.contains('open'));
+}
+function getFocusableIn(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== 'hidden');
+}
+function trapContainerFocus(e, container) {
+  if (!container) return;
+  const focusables = getFocusableIn(container);
+  if (!focusables.length) {
+    e.preventDefault();
+    container.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === first || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else {
+    if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
 function openMobileDrawer() {
-  document.getElementById('sidebar')?.classList.add('open');
+  const sidebar = document.getElementById('sidebar');
+  const openBtn = document.getElementById('mobileListOpen');
+  const closeBtn = document.getElementById('mobileListClose');
+  if (!sidebar) return;
+  drawerLastFocus = document.activeElement && document.activeElement.nodeType === 1 ? document.activeElement : openBtn;
+  sidebar.classList.add('open');
+  if (window.innerWidth <= 960) {
+    sidebar.setAttribute('role', 'dialog');
+    sidebar.setAttribute('aria-modal', 'true');
+    sidebar.setAttribute('aria-label', '题目列表与筛选');
+    sidebar.setAttribute('tabindex', '-1');
+  }
   document.getElementById('sidebarBackdrop')?.classList.add('open');
   document.body.classList.add('drawer-open');
+  openBtn?.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    if (closeBtn && closeBtn.getClientRects().length > 0) closeBtn.focus();
+    else sidebar.focus();
+  });
 }
-function closeMobileDrawer() {
-  document.getElementById('sidebar')?.classList.remove('open');
+function closeMobileDrawer(restoreFocus) {
+  const wasOpen = isMobileDrawerOpen();
+  const sidebar = document.getElementById('sidebar');
+  const openBtn = document.getElementById('mobileListOpen');
+  if (sidebar) {
+    sidebar.classList.remove('open');
+    sidebar.removeAttribute('role');
+    sidebar.removeAttribute('aria-modal');
+    sidebar.setAttribute('aria-label', '题目列表');
+    sidebar.removeAttribute('tabindex');
+  }
   document.getElementById('sidebarBackdrop')?.classList.remove('open');
   document.body.classList.remove('drawer-open');
+  openBtn?.setAttribute('aria-expanded', 'false');
+  const target = drawerLastFocus;
+  drawerLastFocus = null;
+  if (wasOpen && restoreFocus) {
+    const dest = (target && document.contains(target) && target.getClientRects().length > 0) ? target : openBtn;
+    if (dest && typeof dest.focus === 'function') dest.focus();
+  }
 }
 function scrollToStage() {
   const el = document.getElementById('problemStage');
@@ -1941,8 +2056,16 @@ function getFilteredList() {
 function syncFilterControlsUI() {
   const searchInput = document.getElementById('searchInput');
   if (searchInput && searchInput.value !== state.search) searchInput.value = state.search;
-  document.querySelectorAll('#volTabs .ftab').forEach(b => b.classList.toggle('active', b.dataset.vol === state.vol));
-  document.querySelectorAll('#slotTabs .stab').forEach(b => b.classList.toggle('active', b.dataset.slot === state.slot));
+  document.querySelectorAll('#volTabs .ftab').forEach(b => {
+    const on = b.dataset.vol === state.vol;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#slotTabs .stab').forEach(b => {
+    const on = b.dataset.slot === state.slot;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   const topicSel = document.getElementById('topicSelect');
   if (topicSel) topicSel.value = state.topic;
   const setToggle = (id, on) => {
@@ -2019,7 +2142,7 @@ function renderSidebar(prefiltered) {
   box.innerHTML = list.map(q => {
     const isActive = q.id === state.activeId;
     const isDone = isQuestionDone(q.id);
-    return '<button type="button" class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '">' +
+    return '<button type="button" class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '"' + (isActive ? ' aria-current="true"' : '') + '>' +
       '<span class="pitem-chk">' + (isDone ? ic('ic-check') : ic('ic-circle')) + '</span>' +
       '<span class="pitem-num">' + q.id + '</span>' +
       '<span class="pitem-name">' + escHtml(q.title) + '</span>' +
@@ -2136,7 +2259,7 @@ function renderStage(prefiltered, opts) {
       '<article class="paper-card">' +
         '<div class="empty-stage">' +
           '<span class="empty-stage-code">FILTER RESULT · 0 / ' + QUESTIONS.length + '</span>' +
-          '<h1 class="empty-stage-title">' + escHtml(emptyTitle) + '</h1>' +
+          '<h2 class="empty-stage-title">' + escHtml(emptyTitle) + '</h2>' +
           '<p class="empty-stage-desc">' + escHtml(emptyDesc) + '</p>' +
           (labels.length ? '<div class="empty-stage-tags">' + labels.map(t => '<span class="tag">' + escHtml(t) + '</span>').join('') + '</div>' : '') +
           '<button type="button" class="btn primary" id="btnClearFilters">' + ic('ic-reset') + '<span>清空筛选</span></button>' +
@@ -2209,7 +2332,7 @@ function renderStage(prefiltered, opts) {
         '<div class="p-title-box">' +
           '<div class="p-meta">' +
             '<span class="p-idx">' + q.id + '</span>' +
-            '<span class="meta-dot">/</span>' +
+            '<span class="meta-dot" aria-hidden="true">/</span>' +
             '<span>' + escHtml(q.sub) + '</span>' +
             '<span class="tag">' + escHtml(q.topic) + '</span>' +
             (slotNum ? '<span class="tag">第 ' + slotNum + ' 题位</span>' : '') +
@@ -2217,7 +2340,7 @@ function renderStage(prefiltered, opts) {
             (q.errata ? '<span class="tag errata">原卷勘误</span>' : '') +
             (reviewDue ? '<span class="tag review">待重刷</span>' : '') +
           '</div>' +
-          '<h1 class="paper-title">' + escHtml(q.title) + '</h1>' +
+          '<h2 class="paper-title">' + escHtml(q.title) + '</h2>' +
         '</div>' +
         '<div class="eval-bar" role="region" aria-label="自评与错题标记">' +
           '<div class="eval-left">' +
@@ -2446,11 +2569,17 @@ function switchMode(mode) {
   state.mode = mode;
   document.body.setAttribute('data-sh-quiz-active', mode === 'practice' ? '1' : '0');
   document.querySelectorAll('.mtab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === mode);
+    const on = btn.dataset.mode === mode;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   document.getElementById('viewPractice').classList.toggle('hidden', mode !== 'practice');
   document.getElementById('viewOverview').classList.toggle('hidden', mode !== 'overview');
   document.getElementById('viewGuide').classList.toggle('hidden', mode !== 'guide');
+  const skipEl = document.getElementById('skipToMain');
+  if (skipEl) {
+    skipEl.setAttribute('href', mode === 'overview' ? '#viewOverview' : (mode === 'guide' ? '#viewGuide' : '#viewPractice'));
+  }
   if (mode === 'overview') renderOverview();
   if (mode === 'guide') renderGuide();
   window.scrollTo({ top: 0 });
@@ -2668,9 +2797,12 @@ function openKbdModal(triggerEl) {
   const closeBtn = document.getElementById('btnKbdClose');
   const dialog = document.getElementById('kbdModal');
   if (!backdrop || !dialog) return;
+  closeMobileDrawer(false);
   kbdLastFocus = triggerEl && triggerEl.nodeType === 1 ? triggerEl : document.activeElement;
   backdrop.classList.remove('hidden');
   backdrop.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  document.getElementById('btnKbdHelp')?.setAttribute('aria-expanded', 'true');
   (closeBtn || dialog).focus();
 }
 
@@ -2679,6 +2811,8 @@ function closeKbdModal(restoreFocus) {
   if (!backdrop || backdrop.classList.contains('hidden')) return;
   backdrop.classList.add('hidden');
   backdrop.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  document.getElementById('btnKbdHelp')?.setAttribute('aria-expanded', 'false');
   const target = kbdLastFocus;
   kbdLastFocus = null;
   if (restoreFocus) {
@@ -2691,29 +2825,7 @@ function closeKbdModal(restoreFocus) {
 }
 
 function trapKbdModalFocus(e) {
-  const dialog = document.getElementById('kbdModal');
-  if (!dialog) return;
-  const focusables = Array.from(dialog.querySelectorAll(
-    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  ));
-  if (!focusables.length) {
-    e.preventDefault();
-    dialog.focus();
-    return;
-  }
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-  if (e.shiftKey) {
-    if (document.activeElement === first || !dialog.contains(document.activeElement)) {
-      e.preventDefault();
-      last.focus();
-    }
-  } else {
-    if (document.activeElement === last || !dialog.contains(document.activeElement)) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
+  trapContainerFocus(e, document.getElementById('kbdModal'));
 }
 
 function isEditableElement(el) {
@@ -2777,11 +2889,14 @@ function init() {
 
   // Top mode tabs
   document.querySelectorAll('.mtab').forEach(btn => {
-    btn.addEventListener('click', () => { closeMobileDrawer(); switchMode(btn.dataset.mode); });
+    btn.addEventListener('click', () => { closeMobileDrawer(false); switchMode(btn.dataset.mode); });
   });
   document.getElementById('mobileListOpen')?.addEventListener('click', openMobileDrawer);
-  document.getElementById('mobileListClose')?.addEventListener('click', closeMobileDrawer);
-  document.getElementById('sidebarBackdrop')?.addEventListener('click', closeMobileDrawer);
+  document.getElementById('mobileListClose')?.addEventListener('click', () => closeMobileDrawer(true));
+  document.getElementById('sidebarBackdrop')?.addEventListener('click', () => closeMobileDrawer(true));
+  window.addEventListener('resize', () => {
+    if (isMobileDrawerOpen() && window.innerWidth > 960) closeMobileDrawer(false);
+  });
 
   // Theme buttons
   document.querySelectorAll('.tbtn').forEach(btn => {
@@ -2894,12 +3009,17 @@ function init() {
   document.querySelectorAll('#ovVolPills .pill-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       state.ovVol = btn.dataset.ov;
-      document.querySelectorAll('#ovVolPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('#ovVolPills .pill-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       renderOverview();
     });
   });
   document.getElementById('btnToggleAllAns').addEventListener('click', e => {
     state.ovExpanded = !state.ovExpanded;
+    e.currentTarget.setAttribute('aria-pressed', state.ovExpanded ? 'true' : 'false');
     e.currentTarget.textContent = state.ovExpanded ? '收起全部参考代码' : '展开全部参考代码';
     renderOverview();
   });
@@ -2925,12 +3045,20 @@ function init() {
         closeKbdModal(true);
         return;
       }
-      closeMobileDrawer();
+      if (isMobileDrawerOpen()) {
+        e.preventDefault();
+        closeMobileDrawer(true);
+      }
       return;
     }
 
     if (isKbdModalOpen() && e.key === 'Tab') {
       trapKbdModalFocus(e);
+      return;
+    }
+
+    if (isMobileDrawerOpen() && e.key === 'Tab') {
+      trapContainerFocus(e, document.getElementById('sidebar'));
       return;
     }
 

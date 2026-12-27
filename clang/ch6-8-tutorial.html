@@ -137,8 +137,24 @@
   [data-theme="dark"] a { color: var(--signal); }
   button, input, textarea { font-family: inherit; border-radius: 0; }
   button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; box-shadow: 0 0 0 4px var(--signal); }
+  [data-theme="dark"] :focus-visible { outline-color: var(--signal); box-shadow: 0 0 0 4px rgba(255, 219, 0, 0.22); }
+  main:focus:not(:focus-visible), .sidebar:focus:not(:focus-visible), .wm-dialog:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+  ::placeholder { color: var(--muted); opacity: 1; }
   ::selection { background: var(--signal); color: var(--ink); }
+
+  .skip-link {
+    position: fixed; top: -120px; left: 12px; z-index: 200;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 38px; padding: 8px 14px;
+    background: var(--signal); color: var(--ink) !important;
+    border: 2px solid var(--ink); font-size: 13px; font-weight: 800;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible { top: 10px; outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--ink), 0 8px 20px rgba(0, 0, 0, 0.28); }
 
   .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
   .ic {
@@ -161,7 +177,8 @@
     padding: 0 clamp(16px, 3vw, 32px);
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   }
-  .topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+  .topbar :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; box-shadow: none; }
+  .topbar .home-back:focus-visible { outline: 2px solid #ffffff; outline-offset: -3px; box-shadow: none; }
   .topbar a { text-decoration: none; }
 
   .home-back {
@@ -226,6 +243,7 @@
     display: inline-flex; align-items: center; gap: 9px;
     font-weight: 800; font-size: 15.5px; letter-spacing: 0.2px;
     color: #ffffff; cursor: pointer; white-space: nowrap;
+    border: none; background: transparent; padding: 2px 4px;
   }
   .brand-mark { display: inline-block; width: 4px; height: 15px; background: var(--signal); flex-shrink: 0; }
   .brand .sub {
@@ -345,7 +363,7 @@
   }
   .search-box input {
     width: 100%; height: 36px; padding: 0 10px 0 32px; font-size: 13px;
-    border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
   }
   .search-box input:focus { border-color: var(--text); background: var(--surface); }
   .search-results {
@@ -387,6 +405,7 @@
   }
   .nav-btn.active .nav-num { background: var(--text); color: var(--surface); }
   .nav-btn.done .nav-num { background: var(--ok); color: #ffffff; }
+  [data-theme="dark"] .nav-btn.done .nav-num { color: var(--ink); }
   .nav-btn.done .nav-num::after { content: "✓"; }
   .nav-btn.done .nav-num span { display: none; }
   .nav-label { flex: 1; min-width: 0; }
@@ -432,7 +451,8 @@
   .b-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
   .b-muted { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 
-  .lesson h1 { margin: 0 0 8px; font-size: 1.62em; font-weight: 850; line-height: 1.28; letter-spacing: -.01em; color: var(--text); }
+  .lesson h1,
+  .lesson .lesson-title { margin: 0 0 8px; font-size: 1.62em; font-weight: 850; line-height: 1.28; letter-spacing: -.01em; color: var(--text); }
   .lesson-lead { margin: 0; color: var(--muted); font-size: 0.96em; }
   .goals {
     margin-top: 14px; padding: 12px 16px;
@@ -443,12 +463,12 @@
   .goals ul { margin: 0; padding-left: 18px; }
   .goals li { margin: 2px 0; color: var(--text-soft); }
 
-  .lesson h2 {
+  .lesson h2:not(.lesson-title) {
     margin: 30px 0 12px; font-size: 1.25em; font-weight: 800; padding-bottom: 7px;
     border-bottom: 1px solid var(--border); scroll-margin-top: 78px;
     display: flex; align-items: center; gap: 9px; color: var(--text);
   }
-  .lesson h2 .sec-no {
+  .lesson h2:not(.lesson-title) .sec-no {
     display: inline-flex; align-items: center; padding: 1px 7px;
     background: var(--surface-2); border-left: 3px solid var(--signal);
     color: var(--text); font-family: var(--mono); font-size: 0.78em; font-weight: 700;
@@ -553,6 +573,9 @@
   .cell .c-val { font-size: 15px; font-weight: 700; color: var(--text); padding: 6px 8px; }
   .cell .c-name { font-size: 11px; color: var(--muted); padding: 2px 4px 4px; font-weight: 600; }
   .cell .c-ptr { font-size: 10.5px; font-weight: 800; color: var(--ink); background: var(--signal); padding: 1px 4px; }
+  .cell.hl-bad .c-ptr { background: var(--danger); color: #ffffff; }
+  [data-theme="dark"] .cell.hl-bad .c-ptr { color: var(--ink); }
+  .cell.cell-oob { border-style: dashed; background: var(--bg); }
   .arrow-box { font-size: 13px; color: var(--muted); text-align: center; font-weight: 700; padding: 0 4px; }
   .arrow-box .big { display: block; font-size: 20px; color: var(--text); line-height: 1.1; }
 
@@ -964,6 +987,23 @@
     .cols-2, .roadmap, .io-grid { grid-template-columns: 1fr; }
     .prog-bar { width: 54px; }
   }
+  @media (max-width: 768px) {
+    .topbar { min-height: 0; padding: 4px 10px; gap: 4px 6px; }
+    .brand { display: none; }
+    .sh-crumb { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .sh-crumb::-webkit-scrollbar { display: none; }
+    .home-back { height: 32px; padding: 0 10px; font-size: 12px; }
+    .sh-crumb-sep { padding: 0 5px; font-size: 11px; }
+    .sh-crumb-sub { min-height: 32px; height: 32px; padding: 0 9px; font-size: 12px; }
+    .topbar .sh-sync-chip { height: 32px !important; padding: 0 8px !important; font-size: 11.5px !important; }
+    .sh-crumb > .sh-sync-chip { margin-left: auto; }
+    .top-right { width: 100%; margin-left: 0; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+    .prog-wrap { height: 32px; padding: 0 8px; gap: 6px; font-size: 11.5px; }
+    .topbar .seg { padding: 1px; }
+    .topbar .seg button { height: 28px; padding: 0 7px; font-size: 11.5px; }
+    .theme-btn { width: 32px; height: 32px; }
+    .theme-btn .ic { width: 16px; height: 16px; }
+  }
   @media (max-width: 600px) {
     .scene-ribbon .scene-bg { object-position: 67% 50%; }
     .scene-ribbon::before {
@@ -979,9 +1019,9 @@
     .scene-kicker, .scene-tag { display: none; }
     .scene-title { font-size: 16px; }
     .scene-meta { font-size: 11.5px; }
-    .top-right { width: 100%; justify-content: space-between; }
   }
   @media (max-width: 420px) {
+    .prog-bar { display: none; }
     .mw-label-full { display: none; }
     .mw-label-short { display: inline; }
     .mobile-wrong-btn { padding: 4px 7px; font-size: 11.5px; gap: 4px; }
@@ -990,12 +1030,12 @@
     .wm-subbar, .wm-body, .wm-foot { padding: 10px 12px; }
   }
   @media (max-width: 374px) {
-    .prog-bar { display: none; }
-    .brand { font-size: 14px; }
-    .home-back { padding: 0 9px; font-size: 12px; }
-    .sh-crumb-sep { padding: 0 5px; }
-    .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
-    .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+    .home-back { padding: 0 8px; font-size: 11.5px; }
+    .sh-crumb-sep { padding: 0 4px; }
+    .sh-crumb-sub { padding: 0 7px; font-size: 11.5px; }
+    .prog-wrap { padding: 0 7px; font-size: 11px; }
+    .topbar .seg button { padding: 0 6px; font-size: 11px; }
+    .theme-btn { width: 30px; height: 32px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1011,6 +1051,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳过导航直达正文</a>
 
 <svg class="symbols" aria-hidden="true">
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -1028,25 +1069,25 @@
     <span class="sh-crumb-sep" aria-hidden="true">/</span>
     <a class="sh-crumb-sub" href="../index.html#subject/clang" title="返回 C 语言学科资料列表">C 语言</a>
   </nav>
-  <div class="brand" id="brandHome" title="返回导读页">
+  <button type="button" class="brand" id="brandHome" title="返回导读页" aria-label="C语言 第 6–8 章，返回导读页">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>C语言 第 6–8 章</span>
     <span class="sub">现代 C99 · 全 9 课</span>
-  </div>
+  </button>
   <div class="top-right">
     <div class="prog-wrap" title="课程完成进度（自动保存在本地浏览器）">
-      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-bar" aria-hidden="true"><div class="prog-fill" id="progFill"></div></div>
       <span id="progTxt">0 / 9 课</span>
     </div>
     <div class="seg" role="group" aria-label="字号">
-      <button type="button" data-fs="sm">A-</button>
-      <button type="button" data-fs="md" class="active">A</button>
-      <button type="button" data-fs="lg">A+</button>
+      <button type="button" data-fs="sm" aria-label="缩小字号" aria-pressed="false">A-</button>
+      <button type="button" data-fs="md" class="active" aria-label="标准字号" aria-pressed="true">A</button>
+      <button type="button" data-fs="lg" aria-label="放大字号" aria-pressed="false">A+</button>
     </div>
     <div class="theme-switcher" role="group" aria-label="配色主题">
-      <button class="theme-btn active" type="button" data-theme="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
-      <button class="theme-btn" type="button" data-theme="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
-      <button class="theme-btn" type="button" data-theme="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+      <button class="theme-btn active" type="button" data-theme="light" title="米白主题" aria-label="米白主题" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="theme-btn" type="button" data-theme="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="theme-btn" type="button" data-theme="dark" title="深褐主题" aria-label="深褐主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -1077,7 +1118,7 @@
     </div>
     <div class="search-box">
       <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
-      <input type="search" id="searchInput" placeholder="搜索知识点，如 static、链表...">
+      <input type="search" id="searchInput" aria-label="搜索课程知识点" placeholder="搜索知识点，如 static、链表...">
       <div class="search-results" id="searchResults"></div>
     </div>
 
@@ -1089,8 +1130,9 @@
       <span class="wrong-count-pill is-zero" id="sideWrongCount">0 题</span>
     </button>
 
+    <nav class="sidebar-nav" aria-label="课程章节目录">
     <div class="nav-group">开篇</div>
-    <button class="nav-btn active" data-target="intro" type="button">
+    <button class="nav-btn active" data-target="intro" type="button" aria-current="page">
       <span class="nav-num"><span>★</span></span>
       <span class="nav-label">导读、路线与避坑总表</span>
     </button>
@@ -1168,16 +1210,17 @@
       <span class="nav-tag" id="finalScoreTag">0/18</span>
     </button>
     <div class="nav-toc"></div>
+    </nav>
 
     <div class="side-actions">
-      <button type="button" id="toggleAllBtn" title="切换单课专注模式 / 全部展开模式">全部展开</button>
+      <button type="button" id="toggleAllBtn" aria-pressed="false" title="切换单课专注模式 / 全部展开模式">全部展开</button>
       <button type="button" onclick="window.print()">打印/PDF</button>
     </div>
   </aside>
 
-  <main class="main" id="main">
+  <main class="main" id="main" tabindex="-1">
     <div class="mobile-toc-bar">
-      <button type="button" class="mobile-toc-btn" id="menuBtn" aria-label="打开课程目录">
+      <button type="button" class="mobile-toc-btn" id="menuBtn" aria-label="打开课程目录" aria-expanded="false" aria-controls="sidebar">
         <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
         <span>目录</span>
       </button>
@@ -1197,7 +1240,7 @@
       <span class="badge b-ok">完全离线 · 单文件</span>
       <span class="badge b-muted">全 9 课 · 现代 C99</span>
     </div>
-    <h1>第 6–8 章 系统学习教程（全 9 课）</h1>
+    <h2 class="lesson-title">第 6–8 章 系统学习教程（全 9 课）</h2>
     <p class="lesson-lead">从零系统打通函数、指针、结构体与单链表。全部采用现代 C99 标准写法，自动标出老课件里的过时口径与笔误，并内置内存图解、交互演示、随堂自测与编程练习。</p>
   </div>
 
@@ -1352,7 +1395,7 @@
       <span class="badge b-muted">约 25 分钟</span>
       <span class="badge b-ok">机试基础</span>
     </div>
-    <h1>第 1 课：函数基础与值传递</h1>
+    <h2 class="lesson-title">第 1 课：函数基础与值传递</h2>
     <p class="lesson-lead">学会把程序拆成一个个独立的小模块，并彻底搞懂 C 语言最核心的传参机制——值传递。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -1621,7 +1664,7 @@ int main(void) {
       <span class="badge b-muted">约 30 分钟</span>
       <span class="badge b-warn">选择填空高频</span>
     </div>
-    <h1>第 2 课：数组传参、递归与存储属性</h1>
+    <h2 class="lesson-title">第 2 课：数组传参、递归与存储属性</h2>
     <p class="lesson-lead">掌握数组怎么传给函数、递归的正确思考姿势，以及期末选择题必考的 <code>static</code>、作用域与生存期。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -1945,7 +1988,7 @@ int main(void) {
       <span class="badge b-muted">约 35 分钟</span>
       <span class="badge b-ok">机试必考</span>
     </div>
-    <h1>第 3 课：指针入门与地址传递</h1>
+    <h2 class="lesson-title">第 3 课：指针入门与地址传递</h2>
     <p class="lesson-lead">撕掉指针的“神秘面纱”：它就是一张写着门牌号的纸条。学完这课，你就能真正让函数修改外部变量并返回多个结果。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -2054,7 +2097,7 @@ sizeof(p) = 8</div>
       <span style="font-size:12px;font-weight:400;">点击切换不同版本</span>
     </div>
     <div class="widget-bd">
-      <div class="tabs" id="swapTabs"></div>
+      <div class="tabs" id="swapTabs" role="tablist" aria-label="交换变量版本对比"></div>
       <div id="swapBody"></div>
     </div>
   </div>
@@ -2182,7 +2225,7 @@ int main(void) {
       <span class="badge b-muted">约 30 分钟</span>
       <span class="badge b-ok">机试 + 选择必考</span>
     </div>
-    <h1>第 4 课：一维数组与指针运算</h1>
+    <h2 class="lesson-title">第 4 课：一维数组与指针运算</h2>
     <p class="lesson-lead">搞懂指针加减的“步长”规律，彻底分清 <code>*p++</code> 与 <code>(*p)++</code>，以及为什么数组名几乎就是指针、却又不是指针变量。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -2415,7 +2458,7 @@ int main(void) {
       <span class="badge b-muted">约 35 分钟</span>
       <span class="badge b-ok">机试最高频</span>
     </div>
-    <h1>第 5 课：字符串与指针</h1>
+    <h2 class="lesson-title">第 5 课：字符串与指针</h2>
     <p class="lesson-lead">C 语言没有专门的 <code>string</code> 类型，字符串本质就是“以 <code>'\0'</code> 结尾的字符数组”。学会用指针操作字符串，机试就稳了一大块。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -2681,7 +2724,7 @@ int main(void) {
       <span class="badge b-muted">约 35 分钟</span>
       <span class="badge b-ok">机试必考</span>
     </div>
-    <h1>第 6 课：结构体与排序实战</h1>
+    <h2 class="lesson-title">第 6 课：结构体与排序实战</h2>
     <p class="lesson-lead">数组只能装<strong>同一类型</strong>的数据；结构体把<strong>不同类型</strong>的相关数据打包成一个整体。它是机试大题常客，也是下一课单链表的基石。</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -2938,7 +2981,7 @@ int main(void) {
       <span class="badge b-muted">约 45 分钟</span>
       <span class="badge b-ok">机试 + 期末大题</span>
     </div>
-    <h1>第 7 课：动态内存与单链表</h1>
+    <h2 class="lesson-title">第 7 课：动态内存与单链表</h2>
     <p class="lesson-lead">数组像“提前订死的连续电影院座位”，链表像“寻宝线索链”——每个结点藏着数据和下一站的地址。记住<strong>先连后断</strong>，链表其实只有几十行！</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -2981,9 +3024,9 @@ int main(void) {
   <div class="widget" id="llWidget">
     <div class="widget-hd">
       <span>交互演示器：单链表操作</span>
-      <div class="seg" id="llModeSeg">
-        <button type="button" data-mode="bare" class="active">无虚拟头结点（裸 head）</button>
-        <button type="button" data-mode="dummy">有虚拟头结点（哨兵）</button>
+      <div class="seg" id="llModeSeg" role="group" aria-label="链表头结点模式">
+        <button type="button" data-mode="bare" class="active" aria-pressed="true">无虚拟头结点（裸 head）</button>
+        <button type="button" data-mode="dummy" aria-pressed="false">有虚拟头结点（哨兵）</button>
       </div>
     </div>
     <div class="widget-bd">
@@ -3281,7 +3324,7 @@ int main(void) {
       <span class="badge b-muted">约 40 分钟</span>
       <span class="badge b-warn">选择/填空冲高分</span>
     </div>
-    <h1>第 8 课：二维/二级指针与函数指针</h1>
+    <h2 class="lesson-title">第 8 课：二维/二级指针与函数指针</h2>
     <p class="lesson-lead">先把心态放轻松：前 7 课已经拿下了绝大多数机试编程分。这一课补齐第 7 章剩下的 5 个进阶点——重点攻克<strong>8.1 二维数组行/列指针</strong>和<strong>8.2 指针数组</strong>，8.3–8.5 先做到<strong>能看懂、会做选择填空</strong>即可！</p>
     <div class="goals">
       <strong>本课学习目标</strong>
@@ -3465,7 +3508,7 @@ int main(int argc, char *argv[]) {
       <span>交互拆解器：点击任一声明查看逐步翻译</span>
     </div>
     <div class="widget-bd">
-      <div class="tabs" id="declTabs"></div>
+      <div class="tabs" id="declTabs" role="tablist" aria-label="复杂声明示例"></div>
       <div id="declBody"></div>
     </div>
   </div>
@@ -3529,7 +3572,7 @@ int main(void) {
       <span class="badge b-muted">约 25 分钟</span>
       <span class="badge b-warn">选择/填空 + 考前清单</span>
     </div>
-    <h1>第 9 课：共用体、枚举与考前速查</h1>
+    <h2 class="lesson-title">第 9 课：共用体、枚举与考前速查</h2>
     <p class="lesson-lead">最后一课很轻松：搞定 <code>union</code>、<code>enum</code> 和 <code>typedef</code> 三个小知识点，再把整套 6–8 章的<strong>5 大高频代码模板</strong>和<strong>考前排错清单</strong>收进一页。</p>
   </div>
 
@@ -3733,7 +3776,7 @@ void free_list(Node *head) {
       <span class="badge b-muted">共 18 道单选题</span>
       <span class="badge b-ok">即时判分与解析</span>
     </div>
-    <h1>综合自测（18 题）</h1>
+    <h2 class="lesson-title">综合自测（18 题）</h2>
     <p class="lesson-lead">每题对应一个第 6–8 章高频考点。答完后可用“只看错题”集中复盘；目标：<strong>15 / 18 及以上</strong>。</p>
   </div>
 
@@ -3741,7 +3784,7 @@ void free_list(Node *head) {
     <div>已答 <strong id="fqDone">0</strong> / 18 题 ｜ 答对 <strong id="fqRight" style="color:var(--ok);">0</strong> 题 ｜ 错题 <strong id="fqWrongCnt" style="color:var(--danger);">0</strong> 题 ｜ 正确率 <strong id="fqRate">—</strong></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="ctrl-btn primary" id="fqReviewWrongBtn" type="button" style="font-family:var(--sans);" aria-haspopup="dialog" aria-controls="wrongModal">错题重刷（<span id="fqWrongBtnNum">0</span> 题）</button>
-      <button class="ctrl-btn" id="fqWrongBtn" type="button" style="font-family:var(--sans);">只看错题</button>
+      <button class="ctrl-btn" id="fqWrongBtn" type="button" aria-pressed="false" style="font-family:var(--sans);">只看错题</button>
       <button class="ctrl-btn" id="fqResetBtn" type="button" style="font-family:var(--sans);">重做总测</button>
     </div>
   </div>
@@ -3757,7 +3800,7 @@ void free_list(Node *head) {
   </main>
 </div>
 
-<div class="wm-backdrop" id="wrongModalBackdrop" hidden>
+<div class="wm-backdrop" id="wrongModalBackdrop" hidden aria-hidden="true">
   <div class="wm-dialog" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wmTitle" tabindex="-1">
     <div class="wm-head">
       <div class="wm-head-left">
@@ -3915,10 +3958,14 @@ void free_list(Node *head) {
     }
     document.documentElement.dataset.fs = state.fs;
     document.querySelectorAll('button[data-theme]').forEach(b => {
-      b.classList.toggle("active", b.dataset.theme === state.theme);
+      const active = b.dataset.theme === state.theme;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
     document.querySelectorAll('button[data-fs]').forEach(b => {
-      b.classList.toggle("active", b.dataset.fs === state.fs);
+      const active = b.dataset.fs === state.fs;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
   document.querySelectorAll('button[data-theme]').forEach(b => {
@@ -4009,7 +4056,7 @@ void free_list(Node *head) {
     searchIndex.push({ target: id, anchor: null, label: title, sub: "整页" });
     const navBtn = document.querySelector('.nav-btn[data-target="' + id + '"]');
     const toc = navBtn ? navBtn.nextElementSibling : null;
-    art.querySelectorAll("h2").forEach((h2, i) => {
+    art.querySelectorAll("h2:not(.lesson-title)").forEach((h2, i) => {
       const aid = id + "-s" + (i + 1);
       h2.id = aid;
       const txt = h2.textContent.replace(/^\d+(?:\.\d+)?\s*/, "").trim();
@@ -4028,22 +4075,68 @@ void free_list(Node *head) {
     });
   });
 
-  // ---------- Navigation ----------
+  // ---------- Navigation & Mobile Drawer Focus Trap ----------
   const sidebar = document.getElementById("sidebar");
   const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const menuBtn = document.getElementById("menuBtn");
+  const menuCloseBtn = document.getElementById("menuCloseBtn");
+  let drawerTriggerEl = null;
+
+  function isDrawerOpen() {
+    return Boolean(sidebar && sidebar.classList.contains("open"));
+  }
+
+  function getFocusableIn(container) {
+    if (!container) return [];
+    return Array.from(container.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden");
+  }
+
   function openMobileMenu() {
+    if (!sidebar) return;
+    drawerTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : menuBtn;
     sidebar.classList.add("open");
+    if (window.innerWidth <= 960) {
+      sidebar.setAttribute("role", "dialog");
+      sidebar.setAttribute("aria-modal", "true");
+      sidebar.setAttribute("aria-label", "课程目录与检索");
+      sidebar.setAttribute("tabindex", "-1");
+    }
     if (sidebarBackdrop) sidebarBackdrop.classList.add("open");
     document.body.classList.add("drawer-open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => {
+      if (menuCloseBtn && menuCloseBtn.getClientRects().length > 0) menuCloseBtn.focus();
+      else sidebar.focus();
+    });
   }
-  function closeMobileMenu() {
-    sidebar.classList.remove("open");
+
+  function closeMobileMenu(restoreFocus) {
+    const wasOpen = isDrawerOpen();
+    if (sidebar) {
+      sidebar.classList.remove("open");
+      sidebar.removeAttribute("role");
+      sidebar.removeAttribute("aria-modal");
+      sidebar.setAttribute("aria-label", "课程导航");
+      sidebar.removeAttribute("tabindex");
+    }
     if (sidebarBackdrop) sidebarBackdrop.classList.remove("open");
     document.body.classList.remove("drawer-open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    const target = drawerTriggerEl;
+    drawerTriggerEl = null;
+    if (wasOpen && restoreFocus) {
+      const dest = (target && document.contains(target) && target.getClientRects().length > 0) ? target : menuBtn;
+      if (dest && typeof dest.focus === "function") dest.focus();
+    }
   }
-  document.getElementById("menuBtn")?.addEventListener("click", openMobileMenu);
-  document.getElementById("menuCloseBtn")?.addEventListener("click", closeMobileMenu);
-  sidebarBackdrop?.addEventListener("click", closeMobileMenu);
+  menuBtn?.addEventListener("click", openMobileMenu);
+  menuCloseBtn?.addEventListener("click", () => closeMobileMenu(true));
+  sidebarBackdrop?.addEventListener("click", () => closeMobileMenu(true));
+  window.addEventListener("resize", () => {
+    if (isDrawerOpen() && window.innerWidth > 960) closeMobileMenu(false);
+  });
 
   function goTo(targetId, anchorId, skipScroll) {
     if (!VALID_TARGETS.has(targetId)) return;
@@ -4053,7 +4146,12 @@ void free_list(Node *head) {
     state.active = targetId;
     if (changed || !skipScroll) saveState();
     document.querySelectorAll(".lesson").forEach(a => a.classList.toggle("active", a.id === targetId));
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      const isCur = b.dataset.target === targetId;
+      b.classList.toggle("active", isCur);
+      if (isCur) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
     const mCur = document.getElementById("mobileLessonCurrent");
     if (mCur) mCur.textContent = art.dataset.title || targetId;
     closeMobileMenu();
@@ -4088,6 +4186,7 @@ void free_list(Node *head) {
   toggleAllBtn.addEventListener("click", () => {
     const on = document.body.classList.toggle("show-all");
     toggleAllBtn.classList.toggle("active", on);
+    toggleAllBtn.setAttribute("aria-pressed", on ? "true" : "false");
     toggleAllBtn.textContent = on ? "单课模式" : "全部展开";
   });
 
@@ -4132,6 +4231,7 @@ void free_list(Node *head) {
       const db = document.querySelector('.done-btn[data-done="' + id + '"]');
       if (db) {
         db.classList.toggle("is-done", done);
+        db.setAttribute("aria-pressed", done ? "true" : "false");
         db.textContent = done ? "✓ 已完成本课（点击取消）" : "○ 标记本课已完成";
       }
     });
@@ -4278,7 +4378,11 @@ printf("%d, %d\\n", *pa, *pb);`,
     if (!tabs || !body) return;
     function render(idx) {
       const s = SWAPS[idx];
-      tabs.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      tabs.querySelectorAll(".tab-btn").forEach((b, i) => {
+        const on = i === idx;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
       const frames = s.mem.map(f =>
         '<div class="frame"><div class="frame-hd">' + esc(f.title) + '</div><div class="cells">' +
         f.cells.map(c => '<div class="cell ' + c[3] + '"><div class="c-addr">' + esc(c[0]) + '</div><div class="c-val">' + esc(c[1]) + '</div><div class="c-name">' + esc(c[2]) + '</div></div>').join("") +
@@ -4291,7 +4395,7 @@ printf("%d, %d\\n", *pa, *pb);`,
         '<p style="margin:6px 0 0;font-size:0.92em;"><strong>解析：</strong>' + esc(s.why) + '</p>';
       enhanceCodeBlocks(body);
     }
-    tabs.innerHTML = SWAPS.map((s, i) => '<button type="button" class="tab-btn" data-i="' + i + '">' + esc(s.label) + '</button>').join("");
+    tabs.innerHTML = SWAPS.map((s, i) => '<button type="button" class="tab-btn" role="tab" aria-selected="false" data-i="' + i + '">' + esc(s.label) + '</button>').join("");
     tabs.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => render(Number(b.dataset.i))));
     render(1);
   })();
@@ -4321,11 +4425,11 @@ printf("%d, %d\\n", *pa, *pb);`,
           '</div>';
       }
       // one-past-the-end slot
-      html += '<div class="cell ' + (pos === 5 ? "hl-bad" : "") + '" style="min-width:78px;border-style:dashed;opacity:0.75;">' +
+      html += '<div class="cell cell-oob ' + (pos === 5 ? "hl-bad" : "") + '" style="min-width:78px;">' +
         '<div class="c-addr">' + hex(BASE + 20) + '</div>' +
         '<div class="c-val">?</div>' +
         '<div class="c-name">越界(a+5)</div>' +
-        (pos === 5 ? '<div class="c-ptr" style="background:var(--danger);">↑ p</div>' : '') +
+        (pos === 5 ? '<div class="c-ptr">↑ p</div>' : '') +
         '</div>';
       cellsEl.innerHTML = html;
       const valTxt = (pos >= 0 && pos < 5) ? arr[pos] : "禁止解引用!";
@@ -4425,7 +4529,11 @@ printf("%d, %d\\n", *pa, *pb);`,
       const b = e.target.closest("[data-mode]");
       if (!b) return;
       mode = b.dataset.mode;
-      document.querySelectorAll("#llModeSeg button").forEach(x => x.classList.toggle("active", x.dataset.mode === mode));
+      document.querySelectorAll("#llModeSeg button").forEach(x => {
+        const on = x.dataset.mode === mode;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       hlIdx = -1;
       note = mode === "dummy"
         ? "已切换为<strong>虚拟头结点（哨兵）</strong>：真正的第 1 个结点前面永远有一个 <code>dummy</code>，插入/删除首结点<strong>不需要</strong>写 <code>if (p == head)</code> 特判！"
@@ -4555,13 +4663,17 @@ printf("%d, %d\\n", *pa, *pb);`,
     if (!tabs) return;
     function render(idx) {
       const d = DECLS[idx];
-      tabs.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      tabs.querySelectorAll(".tab-btn").forEach((b, i) => {
+        const on = i === idx;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
       body.innerHTML =
         '<div style="font-family:var(--mono);font-size:19px;font-weight:700;padding:12px 16px;background:var(--code-bg);color:#ffa657;border-radius:9px;margin-bottom:10px;">' + esc(d.code) + '</div>' +
         '<ol style="margin:6px 0 10px;padding-left:20px;font-size:0.93em;">' + d.steps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' +
         '<div class="box box-ok" style="margin:0;"><strong>结论：</strong>' + esc(d.result) + '</div>';
     }
-    tabs.innerHTML = DECLS.map((d, i) => '<button type="button" class="tab-btn" style="font-family:var(--mono);font-size:12px;" data-i="' + i + '">' + esc(d.code) + '</button>').join("");
+    tabs.innerHTML = DECLS.map((d, i) => '<button type="button" class="tab-btn" role="tab" aria-selected="false" style="font-family:var(--mono);font-size:12px;" data-i="' + i + '">' + esc(d.code) + '</button>').join("");
     tabs.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => render(Number(b.dataset.i))));
     render(0);
   })();
@@ -5237,6 +5349,7 @@ printf("%d, %d\\n", *pa, *pb);`,
   fqWrongBtn.addEventListener("click", () => {
     onlyWrong = !onlyWrong;
     fqWrongBtn.classList.toggle("primary", onlyWrong);
+    fqWrongBtn.setAttribute("aria-pressed", onlyWrong ? "true" : "false");
     fqWrongBtn.textContent = onlyWrong ? "显示全部" : "只看错题";
     renderQuizGroup(finalSlot);
   });
@@ -5247,6 +5360,7 @@ printf("%d, %d\\n", *pa, *pb);`,
     });
     onlyWrong = false;
     fqWrongBtn.classList.remove("primary");
+    fqWrongBtn.setAttribute("aria-pressed", "false");
     fqWrongBtn.textContent = "只看错题";
     saveState();
     saveQuizMeta();
@@ -5278,16 +5392,16 @@ printf("%d, %d\\n", *pa, *pb);`,
   };
 
   function getFocusableInModal() {
-    if (!wmDialog) return [];
-    return Array.from(wmDialog.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )).filter(el => el.offsetParent !== null);
+    return getFocusableIn(wmDialog);
   }
 
   function closeWrongModal(skipFocusRestore) {
     if (!wm.open) return;
     wm.open = false;
-    if (wmBackdrop) wmBackdrop.hidden = true;
+    if (wmBackdrop) {
+      wmBackdrop.hidden = true;
+      wmBackdrop.setAttribute("aria-hidden", "true");
+    }
     document.body.classList.remove("modal-open");
     if (!skipFocusRestore) {
       let target = wm.triggerEl;
@@ -5308,6 +5422,7 @@ printf("%d, %d\\n", *pa, *pb);`,
     if (item.group === "final" && onlyWrong && !isQuestionWrong(qid)) {
       onlyWrong = false;
       fqWrongBtn.classList.remove("primary");
+      fqWrongBtn.setAttribute("aria-pressed", "false");
       fqWrongBtn.textContent = "只看错题";
       renderQuizGroup(finalSlot);
     }
@@ -5354,9 +5469,9 @@ printf("%d, %d\\n", *pa, *pb);`,
 
     wmSubbar.innerHTML =
       '<div class="wm-scopes" role="group" aria-label="错题筛选范围">' +
-        '<button type="button" class="wm-scope-btn ' + (wm.scope === "all" ? "active" : "") + '" data-wm-scope="all">全部错题 (' + allWrongCnt + ')</button>' +
-        '<button type="button" class="wm-scope-btn ' + (wm.scope === "lesson" ? "active" : "") + '" data-wm-scope="lesson">随堂自测 (' + lessonWrongCnt + ')</button>' +
-        '<button type="button" class="wm-scope-btn ' + (wm.scope === "final" ? "active" : "") + '" data-wm-scope="final">综合自测 (' + finalWrongCnt + ')</button>' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "all" ? "active" : "") + '" data-wm-scope="all" aria-pressed="' + (wm.scope === "all" ? "true" : "false") + '">全部错题 (' + allWrongCnt + ')</button>' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "lesson" ? "active" : "") + '" data-wm-scope="lesson" aria-pressed="' + (wm.scope === "lesson" ? "true" : "false") + '">随堂自测 (' + lessonWrongCnt + ')</button>' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "final" ? "active" : "") + '" data-wm-scope="final" aria-pressed="' + (wm.scope === "final" ? "true" : "false") + '">综合自测 (' + finalWrongCnt + ')</button>' +
       '</div>' +
       '<div class="wm-session-stat">本轮已清 <strong>' + wm.sessionCleared + '</strong> 题 ｜ 全站剩余 <strong>' + allWrongCnt + '</strong> 题</div>';
 
@@ -5558,8 +5673,11 @@ printf("%d, %d\\n", *pa, *pb);`,
     wm.showClearedSummary = false;
     wm.open = true;
 
-    closeMobileMenu();
-    if (wmBackdrop) wmBackdrop.hidden = false;
+    closeMobileMenu(false);
+    if (wmBackdrop) {
+      wmBackdrop.hidden = false;
+      wmBackdrop.setAttribute("aria-hidden", "false");
+    }
     document.body.classList.add("modal-open");
     renderWrongModal();
 
@@ -5595,25 +5713,29 @@ printf("%d, %d\\n", *pa, *pb);`,
         closeWrongModal();
         return;
       }
-      closeMobileMenu();
+      if (isDrawerOpen()) {
+        e.preventDefault();
+        closeMobileMenu(true);
+      }
       return;
     }
-    if (wm.open && e.key === "Tab") {
-      const focusables = getFocusableInModal();
+    if (e.key === "Tab" && (wm.open || isDrawerOpen())) {
+      const container = wm.open ? wmDialog : sidebar;
+      const focusables = getFocusableIn(container);
       if (!focusables.length) {
         e.preventDefault();
-        if (wmDialog) wmDialog.focus();
+        if (container) container.focus();
         return;
       }
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey) {
-        if (document.activeElement === first || !wmDialog.contains(document.activeElement)) {
+        if (document.activeElement === first || !container.contains(document.activeElement)) {
           e.preventDefault();
           last.focus();
         }
       } else {
-        if (document.activeElement === last || !wmDialog.contains(document.activeElement)) {
+        if (document.activeElement === last || !container.contains(document.activeElement)) {
           e.preventDefault();
           first.focus();
         }
@@ -5657,6 +5779,7 @@ printf("%d, %d\\n", *pa, *pb);`,
             const onlyWrongBtn = document.getElementById("fqWrongBtn");
             if (onlyWrongBtn) {
               onlyWrongBtn.classList.remove("primary");
+              onlyWrongBtn.setAttribute("aria-pressed", "false");
               onlyWrongBtn.textContent = "只看错题";
             }
             const finalSlot = document.querySelector('.quiz-slot[data-group="final"]');
