@@ -4089,8 +4089,8 @@ void free_list(Node *head) {
   function getFocusableIn(container) {
     if (!container) return [];
     return Array.from(container.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden");
+      'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => !el.closest('[hidden], [aria-hidden="true"]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden");
   }
 
   function openMobileMenu() {
@@ -5730,7 +5730,7 @@ printf("%d, %d\\n", *pa, *pb);`,
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey) {
-        if (document.activeElement === first || !container.contains(document.activeElement)) {
+        if (document.activeElement === first || document.activeElement === container || !container.contains(document.activeElement)) {
           e.preventDefault();
           last.focus();
         }

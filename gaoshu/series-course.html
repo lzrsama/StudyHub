@@ -2686,13 +2686,22 @@ function isDrawerOpen() {
   return Boolean(document.getElementById('course-sidebar')?.classList.contains('open'));
 }
 
+function getFocusableIn(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(
+    'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el =>
+    !el.closest('[hidden], [aria-hidden="true"]') &&
+    el.getClientRects().length > 0 &&
+    getComputedStyle(el).visibility !== 'hidden'
+  );
+}
+
 function trapDrawerTab(e) {
   if (!isDrawerOpen() || e.key !== 'Tab') return;
   const sb = document.getElementById('course-sidebar');
   if (!sb) return;
-  const focusables = Array.from(sb.querySelectorAll(
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )).filter(el => el.offsetParent !== null);
+  const focusables = getFocusableIn(sb);
   if (!focusables.length) {
     e.preventDefault();
     sb.focus();
@@ -4643,9 +4652,7 @@ function trapModalTab(e) {
   if (!state.wrOpen || e.key !== 'Tab') return;
   const dialog = document.getElementById('wrong-review-dialog');
   if (!dialog) return;
-  const focusables = Array.from(dialog.querySelectorAll(
-    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )).filter(el => el.offsetParent !== null);
+  const focusables = getFocusableIn(dialog);
   if (!focusables.length) {
     e.preventDefault();
     dialog.focus();

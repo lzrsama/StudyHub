@@ -135,10 +135,11 @@
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
   .topbar-top-row { display: contents; }
-  .topbar-inner > .nav-tabs { order: 3; }
   .topbar-top-row > .sh-crumb { order: 1; }
   .topbar-top-row > .brand { order: 2; }
-  .topbar-top-row > .top-actions { order: 4; }
+  .topbar-inner > .nav-tabs-wrap { order: 3; margin-left: auto; }
+  .topbar-inner > .top-actions { order: 4; }
+  .topbar-top-row > .theme-switcher { order: 5; }
   .home-back {
     display: inline-flex; align-items: center; gap: 6px;
     min-height: 36px; height: 36px; padding: 0 13px;
@@ -215,9 +216,23 @@
     padding: 0 6px; line-height: 1.5;
   }
 
-  .nav-tabs {
-    display: flex; gap: 2px; margin-left: auto; align-items: stretch;
+  .nav-tabs-wrap {
+    position: relative; display: flex; align-items: stretch; min-width: 0; max-width: 100%;
   }
+  .nav-tabs {
+    display: flex; gap: 2px; align-items: stretch;
+    flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs-more {
+    display: none; position: absolute; right: 0; top: 0; bottom: 0; width: 36px; min-height: 36px; z-index: 2;
+    border: 0; padding: 0 6px 0 14px; cursor: pointer;
+    background: linear-gradient(90deg, rgba(23, 24, 26, 0) 0%, rgba(23, 24, 26, 0.92) 45%, #17181a 100%);
+    color: var(--yellow); font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+    align-items: center; justify-content: flex-end;
+  }
+  .nav-tabs-wrap.has-overflow-right .nav-tabs { padding-right: 34px; }
+  .nav-tabs-wrap.has-overflow-right .nav-tabs-more { display: inline-flex; }
   .nav-tab {
     border: 0; border-bottom: 2px solid transparent; background: transparent;
     color: var(--topbar-muted); font-size: 12.5px; font-weight: 600;
@@ -652,14 +667,13 @@
 
   @media (max-width: 960px) {
     .topbar-inner { padding: 8px 12px; gap: 7px 8px; }
-    .topbar-inner > .nav-tabs,
-    .nav-tabs {
-      order: 5; margin-left: 0; width: 100%;
-      overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
+    .topbar-inner > .top-actions { order: 4; margin-left: auto; }
+    .topbar-top-row > .theme-switcher { order: 5; }
+    .topbar-inner > .nav-tabs-wrap {
+      order: 6; margin-left: 0; width: 100%;
       border-top: 1px solid #26282c; padding-top: 4px;
     }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .top-actions { margin-left: auto; }
+    .nav-tabs { width: 100%; }
   }
   @media (max-width: 860px) {
     .dash-grid { grid-template-columns: repeat(2, 1fr); }
@@ -682,30 +696,74 @@
     .scene-title { font-size: 15.5px; }
   }
   @media (max-width: 768px) {
-    .topbar-inner { padding: 4px 8px; gap: 4px; flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+    .topbar-inner { padding: 4px 8px 0; gap: 0; flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
     .topbar-top-row {
-      display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0;
-      overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
-      overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 6px;
+      width: 100%;
+      padding-bottom: 3px;
     }
-    .topbar-top-row::-webkit-scrollbar { display: none; }
     .brand { display: none; }
-    .sh-crumb { flex-wrap: nowrap; flex-shrink: 0; max-width: none; }
-    .home-back { min-height: 36px; height: 36px; padding: 0 9px; font-size: 12px; gap: 4px; }
-    .sh-crumb-sep { padding: 0 4px; font-size: 11px; }
-    .sh-crumb-sub { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; }
-    .topbar .sh-sync-chip { min-height: 36px !important; height: 36px !important; padding: 0 8px !important; font-size: 11.5px !important; }
-    .sh-crumb > .sh-sync-chip { margin-left: 5px; }
-    .top-actions { flex-wrap: nowrap; flex-shrink: 0; max-width: none; margin-left: auto; gap: 3px; }
-    .topbar .icon-btn { min-height: 36px; min-width: 36px; padding: 0 7px; font-size: 11.5px; flex-shrink: 0; }
-    .topbar .icon-btn .btn-lbl-sm { display: none; }
-    .theme-switcher { flex-shrink: 0; }
+    .sh-crumb {
+      grid-column: 1; grid-row: 1;
+      display: inline-flex; align-items: center;
+      flex-wrap: nowrap; min-width: 0; max-width: 100%; overflow: hidden; row-gap: 0;
+    }
+    .home-back { min-height: 36px; height: 36px; padding: 0 9px; font-size: 12px; gap: 4px; flex-shrink: 0; }
+    .sh-crumb-sep { padding: 0 4px; font-size: 11px; flex-shrink: 0; }
+    .sh-crumb-sub { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; flex-shrink: 0; }
+    .topbar .sh-sync-chip {
+      min-height: 36px !important; height: 36px !important; padding: 0 7px !important;
+      font-size: 11.5px !important; gap: 4px !important;
+      min-width: 0 !important; max-width: 100%; overflow: hidden;
+    }
+    .topbar .sh-sync-chip span:not(.sh-sync-dot) {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sh-crumb > .sh-sync-chip { margin-left: 5px; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+    .topbar-top-row > .theme-switcher {
+      grid-column: 2; grid-row: 1; justify-self: end; flex-shrink: 0; gap: 1px; order: 0;
+    }
     .theme-btn { width: 36px; height: 36px; flex-shrink: 0; }
+    .topbar-inner > .top-actions {
+      order: 2; margin-left: 0; width: 100%; max-width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+      border-top: 1px solid #26282c; padding: 3px 0;
+    }
+    .topbar-inner > .top-actions::-webkit-scrollbar { display: none; }
+    .topbar .icon-btn {
+      min-height: 36px; height: 36px; min-width: 36px; padding: 0 8px;
+      font-size: 11.5px; flex: 1 0 auto; white-space: nowrap;
+    }
+    .topbar-inner > .nav-tabs-wrap {
+      order: 3; margin-left: 0; width: 100%;
+      border-top: 1px solid #26282c; padding-top: 0;
+    }
     .nav-tabs {
-      order: 2; padding-top: 3px; gap: 2px;
+      padding-top: 0; gap: 2px; border-top: 0; width: 100%;
       overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
     }
-    .nav-tab { min-height: 36px; padding: 5px 10px; font-size: 12.5px; flex-shrink: 0; }
+    .nav-tab { min-height: 36px; height: 36px; padding: 4px 10px; font-size: 12.5px; flex-shrink: 0; }
+  }
+  @media (max-width: 374px) {
+    .topbar-inner { padding: 3px 6px 0; }
+    .topbar-top-row { column-gap: 4px; padding-bottom: 2px; }
+    .home-back { padding: 0 6px; font-size: 11.5px; gap: 3px; }
+    .home-back svg { width: 13px; height: 13px; }
+    .sh-crumb-sep { padding: 0 3px; }
+    .sh-crumb-sub { padding: 0 6px; font-size: 11.5px; }
+    .sh-crumb > .sh-sync-chip { margin-left: 4px; }
+    .topbar .sh-sync-chip { padding: 0 5px !important; font-size: 11px !important; }
+    .topbar-top-row > .theme-switcher { gap: 0; }
+    .theme-btn { width: 36px; height: 36px; }
+    .topbar-inner > .top-actions { gap: 3px; padding: 2px 0; }
+    .topbar .icon-btn { padding: 0 6px; font-size: 11.5px; }
+    .topbar .icon-btn .btn-lbl-sm { display: none; }
+    .nav-tab { padding: 4px 8px; font-size: 12px; }
   }
   @media (max-width: 540px) {
     .container { padding: 10px 10px 110px; }
@@ -753,30 +811,34 @@
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="icon-btn" id="cmdBtn" title="全局闪电查词 (Ctrl+K 或 /)" aria-label="全局闪电查词" aria-haspopup="dialog" aria-controls="cmdModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="btn-lbl-sm">查词</span></button>
-        <button type="button" class="icon-btn" id="listenLaunchBtn" title="磨耳朵自动连播当前筛选词表" aria-label="磨耳朵自动连播" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6"/><rect x="17" y="14" width="4" height="6"/></svg><span class="btn-lbl-sm">连播</span></button>
-        <button type="button" class="icon-btn" id="accentBtn" title="切换英音/美音" aria-label="切换英音或美音，当前英音">英音</button>
-        <button type="button" class="icon-btn" id="rateBtn" title="切换朗读语速" aria-label="切换朗读语速，当前 1.0 倍速">1.0x</button>
-        <button type="button" class="icon-btn" id="sfxBtn" title="开启/关闭微音效" aria-label="音效开关" aria-pressed="true"></button>
-        <button type="button" class="icon-btn" id="helpBtn" title="快捷键帮助 (?)" aria-label="快捷键帮助" aria-haspopup="dialog" aria-controls="helpModal">?</button>
-        <div class="theme-switcher" role="group" aria-label="界面主题">
-          <button class="theme-btn" type="button" data-set-theme="light" title="浅色主题" aria-label="浅色主题" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
-          <button class="theme-btn" type="button" data-set-theme="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-          <button class="theme-btn" type="button" data-set-theme="dark" title="深色主题" aria-label="深色主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
-        </div>
+      <div class="theme-switcher" role="group" aria-label="界面主题">
+        <button class="theme-btn" type="button" data-set-theme="light" title="浅色主题" aria-label="浅色主题" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button class="theme-btn" type="button" data-set-theme="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="theme-btn" type="button" data-set-theme="dark" title="深色主题" aria-label="深色主题" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
       </div>
     </div>
 
-    <nav class="nav-tabs" role="tablist" aria-label="学习模式切换">
-      <button type="button" class="nav-tab active" data-view="browse" role="tab" aria-selected="true" aria-controls="view-browse">词表</button>
-      <button type="button" class="nav-tab" data-view="triage" role="tab" aria-selected="false" aria-controls="view-triage">速筛</button>
-      <button type="button" class="nav-tab" data-view="flash" role="tab" aria-selected="false" aria-controls="view-flash">闪卡 <span class="tab-badge" id="dueBadge" style="display:none">0</span></button>
-      <button type="button" class="nav-tab" data-view="quiz" role="tab" aria-selected="false" aria-controls="view-quiz">刷题</button>
-      <button type="button" class="nav-tab" data-view="spell" role="tab" aria-selected="false" aria-controls="view-spell">听写</button>
-      <button type="button" class="nav-tab" data-view="exam" role="tab" aria-selected="false" aria-controls="view-exam">模考</button>
-      <button type="button" class="nav-tab" data-view="dash" role="tab" aria-selected="false" aria-controls="view-dash">看板</button>
-    </nav>
+    <div class="top-actions" role="toolbar" aria-label="复习快捷工具">
+      <button type="button" class="icon-btn" id="cmdBtn" title="全局闪电查词 (Ctrl+K 或 /)" aria-label="全局闪电查词" aria-haspopup="dialog" aria-controls="cmdModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="btn-lbl-sm">查词</span></button>
+      <button type="button" class="icon-btn" id="listenLaunchBtn" title="磨耳朵自动连播当前筛选词表" aria-label="磨耳朵自动连播" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6"/><rect x="17" y="14" width="4" height="6"/></svg><span class="btn-lbl-sm">连播</span></button>
+      <button type="button" class="icon-btn" id="accentBtn" title="切换英音/美音" aria-label="切换英音或美音，当前英音">英音</button>
+      <button type="button" class="icon-btn" id="rateBtn" title="切换朗读语速" aria-label="切换朗读语速，当前 1.0 倍速">1.0x</button>
+      <button type="button" class="icon-btn" id="sfxBtn" title="开启/关闭微音效" aria-label="音效开关" aria-pressed="true"></button>
+      <button type="button" class="icon-btn" id="helpBtn" title="快捷键帮助 (?)" aria-label="快捷键帮助" aria-haspopup="dialog" aria-controls="helpModal">?</button>
+    </div>
+
+    <div class="nav-tabs-wrap" id="navTabsWrap">
+      <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="学习模式切换">
+        <button type="button" class="nav-tab active" data-view="browse" role="tab" aria-selected="true" aria-controls="view-browse">词表</button>
+        <button type="button" class="nav-tab" data-view="triage" role="tab" aria-selected="false" aria-controls="view-triage">速筛</button>
+        <button type="button" class="nav-tab" data-view="flash" role="tab" aria-selected="false" aria-controls="view-flash">闪卡 <span class="tab-badge" id="dueBadge" style="display:none">0</span></button>
+        <button type="button" class="nav-tab" data-view="quiz" role="tab" aria-selected="false" aria-controls="view-quiz">刷题</button>
+        <button type="button" class="nav-tab" data-view="spell" role="tab" aria-selected="false" aria-controls="view-spell">听写</button>
+        <button type="button" class="nav-tab" data-view="exam" role="tab" aria-selected="false" aria-controls="view-exam">模考</button>
+        <button type="button" class="nav-tab" data-view="dash" role="tab" aria-selected="false" aria-controls="view-dash">看板</button>
+      </nav>
+      <button type="button" class="nav-tabs-more" id="navTabsMore" aria-label="向右查看更多学习模式" title="向右查看更多学习模式">›</button>
+    </div>
   </div>
 </header>
 
@@ -1386,6 +1448,14 @@
     return Boolean(p && p.due && p.due <= Date.now());
   }
 
+  function updateNavTabsOverflow() {
+    const wrap = document.getElementById('navTabsWrap');
+    const nav = document.getElementById('navTabs');
+    if (!wrap || !nav) return;
+    const hasMoreRight = (nav.scrollWidth - nav.clientWidth - nav.scrollLeft) > 4;
+    wrap.classList.toggle('has-overflow-right', hasMoreRight);
+  }
+
   function updateBadges() {
     const cnt = ALL_ITEMS.filter(it => !it.isProper && isDue(it.key)).length;
     const badge = document.getElementById('dueBadge');
@@ -1394,6 +1464,7 @@
     const todayCnt = toSafeInt(daily[todayStr()], 0, 0, 1e6);
     const goal = toSafeInt(prefs.dailyGoal, 50, 1, 10000);
     document.getElementById('todayPill').textContent = (todayCnt >= goal ? '🔥 ' : '') + '今日 ' + todayCnt + ' / ' + goal;
+    updateNavTabsOverflow();
   }
 
   // Filtering
@@ -1623,8 +1694,10 @@
 
   function getFocusable(container) {
     if (!container) return [];
-    const sel = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const sel = 'a[href], area[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
     return Array.from(container.querySelectorAll(sel)).filter(el => {
+      if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+      if (getComputedStyle(el).visibility === 'hidden') return false;
       if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return false;
       return el.getClientRects().length > 0;
     });
@@ -3404,9 +3477,22 @@
   renderUnitChips(); renderKindChips(); renderTagChips(); renderStatusChips(); renderPassagePopover();
   updateBadges();
   document.getElementById('matchCount').textContent = getFiltered().length;
+  const navTabsEl = document.getElementById('navTabs');
+  const navTabsMoreEl = document.getElementById('navTabsMore');
+  if (navTabsEl) {
+    navTabsEl.addEventListener('scroll', updateNavTabsOverflow, { passive: true });
+  }
+  if (navTabsMoreEl && navTabsEl) {
+    navTabsMoreEl.addEventListener('click', () => {
+      navTabsEl.scrollBy({ left: 130, behavior: 'smooth' });
+      setTimeout(updateNavTabsOverflow, 260);
+    });
+  }
+  window.addEventListener('resize', updateNavTabsOverflow, { passive: true });
   applyHashRoute(true);
+  requestAnimationFrame(updateNavTabsOverflow);
   window.addEventListener('hashchange', () => applyHashRoute(false));
-  window.addEventListener('load', () => recordVocabRecentStudy(), { once: true });
+  window.addEventListener('load', () => { updateNavTabsOverflow(); recordVocabRecentStudy(); }, { once: true });
 })();
 </script>
 <script src="../shared/cloud-sync.js"></script>

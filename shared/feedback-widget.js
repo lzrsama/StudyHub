@@ -568,9 +568,10 @@
     margin-top: 2px;
   }
   .sh-fb-ribbon-btn {
-    height: 28px;
-    padding: 0 10px;
-    font-size: 11.5px;
+    height: auto;
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 12px;
   }
 }
 

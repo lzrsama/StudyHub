@@ -2065,6 +2065,7 @@
     if (!session) return null;
     if (session.expires_at && Date.now() < session.expires_at - 60000) return session;
     if (!session.refresh_token) return session;
+    const isAdminOverride = Boolean(adminSessionOverride && adminSessionOverride === session);
     if (
       adminRefreshInFlight &&
       adminRefreshInFlight.userId === session.user_id &&
@@ -2079,14 +2080,21 @@
           method: 'POST',
           body: JSON.stringify({ refresh_token: session.refresh_token })
         });
+        if (epochAtStart !== sessionEpoch) return null;
+        if (isAdminOverride && (adminSessionOverride === null || adminSessionOverride.user_id !== session.user_id)) return null;
         if (data && data.access_token) {
           return buildSessionFromAuth(data, session.username);
         }
-      } catch (_) {} finally {
+      } catch (_) {
+        if (epochAtStart !== sessionEpoch) return null;
+        if (isAdminOverride && (adminSessionOverride === null || adminSessionOverride.user_id !== session.user_id)) return null;
+      } finally {
         if (adminRefreshInFlight && adminRefreshInFlight.promise === p) {
           adminRefreshInFlight = null;
         }
       }
+      if (epochAtStart !== sessionEpoch) return null;
+      if (isAdminOverride && (adminSessionOverride === null || adminSessionOverride.user_id !== session.user_id)) return null;
       return session;
     })();
     adminRefreshInFlight = { userId: session.user_id, epoch: epochAtStart, promise: p };
@@ -2095,8 +2103,19 @@
 
   async function getActiveAdminSession() {
     if (adminSessionOverride) {
-      adminSessionOverride = await refreshSessionToken(adminSessionOverride);
-      return adminSessionOverride;
+      const startSession = adminSessionOverride;
+      const epochAtStart = sessionEpoch;
+      const refreshed = await refreshSessionToken(startSession);
+      if (
+        epochAtStart === sessionEpoch &&
+        adminSessionOverride !== null &&
+        adminSessionOverride.user_id === startSession.user_id &&
+        refreshed
+      ) {
+        adminSessionOverride = refreshed;
+        return adminSessionOverride;
+      }
+      return adminSessionOverride || null;
     }
     return ensureFreshSession();
   }
@@ -2258,10 +2277,11 @@
 
   async function logoutAdmin() {
     const hadOverride = Boolean(adminSessionOverride);
-    adminRefreshInFlight = null;
-    if (adminSessionOverride) {
-      const old = adminSessionOverride;
-      adminSessionOverride = null;
+    const old = adminSessionOverride;
+    adminSessionOverride = null;
+    invalidateRpcCaches('session');
+    invalidateRpcCaches('admin');
+    if (old) {
       try {
         await apiFetch('/auth/v1/logout', {
           method: 'POST',
@@ -2270,7 +2290,6 @@
         });
       } catch (_) {}
     }
-    invalidateRpcCaches('admin');
     return { hadOverride };
   }
 
