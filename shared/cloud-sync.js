@@ -57,7 +57,7 @@
   const RECENT_STUDY_KEY = 'studyhub_recent_v1';
   const RECENT_STUDY_MAX = 3;
 
-  const RECENT_MATERIAL_CATALOG = [
+  const FALLBACK_RECENT_MATERIAL_CATALOG = [
     {
       materialId: 'gaoshu-formulas',
       subjectId: 'gaoshu',
@@ -109,6 +109,30 @@
     }
   ];
 
+  function getRecentMaterialCatalog() {
+    const shared = global.StudyHubCatalog;
+    if (shared && Array.isArray(shared.materials) && shared.materials.length > 0) {
+      return shared.materials.map((m) => ({
+        materialId: m.id,
+        subjectId: m.subjectId || m.subject_id || m.subject || '',
+        title: m.title,
+        path: m.path,
+        href: m.href || ('./' + m.path)
+      }));
+    }
+    return FALLBACK_RECENT_MATERIAL_CATALOG;
+  }
+
+  const RPC_CACHE_TTL = {
+    publicStatsMs: 10000,
+    heartbeatMinIntervalMs: 10000,
+    recoveryStatusMs: 30000,
+    adminCheckMs: 30000,
+    adminDashboardMs: 8000,
+    adminFeedbackMs: 8000,
+    adminFeedbackMaxEntries: 12
+  };
+
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
 
@@ -121,8 +145,26 @@
   let pushInFlight = null;
   let memClientId = null;
   let lastPublicStats = null;
+  let lastPublicStatsStale = false;
+  let lastHeartbeatAt = 0;
   let heartbeatTimer = null;
   let heartbeatInFlight = null;
+  let publicStatsInFlight = null;
+  let sessionEpoch = 0;
+  let sessionRefreshInFlight = null;
+  let adminRefreshInFlight = null;
+  let recoveryCacheEpoch = 0;
+  let recoveryStatusCache = null;
+  let recoveryStatusInFlight = null;
+  let adminCheckEpoch = 0;
+  let adminCheckCache = null;
+  let adminCheckInFlight = null;
+  let adminDashboardEpoch = 0;
+  let adminDashboardCache = null;
+  let adminDashboardInFlight = null;
+  let adminFeedbackEpoch = 0;
+  const adminFeedbackCache = new Map();
+  const adminFeedbackInFlight = new Map();
   let adminSessionOverride = null;
   let cachedTextEncoder = null;
   let payloadWarnShown = false;
@@ -132,6 +174,44 @@
   let toastResizeBound = false;
   let explicitRecentState = null;
   const listeners = new Set();
+
+  function invalidateRpcCaches(scope) {
+    const s = scope || 'all';
+    if (s === 'all' || s === 'session') {
+      sessionEpoch += 1;
+      sessionRefreshInFlight = null;
+      adminRefreshInFlight = null;
+    }
+    if (s === 'all' || s === 'recovery') {
+      recoveryCacheEpoch += 1;
+      recoveryStatusCache = null;
+      recoveryStatusInFlight = null;
+    }
+    if (s === 'all' || s === 'admin') {
+      adminCheckEpoch += 1;
+      adminCheckCache = null;
+      adminCheckInFlight = null;
+      adminDashboardEpoch += 1;
+      adminDashboardCache = null;
+      adminDashboardInFlight = null;
+      adminFeedbackEpoch += 1;
+      adminFeedbackCache.clear();
+      adminFeedbackInFlight.clear();
+    } else if (s === 'admin-dashboard') {
+      adminDashboardEpoch += 1;
+      adminDashboardCache = null;
+      adminDashboardInFlight = null;
+    } else if (s === 'feedback') {
+      adminFeedbackEpoch += 1;
+      adminFeedbackCache.clear();
+      adminFeedbackInFlight.clear();
+    }
+    if (s === 'all' || s === 'stats') {
+      lastHeartbeatAt = 0;
+      lastPublicStatsStale = true;
+      publicStatsInFlight = null;
+    }
+  }
 
   function getUtf8ByteLength(str) {
     const s = String(str == null ? '' : str);
@@ -748,25 +828,44 @@
     if (!s) return null;
     if (s.expires_at && Date.now() < s.expires_at - 60000) return s;
     if (!s.refresh_token) return s;
-    try {
-      const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST',
-        body: JSON.stringify({ refresh_token: s.refresh_token })
-      });
-      if (data && data.access_token) {
-        const next = buildSessionFromAuth(data, s.username);
-        saveSession(next);
-        return next;
-      }
-    } catch (e) {
-      if (e && (e.status === 400 || e.status === 401)) {
-        saveSession(null);
-        syncStatus = 'idle';
-        emit('session-expired');
-        return null;
-      }
+    if (
+      sessionRefreshInFlight &&
+      sessionRefreshInFlight.userId === s.user_id &&
+      sessionRefreshInFlight.epoch === sessionEpoch
+    ) {
+      return sessionRefreshInFlight.promise;
     }
-    return s;
+    const epochAtStart = sessionEpoch;
+    const p = (async () => {
+      try {
+        const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          body: JSON.stringify({ refresh_token: s.refresh_token })
+        });
+        if (epochAtStart !== sessionEpoch) return getSession();
+        if (data && data.access_token) {
+          const next = buildSessionFromAuth(data, s.username);
+          saveSession(next);
+          return next;
+        }
+      } catch (e) {
+        if (epochAtStart !== sessionEpoch) return getSession();
+        if (e && (e.status === 400 || e.status === 401)) {
+          saveSession(null);
+          invalidateRpcCaches('all');
+          syncStatus = 'idle';
+          emit('session-expired');
+          return null;
+        }
+      } finally {
+        if (sessionRefreshInFlight && sessionRefreshInFlight.promise === p) {
+          sessionRefreshInFlight = null;
+        }
+      }
+      return getSession() || s;
+    })();
+    sessionRefreshInFlight = { userId: s.user_id, epoch: epochAtStart, promise: p };
+    return p;
   }
 
   async function fetchCloudRow(session) {
@@ -858,6 +957,7 @@
         clearAllStudyKeys();
       }
       saveSession(session);
+      invalidateRpcCaches('all');
 
       const snap = captureLocalSnapshot();
       const upsertRes = await upsertCloudRow(session, snap, false);
@@ -905,6 +1005,7 @@
       const isDifferentPreviousUser = Boolean(prevMeta.ownerId && prevMeta.ownerId !== session.user_id);
 
       saveSession(session);
+      invalidateRpcCaches('all');
       const cloudRow = await fetchCloudRow(session);
       const cloudSnap = (cloudRow && cloudRow.payload && typeof cloudRow.payload === 'object') ? cloudRow.payload : {};
 
@@ -960,6 +1061,7 @@
     }
     clearTimeout(pushTimer);
     saveSession(null);
+    invalidateRpcCaches('all');
     if (clearLocal) {
       clearAllStudyKeys();
       saveSyncMeta({ ownerId: null, ownerName: null, lastSyncedAt: null, dirty: false, needsMergeBeforePush: false });
@@ -1431,7 +1533,7 @@
     const s = getSession();
     subpageChipEl.classList.remove('ok', 'busy', 'err');
     if (!s) {
-      subpageChipEl.innerHTML = '<span class="sh-sync-dot"></span><span>云同步登录</span>';
+      subpageChipEl.innerHTML = '<span class="sh-sync-dot" aria-hidden="true"></span><span>云同步登录</span>';
       subpageChipEl.title = '前往总站登录账号，跨设备自动保存进度';
       subpageChipEl.setAttribute('href', '../index.html#account');
       return;
@@ -1439,15 +1541,15 @@
     subpageChipEl.setAttribute('href', '../index.html#account');
     if (syncStatus === 'syncing') {
       subpageChipEl.classList.add('busy');
-      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 同步中…</span>`;
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot" aria-hidden="true"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 同步中…</span>`;
       subpageChipEl.title = '正在同步最新进度到云端';
     } else if (syncStatus === 'error' || syncStatus === 'offline') {
       subpageChipEl.classList.add('err');
-      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 待同步</span>`;
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot" aria-hidden="true"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 待同步</span>`;
       subpageChipEl.title = syncErrorMsg || '暂未连上云端，本地已保存';
     } else {
       subpageChipEl.classList.add('ok');
-      subpageChipEl.innerHTML = `<span class="sh-sync-dot"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 已同步</span>`;
+      subpageChipEl.innerHTML = `<span class="sh-sync-dot" aria-hidden="true"></span><span>${escapeSimple(s.username)}</span><span class="sh-sync-text-extra"> · 已同步</span>`;
       subpageChipEl.title = '云端已自动同步，点击返回总站管理账号';
     }
   }
@@ -1486,7 +1588,7 @@
   function findRecentCatalogByPath(rawPath) {
     const norm = String(rawPath || '').replace(/\\/g, '/').toLowerCase();
     if (!norm) return null;
-    for (const item of RECENT_MATERIAL_CATALOG) {
+    for (const item of getRecentMaterialCatalog()) {
       if (norm.endsWith('/' + item.path) || norm === item.path || norm.endsWith('/' + item.path.toLowerCase())) {
         return item;
       }
@@ -1497,7 +1599,7 @@
   function findRecentCatalogById(materialId) {
     const id = String(materialId || '').trim();
     if (!id) return null;
-    return RECENT_MATERIAL_CATALOG.find((item) => item.materialId === id) || null;
+    return getRecentMaterialCatalog().find((item) => item.materialId === id) || null;
   }
 
   function countTruthyMap(obj) {
@@ -1861,8 +1963,17 @@
     if (!force && document.visibilityState === 'hidden') return lastPublicStats;
     if (navigator.onLine === false) return null;
     if (heartbeatInFlight && !force) return heartbeatInFlight;
+    if (
+      !force &&
+      lastPublicStats &&
+      !lastPublicStatsStale &&
+      lastHeartbeatAt > 0 &&
+      (Date.now() - lastHeartbeatAt < RPC_CACHE_TTL.heartbeatMinIntervalMs)
+    ) {
+      return lastPublicStats;
+    }
 
-    const run = async () => {
+    const p = (async () => {
       try {
         const headers = {};
         if (getSession()) {
@@ -1881,38 +1992,65 @@
         const stats = normalizePublicStats(data);
         if (stats) {
           lastPublicStats = stats;
+          lastPublicStatsStale = false;
+          lastHeartbeatAt = Date.now();
           emit('stats', stats);
         }
         return stats;
       } catch (_) {
         return null;
       } finally {
-        heartbeatInFlight = null;
+        if (heartbeatInFlight === p) heartbeatInFlight = null;
       }
-    };
+    })();
 
-    const p = run();
-    if (!force) heartbeatInFlight = p;
+    heartbeatInFlight = p;
     return p;
   }
 
-  async function fetchPublicStats() {
+  async function fetchPublicStats(opts) {
+    const force = Boolean(opts && opts.force);
     if (navigator.onLine === false) return null;
-    try {
-      const data = await apiFetch('/rest/v1/rpc/get_studyhub_public_stats', {
-        method: 'POST',
-        timeoutMs: 8000,
-        body: '{}'
-      });
-      const stats = normalizePublicStats(data);
-      if (stats) {
-        lastPublicStats = stats;
-        emit('stats', stats);
-      }
-      return stats;
-    } catch (_) {
-      return null;
+    if (
+      !force &&
+      lastPublicStats &&
+      !lastPublicStatsStale &&
+      (Date.now() - lastPublicStats.updatedAt < RPC_CACHE_TTL.publicStatsMs)
+    ) {
+      return lastPublicStats;
     }
+    if (publicStatsInFlight) return publicStatsInFlight;
+    if (!force && heartbeatInFlight) {
+      try {
+        const hbStats = await heartbeatInFlight;
+        if (hbStats) return hbStats;
+      } catch (_) {}
+      if (publicStatsInFlight) return publicStatsInFlight;
+    }
+
+    const p = (async () => {
+      try {
+        const data = await apiFetch('/rest/v1/rpc/get_studyhub_public_stats', {
+          method: 'POST',
+          timeoutMs: 8000,
+          body: '{}'
+        });
+        const stats = normalizePublicStats(data);
+        if (stats) {
+          lastPublicStats = stats;
+          lastPublicStatsStale = false;
+          emit('stats', stats);
+        }
+        return stats;
+      } catch (_) {
+        return null;
+      } finally {
+        if (publicStatsInFlight === p) publicStatsInFlight = null;
+      }
+    })();
+
+    publicStatsInFlight = p;
+    return p;
   }
 
   function startPresenceHeartbeat() {
@@ -1927,16 +2065,32 @@
     if (!session) return null;
     if (session.expires_at && Date.now() < session.expires_at - 60000) return session;
     if (!session.refresh_token) return session;
-    try {
-      const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST',
-        body: JSON.stringify({ refresh_token: session.refresh_token })
-      });
-      if (data && data.access_token) {
-        return buildSessionFromAuth(data, session.username);
+    if (
+      adminRefreshInFlight &&
+      adminRefreshInFlight.userId === session.user_id &&
+      adminRefreshInFlight.epoch === sessionEpoch
+    ) {
+      return adminRefreshInFlight.promise;
+    }
+    const epochAtStart = sessionEpoch;
+    const p = (async () => {
+      try {
+        const data = await apiFetch('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          body: JSON.stringify({ refresh_token: session.refresh_token })
+        });
+        if (data && data.access_token) {
+          return buildSessionFromAuth(data, session.username);
+        }
+      } catch (_) {} finally {
+        if (adminRefreshInFlight && adminRefreshInFlight.promise === p) {
+          adminRefreshInFlight = null;
+        }
       }
-    } catch (_) {}
-    return session;
+      return session;
+    })();
+    adminRefreshInFlight = { userId: session.user_id, epoch: epochAtStart, promise: p };
+    return p;
   }
 
   async function getActiveAdminSession() {
@@ -1947,45 +2101,113 @@
     return ensureFreshSession();
   }
 
-  async function checkIsAdmin() {
+  async function checkIsAdmin(opts) {
+    const force = Boolean(opts && opts.force);
     try {
       const session = await getActiveAdminSession();
       if (!session || !session.access_token) return false;
-      const rows = await apiFetch('/rest/v1/studyhub_admins?select=role', {
-        method: 'GET',
-        timeoutMs: 8000,
-        headers: { Authorization: `Bearer ${session.access_token}` }
-      });
-      return Array.isArray(rows) && rows.length > 0;
+      const uid = session.user_id;
+      if (
+        !force &&
+        adminCheckCache &&
+        adminCheckCache.userId === uid &&
+        (Date.now() - adminCheckCache.fetchedAt < RPC_CACHE_TTL.adminCheckMs)
+      ) {
+        return adminCheckCache.isAdmin;
+      }
+      if (
+        !force &&
+        adminCheckInFlight &&
+        adminCheckInFlight.userId === uid &&
+        adminCheckInFlight.epoch === adminCheckEpoch
+      ) {
+        return adminCheckInFlight.promise;
+      }
+      const reqEpoch = adminCheckEpoch;
+      const p = (async () => {
+        try {
+          const rows = await apiFetch('/rest/v1/studyhub_admins?select=role', {
+            method: 'GET',
+            timeoutMs: 8000,
+            headers: { Authorization: `Bearer ${session.access_token}` }
+          });
+          const isAdmin = Array.isArray(rows) && rows.length > 0;
+          if (reqEpoch === adminCheckEpoch) {
+            adminCheckCache = { userId: uid, isAdmin, fetchedAt: Date.now() };
+          }
+          return isAdmin;
+        } catch (_) {
+          return false;
+        } finally {
+          if (adminCheckInFlight && adminCheckInFlight.promise === p) {
+            adminCheckInFlight = null;
+          }
+        }
+      })();
+      adminCheckInFlight = { userId: uid, epoch: reqEpoch, promise: p };
+      return p;
     } catch (_) {
       return false;
     }
   }
 
-  async function fetchAdminDashboard() {
+  async function fetchAdminDashboard(opts) {
+    const force = Boolean(opts && opts.force);
     const session = await getActiveAdminSession();
     if (!session || !session.access_token) {
       const err = new Error('请先登录管理员账号');
       err.code = 'UNAUTHENTICATED';
       throw err;
     }
-    try {
-      return await apiFetch('/rest/v1/rpc/get_studyhub_admin_dashboard', {
-        method: 'POST',
-        timeoutMs: 12000,
-        headers: { Authorization: `Bearer ${session.access_token}` },
-        body: '{}'
-      });
-    } catch (e) {
-      const msg = String((e && e.raw) || (e && e.message) || '').toLowerCase();
-      if (e && (e.status === 401 || e.status === 403 || msg.includes('admin access required') || msg.includes('42501'))) {
-        const forbidden = new Error('当前账号无管理员权限，请使用管理员账号登录');
-        forbidden.code = 'FORBIDDEN';
-        forbidden.status = e.status || 403;
-        throw forbidden;
-      }
-      throw e;
+    const uid = session.user_id;
+    if (
+      !force &&
+      adminDashboardCache &&
+      adminDashboardCache.userId === uid &&
+      (Date.now() - adminDashboardCache.fetchedAt < RPC_CACHE_TTL.adminDashboardMs)
+    ) {
+      return adminDashboardCache.data;
     }
+    if (
+      !force &&
+      adminDashboardInFlight &&
+      adminDashboardInFlight.userId === uid &&
+      adminDashboardInFlight.epoch === adminDashboardEpoch
+    ) {
+      return adminDashboardInFlight.promise;
+    }
+
+    const reqEpoch = adminDashboardEpoch;
+    const p = (async () => {
+      try {
+        const data = await apiFetch('/rest/v1/rpc/get_studyhub_admin_dashboard', {
+          method: 'POST',
+          timeoutMs: 12000,
+          headers: { Authorization: `Bearer ${session.access_token}` },
+          body: '{}'
+        });
+        if (reqEpoch === adminDashboardEpoch) {
+          adminDashboardCache = { userId: uid, data, fetchedAt: Date.now() };
+        }
+        return data;
+      } catch (e) {
+        const msg = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+        if (e && (e.status === 401 || e.status === 403 || msg.includes('admin access required') || msg.includes('42501'))) {
+          const forbidden = new Error('当前账号无管理员权限，请使用管理员账号登录');
+          forbidden.code = 'FORBIDDEN';
+          forbidden.status = e.status || 403;
+          throw forbidden;
+        }
+        throw e;
+      } finally {
+        if (adminDashboardInFlight && adminDashboardInFlight.promise === p) {
+          adminDashboardInFlight = null;
+        }
+      }
+    })();
+
+    adminDashboardInFlight = { userId: uid, epoch: reqEpoch, promise: p };
+    return p;
   }
 
   async function loginAdmin(rawUsername, password) {
@@ -2011,6 +2233,9 @@
         body: '{}'
       });
       adminSessionOverride = candidate;
+      invalidateRpcCaches('admin');
+      adminCheckCache = { userId: candidate.user_id, isAdmin: true, fetchedAt: Date.now() };
+      adminDashboardCache = { userId: candidate.user_id, data: dashboard, fetchedAt: Date.now() };
       return { session: candidate, dashboard };
     } catch (e) {
       try {
@@ -2033,6 +2258,7 @@
 
   async function logoutAdmin() {
     const hadOverride = Boolean(adminSessionOverride);
+    adminRefreshInFlight = null;
     if (adminSessionOverride) {
       const old = adminSessionOverride;
       adminSessionOverride = null;
@@ -2044,6 +2270,7 @@
         });
       } catch (_) {}
     }
+    invalidateRpcCaches('admin');
     return { hadOverride };
   }
 
@@ -2174,46 +2401,82 @@
     return { ok: true };
   }
 
-  async function getRecoveryStatus() {
+  async function getRecoveryStatus(opts) {
+    const force = Boolean(opts && opts.force);
     const session = await ensureFreshSession();
     if (!session || !session.access_token) {
       return { supported: true, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'UNAUTHENTICATED' };
     }
-    try {
-      const rows = await apiFetch(
-        `/rest/v1/studyhub_user_recovery?user_id=eq.${encodeURIComponent(session.user_id)}&select=email,verified_at,updated_at&limit=1`,
-        {
-          method: 'GET',
-          timeoutMs: 8000,
-          headers: { Authorization: `Bearer ${session.access_token}` }
-        }
-      );
-      if (Array.isArray(rows) && rows.length > 0 && rows[0] && rows[0].email) {
-        const row = rows[0];
-        return {
-          supported: true,
-          unavailable: false,
-          bound: true,
-          email: row.email,
-          maskedEmail: maskEmail(row.email),
-          verifiedAt: row.verified_at || null,
-          updatedAt: row.updated_at || null
-        };
-      }
-      return { supported: true, unavailable: false, bound: false, email: null, maskedEmail: null, verifiedAt: null };
-    } catch (e) {
-      const raw = String((e && e.raw) || (e && e.message) || '').toLowerCase();
-      if (
-        (e && e.status === 404) ||
-        raw.includes('pgrst205') ||
-        raw.includes('42p01') ||
-        raw.includes('does not exist') ||
-        raw.includes('could not find the table')
-      ) {
-        return { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'NOT_DEPLOYED' };
-      }
-      return { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'OFFLINE', error: e && e.message };
+    const uid = session.user_id;
+    if (
+      !force &&
+      recoveryStatusCache &&
+      recoveryStatusCache.userId === uid &&
+      (Date.now() - recoveryStatusCache.fetchedAt < RPC_CACHE_TTL.recoveryStatusMs)
+    ) {
+      return recoveryStatusCache.value;
     }
+    if (
+      !force &&
+      recoveryStatusInFlight &&
+      recoveryStatusInFlight.userId === uid &&
+      recoveryStatusInFlight.epoch === recoveryCacheEpoch
+    ) {
+      return recoveryStatusInFlight.promise;
+    }
+
+    const reqEpoch = recoveryCacheEpoch;
+    const p = (async () => {
+      try {
+        const rows = await apiFetch(
+          `/rest/v1/studyhub_user_recovery?user_id=eq.${encodeURIComponent(uid)}&select=email,verified_at,updated_at&limit=1`,
+          {
+            method: 'GET',
+            timeoutMs: 8000,
+            headers: { Authorization: `Bearer ${session.access_token}` }
+          }
+        );
+        const result = (Array.isArray(rows) && rows.length > 0 && rows[0] && rows[0].email)
+          ? {
+              supported: true,
+              unavailable: false,
+              bound: true,
+              email: rows[0].email,
+              maskedEmail: maskEmail(rows[0].email),
+              verifiedAt: rows[0].verified_at || null,
+              updatedAt: rows[0].updated_at || null
+            }
+          : { supported: true, unavailable: false, bound: false, email: null, maskedEmail: null, verifiedAt: null };
+        if (reqEpoch === recoveryCacheEpoch) {
+          recoveryStatusCache = { userId: uid, value: result, fetchedAt: Date.now() };
+        }
+        return result;
+      } catch (e) {
+        const raw = String((e && e.raw) || (e && e.message) || '').toLowerCase();
+        if (
+          (e && e.status === 404) ||
+          raw.includes('pgrst205') ||
+          raw.includes('42p01') ||
+          raw.includes('does not exist') ||
+          raw.includes('could not find the table')
+        ) {
+          const notDeployed = { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'NOT_DEPLOYED' };
+          if (reqEpoch === recoveryCacheEpoch) {
+            recoveryStatusCache = { userId: uid, value: notDeployed, fetchedAt: Date.now() };
+          }
+          return notDeployed;
+        }
+        // Never cache transient offline/network failures so retries execute immediately
+        return { supported: false, unavailable: true, bound: false, email: null, maskedEmail: null, verifiedAt: null, reason: 'OFFLINE', error: e && e.message };
+      } finally {
+        if (recoveryStatusInFlight && recoveryStatusInFlight.promise === p) {
+          recoveryStatusInFlight = null;
+        }
+      }
+    })();
+
+    recoveryStatusInFlight = { userId: uid, epoch: reqEpoch, promise: p };
+    return p;
   }
 
   async function sendBindEmailCode(currentPassword, email) {
@@ -2230,6 +2493,8 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(norm)) throw new Error('请输入有效的邮箱地址');
     if (!/^\d{6}$/.test(cleanCode)) throw new Error('请输入 6 位数字验证码');
     const res = await callAccountRecovery('bind_verify', { email: norm, code: cleanCode }, { authMode: 'user' });
+    invalidateRpcCaches('recovery');
+    invalidateRpcCaches('admin-dashboard');
     emit('recovery-updated', { bound: true, maskedEmail: res.masked_email || maskEmail(norm) });
     return res;
   }
@@ -2238,6 +2503,8 @@
     const cur = String(currentPassword || '');
     if (!cur) throw new Error('请输入当前密码以确认解绑');
     const res = await callAccountRecovery('unbind_email', { current_password: cur }, { authMode: 'user' });
+    invalidateRpcCaches('recovery');
+    invalidateRpcCaches('admin-dashboard');
     emit('recovery-updated', { bound: false, maskedEmail: null });
     return res;
   }
@@ -2265,7 +2532,9 @@
   async function adminResetUserPassword(targetUserId) {
     const uid = String(targetUserId || '').trim();
     if (!uid) throw new Error('缺少目标用户 ID');
-    return callAccountRecovery('admin_reset_password', { target_user_id: uid }, { authMode: 'admin' });
+    const res = await callAccountRecovery('admin_reset_password', { target_user_id: uid }, { authMode: 'admin' });
+    invalidateRpcCaches('admin-dashboard');
+    return res;
   }
 
   /* ========================================================================
@@ -2365,11 +2634,62 @@
   }
 
   async function submitFeedback(payload) {
-    return callFeedbackApi('submit', payload || {}, { authMode: 'optional', timeoutMs: 20000 });
+    const res = await callFeedbackApi('submit', payload || {}, { authMode: 'optional', timeoutMs: 20000 });
+    invalidateRpcCaches('feedback');
+    return res;
   }
 
-  async function adminListFeedback(params) {
-    return callFeedbackApi('admin_list', params || {}, { authMode: 'admin', timeoutMs: 15000 });
+  function buildAdminFeedbackCacheKey(uid, cleanParams) {
+    const keys = Object.keys(cleanParams).sort();
+    const norm = {};
+    for (const k of keys) norm[k] = cleanParams[k];
+    return `${uid || ''}::${JSON.stringify(norm)}`;
+  }
+
+  async function adminListFeedback(params, opts) {
+    const p = params && typeof params === 'object' ? params : {};
+    const force = Boolean((opts && opts.force) || p._force);
+    const cleanParams = {};
+    for (const [k, v] of Object.entries(p)) {
+      if (k !== '_force' && v !== undefined) cleanParams[k] = v;
+    }
+    const activeSession = adminSessionOverride || getSession();
+    const uid = activeSession && activeSession.user_id ? activeSession.user_id : '';
+    const cacheKey = buildAdminFeedbackCacheKey(uid, cleanParams);
+
+    if (!force) {
+      const cached = adminFeedbackCache.get(cacheKey);
+      if (cached && (Date.now() - cached.fetchedAt < RPC_CACHE_TTL.adminFeedbackMs)) {
+        return cached.data;
+      }
+      const inFlight = adminFeedbackInFlight.get(cacheKey);
+      if (inFlight && inFlight.epoch === adminFeedbackEpoch) {
+        return inFlight.promise;
+      }
+    }
+
+    const reqEpoch = adminFeedbackEpoch;
+    const reqPromise = (async () => {
+      try {
+        const res = await callFeedbackApi('admin_list', cleanParams, { authMode: 'admin', timeoutMs: 15000 });
+        if (reqEpoch === adminFeedbackEpoch) {
+          if (adminFeedbackCache.size >= RPC_CACHE_TTL.adminFeedbackMaxEntries) {
+            const oldestKey = adminFeedbackCache.keys().next().value;
+            if (oldestKey !== undefined) adminFeedbackCache.delete(oldestKey);
+          }
+          adminFeedbackCache.set(cacheKey, { data: res, fetchedAt: Date.now() });
+        }
+        return res;
+      } finally {
+        const cur = adminFeedbackInFlight.get(cacheKey);
+        if (cur && cur.promise === reqPromise) {
+          adminFeedbackInFlight.delete(cacheKey);
+        }
+      }
+    })();
+
+    adminFeedbackInFlight.set(cacheKey, { epoch: reqEpoch, promise: reqPromise });
+    return reqPromise;
   }
 
   async function adminUpdateFeedback(params) {
@@ -2377,7 +2697,9 @@
     const body = { id: p.id, status: p.status };
     if ('admin_note' in p) body.admin_note = p.admin_note;
     if ('published_url' in p) body.published_url = p.published_url;
-    return callFeedbackApi('admin_update', body, { authMode: 'admin', timeoutMs: 15000 });
+    const res = await callFeedbackApi('admin_update', body, { authMode: 'admin', timeoutMs: 15000 });
+    invalidateRpcCaches('feedback');
+    return res;
   }
 
   async function adminSignFeedbackAttachment(params) {
@@ -2391,7 +2713,9 @@
 
   async function adminCleanupFeedbackOrphans(limit) {
     const body = limit !== undefined && limit !== null ? { limit: Number(limit) } : {};
-    return callFeedbackApi('admin_cleanup_orphans', body, { authMode: 'admin', timeoutMs: 20000 });
+    const res = await callFeedbackApi('admin_cleanup_orphans', body, { authMode: 'admin', timeoutMs: 20000 });
+    invalidateRpcCaches('feedback');
+    return res;
   }
 
   function initSubpageIntegration() {
@@ -2509,6 +2833,7 @@
     clearLocalKeysOnly,
     clearLocalKeyOnly,
     recordRecentStudy,
-    getRecentStudies
+    getRecentStudies,
+    invalidateRpcCaches
   };
 })(window);

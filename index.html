@@ -16,12 +16,13 @@
   --surface-hover: #e8e6de;
   --text: #151719;
   --text-body: #34373a;
-  --muted: #606669;
+  --muted: #52585c;
   --border: #dfded7;
   --border-strong: #c9c8c1;
   --mesh: #404449;
   --signal: #ffdb00;
   --ink: #171819;
+  --focus-ring: #171819;
   --accent: var(--text);
   --accent-soft: var(--surface-2);
   --accent-ring: rgba(210,176,0,.25);
@@ -37,14 +38,16 @@
 }
 [data-theme=eye] {
   --bg: #e6ede3; --surface: #f1f6ef; --surface-2: #dce6d8; --surface-hover: #d2dfcd;
-  --text: #1a2b1e; --text-body: #304335; --muted: #526557;
+  --text: #1a2b1e; --text-body: #304335; --muted: #445849;
   --border: #c7d5c3; --border-strong: #b3c5ae; --mesh: #425747; --signal: #f5d458;
+  --focus-ring: #1a2b1e;
 }
 [data-theme=dark] {
   color-scheme: dark;
   --bg: #1a1917; --surface: #252420; --surface-2: #393731; --surface-hover:#403e38;
-  --text:#f6f3eb; --text-body:#dae0e2; --muted:#bdb9af;
+  --text:#f6f3eb; --text-body:#dae0e2; --muted:#c2beb4;
   --border:#403e38; --border-strong:#666259; --mesh:#c8ced3;
+  --focus-ring:#ffdb00;
   --ok:#9de4b9; --ok-bg:#20382e; --ok-border:#365744;
   --danger:#ffb0a4; --danger-bg:#442521;
 }
@@ -58,14 +61,24 @@ button,input,textarea { font: inherit; color: inherit; border-radius: 0; }
 button { border: 0; padding: 0; background: none; cursor: pointer; }
 a { text-decoration: none; color: inherit; }
 button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+:is(.btn.primary, #choose-subject, .hero-subject-back, .search-go):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 [tabindex="-1"]:focus { outline: 0; }
 ::selection { background: var(--signal); color: var(--ink); }
+.skip-link {
+  position: fixed; left: 12px; top: -120px; z-index: 1000;
+  padding: 9px 14px; background: var(--signal); color: var(--ink);
+  border: 2px solid var(--ink); font-size: 13px; font-weight: 800; line-height: 1.2;
+  box-shadow: 0 0 0 2px var(--signal), 0 8px 20px rgba(0, 0, 0, .35);
+}
+.skip-link:focus, .skip-link:focus-visible {
+  top: 10px; outline: 2px solid var(--ink); outline-offset: -4px;
+}
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: 0 auto; }
 .symbols { position: absolute; width: 0; height: 0; overflow:hidden; }
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; pointer-events: none; }
 .topbar { position: sticky; top: 0; z-index: 10; background: #17181a; color: #fff; }
-.topbar :focus-visible { outline-color: var(--signal); outline-offset:-2px; }
+.topbar :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .top-inner,.brand,.main-nav,.nav-item,.topbar-right,.theme-switcher,.theme-btn,.account-btn { display: flex; align-items: center; }
 .top-inner { height: var(--bar-height); }
 .brand { gap: 10px; font: 1000 23px/1 'Arial Black','Arial',sans-serif; letter-spacing: -1.2px; }
@@ -95,14 +108,14 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .terrain { object-fit:cover; object-position: center 41%; filter:saturate(.84); }
 .hero::before {
   content:''; z-index: -1;
-  background:linear-gradient(90deg,rgba(249,249,248,.84),rgba(249,249,248,.5) 26%,transparent 57%);
+  background:linear-gradient(90deg,rgba(249,249,248,.92),rgba(249,249,248,.76) 34%,rgba(249,249,248,.22) 58%,transparent 72%);
 }
 .terrain { z-index:-2; }
 .hero::after {
   content:''; background-image:radial-gradient(circle,#3337 .75px,transparent .9px);
   background-size: 7px 7px; opacity:.24; mask-image:linear-gradient(90deg,#000,transparent 40%);
 }
-[data-theme=eye] .hero::before { background:linear-gradient(90deg,#edf3e9 2%,#edf3e9bb 29%,#53745020 70%); }
+[data-theme=eye] .hero::before { background:linear-gradient(90deg,#edf3e9f2 4%,#edf3e9d6 36%,#53745020 72%); }
 [data-theme=dark] .hero { background:#191b1d; }
 [data-theme=dark] .hero::before { background:linear-gradient(90deg,#201f1c 0%,#23211dea 22%,#231f1959 62%,#211e1a40); }
 [data-theme=dark] .terrain { filter:brightness(.68) saturate(.85); }
@@ -198,17 +211,17 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
   min-width:1.1ch; text-align:center;
 }
 .live-unit { color:var(--muted); font-size:11.5px; }
-.live-metrics[data-live-state="offline"] .live-chip { opacity:.78; }
+.live-metrics[data-live-state="offline"] .live-chip { border-style:dashed; }
 .search-wrap {
   display:flex; align-items:center; background:var(--surface);
   margin-top:22px; width:min(480px,46%); height:52px; color:var(--text);
   box-shadow:0 4px 16px #12181d0e,0 0 0 1px #363a400f;
 }
-.search-wrap:focus-within { box-shadow:0 0 0 2px var(--text), 0 6px 18px #1013171c; }
+.search-wrap:focus-within { box-shadow:0 0 0 2px var(--focus-ring), 0 6px 18px #1013171c; }
 .search-wrap > .ic { width:21px; height:21px; margin:0 13px 0 18px; }
 #search-input { background:transparent; padding:0; flex:1; min-width:0; height:100%; border:0; outline:none; font-size:14px; }
 #search-input::-webkit-search-cancel-button { display:none; }
-#search-input::placeholder { color:var(--muted); opacity:.94; }
+#search-input::placeholder { color:var(--muted); opacity:1; }
 .search-wrap kbd { display:grid; place-items:center; color:var(--muted); border:1px solid var(--border); background:var(--bg); width:22px; height:23px; font:13px monospace; margin:0 15px 0 6px; }
 #search-clear,.has-value kbd { display:none; }
 .has-value #search-clear { display:block; font-size:22px; width:44px; height:100%; }
@@ -271,7 +284,7 @@ button,a,input,summary { -webkit-tap-highlight-color: transparent; touch-action:
 .sprint-num { font:700 13px/1 var(--mono); color:var(--text); }
 .sprint-chip.has-due .sprint-num { color:var(--danger); }
 .sprint-sub { font:600 11.5px/1 var(--mono); color:var(--muted); }
-.sprint-chip.is-clear .sprint-sub { color:var(--ok); opacity:.9; }
+.sprint-chip.is-clear .sprint-sub { color:var(--ok); opacity:1; }
 .sprint-countdown {
   position:relative; flex:none; display:flex; align-items:center; gap:5px;
 }
@@ -673,6 +686,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   background: var(--surface); border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-ring);
 }
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 1px;
+}
 .field-hint {
   font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.55;
 }
@@ -996,7 +1012,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   padding:0 11px; font-size:13px;
   background:var(--bg); border:1px solid var(--border); color:var(--text);
 }
-.admin-search:focus { outline:none; background:var(--surface); border-color:var(--text); }
+.admin-search:focus { background:var(--surface); border-color:var(--text); }
+.admin-search:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
 .admin-toggle {
   display:inline-flex; align-items:center; gap:6px;
   font-size:12px; color:var(--text-body); cursor:pointer; white-space:nowrap;
@@ -1114,7 +1131,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   background:var(--bg); border:1px solid var(--border); color:var(--text);
   min-width:0; width:100%;
 }
-.fb-select:focus { outline:none; background:var(--surface); border-color:var(--text); }
+.fb-select:focus { background:var(--surface); border-color:var(--text); }
+.fb-select:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
 .fb-list {
   display:flex; flex-direction:column; gap:8px;
 }
@@ -1145,7 +1163,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 }
 .fb-st-tag.st-received { background:var(--signal); color:var(--ink); border-color:var(--ink); }
 .fb-st-tag.st-reviewing { background:var(--surface-2); color:var(--text); border-color:var(--text); }
-.fb-st-tag.st-accepted { background:rgba(29,107,71,.14); color:var(--ok); border-color:var(--ok); }
+.fb-st-tag.st-accepted { background:var(--ok-bg); color:var(--ok); border-color:var(--ok-border); }
 .fb-st-tag.st-published { background:var(--ink); color:var(--signal); border-color:var(--ink); }
 .fb-subj-tag {
   font-size:11.5px; color:var(--muted); max-width:280px;
@@ -1297,26 +1315,26 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .summary i { margin:0 12px; }
   .drawer-body { grid-template-columns:1fr; }
 }
-@media (max-width:760px) {
-  :root { --bar-height:94px; --gutter:20px; }
+@media (max-width:768px) {
+  :root { --bar-height:76px; --gutter:18px; }
   .top-inner { height:auto; flex-wrap:wrap; }
-  .topbar-right { height:54px; gap:12px; }
-  .main-nav { order:3; width:100%; height:40px; margin:0; justify-content:space-between; gap:0; }
-  .nav-item { flex:1; justify-content:center; gap:7px; }
-  .nav-item .ic { display:block; width:16px; height:16px; }
-  .brand { font-size:18px; letter-spacing:-1px; }
-  .brand svg { width:31px; }
-  .theme-btn { width:35px; height:35px; }
-  .account-btn { padding:0 10px; height:33px; gap:6px; font-size:12px; }
-  .account-btn .ic { width:17px; height:17px; }
+  .brand { height:42px; font-size:17px; letter-spacing:-.8px; gap:6px; }
+  .brand svg { width:28px; }
+  .topbar-right { height:42px; gap:8px; }
+  .main-nav { order:3; width:100%; height:34px; margin:0; justify-content:space-between; gap:0; border-top:1px solid rgba(255,255,255,.08); }
+  .nav-item { flex:1; justify-content:center; gap:5px; font-size:12.5px; letter-spacing:.2px; padding:0 4px; white-space:nowrap; }
+  .nav-item .ic { display:block; width:14px; height:14px; }
+  .theme-btn { width:34px; height:34px; }
+  .account-btn { padding:0 9px; height:32px; gap:5px; font-size:12px; }
+  .account-btn .ic { width:16px; height:16px; }
   #account-btn-text { max-width:96px; }
-  .hero-inner { min-height:274px; height:auto; padding:22px 0; }
+  .hero-inner { min-height:252px; height:auto; padding:18px 0; }
   .hero h1 { font-size:44px; margin:10px 0 14px -2px; }
   .hero-eyebrow { font-size:10px; gap:8px; letter-spacing:2px; }
   .hero-eyebrow::before { height:11px; width:28px; background:repeating-linear-gradient(90deg,var(--signal) 0 7px, transparent 7px 10px); }
   .terrain { object-position:61% center; }
-  .hero::before { background:linear-gradient(90deg,#f6f5f2f5 6%,#f6f5f2b3 36%,transparent 70%); }
-  .search-wrap { width:min(80%,380px); height:46px; margin-top:18px; }
+  .hero::before { background:linear-gradient(90deg,#f6f5f2f5 6%,#f6f5f2c4 38%,transparent 72%); }
+  .search-wrap { width:min(80%,380px); height:46px; margin-top:16px; }
   .search-go { width:52px; }
   .search-wrap kbd,.telemetry { display:none; }
   .modal-sheet { padding:18px; }
@@ -1328,8 +1346,10 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .email-remind-close { align-self:flex-start; }
 }
 @media (max-width:640px) {
-  :root { --gutter:16px; }
-  .hero-inner { min-height:256px; height:auto; padding:20px 0; }
+  :root { --bar-height:74px; --gutter:14px; }
+  .brand, .topbar-right { height:40px; }
+  .main-nav { height:34px; }
+  .hero-inner { min-height:232px; height:auto; padding:16px 0; }
   .hero h1 { font-size:clamp(32px,8.9vw,44px); }
   .hero.is-subject-compact h1 { font-size:19px; }
   .library.is-subject-view { padding-top:10px; }
@@ -1341,7 +1361,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .sprint-countdown { justify-content:space-between; flex-wrap:wrap; }
   .sprint-cd-pop { position:static; width:100%; margin-top:4px; box-shadow:none; }
   .terrain { object-position:64% center; }
-  .hero::before { background:linear-gradient(90deg,#faf8f4f5 4%,#faf8f4bd 35%,transparent 66%); }
+  .hero::before { background:linear-gradient(90deg,#faf8f4f5 4%,#faf8f4cc 38%,transparent 70%); }
   #top-summary-val i:last-child { display:none; }
   .save-state { flex-basis:100%; font-size:11.8px; line-height:1.45; }
   .summary { font-size:12px; }
@@ -1350,7 +1370,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .live-metrics { gap:7px; margin-top:10px; }
   .live-chip { padding:5px 9px; font-size:11.5px; }
   .live-num { font-size:14px; }
-  .search-wrap { width:100%; margin-top:18px; }
+  .search-wrap { width:100%; margin-top:15px; }
   .search-wrap > .ic { margin:0 11px 0 14px; width:18px; height:18px; }
   #search-input { font-size:13px; }
   .drawer-body { gap:25px; }
@@ -1360,23 +1380,33 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   footer.site-footer { padding-bottom:64px; }
 }
 @media (max-width:500px) {
-  .brand { font-size:17px; gap:6px; }
-  .account-btn { background:transparent; color:#fff; padding:0; }
-  .topbar-right { gap:10px; }
+  .brand { font-size:16px; gap:5px; }
+  .brand svg { width:26px; }
+  .account-btn { background:transparent; color:#fff; padding:0 4px; height:34px; }
+  .account-btn:hover, .account-btn:focus-visible { background:var(--signal); color:var(--ink); }
+  .account-btn.err .ic { color:#ff8f80; }
+  .account-btn.err:hover .ic, .account-btn.err:focus-visible .ic { color:var(--ink); }
+  .topbar-right { gap:8px; }
   .theme-switcher { gap:0; }
   .theme-btn { width:32px; height:34px; }
-  .theme-btn .ic { width:17px; height:17px; }
-  #account-btn-text { max-width:80px; }
+  .theme-btn .ic { width:16px; height:16px; }
+  #account-btn-text { max-width:84px; }
   .terrain { object-position:65% center; }
 }
 
 @media (max-width:374px) {
-  :root { --gutter:12px; }
-  .brand { font-size:15px; gap:4px; }
-  .brand svg { width:25px; }
-  .theme-btn { width:30px; }
-  .topbar-right { gap:7px; }
+  :root { --bar-height:70px; --gutter:12px; }
+  .brand, .topbar-right { height:38px; }
+  .main-nav { height:32px; }
+  .nav-item { font-size:12px; gap:4px; }
+  .nav-item .ic { width:13px; height:13px; }
+  .brand { font-size:14.5px; gap:4px; }
+  .brand svg { width:23px; }
+  .theme-btn { width:30px; height:32px; }
+  .topbar-right { gap:5px; }
+  .account-btn { font-size:11.5px; height:32px; }
   .account-btn .ic { display:none; }
+  #account-btn-text { max-width:72px; }
   .progress-head { font-size:11px; }
   .progress-extras { gap:4px; }
   .live-metrics { gap:6px; }
@@ -1534,6 +1564,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳过导航，直达正文</a>
 
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
@@ -1563,24 +1594,24 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       <span id="site-brand">STUDYHUB</span>
     </a>
     <nav class="main-nav" aria-label="主导航">
-      <a class="nav-item current" href="#library" aria-current="page"><svg class="ic"><use href="#i-archive"/></svg>资料库</a>
-      <button class="nav-item" id="progress-btn" type="button" aria-haspopup="dialog"><svg class="ic"><use href="#i-chart"/></svg>学习进度</button>
-      <button class="nav-item" id="history-btn" type="button"><svg class="ic"><use href="#i-history"/></svg>更新日志</button>
+      <a class="nav-item current" href="#library" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg>资料库</a>
+      <button class="nav-item" id="progress-btn" type="button" aria-haspopup="dialog" aria-controls="progress-modal"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>学习进度</button>
+      <button class="nav-item" id="history-btn" type="button" aria-controls="archive-drawer" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>更新日志</button>
     </nav>
     <div class="topbar-right">
       <div class="theme-switcher" role="group" aria-label="配色主题">
-        <button class="theme-btn active" type="button" data-theme-set="light" title="米白" aria-label="米白"><svg class="ic"><use href="#i-sun"/></svg></button>
-        <button class="theme-btn" type="button" data-theme-set="eye" title="护眼" aria-label="护眼"><svg class="ic"><use href="#i-eye"/></svg></button>
-        <button class="theme-btn" type="button" data-theme-set="dark" title="深褐" aria-label="深褐"><svg class="ic"><use href="#i-moon"/></svg></button>
+        <button class="theme-btn active" type="button" data-theme-set="light" title="米白" aria-label="米白主题" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button class="theme-btn" type="button" data-theme-set="eye" title="护眼" aria-label="护眼主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        <button class="theme-btn" type="button" data-theme-set="dark" title="深褐" aria-label="深褐主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
       </div>
-      <button type="button" class="account-btn" id="account-btn" aria-haspopup="dialog" title="云端账号与本地存档备份">
-        <svg class="ic"><use href="#i-cloud"/></svg><span id="account-btn-text">登录 / 云同步</span>
+      <button type="button" class="account-btn" id="account-btn" aria-haspopup="dialog" aria-controls="account-modal" title="云端账号与本地存档备份">
+        <svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span id="account-btn-text">登录 / 云同步</span>
       </button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero" id="hero-section" aria-labelledby="hero-title">
     <img src="./shared/studyhub-alpine.webp" width="2172" height="724" class="terrain" alt="" fetchpriority="high">
     <div class="wrap hero-inner">
@@ -1681,17 +1712,17 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 </main>
 <footer class="wrap site-footer" id="site-footer">
   <span class="footer-note" id="site-footer-text"></span>
-  <button type="button" class="footer-admin-btn" id="admin-entry-btn" aria-haspopup="dialog" title="站点管理员登录入口">
+  <button type="button" class="footer-admin-btn" id="admin-entry-btn" aria-haspopup="dialog" aria-controls="admin-modal" title="站点管理员登录入口">
     <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
     <span>管理员入口</span>
   </button>
 </footer>
 
-<dialog id="progress-modal" class="modal-backdrop" aria-labelledby="progress-title">
+<dialog id="progress-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="progress-title">
   <div class="modal-sheet">
     <div class="modal-head">
       <h2 class="modal-title" id="progress-title">学习进度与本地备份</h2>
-      <form method="dialog"><button class="modal-close" type="submit" aria-label="关闭">×</button></form>
+      <button class="modal-close" id="progress-close-btn" type="button" aria-label="关闭学习进度窗口">×</button>
     </div>
     <div id="progress-info"></div>
     <div class="prog-storage-note" id="progress-storage-note"></div>
@@ -1746,16 +1777,16 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 </dialog>
 
 <!-- Account & Cloud Sync Modal -->
-<dialog class="modal-backdrop" id="account-modal" aria-labelledby="modal-title">
+<dialog class="modal-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-sheet">
     <div class="modal-head">
       <h2 class="modal-title" id="modal-title">账号与存档中心</h2>
-      <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭">×</button>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭账号与存档窗口">×</button>
     </div>
 
-    <div class="modal-tabs" role="tablist">
-      <button type="button" class="modal-tab active" data-modal-tab="cloud" role="tab">云端账号同步</button>
-      <button type="button" class="modal-tab" data-modal-tab="local" role="tab">本地备份 / 口令</button>
+    <div class="modal-tabs" role="tablist" aria-label="存档方式切换">
+      <button type="button" class="modal-tab active" data-modal-tab="cloud" role="tab" aria-selected="true" aria-controls="tab-panel-cloud">云端账号同步</button>
+      <button type="button" class="modal-tab" data-modal-tab="local" role="tab" aria-selected="false" aria-controls="tab-panel-local">本地备份 / 口令</button>
     </div>
 
     <div class="modal-msg" id="modal-msg" role="status"></div>
@@ -1764,9 +1795,9 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
     <div id="tab-panel-cloud">
       <div id="cloud-signed-out">
         <div id="auth-main-view">
-          <div class="auth-mode-switch">
-            <button type="button" class="auth-mode-btn active" data-auth-mode="login">账号登录</button>
-            <button type="button" class="auth-mode-btn" data-auth-mode="register">注册新账号</button>
+          <div class="auth-mode-switch" role="group" aria-label="登录或注册切换">
+            <button type="button" class="auth-mode-btn active" data-auth-mode="login" aria-pressed="true">账号登录</button>
+            <button type="button" class="auth-mode-btn" data-auth-mode="register" aria-pressed="false">注册新账号</button>
           </div>
 
           <form id="auth-form" autocomplete="on">
@@ -1908,8 +1939,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
           </summary>
           <div class="sec-body">
             <div class="sec-tabs" role="tablist" aria-label="账号安全操作">
-              <button type="button" class="sec-tab active" data-sec-tab="email" role="tab" aria-selected="true">找回邮箱</button>
-              <button type="button" class="sec-tab" data-sec-tab="password" role="tab" aria-selected="false">修改密码</button>
+              <button type="button" class="sec-tab active" data-sec-tab="email" role="tab" aria-selected="true" aria-controls="sec-panel-email">找回邮箱</button>
+              <button type="button" class="sec-tab" data-sec-tab="password" role="tab" aria-selected="false" aria-controls="sec-panel-password">修改密码</button>
             </div>
 
             <div id="sec-panel-email">
@@ -2024,14 +2055,14 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 </dialog>
 
 <!-- Admin Login & Dashboard Modal -->
-<dialog class="modal-backdrop" id="admin-modal" aria-labelledby="admin-modal-title">
+<dialog class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
   <div class="modal-sheet">
     <div class="modal-head">
       <div>
         <div class="admin-eyebrow">ADMIN CONSOLE</div>
         <h2 class="modal-title" id="admin-modal-title">管理员登录</h2>
       </div>
-      <button type="button" class="modal-close" id="admin-close-btn" aria-label="关闭">×</button>
+      <button type="button" class="modal-close" id="admin-close-btn" aria-label="关闭管理员控制台">×</button>
     </div>
 
     <div class="modal-msg" id="admin-msg" role="status"></div>
@@ -2069,8 +2100,8 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       </div>
 
       <div class="admin-tabs" role="tablist" aria-label="控制台功能切换">
-        <button type="button" class="admin-tab active" role="tab" aria-selected="true" id="admin-tab-btn-overview" data-admin-tab="overview">站点概览与用户</button>
-        <button type="button" class="admin-tab" role="tab" aria-selected="false" id="admin-tab-btn-feedback" data-admin-tab="feedback">
+        <button type="button" class="admin-tab active" role="tab" aria-selected="true" aria-controls="admin-tab-overview" id="admin-tab-btn-overview" data-admin-tab="overview">站点概览与用户</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="admin-tab-feedback" id="admin-tab-btn-feedback" data-admin-tab="feedback">
           <span>反馈 / 投稿收件箱</span>
           <span class="admin-tab-badge" id="admin-fb-unread-badge" hidden>已收到 0</span>
         </button>
@@ -2150,12 +2181,12 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
 
       <div id="admin-tab-feedback" hidden>
         <div class="fb-status-bar">
-          <div class="fb-status-pills" id="adm-fb-status-pills" aria-label="按状态快速筛选">
-            <button type="button" class="fb-pill active" data-fb-st="all">全部 (0)</button>
-            <button type="button" class="fb-pill" data-fb-st="received">已收到 (0)</button>
-            <button type="button" class="fb-pill" data-fb-st="reviewing">评估中 (0)</button>
-            <button type="button" class="fb-pill" data-fb-st="accepted">已采纳 (0)</button>
-            <button type="button" class="fb-pill" data-fb-st="published">已上线 (0)</button>
+          <div class="fb-status-pills" id="adm-fb-status-pills" role="group" aria-label="按状态快速筛选">
+            <button type="button" class="fb-pill active" data-fb-st="all" aria-pressed="true">全部 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="received" aria-pressed="false">已收到 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="reviewing" aria-pressed="false">评估中 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="accepted" aria-pressed="false">已采纳 (0)</button>
+            <button type="button" class="fb-pill" data-fb-st="published" aria-pressed="false">已上线 (0)</button>
           </div>
           <button type="button" class="btn admin-btn-sm" id="adm-fb-cleanup-btn" hidden>清理过期附件 (0)</button>
         </div>
@@ -2206,11 +2237,12 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   </div>
 </dialog>
 
+<script src="./shared/catalog.js"></script>
 <script src="./shared/cloud-sync.js"></script>
 <script src="./shared/feedback-widget.js"></script>
 <script>
 /* ==========================================================================
-   1. 站点配置区 — 后续新增学科或资料，只需在下方数组新增一条对象即可
+   1. 站点配置区 — 在架 4 门学科与 7 份资料核心元数据统一来自 shared/catalog.js
    ========================================================================== */
 const SITE_CONFIG = {
   brand: 'STUDYHUB',
@@ -2227,12 +2259,18 @@ const MATERIAL_TYPES = {
   vocab:   { label: '词汇速记', glyph: '❖', tone: 'ink' }
 };
 
-// 学科目录（有对应 MATERIALS 时会自动出现在顶部筛选栏；暂无资料时自动归入路线图）
-const SUBJECTS = [
-  { id: 'gaoshu',           name: '高等数学', en: 'Calculus',            note: '公式速记、级数精讲与历届期末真题' },
-  { id: 'clang',            name: 'C语言',    en: 'C Programming',       note: '数组指针结构体微课与期末历年真题' },
-  { id: 'xigai',            name: '习概',     en: 'Xi Thought',          note: '728 题智能排雷、红蓝押题与帽子对比' },
-  { id: 'academic-english', name: '学术英语', en: 'Academic English',    note: '新时代大学生学术英语 904 词精背' },
+// 共享目录单一源（来自 shared/catalog.js，保留安全兜底防止离线单文件异常）
+const SHARED_CATALOG = window.StudyHubCatalog || null;
+const ACTIVE_SUBJECT_LIST = (SHARED_CATALOG && Array.isArray(SHARED_CATALOG.subjects) && SHARED_CATALOG.subjects.length)
+  ? SHARED_CATALOG.subjects.map(s => ({ id: s.id, name: s.name, en: s.en, note: s.note }))
+  : [
+      { id: 'gaoshu',           name: '高等数学', en: 'Calculus',         note: '公式速记、级数精讲与历届期末真题' },
+      { id: 'clang',            name: 'C语言',    en: 'C Programming',    note: '数组指针结构体微课与期末历年真题' },
+      { id: 'xigai',            name: '习概',     en: 'Xi Thought',       note: '728 题智能排雷、红蓝押题与帽子对比' },
+      { id: 'academic-english', name: '学术英语', en: 'Academic English', note: '新时代大学生学术英语 904 词精背' }
+    ];
+
+const PLANNED_SUBJECTS = [
   // 暂隐：四级已考完，下次备考季取消注释并把 .subjects 改回 repeat(5, ...) 即可恢复
   // { id: 'cet4',             name: '四级',     en: 'CET-4',               note: '考前核心词表、易混词与冲刺训练' },
   { id: 'xiandai',          name: '线性代数', en: 'Linear Algebra',      note: '矩阵、向量空间与特征值' },
@@ -2241,16 +2279,15 @@ const SUBJECTS = [
   { id: 'major',            name: '专业课',   en: 'Major Courses',       note: '核心专业课速记与专题' }
 ];
 
-// 资料清单（每份资料使用独立的 localStorage 键，互不串数据）
-const MATERIALS = [
-  {
-    id: 'gaoshu-formulas',
-    subject: 'gaoshu',
+// 学科目录（有对应 MATERIALS 时会自动出现在顶部筛选栏；暂无资料时自动归入路线图）
+const SUBJECTS = [...ACTIVE_SUBJECT_LIST, ...PLANNED_SUBJECTS];
+
+// 首页专属资料扩展元数据（ID、学科、标题与路径统一复用 shared/catalog.js）
+const MATERIAL_EXTRAS_BY_ID = {
+  'gaoshu-formulas': {
     type: 'formula',
-    title: '第 1–5 章公式速记手册',
     subtitle: '高等数学（上）· 必背 / 活用 / 了解分级',
     description: '结合 5.4–5.6 级数系统课与 2003–2026 历届真题完整补齐第 1–5 章核心方法与公式，覆盖极限连续、导数性态、积分及几何物理应用、幂级数展开与傅里叶级数，支持遮盖默背、闪卡抽背与错题本。',
-    href: './gaoshu/formulas.html',
     cta: '进入公式速记手册',
     updatedAt: '2026-12-24',
     tags: ['110 组高频公式', '一键遮盖默背', '闪卡抽背', '33 题自测 + 错题本'],
@@ -2265,14 +2302,10 @@ const MATERIALS = [
       customKey: 'gaoshu_claude_custom_v1'
     }
   },
-  {
-    id: 'gaoshu-series-course',
-    subject: 'gaoshu',
+  'gaoshu-series-course': {
     type: 'course',
-    title: '5.4–5.6 幂级数与傅里叶级数系统课',
     subtitle: '高等数学（上）· 零基础直觉精讲',
     description: '专为零基础设计的 9 节渐进式精讲课（含近三年期末 7–8 分真题拆解），配套收敛域、泰勒逼近、傅里叶谐波 3 个实时 Canvas 交互实验与 18 题过关自测。',
-    href: './gaoshu/series-course.html',
     cta: '开始系统微课',
     updatedAt: '2026-12-23',
     tags: ['9 节直觉精讲', '3 个 Canvas 实验', '随堂小测', '18 题过关自测'],
@@ -2286,14 +2319,10 @@ const MATERIALS = [
       wrongKey: 'series_course_wrong_v1'
     }
   },
-  {
-    id: 'gaoshu-past-exams',
-    subject: 'gaoshu',
+  'gaoshu-past-exams': {
     type: 'quiz',
-    title: '东北大学高数历届期末真题刷题库',
     subtitle: '2003—2026 历年全卷 · 555 题离线刷题',
     description: '完整收录 2003—2026 年历届高等数学期末真题与详尽解析，支持按学年/学期筛选、重点与错题集中复盘、总览与勘误对照，离线公式排版清晰。',
-    href: './gaoshu/past-exams.html',
     cta: '进入历届真题库',
     updatedAt: '2026-12-23',
     tags: ['555 道历届真题', '2003–2026 全卷', '重点与错题本', '总览与勘误'],
@@ -2309,14 +2338,10 @@ const MATERIALS = [
       verb: '已掌握'
     }
   },
-  {
-    id: 'clang-ch6-8-tutorial',
-    subject: 'clang',
+  'clang-ch6-8-tutorial': {
     type: 'course',
-    title: 'C语言第 6–8 章系统学习教程',
     subtitle: '现代 C99 · 全 9 课交互式精讲',
     description: '围绕数组、指针、字符串、结构体、动态内存与单链表系统拆解 9 节核心课，内置指针步长可视化、随堂自测、15 道编程练习本地 C99 调试自测 IDE 与字号/护眼调节。',
-    href: './clang/ch6-8-tutorial.html',
     cta: '进入系统教程',
     updatedAt: '2026-12-23',
     tags: ['全 9 课精讲', '现代 C99', '本地 IDE 自测', '指针与链表专题'],
@@ -2330,14 +2355,10 @@ const MATERIALS = [
       verb: '已学'
     }
   },
-  {
-    id: 'clang-past-exams',
-    subject: 'clang',
+  'clang-past-exams': {
     type: 'quiz',
-    title: 'C语言期末历年真题汇编',
     subtitle: '105 题精排精解 · 逐题精刷与勘误',
     description: '精选汇编 105 道 C 语言期末历年真题，内置本地 C99 WebAssembly 调试自测 IDE（运行结果与预期输出分栏对比）、逐题精刷与全卷总览双模式及勘误。',
-    href: './clang/past-exams.html',
     cta: '进入真题汇编',
     updatedAt: '2026-12-23',
     tags: ['105 道历年真题', '本地 C99 IDE', '运行对比答案', '考点与勘误'],
@@ -2351,14 +2372,10 @@ const MATERIALS = [
       verb: '已掌握'
     }
   },
-  {
-    id: 'xigai-quiz-728',
-    subject: 'xigai',
+  'xigai-quiz-728': {
     type: 'quiz',
-    title: '习概 728 题离线刷题神器',
     subtitle: '智能排雷版 · 5 大模块 18 份分章题库',
     description: '覆盖习概全 728 道核心题，支持单选/多选/乱序/仅刷未掌握筛选，配套自动错题本、红蓝押题挖空默背、高频“帽子”提法对比与进度导出备份。',
-    href: './xigai/quiz728.html',
     cta: '进入习概刷题库',
     updatedAt: '2026-12-23',
     tags: ['728 道全库刷题', '红蓝押题挖空', '帽子对比表', '错题与收藏本'],
@@ -2376,14 +2393,10 @@ const MATERIALS = [
       verb: '已掌握'
     }
   },
-  {
-    id: 'academic-english-vocab',
-    subject: 'academic-english',
+  'academic-english-vocab': {
     type: 'vocab',
-    title: '新时代大学生学术英语 · 高效复习工作台',
     subtitle: '904 词精排 · SM-2 记忆曲线与词族防混',
     description: '按课文与目标等级梳理全书 904 个学术词汇，支持极速初筛、英/美音朗读、SM-2 间隔重复闪卡、易混词族辨析、模拟测验与每日打卡目标。',
-    href: './academic-english/vocab.html',
     cta: '进入学术英语工作台',
     updatedAt: '2026-12-23',
     tags: ['904 核心词', 'SM-2 遗忘曲线', '英美双语朗读', '词族与易混辨析'],
@@ -2401,35 +2414,47 @@ const MATERIALS = [
       verb: '已掌握'
     }
   }
-  /* 暂隐：四级已考完，下次备考季取消注释即可恢复（cet4/sprint.html 与云同步键完整保留）
-  ,{
-    id: 'cet4-sprint',
-    subject: 'cet4',
-    type: 'vocab',
-    title: 'CET-4 考前终极一体机',
-    subtitle: '大学英语四级 · 122 高频核心词与冲刺工具',
-    description: '聚焦四级考前高频核心词、核心精编词与形近易混词，提供 15/30 词极速刷词测验、3D 闪卡、翻译急救表达、作文模板与考前冲刺规划。',
-    href: './cet4/sprint.html',
-    cta: '进入四级一体机',
-    updatedAt: '2026-12-23',
-    tags: ['122 高频核心词', '形近易混辨析', '翻译高频表达', '错词强化本'],
-    keywords: '四级 CET4 CET-4 英语 考前 冲刺 词汇 刷词 形近词 翻译 作文 错词本',
-    progress: {
-      mode: 'object_array',
-      key: 'cet4_aio_v1',
-      donePath: 'masteredWords',
-      wrongPath: 'wrongWords',
-      wrongLabel: '错词',
-      total: 122,
-      unit: '词',
-      verb: '已掌握'
-    }
-  }
-  */
-];
+};
+
+const ACTIVE_MATERIAL_CORE = (SHARED_CATALOG && Array.isArray(SHARED_CATALOG.materials) && SHARED_CATALOG.materials.length)
+  ? SHARED_CATALOG.materials
+  : [
+      { id: 'gaoshu-formulas', subject: 'gaoshu', title: '第 1–5 章公式速记手册', href: './gaoshu/formulas.html' },
+      { id: 'gaoshu-series-course', subject: 'gaoshu', title: '5.4–5.6 幂级数与傅里叶级数系统课', href: './gaoshu/series-course.html' },
+      { id: 'gaoshu-past-exams', subject: 'gaoshu', title: '东北大学高数历届期末真题刷题库', href: './gaoshu/past-exams.html' },
+      { id: 'clang-ch6-8-tutorial', subject: 'clang', title: 'C语言第 6–8 章系统学习教程', href: './clang/ch6-8-tutorial.html' },
+      { id: 'clang-past-exams', subject: 'clang', title: 'C语言期末历年真题汇编', href: './clang/past-exams.html' },
+      { id: 'xigai-quiz-728', subject: 'xigai', title: '习概 728 题离线刷题神器', href: './xigai/quiz728.html' },
+      { id: 'academic-english-vocab', subject: 'academic-english', title: '新时代大学生学术英语 · 高效复习工作台', href: './academic-english/vocab.html' }
+    ];
+
+// 资料清单（每份资料使用独立的 localStorage 键，互不串数据）
+const MATERIALS = ACTIVE_MATERIAL_CORE.map(core => {
+  const extra = MATERIAL_EXTRAS_BY_ID[core.id] || {};
+  return {
+    id: core.id,
+    subject: core.subject || core.subjectId || core.subject_id,
+    type: extra.type || 'quiz',
+    title: core.title,
+    subtitle: extra.subtitle || '',
+    description: extra.description || '',
+    href: core.href || ('./' + core.path),
+    cta: extra.cta || '进入资料',
+    updatedAt: extra.updatedAt || '2026-12-23',
+    tags: extra.tags || [],
+    keywords: extra.keywords || '',
+    progress: extra.progress || null
+  };
+});
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-27',
+    version: 'v3.10',
+    subject: '体验与工程',
+    summary: '上线 P2 体验与工程优化：1）全站 8 页移动端粘性顶栏瘦身释放首屏阅读空间，补齐「跳过导航直达正文」、统一终末地高可见度焦点环、全弹窗 ARIA 双向焦点陷阱与焦点归还，并完成米白 / 护眼 / 深褐三主题 WCAG AA（≥4.5:1）无障碍对比度达标；2）高数真题页 3 张内联 base64 题图外置为独立静态图大幅瘦身 HTML，抽取共享资料目录至单一源（shared/catalog.js）收敛首页与反馈组件元数据，并对在线人数、邮箱状态、管理后台与令牌刷新等并发冗余 RPC 请求加入去重与短 TTL 缓存。'
+  },
   {
     date: '2026-12-27',
     version: 'v3.9',
@@ -2806,7 +2831,7 @@ function renderTopSummary() {
   valEl.innerHTML =
     `<b>${twoDigits(subjects.length)}</b> 门学科<i></i><b>${twoDigits(sum.totalCount)}</b> 份在架资料<i></i>` +
     `<button type="button" class="summary-prog-btn" id="hero-progress-btn" title="按 ${sum.totalCount} 份在架资料进度平均，点击查看详情">总进度 <b>${sum.avgPct}%</b></button><i></i>`;
-  document.getElementById('hero-progress-btn')?.addEventListener('click', openProgressModal);
+  document.getElementById('hero-progress-btn')?.addEventListener('click', (e) => openProgressModal(e.currentTarget));
 }
 
 function renderTypeFilters() {
@@ -2832,6 +2857,86 @@ function progressMarkup(prog) {
     </div>`;
 }
 
+/* ==========================================================================
+   3.5 全弹窗无障碍辅助（双向 Tab 焦点陷阱、Escape 关闭与准确焦点归还）
+   ========================================================================== */
+const dialogTriggerMap = new WeakMap();
+
+function isElementVisibleForFocus(el) {
+  if (!el || !el.isConnected) return false;
+  if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return false;
+  if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+  const closedDetails = el.closest('details:not([open])');
+  if (closedDetails && !(el.tagName === 'SUMMARY' && el.parentElement === closedDetails)) return false;
+  const style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+  if (style && (style.display === 'none' || style.visibility === 'hidden')) return false;
+  return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+}
+
+function getDialogFocusables(container) {
+  if (!container) return [];
+  const selector = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]:not([tabindex="-1"])';
+  return Array.from(container.querySelectorAll(selector)).filter(isElementVisibleForFocus);
+}
+
+function recordDialogTrigger(dialogEl, explicitTrigger) {
+  if (!dialogEl || dialogEl.open) return;
+  const candidate = explicitTrigger || document.activeElement;
+  if (candidate && candidate !== document.body && candidate !== document.documentElement && !dialogEl.contains(candidate)) {
+    dialogTriggerMap.set(dialogEl, candidate);
+  }
+}
+
+function restoreDialogTrigger(dialogEl, fallbackSelector) {
+  if (!dialogEl) return;
+  const trigger = dialogTriggerMap.get(dialogEl);
+  dialogTriggerMap.delete(dialogEl);
+  if (trigger && isElementVisibleForFocus(trigger) && typeof trigger.focus === 'function') {
+    try { trigger.focus({ preventScroll: true }); return; } catch (_) {}
+  }
+  if (fallbackSelector) {
+    const fb = document.querySelector(fallbackSelector);
+    if (fb && isElementVisibleForFocus(fb) && typeof fb.focus === 'function') {
+      try { fb.focus({ preventScroll: true }); } catch (_) {}
+    }
+  }
+}
+
+function attachDialogA11y(dialogEl, closeFn) {
+  if (!dialogEl || dialogEl.dataset.a11yBound === '1') return;
+  dialogEl.dataset.a11yBound = '1';
+  dialogEl.addEventListener('keydown', (e) => {
+    if (!dialogEl.open) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeFn();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getDialogFocusables(dialogEl);
+      if (!focusables.length) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || active === dialogEl || !dialogEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (active === last || !dialogEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+}
+
 function showProgressMsg(text, kind) {
   const el = document.getElementById('progress-msg');
   if (!el) return;
@@ -2844,14 +2949,33 @@ function showProgressMsg(text, kind) {
   el.className = `modal-msg show ${kind === 'err' ? 'err' : 'ok'}`;
 }
 
-function openProgressModal() {
+function openProgressModal(triggerEl) {
   const progress = document.getElementById('progress-modal');
+  if (!progress) return;
+  recordDialogTrigger(progress, triggerEl instanceof Element ? triggerEl : null);
   showProgressMsg('', '');
   const clearPanel = document.getElementById('prog-clear-confirm');
   if (clearPanel) clearPanel.hidden = true;
   renderProgress();
   if (!progress.open) progress.showModal();
   progress.scrollTop = 0;
+  const focusables = getDialogFocusables(progress);
+  if (focusables.length) {
+    try { focusables[0].focus({ preventScroll: true }); } catch (_) {}
+  }
+}
+
+function closeProgressModal(opts) {
+  const progress = document.getElementById('progress-modal');
+  if (!progress) return;
+  const clearPanel = document.getElementById('prog-clear-confirm');
+  if (clearPanel) clearPanel.hidden = true;
+  if (progress.open) progress.close();
+  if (!opts || opts.restoreFocus !== false) {
+    restoreDialogTrigger(progress, '#progress-btn');
+  } else {
+    dialogTriggerMap.delete(progress);
+  }
 }
 
 function renderProgress() {
@@ -3385,7 +3509,7 @@ function renderSprintBar() {
         <button type="button" class="sprint-cd-restore" id="sprint-cd-restore-btn" aria-label="恢复显示考期倒计时">显示考期</button>
       </div>`
     : `<div class="sprint-countdown">
-        <button type="button" class="sprint-cd-btn" id="sprint-cd-edit-btn" aria-expanded="${sprintCountdownPopOpen}" title="目标日期 ${escHtml(examDate)}，点击自定义">
+        <button type="button" class="sprint-cd-btn" id="sprint-cd-edit-btn" aria-controls="sprint-cd-pop" aria-expanded="${sprintCountdownPopOpen}" title="目标日期 ${escHtml(examDate)}，点击自定义">
           ${cdLabel}
         </button>
         <button type="button" class="sprint-cd-hide" id="sprint-cd-hide-btn" aria-label="隐藏考期倒计时" title="一键隐藏倒计时（随时可在边角或学习进度恢复）">×</button>
@@ -3509,10 +3633,10 @@ function getCardMatchHint(m, rawQuery) {
    4.8 零 CDN 四分片懒加载跨资料全文检索（首屏零请求 + 内存缓存 + 安全高亮）
    ========================================================================== */
 const DEEP_SEARCH_SHARDS = {
-  gaoshu: { url: './shared/search-index/gaoshu.json', name: '高等数学' },
-  clang: { url: './shared/search-index/clang.json', name: 'C语言' },
-  'academic-english': { url: './shared/search-index/english.json', name: '学术英语' },
-  xigai: { url: './shared/search-index/xigai.json', name: '习概' }
+  gaoshu: { url: './shared/search-index/gaoshu.json', name: (SHARED_CATALOG && SHARED_CATALOG.getSubjectName('gaoshu')) || '高等数学' },
+  clang: { url: './shared/search-index/clang.json', name: (SHARED_CATALOG && SHARED_CATALOG.getSubjectName('clang')) || 'C语言' },
+  'academic-english': { url: './shared/search-index/english.json', name: (SHARED_CATALOG && SHARED_CATALOG.getSubjectName('academic-english')) || '学术英语' },
+  xigai: { url: './shared/search-index/xigai.json', name: (SHARED_CATALOG && SHARED_CATALOG.getSubjectName('xigai')) || '习概' }
 };
 const DEEP_SEARCH_SHARD_ORDER = ['gaoshu', 'clang', 'xigai', 'academic-english'];
 const DEEP_SEARCH_DEBOUNCE_MS = 150;
@@ -4205,11 +4329,15 @@ function bindLibrary() {
     renderCards();
   }));
   const progress = document.getElementById('progress-modal');
-  document.getElementById('progress-btn').addEventListener('click', openProgressModal);
-  progress.addEventListener('click', e => { if (e.target === progress) progress.close(); });
+  document.getElementById('progress-btn').addEventListener('click', (e) => openProgressModal(e.currentTarget));
+  document.getElementById('progress-close-btn')?.addEventListener('click', () => closeProgressModal());
+  progress.addEventListener('click', e => { if (e.target === progress) closeProgressModal(); });
+  progress.addEventListener('cancel', e => { e.preventDefault(); closeProgressModal(); });
+  attachDialogA11y(progress, () => closeProgressModal());
   document.getElementById('history-btn').addEventListener('click', () => {
     const drawer = document.getElementById('archive-drawer');
     drawer.open = true;
+    document.getElementById('history-btn')?.setAttribute('aria-expanded', 'true');
     drawer.querySelector('summary').focus({preventScroll:true});
     drawer.scrollIntoView({block:'start'});
   });
@@ -4356,6 +4484,7 @@ function initSite() {
   const drawerHint = document.getElementById('drawer-hint');
   drawer.addEventListener('toggle', () => {
     drawerHint.textContent = drawer.open ? '收起 ▴' : '展开查看 ▾';
+    document.getElementById('history-btn')?.setAttribute('aria-expanded', String(drawer.open));
   });
 
   const progCodeBox = document.getElementById('prog-code-box');
@@ -4552,14 +4681,14 @@ function clearAccountSecurityForms() {
   });
 }
 
-function queryRecoveryEmailStatus() {
+function queryRecoveryEmailStatus(force) {
   const sync = window.StudyHubSync;
   if (!sync) return Promise.resolve({ supported: false, unavailable: true, bound: false });
   const fn = typeof sync.getRecoveryEmailStatus === 'function'
     ? sync.getRecoveryEmailStatus
     : (typeof sync.getRecoveryStatus === 'function' ? sync.getRecoveryStatus : null);
   if (!fn) return Promise.resolve({ supported: false, unavailable: true, bound: false });
-  return Promise.resolve().then(() => fn.call(sync)).catch((err) => ({
+  return Promise.resolve().then(() => fn.call(sync, { force: Boolean(force) })).catch((err) => ({
     supported: false,
     unavailable: true,
     bound: false,
@@ -4666,7 +4795,7 @@ function showEmailRemindBanner(session, opts) {
 function openBindEmailFromRemind() {
   hideEmailRemindBanner(false);
   emailRemindDismissedInPage = true;
-  openAccountModal('cloud');
+  openAccountModal('cloud', { triggerEl: document.getElementById('account-btn') });
   const box = document.getElementById('account-security-box');
   if (box) box.open = true;
   switchSecurityTab('email');
@@ -4716,7 +4845,7 @@ async function maybePromptBindEmail(trigger) {
   const focusSafeAction = trigger === 'login';
   if (trigger === 'login') {
     const accModal = document.getElementById('account-modal');
-    if (accModal && accModal.open) closeAccountModal();
+    if (accModal && accModal.open) closeAccountModal({ restoreFocus: false });
   }
   showEmailRemindBanner(latest, { focusSafeAction });
 }
@@ -4826,7 +4955,7 @@ function refreshRecoveryStatus(session, force) {
   if (!recoveryCache.status || recoveryCache.userId !== session.user_id) {
     renderRecoveryState(null);
   }
-  const promise = queryRecoveryEmailStatus().then((st) => {
+  const promise = queryRecoveryEmailStatus(force).then((st) => {
     recoveryCache = { userId: session.user_id, status: st };
     const current = sync.getSession();
     if (current && current.user_id === session.user_id) {
@@ -4842,8 +4971,10 @@ function refreshRecoveryStatus(session, force) {
   return promise;
 }
 
-function openAccountModal(defaultTab) {
+function openAccountModal(defaultTab, opts) {
   const modal = document.getElementById('account-modal');
+  if (!modal) return;
+  recordDialogTrigger(modal, opts && opts.triggerEl ? opts.triggerEl : null);
   showModalMsg('', '');
   if (defaultTab) switchModalTab(defaultTab);
   refreshAccountUi();
@@ -4851,13 +4982,19 @@ function openAccountModal(defaultTab) {
   modal.scrollTop = 0;
   if (!window.StudyHubSync?.getSession() && (!defaultTab || defaultTab === 'cloud')) {
     document.getElementById('auth-username')?.focus({preventScroll:true});
+  } else {
+    const focusables = getDialogFocusables(modal);
+    if (focusables.length) {
+      try { focusables[0].focus({ preventScroll: true }); } catch (_) {}
+    }
   }
 }
 
 const GUEST_DISMISSED_KEY = 'studyhub_guest_dismissed_v1';
 
-function closeAccountModal() {
-  document.getElementById('account-modal').close();
+function closeAccountModal(opts) {
+  const modal = document.getElementById('account-modal');
+  if (modal && modal.open) modal.close();
   document.getElementById('account-btn').classList.remove('first-visit');
   const logoutConfirm = document.getElementById('logout-clear-confirm');
   if (logoutConfirm) logoutConfirm.hidden = true;
@@ -4867,6 +5004,11 @@ function closeAccountModal() {
   try { sessionStorage.setItem(GUEST_DISMISSED_KEY, '1'); } catch (_) {}
   if (location.hash === '#account') {
     history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (!opts || opts.restoreFocus !== false) {
+    restoreDialogTrigger(modal, '#account-btn');
+  } else if (modal) {
+    dialogTriggerMap.delete(modal);
   }
 }
 
@@ -4882,7 +5024,11 @@ function switchModalTab(tab) {
 
 function setAuthMode(mode) {
   authMode = mode;
-  document.querySelectorAll('.auth-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.authMode === mode));
+  document.querySelectorAll('.auth-mode-btn').forEach(b => {
+    const active = b.dataset.authMode === mode;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
   const confirmWrap = document.getElementById('auth-confirm-wrap');
   const confirmInput = document.getElementById('auth-confirm');
   const regEmailWrap = document.getElementById('auth-reg-email-wrap');
@@ -4914,16 +5060,18 @@ function initAccountCenter() {
   const sync = window.StudyHubSync;
   if (!sync) return;
 
-  document.getElementById('account-btn').addEventListener('click', () => openAccountModal('cloud'));
-  document.getElementById('modal-close-btn').addEventListener('click', closeAccountModal);
-  document.getElementById('btn-continue-guest').addEventListener('click', closeAccountModal);
-  document.getElementById('account-modal').addEventListener('click', (e) => {
+  const accountModal = document.getElementById('account-modal');
+  document.getElementById('account-btn').addEventListener('click', (e) => openAccountModal('cloud', { triggerEl: e.currentTarget }));
+  document.getElementById('modal-close-btn').addEventListener('click', () => closeAccountModal());
+  document.getElementById('btn-continue-guest').addEventListener('click', () => closeAccountModal());
+  accountModal.addEventListener('click', (e) => {
     if (e.target.id === 'account-modal') closeAccountModal();
   });
-  document.getElementById('account-modal').addEventListener('cancel', (e) => {
+  accountModal.addEventListener('cancel', (e) => {
     e.preventDefault();
     closeAccountModal();
   });
+  attachDialogA11y(accountModal, () => closeAccountModal());
 
   document.querySelectorAll('.modal-tab').forEach(b => {
     b.addEventListener('click', () => switchModalTab(b.dataset.modalTab));
@@ -5831,8 +5979,9 @@ function renderAdminResetResult(username, tempPassword) {
   panel.querySelector('#adm-reset-done-btn')?.addEventListener('click', hideAdminResetPanel);
 }
 
-function renderAdminDashboard(data) {
+function renderAdminDashboard(data, opts) {
   adminDashboardData = data || {};
+  const forceFeedback = Boolean(opts && opts.forceFeedback);
   const s = adminDashboardData.summary || {};
   const total = Number(s.total_users) || 0;
   const real = Number(s.real_users) || 0;
@@ -5866,9 +6015,9 @@ function renderAdminDashboard(data) {
   renderAdminUsersTable();
   setAdminView('dashboard');
   if (adminActiveTab === 'feedback') {
-    loadAdminFeedbackInbox();
+    loadAdminFeedbackInbox(forceFeedback ? { force: true } : undefined);
   } else {
-    refreshAdminFeedbackSummary();
+    refreshAdminFeedbackSummary(forceFeedback ? { force: true } : undefined);
   }
 }
 
@@ -5966,8 +6115,10 @@ function updateAdminFeedbackBadges() {
   };
   pills.forEach((p) => {
     const st = p.getAttribute('data-fb-st');
+    const active = adminFbState.status === st;
     p.textContent = labelMap[st] || st;
-    p.classList.toggle('active', adminFbState.status === st);
+    p.classList.toggle('active', active);
+    p.setAttribute('aria-pressed', String(active));
   });
 
   const cleanBtn = document.getElementById('adm-fb-cleanup-btn');
@@ -6006,18 +6157,18 @@ function setAdminActiveTab(tab) {
   }
 }
 
-async function refreshAdminFeedbackSummary() {
+async function refreshAdminFeedbackSummary(opts) {
   const sync = window.StudyHubSync;
   if (!sync || typeof sync.adminListFeedback !== 'function') return;
   try {
-    const res = await sync.adminListFeedback({ summary_only: true });
+    const res = await sync.adminListFeedback({ summary_only: true }, opts);
     if (res && res.counts) adminFbState.counts = res.counts;
     adminFbState.orphanCount = Number(res && res.orphan_uploads_count) || 0;
     updateAdminFeedbackBadges();
   } catch (_) {}
 }
 
-async function loadAdminFeedbackInbox() {
+async function loadAdminFeedbackInbox(opts) {
   const sync = window.StudyHubSync;
   const listEl = document.getElementById('adm-fb-list');
   if (!sync || typeof sync.adminListFeedback !== 'function' || !listEl) return;
@@ -6033,7 +6184,7 @@ async function loadAdminFeedbackInbox() {
       q: adminFbState.q,
       page: adminFbState.page,
       page_size: adminFbState.pageSize
-    });
+    }, opts);
     adminFbState.items = Array.isArray(res.items) ? res.items : [];
     adminFbState.counts = res.counts || { total: 0, received: 0, reviewing: 0, accepted: 0, published: 0 };
     adminFbState.orphanCount = Number(res.orphan_uploads_count) || 0;
@@ -6164,7 +6315,7 @@ function renderFeedbackDetailHtml(item) {
         <div class="fb-handle-title">工单处理与状态流转</div>
         <div class="fb-stage-btns" role="group" aria-label="选择状态">
           ${FB_STATUS_ORDER.map((st) => `
-            <button type="button" class="fb-stage-btn ${draftStatus === st ? 'active' : ''}" data-fb-set-st="${st}" data-fb-id="${escHtml(item.id)}">${escHtml(FB_STATUS_LABELS[st])}</button>
+            <button type="button" class="fb-stage-btn ${draftStatus === st ? 'active' : ''}" data-fb-set-st="${st}" data-fb-id="${escHtml(item.id)}" aria-pressed="${draftStatus === st}">${escHtml(FB_STATUS_LABELS[st])}</button>
           `).join('')}
         </div>
         <div class="fb-handle-grid">
@@ -6275,11 +6426,12 @@ function openOrphanCleanupConfirm() {
   });
 }
 
-async function openAdminModal() {
+async function openAdminModal(opts) {
   const modal = document.getElementById('admin-modal');
   const sync = window.StudyHubSync;
   if (!modal) return;
 
+  recordDialogTrigger(modal, opts && opts.triggerEl ? opts.triggerEl : null);
   hideEmailRemindBanner(false);
   showAdminMsg('', '');
   setAdminView('login');
@@ -6298,6 +6450,10 @@ async function openAdminModal() {
       const data = await sync.fetchAdminDashboard();
       showAdminMsg('', '');
       renderAdminDashboard(data);
+      const focusables = getDialogFocusables(modal);
+      if (focusables.length) {
+        try { focusables[0].focus({ preventScroll: true }); } catch (_) {}
+      }
       return;
     } catch (err) {
       if (err && err.code === 'FORBIDDEN' && session) {
@@ -6312,12 +6468,17 @@ async function openAdminModal() {
   document.getElementById('admin-username')?.focus({ preventScroll: true });
 }
 
-function closeAdminModal() {
+function closeAdminModal(opts) {
   const modal = document.getElementById('admin-modal');
   hideAdminResetPanel();
   if (modal && modal.open) modal.close();
   if (location.hash === '#admin') {
     history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (!opts || opts.restoreFocus !== false) {
+    restoreDialogTrigger(modal, '#admin-entry-btn');
+  } else if (modal) {
+    dialogTriggerMap.delete(modal);
   }
 }
 
@@ -6326,12 +6487,12 @@ function initAdminConsole() {
   const modal = document.getElementById('admin-modal');
   if (!modal) return;
 
-  document.getElementById('admin-entry-btn')?.addEventListener('click', openAdminModal);
+  document.getElementById('admin-entry-btn')?.addEventListener('click', (e) => openAdminModal({ triggerEl: e.currentTarget }));
   document.getElementById('btn-account-open-admin')?.addEventListener('click', () => {
-    closeAccountModal();
-    openAdminModal();
+    closeAccountModal({ restoreFocus: false });
+    openAdminModal({ triggerEl: document.getElementById('account-btn') });
   });
-  document.getElementById('admin-close-btn')?.addEventListener('click', closeAdminModal);
+  document.getElementById('admin-close-btn')?.addEventListener('click', () => closeAdminModal());
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeAdminModal();
   });
@@ -6339,6 +6500,7 @@ function initAdminConsole() {
     e.preventDefault();
     closeAdminModal();
   });
+  attachDialogA11y(modal, () => closeAdminModal());
 
   document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -6365,9 +6527,9 @@ function initAdminConsole() {
     const btn = document.getElementById('admin-refresh-btn');
     btn.disabled = true;
     try {
-      const data = await sync.fetchAdminDashboard();
+      const data = await sync.fetchAdminDashboard({ force: true });
       showAdminMsg('', '');
-      renderAdminDashboard(data);
+      renderAdminDashboard(data, { forceFeedback: true });
     } catch (err) {
       showAdminMsg(err.message || '刷新失败，请稍后重试', 'err');
       if (err && (err.code === 'FORBIDDEN' || err.code === 'UNAUTHENTICATED')) {
@@ -6486,7 +6648,9 @@ function initAdminConsole() {
         const container = stageBtn.closest('.fb-stage-btns');
         if (container) {
           container.querySelectorAll('[data-fb-set-st]').forEach((b) => {
-            b.classList.toggle('active', b === stageBtn);
+            const active = b === stageBtn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
           });
         }
       }
@@ -6608,7 +6772,7 @@ function initAdminConsole() {
         delete adminFbState.draftNoteById[id];
         delete adminFbState.draftUrlById[id];
         showAdminMsg(`已保存工单 ${updated.tracking_code || ''} 的处理结果。`, 'ok');
-        await loadAdminFeedbackInbox();
+        await loadAdminFeedbackInbox({ force: true });
       } catch (err) {
         saveBtn.disabled = false;
         saveBtn.textContent = '保存处理结果';

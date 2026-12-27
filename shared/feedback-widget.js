@@ -17,15 +17,15 @@
   const MAX_SINGLE_BYTES = 20 * 1024 * 1024; // 20 MB
   const MAX_TOTAL_BYTES = 50 * 1024 * 1024;  // 50 MB
 
-  // Single source of truth aligned with index.html active 4 subjects & 7 materials
-  const SUBJECTS = [
+  // Built-in fallback aligned with shared/catalog.js (used on subpages that do not load catalog.js)
+  const FALLBACK_SUBJECTS = [
     { id: 'gaoshu', name: '高等数学' },
     { id: 'clang', name: 'C语言' },
     { id: 'xigai', name: '习概' },
     { id: 'academic-english', name: '学术英语' }
   ];
 
-  const MATERIALS = [
+  const FALLBACK_MATERIALS = [
     {
       id: 'gaoshu-formulas',
       subject_id: 'gaoshu',
@@ -69,6 +69,41 @@
       path: 'academic-english/vocab.html'
     }
   ];
+
+  function resolveCatalog() {
+    const shared = global.StudyHubCatalog;
+    if (
+      shared &&
+      Array.isArray(shared.subjects) &&
+      shared.subjects.length > 0 &&
+      Array.isArray(shared.materials) &&
+      shared.materials.length > 0
+    ) {
+      return {
+        source: 'shared',
+        subjects: shared.subjects.map((s) => ({ id: s.id, name: s.name })),
+        materials: shared.materials.map((m) => ({
+          id: m.id,
+          subject_id: m.subject_id || m.subjectId || m.subject || '',
+          title: m.title,
+          path: m.path
+        }))
+      };
+    }
+    return {
+      source: 'fallback',
+      subjects: FALLBACK_SUBJECTS,
+      materials: FALLBACK_MATERIALS
+    };
+  }
+
+  function getSubjects() {
+    return resolveCatalog().subjects;
+  }
+
+  function getMaterials() {
+    return resolveCatalog().materials;
+  }
 
   const NEW_MATERIAL_OPTION = {
     id: '__new_material__',
@@ -216,18 +251,18 @@
   }
 
   function getSubjectName(subjectId) {
-    const found = SUBJECTS.find((s) => s.id === subjectId);
+    const found = getSubjects().find((s) => s.id === subjectId);
     return found ? found.name : '';
   }
 
   function getMaterialById(materialId) {
     if (materialId === NEW_MATERIAL_OPTION.id) return NEW_MATERIAL_OPTION;
-    return MATERIALS.find((m) => m.id === materialId) || null;
+    return getMaterials().find((m) => m.id === materialId) || null;
   }
 
   function detectCurrentMaterial() {
     const rawPath = String((global.location && global.location.pathname) || '').replace(/\\/g, '/').toLowerCase();
-    for (const m of MATERIALS) {
+    for (const m of getMaterials()) {
       if (rawPath.endsWith('/' + m.path) || rawPath === m.path) {
         return m;
       }
@@ -498,7 +533,10 @@
   background: #ffdb00;
   color: #171819;
   border-color: #171819;
-  outline: none;
+}
+.sh-fb-ribbon-btn:focus-visible {
+  outline: 2px solid #171819;
+  outline-offset: 2px;
 }
 [data-theme="eye"] .sh-fb-ribbon-btn {
   background: rgba(242, 246, 240, 0.92);
@@ -516,6 +554,10 @@
   background: #ffdb00;
   color: #171819;
   border-color: #ffdb00;
+}
+[data-theme="dark"] .sh-fb-ribbon-btn:focus-visible {
+  outline: 2px solid #ffdb00;
+  outline-offset: 2px;
 }
 @media (max-width: 640px) {
   .scene-ribbon-inner.sh-fb-has-ribbon-btn {
@@ -626,11 +668,12 @@
   --fb-border-strong: #b6b0a3;
   --fb-text: #151719;
   --fb-body: #32363c;
-  --fb-muted: #5f656e;
+  --fb-muted: #525861;
   --fb-signal: #ffdb00;
   --fb-ink: #171819;
-  --fb-ok: #1d6b47;
-  --fb-err: #b83328;
+  --fb-focus: #171819;
+  --fb-ok: #195b43;
+  --fb-err: #a52d1e;
   --fb-warn-bg: #fff8d6;
   --fb-warn-border: #d4b000;
   --fb-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
@@ -656,7 +699,10 @@
   --fb-border-strong: #9ab394;
   --fb-text: #162419;
   --fb-body: #2c3e30;
-  --fb-muted: #506654;
+  --fb-muted: #455a49;
+  --fb-focus: #162419;
+  --fb-ok: #195b43;
+  --fb-err: #a52d1e;
   --fb-warn-bg: #f4f0d0;
   --fb-warn-border: #b39b28;
 }
@@ -668,9 +714,10 @@
   --fb-border-strong: #5c574e;
   --fb-text: #f3f0e8;
   --fb-body: #d3cec2;
-  --fb-muted: #9b9588;
-  --fb-ok: #54c48a;
-  --fb-err: #ff796b;
+  --fb-muted: #b6b0a4;
+  --fb-focus: #ffdb00;
+  --fb-ok: #7be0ab;
+  --fb-err: #ff9c90;
   --fb-warn-bg: #322c18;
   --fb-warn-border: #9a8218;
 }
@@ -680,6 +727,10 @@
 }
 #sh-fb-dialog *, #sh-fb-dialog *::before, #sh-fb-dialog *::after {
   box-sizing: border-box;
+}
+#sh-fb-dialog :focus-visible {
+  outline: 2px solid var(--fb-focus);
+  outline-offset: 2px;
 }
 .sh-fb-sheet {
   background: var(--fb-surface);
@@ -732,7 +783,10 @@
   background: var(--fb-ink);
   color: var(--fb-signal);
   border-color: var(--fb-ink);
-  outline: none;
+}
+.sh-fb-close:focus-visible {
+  outline: 2px solid var(--fb-signal);
+  outline-offset: 2px;
 }
 .sh-fb-steps {
   display: flex;
@@ -765,7 +819,6 @@
   color: var(--fb-ok);
 }
 .sh-fb-step-sep {
-  opacity: 0.45;
   font-family: var(--fb-mono);
 }
 .sh-fb-body {
@@ -949,9 +1002,14 @@
 .sh-fb-input:focus,
 .sh-fb-select:focus,
 .sh-fb-textarea:focus {
-  outline: none;
   background: var(--fb-surface);
   border-color: var(--fb-text);
+}
+.sh-fb-input:focus-visible,
+.sh-fb-select:focus-visible,
+.sh-fb-textarea:focus-visible {
+  outline: 2px solid var(--fb-focus);
+  outline-offset: 1px;
 }
 
 /* Resource type chips & contact chips */
@@ -1399,10 +1457,40 @@
   /* ========================================================================
      Dialog Creation & Rendering
      ======================================================================== */
+  function getDialogFocusables(container) {
+    if (!container) return [];
+    const selector = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]:not([tabindex="-1"])';
+    const nodes = Array.from(container.querySelectorAll(selector));
+    return nodes.filter((el) => {
+      if (!el || el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return false;
+      if (el.classList && el.classList.contains('sh-fb-hp')) return false;
+      if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+      const closedDetails = el.closest('details:not([open])');
+      if (closedDetails && !(el.tagName === 'SUMMARY' && el.parentElement === closedDetails)) return false;
+      return isVisible(el);
+    });
+  }
+
+  function focusDialogDefault() {
+    if (!dialogEl || !dialogEl.open) return;
+    const body = dialogEl.querySelector('#sh-fb-body');
+    const bodyFocusables = getDialogFocusables(body);
+    if (bodyFocusables.length) {
+      try { bodyFocusables[0].focus({ preventScroll: true }); } catch (_) {}
+      return;
+    }
+    const all = getDialogFocusables(dialogEl);
+    if (all.length) {
+      try { all[0].focus({ preventScroll: true }); } catch (_) {}
+    }
+  }
+
   function ensureDialog() {
     if (dialogEl) return dialogEl;
     const dlg = document.createElement('dialog');
     dlg.id = 'sh-fb-dialog';
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
     dlg.setAttribute('aria-labelledby', 'sh-fb-dialog-title');
     dlg.innerHTML = `
       <div class="sh-fb-sheet">
@@ -1429,7 +1517,36 @@
       closeModal();
     });
     dlg.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') e.stopPropagation();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getDialogFocusables(dlg);
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || active === dlg || !dlg.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (active === last || !dlg.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        e.stopPropagation();
+        return;
+      }
+      e.stopPropagation();
     });
 
     // Global paste support while dialog is open (step 2 only, files/images only)
@@ -1447,7 +1564,7 @@
     ];
     el.innerHTML = steps.map((s, idx) => {
       const cls = state.step === s.n ? 'active' : state.step > s.n ? 'done' : '';
-      return `${idx > 0 ? '<span class="sh-fb-step-sep">→</span>' : ''}<span class="sh-fb-step ${cls}"><b>${s.code}</b>${s.label}</span>`;
+      return `${idx > 0 ? '<span class="sh-fb-step-sep" aria-hidden="true">→</span>' : ''}<span class="sh-fb-step ${cls}"${state.step === s.n ? ' aria-current="step"' : ''}><b>${s.code}</b>${s.label}</span>`;
     }).join('');
   }
 
@@ -1515,12 +1632,13 @@
         state.step = 2;
         state.fields.page_url = getCurrentPageUrl();
         renderDialog();
+        focusDialogDefault();
       });
     });
   }
 
   function buildMaterialOptions(subjectId, includeNewOption, includeBlankOption) {
-    const mats = subjectId ? MATERIALS.filter((m) => m.subject_id === subjectId) : [];
+    const mats = subjectId ? getMaterials().filter((m) => m.subject_id === subjectId) : [];
     const opts = [];
     if (includeBlankOption) {
       opts.push({ id: '', title: subjectId ? '未指定 / 整科通用' : '请先选择学科（可选）' });
@@ -1556,6 +1674,7 @@
     const f = state.fields;
     const showQuickPair = state.sourceEntry === 'scene_ribbon' || cat === 'content_error' || cat === 'material_supplement';
 
+    const subjects = getSubjects();
     let dynamicHtml = '';
     if (cat === 'content_error') {
       const matOpts = buildMaterialOptions(f.subject_id, false, true);
@@ -1565,7 +1684,7 @@
             <label for="sh-fb-subject">所属学科（选填）</label>
             <select id="sh-fb-subject" class="sh-fb-select">
               <option value="">未指定 / 选择学科</option>
-              ${SUBJECTS.map((s) => `<option value="${s.id}" ${f.subject_id === s.id ? 'selected' : ''}>${escHtml(s.name)}</option>`).join('')}
+              ${subjects.map((s) => `<option value="${s.id}" ${f.subject_id === s.id ? 'selected' : ''}>${escHtml(s.name)}</option>`).join('')}
             </select>
           </div>
           <div class="sh-fb-field">
@@ -1596,7 +1715,7 @@
             <label for="sh-fb-subject">补充学科<span class="sh-fb-req">*</span></label>
             <select id="sh-fb-subject" class="sh-fb-select" required>
               <option value="">请选择学科</option>
-              ${SUBJECTS.map((s) => `<option value="${s.id}" ${f.subject_id === s.id ? 'selected' : ''}>${escHtml(s.name)}</option>`).join('')}
+              ${subjects.map((s) => `<option value="${s.id}" ${f.subject_id === s.id ? 'selected' : ''}>${escHtml(s.name)}</option>`).join('')}
             </select>
           </div>
           <div class="sh-fb-field">
@@ -1680,8 +1799,8 @@
       <div class="sh-fb-quickbar">
         <div class="sh-fb-quick-tabs">
           ${showQuickPair ? `
-            <button type="button" class="sh-fb-qbtn ${cat === 'content_error' ? 'active' : ''}" data-fb-switch="content_error">内容纠错</button>
-            <button type="button" class="sh-fb-qbtn ${cat === 'material_supplement' ? 'active' : ''}" data-fb-switch="material_supplement">补充现有学科</button>
+            <button type="button" class="sh-fb-qbtn ${cat === 'content_error' ? 'active' : ''}" data-fb-switch="content_error" aria-pressed="${cat === 'content_error'}">内容纠错</button>
+            <button type="button" class="sh-fb-qbtn ${cat === 'material_supplement' ? 'active' : ''}" data-fb-switch="material_supplement" aria-pressed="${cat === 'material_supplement'}">补充现有学科</button>
             <button type="button" class="sh-fb-qbtn" data-fb-back="1">更换其他类型</button>
           ` : `
             <span class="sh-fb-cat-code">${catObj.code}</span>
@@ -1713,11 +1832,11 @@
         <!-- Contact & Anonymity -->
         <div class="sh-fb-field">
           <label>联系方式（选填）</label>
-          <div class="sh-fb-chips" id="sh-fb-contact-chips">
-            <button type="button" class="sh-fb-chip ${f.contact_type === 'none' ? 'active' : ''}" data-fb-ctype="none">不填写（匿名提交）</button>
-            <button type="button" class="sh-fb-chip ${f.contact_type === 'qq' ? 'active' : ''}" data-fb-ctype="qq">QQ</button>
-            <button type="button" class="sh-fb-chip ${f.contact_type === 'wechat' ? 'active' : ''}" data-fb-ctype="wechat">微信</button>
-            <button type="button" class="sh-fb-chip ${f.contact_type === 'email' ? 'active' : ''}" data-fb-ctype="email">邮箱</button>
+          <div class="sh-fb-chips" id="sh-fb-contact-chips" role="group" aria-label="联系方式类型">
+            <button type="button" class="sh-fb-chip ${f.contact_type === 'none' ? 'active' : ''}" data-fb-ctype="none" aria-pressed="${f.contact_type === 'none'}">不填写（匿名提交）</button>
+            <button type="button" class="sh-fb-chip ${f.contact_type === 'qq' ? 'active' : ''}" data-fb-ctype="qq" aria-pressed="${f.contact_type === 'qq'}">QQ</button>
+            <button type="button" class="sh-fb-chip ${f.contact_type === 'wechat' ? 'active' : ''}" data-fb-ctype="wechat" aria-pressed="${f.contact_type === 'wechat'}">微信</button>
+            <button type="button" class="sh-fb-chip ${f.contact_type === 'email' ? 'active' : ''}" data-fb-ctype="email" aria-pressed="${f.contact_type === 'email'}">邮箱</button>
           </div>
           <div id="sh-fb-contact-wrap" style="margin-top:8px;" ${f.contact_type === 'none' ? 'hidden' : ''}>
             <input id="sh-fb-contact-val" class="sh-fb-input" type="text" maxlength="120" placeholder="${escHtml(contactPlaceholders[f.contact_type] || '')}" value="${escHtml(f.contact_value)}" />
@@ -1770,6 +1889,7 @@
         captureLiveFieldsFromDom();
         state.step = 1;
         renderDialog();
+        focusDialogDefault();
       });
     });
 
@@ -1824,7 +1944,11 @@
       btn.addEventListener('click', () => {
         const nextType = btn.getAttribute('data-fb-ctype');
         state.fields.contact_type = nextType;
-        body.querySelectorAll('[data-fb-ctype]').forEach((b) => b.classList.toggle('active', b === btn));
+        body.querySelectorAll('[data-fb-ctype]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         const isNone = nextType === 'none';
         if (contactWrap) contactWrap.hidden = isNone;
         if (anonNote) anonNote.hidden = !isNone;
@@ -2383,6 +2507,7 @@
       state.submitting = false;
       revokeAllPreviews();
       renderDialog();
+      focusDialogDefault();
     } catch (err) {
       state.submitting = false;
       if (submitBtn) {
@@ -2465,7 +2590,9 @@
      ======================================================================== */
   function openModal(opts) {
     const o = opts && typeof opts === 'object' ? opts : {};
-    state.triggerEl = o.triggerEl || document.activeElement;
+    if (!(dialogEl && dialogEl.open)) {
+      state.triggerEl = o.triggerEl || document.activeElement;
+    }
     resetDraft(true);
     state.sourceEntry = o.sourceEntry || 'fab';
 
@@ -2486,6 +2613,7 @@
     ensureDialog();
     renderDialog();
     if (!dialogEl.open) dialogEl.showModal();
+    focusDialogDefault();
   }
 
   function closeModal() {
@@ -2493,8 +2621,11 @@
       dialogEl.close();
     }
     revokeAllPreviews();
-    if (state.triggerEl && typeof state.triggerEl.focus === 'function') {
-      try { state.triggerEl.focus({ preventScroll: true }); } catch (_) {}
+    const target = (state.triggerEl && state.triggerEl.isConnected && isVisible(state.triggerEl))
+      ? state.triggerEl
+      : fabEl;
+    if (target && typeof target.focus === 'function') {
+      try { target.focus({ preventScroll: true }); } catch (_) {}
     }
     state.triggerEl = null;
   }
@@ -2509,6 +2640,8 @@
     btn.id = 'sh-fb-fab';
     btn.className = 'sh-fb-fab';
     btn.setAttribute('aria-label', '反馈与投稿');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-controls', 'sh-fb-dialog');
     btn.innerHTML = `
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 9h8M8 13h5"/></svg>
       <span class="sh-fb-fab-full">反馈 / 投稿</span>
@@ -2587,6 +2720,8 @@
     btn.type = 'button';
     btn.className = 'sh-fb-ribbon-btn';
     btn.id = 'sh-fb-ribbon-btn';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-controls', 'sh-fb-dialog');
     btn.innerHTML = `
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span>纠错 / 补充这份</span>
@@ -2622,8 +2757,9 @@
     close: closeModal,
     extractCurrentContext,
     catalog: {
-      subjects: SUBJECTS,
-      materials: MATERIALS
+      get subjects() { return getSubjects(); },
+      get materials() { return getMaterials(); },
+      get source() { return resolveCatalog().source; }
     }
   };
 })(window);
