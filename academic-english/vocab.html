@@ -3182,6 +3182,18 @@
     let hit = ALL_ITEMS.find(it => it.w.trim().toLowerCase() === low);
     if (!hit) hit = ALL_ITEMS.find(it => it.key.toLowerCase() === low);
     if (!hit) hit = ALL_ITEMS.find(it => it.w.trim().replace(/\s+/g, ' ').toLowerCase() === norm);
+    if (!hit) {
+      const stripEllipsis = s => String(s || '')
+        .replace(/\s*\.{2,}.*$/, '')
+        .replace(/[?!.,;:]+$/, '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+      const normStripped = stripEllipsis(norm);
+      if (normStripped) {
+        hit = ALL_ITEMS.find(it => stripEllipsis(it.w) === normStripped);
+      }
+    }
     return hit || null;
   }
 
