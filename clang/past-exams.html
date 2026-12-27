@@ -1054,22 +1054,33 @@ function getQuestionSlot(q) {
   return m ? m[1] : '';
 }
 
-function getQuestionLevel(id) {
+function getRawQuestionLevel(id) {
   const entry = state.level && state.level[id];
   const v = entry && typeof entry === 'object' ? entry.v : entry;
-  if (v === 'hard' || v === 'fuzzy' || v === 'done') return v;
+  return (v === 'hard' || v === 'fuzzy' || v === 'done') ? v : null;
+}
+
+function getQuestionLevel(id) {
+  const rawLv = getRawQuestionLevel(id);
+  if (rawLv) return rawLv;
   if (state.done && state.done[id]) return 'done';
   return null;
 }
 
+function isQuestionDone(id) {
+  return getQuestionLevel(id) === 'done';
+}
+
 function isQuestionFlagged(id) {
+  if (getRawQuestionLevel(id) === 'done') return false;
   return Boolean(state.flagged && state.flagged[id]);
 }
 
 function isQuestionReviewDue(id) {
-  if (isQuestionFlagged(id)) return true;
-  const lv = getQuestionLevel(id);
-  return lv === 'hard' || lv === 'fuzzy';
+  const rawLv = getRawQuestionLevel(id);
+  if (rawLv === 'done') return false;
+  if (rawLv === 'hard' || rawLv === 'fuzzy') return true;
+  return Boolean(state.flagged && state.flagged[id]);
 }
 
 function getReviewCount() {
@@ -1153,7 +1164,7 @@ function saveState() {
 function recordStudyProgress(q) {
   if (!q || !window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== 'function') return;
   try {
-    const doneCnt = QUESTIONS.reduce((acc, item) => acc + (state.done[item.id] ? 1 : 0), 0);
+    const doneCnt = QUESTIONS.reduce((acc, item) => acc + (isQuestionDone(item.id) ? 1 : 0), 0);
     window.StudyHubSync.recordRecentStudy({
       materialId: 'clang-past-exams',
       title: 'C语言期末历年真题汇编',
@@ -1172,8 +1183,8 @@ function setQuestionLevel(id, nextLv) {
   if (curLv === nextLv) {
     // Toggle off current rating
     delete state.level[id];
-    if (nextLv === 'done') delete state.done[id];
-    if (nextLv === 'hard') delete state.flagged[id];
+    delete state.done[id];
+    if (nextLv === 'hard' || nextLv === 'done') delete state.flagged[id];
   } else if (nextLv === 'done') {
     state.level[id] = { v: 'done', at: now };
     state.done[id] = true;
@@ -1185,38 +1196,56 @@ function setQuestionLevel(id, nextLv) {
   } else if (nextLv === 'fuzzy') {
     state.level[id] = { v: 'fuzzy', at: now };
     delete state.done[id];
+    if (curLv === 'done') delete state.flagged[id];
   }
   saveState();
 }
 
 function toggleQuestionFlag(id) {
-  if (state.flagged[id]) {
+  if (isQuestionFlagged(id)) {
     delete state.flagged[id];
   } else {
     state.flagged[id] = true;
+    if (getQuestionLevel(id) === 'done') {
+      state.level[id] = { v: 'hard', at: Date.now() };
+      delete state.done[id];
+    }
   }
   saveState();
 }
 
 function escHtml(s) {
-  return String(s)
+  return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Single-pass C syntax highlighter (never double-processes HTML tags)
 const C_TOKEN_RE = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(^\s*#[a-zA-Z]+[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)\b|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFlLuU]*)\b/gm;
 
 function highlightC(code) {
-  return escHtml(code).replace(C_TOKEN_RE, function(m, cm, pp, st, kw, nm) {
-    if (cm) return '<span class="tok-cm">' + cm + '</span>';
-    if (pp) return '<span class="tok-pp">' + pp + '</span>';
-    if (st) return '<span class="tok-st">' + st + '</span>';
-    if (kw) return '<span class="tok-kw">' + kw + '</span>';
-    if (nm) return '<span class="tok-nm">' + nm + '</span>';
-    return m;
-  });
+  const src = String(code == null ? '' : code);
+  let out = '';
+  let lastIdx = 0;
+  C_TOKEN_RE.lastIndex = 0;
+  let m;
+  while ((m = C_TOKEN_RE.exec(src)) !== null) {
+    if (m.index > lastIdx) out += escHtml(src.slice(lastIdx, m.index));
+    const txt = escHtml(m[0]);
+    if (m[1]) out += '<span class="tok-cm">' + txt + '</span>';
+    else if (m[2]) out += '<span class="tok-pp">' + txt + '</span>';
+    else if (m[3]) out += '<span class="tok-st">' + txt + '</span>';
+    else if (m[4]) out += '<span class="tok-kw">' + txt + '</span>';
+    else if (m[5]) out += '<span class="tok-nm">' + txt + '</span>';
+    else out += txt;
+    lastIdx = m.index + m[0].length;
+    if (m[0].length === 0) C_TOKEN_RE.lastIndex++;
+  }
+  if (lastIdx < src.length) out += escHtml(src.slice(lastIdx));
+  return out;
 }
 
 function applyTheme(t) {
@@ -1253,7 +1282,7 @@ function scrollToStage() {
 
 function updateProgress() {
   const total = QUESTIONS.length;
-  const doneCnt = QUESTIONS.reduce((acc, q) => acc + (state.done[q.id] ? 1 : 0), 0);
+  const doneCnt = QUESTIONS.reduce((acc, q) => acc + (isQuestionDone(q.id) ? 1 : 0), 0);
   document.getElementById('progText').textContent = '已掌握 ' + doneCnt + ' / ' + total;
   document.getElementById('progFill').style.width = (doneCnt / total * 100).toFixed(1) + '%';
   updateReviewBadge();
@@ -1290,7 +1319,7 @@ function getFilteredList() {
     if (state.topic !== 'all' && q.topic !== state.topic) return false;
     if (state.onlyReview && !isQuestionReviewDue(q.id)) return false;
     if (state.onlyCore && !q.core) return false;
-    if (state.onlyUndone && state.done[q.id]) return false;
+    if (state.onlyUndone && isQuestionDone(q.id)) return false;
     if (state.onlyErrata && !q.errata) return false;
     if (kw) {
       const hay = (q.id + ' ' + q.title + ' ' + q.sub + ' ' + q.desc + ' ' + q.topic).toLowerCase();
@@ -1380,7 +1409,7 @@ function renderSidebar(prefiltered) {
   }
   box.innerHTML = list.map(q => {
     const isActive = q.id === state.activeId;
-    const isDone = !!state.done[q.id];
+    const isDone = isQuestionDone(q.id);
     return '<button type="button" class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '">' +
       '<span class="pitem-chk">' + (isDone ? ic('ic-check') : ic('ic-circle')) + '</span>' +
       '<span class="pitem-num">' + q.id + '</span>' +
@@ -1475,7 +1504,7 @@ function renderStage(prefiltered, opts) {
   const keepCurrentId = opts && opts.keepCurrentId;
   const mCur = document.getElementById('mobileProbCurrent');
   const mCnt = document.getElementById('mobileProbCount');
-  const doneCnt = QUESTIONS.reduce((acc, item) => acc + (state.done[item.id] ? 1 : 0), 0);
+  const doneCnt = QUESTIONS.reduce((acc, item) => acc + (isQuestionDone(item.id) ? 1 : 0), 0);
 
   // Empty state when no questions match active filters (unless keeping current question right after rating it)
   if (!filtered.length && !keepCurrentId) {

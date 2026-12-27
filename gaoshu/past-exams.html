@@ -1130,9 +1130,13 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     return '';
   }
 
+  function isQuestionDone(qid) {
+    return getQuestionLevel(qid) === 'done';
+  }
+
   function isQuestionPending(qid) {
     const lv = getQuestionLevel(qid);
-    return lv === 'hard' || lv === 'fuzzy' || !!(progress && progress.flagged && progress.flagged[qid]);
+    return lv === 'hard' || lv === 'fuzzy';
   }
 
   function getQuestionSnapshot(qid) {
@@ -1214,7 +1218,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
   function getExamDoneCount(exam) {
     let c = 0;
-    for (const s of exam.sections) for (const q of s.questions) if (getQuestionLevel(q.id) === 'done') c++;
+    for (const s of exam.sections) for (const q of s.questions) if (isQuestionDone(q.id)) c++;
     return c;
   }
 
@@ -1423,10 +1427,10 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   function renderQuestionCard(q, originLabel, options) {
     const opts = options || {};
     const lv = getQuestionLevel(q.id);
-    const isDone = lv === 'done' || (!lv && !!progress.done[q.id]);
+    const isDone = lv === 'done';
     const isHard = lv === 'hard';
     const isFuzzy = lv === 'fuzzy';
-    const isFlag = isHard || !!progress.flagged[q.id];
+    const isFlag = isHard;
     const cls = 'q-item' +
       (isDone ? ' is-done' : '') +
       (isHard ? ' is-hard' : '') +
@@ -1480,10 +1484,10 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   function syncCardRatingUI(cardEl, qid) {
     if (!cardEl) return;
     const lv = getQuestionLevel(qid);
-    const isDone = lv === 'done' || (!lv && !!progress.done[qid]);
+    const isDone = lv === 'done';
     const isHard = lv === 'hard';
     const isFuzzy = lv === 'fuzzy';
-    const isFlag = isHard || !!progress.flagged[qid];
+    const isFlag = isHard;
 
     cardEl.classList.toggle('is-done', isDone);
     cardEl.classList.toggle('is-hard', isHard);
@@ -1544,9 +1548,9 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
         const secMatch = examMatch || s.heading.toLowerCase().includes(qLower);
         for (const q of s.questions) {
           const lv = getQuestionLevel(q.id);
-          const isHard = lv === 'hard' || (!lv && !!progress.flagged[q.id]);
+          const isHard = lv === 'hard';
           const isFuzzy = lv === 'fuzzy';
-          const isPending = isHard || isFuzzy;
+          const isPending = isQuestionPending(q.id);
           if (isPending) unfilteredPendingTotal++;
 
           const matched = secMatch || q.searchText.toLowerCase().includes(qLower);

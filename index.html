@@ -2859,6 +2859,34 @@ function readEnglishDailyStats() {
   return { due, todayCnt, goal, totalTracked, latestTs, examDate };
 }
 
+function countExamPendingWithLww(examObj) {
+  if (!examObj || typeof examObj !== 'object' || Array.isArray(examObj)) return 0;
+  const lvMap = (examObj.level && typeof examObj.level === 'object' && !Array.isArray(examObj.level))
+    ? examObj.level
+    : null;
+  const flagMap = (examObj.flagged && typeof examObj.flagged === 'object' && !Array.isArray(examObj.flagged))
+    ? examObj.flagged
+    : null;
+  const handled = new Set();
+  let pending = 0;
+
+  if (lvMap) {
+    for (const [id, raw] of Object.entries(lvMap)) {
+      const val = raw && typeof raw === 'object' ? raw.v : raw;
+      if (val === 'hard' || val === 'fuzzy' || val === 'done') {
+        handled.add(id);
+        if (val === 'hard' || val === 'fuzzy') pending++;
+      }
+    }
+  }
+  if (flagMap) {
+    for (const [id, flagged] of Object.entries(flagMap)) {
+      if (flagged && !handled.has(id)) pending++;
+    }
+  }
+  return pending;
+}
+
 function readSprintTodos() {
   const eng = readEnglishDailyStats();
 
@@ -2868,30 +2896,25 @@ function readSprintTodos() {
   const xigaiHasActivity = xigaiWrong > 0 || Object.keys(xigaiProgMap).length > 0;
 
   const gsExamObj = readJson('neu-calc-editorial-progress-v1', {});
-  const gsExamFlagged = countTruthyEntries(gsExamObj.flagged);
+  const gsExamPending = countExamPendingWithLww(gsExamObj);
+  const gsExamHasLevel = Boolean(
+    gsExamObj && typeof gsExamObj.level === 'object' && gsExamObj.level && !Array.isArray(gsExamObj.level) &&
+    Object.keys(gsExamObj.level).length > 0
+  );
   const gsWrongArr = readJson('gaoshu_claude_wrong_quiz_v1', []);
   const gsFormulaWrong = Array.isArray(gsWrongArr) ? gsWrongArr.length : 0;
   const gsMasteredArr = readJson('gaoshu_claude_mastered_v1', []);
-  const gsPending = gsExamFlagged + gsFormulaWrong;
-  const gsHasActivity = gsPending > 0 || countTruthyEntries(gsExamObj.done) > 0 || (Array.isArray(gsMasteredArr) && gsMasteredArr.length > 0);
+  const gsPending = gsExamPending + gsFormulaWrong;
+  const gsHasActivity = gsPending > 0 ||
+    countTruthyEntries(gsExamObj.done) > 0 ||
+    gsExamHasLevel ||
+    (Array.isArray(gsMasteredArr) && gsMasteredArr.length > 0);
 
   const cExamObj = readJson('c_final_past_exams_v1', {});
-  const cPendingSet = new Set();
-  if (cExamObj && typeof cExamObj.flagged === 'object' && cExamObj.flagged) {
-    for (const [id, v] of Object.entries(cExamObj.flagged)) {
-      if (v) cPendingSet.add(id);
-    }
-  }
-  if (cExamObj && typeof cExamObj.level === 'object' && cExamObj.level) {
-    for (const [id, lv] of Object.entries(cExamObj.level)) {
-      const val = lv && typeof lv === 'object' ? lv.v : lv;
-      if (val === 'hard' || val === 'fuzzy') cPendingSet.add(id);
-    }
-  }
-  const cPending = cPendingSet.size;
+  const cPending = countExamPendingWithLww(cExamObj);
   const cHasLevelOrFlagged = Boolean(
-    (cExamObj && cExamObj.flagged && Object.keys(cExamObj.flagged).length > 0) ||
-    (cExamObj && cExamObj.level && Object.keys(cExamObj.level).length > 0)
+    (cExamObj && typeof cExamObj.flagged === 'object' && cExamObj.flagged && !Array.isArray(cExamObj.flagged) && Object.keys(cExamObj.flagged).length > 0) ||
+    (cExamObj && typeof cExamObj.level === 'object' && cExamObj.level && !Array.isArray(cExamObj.level) && Object.keys(cExamObj.level).length > 0)
   );
   const cHasActivity = cPending > 0 || countTruthyEntries(cExamObj.done) > 0 || cHasLevelOrFlagged;
 
@@ -2899,7 +2922,8 @@ function readSprintTodos() {
     eng,
     xigaiWrong,
     xigaiHasActivity,
-    gsExamFlagged,
+    gsExamPending,
+    gsExamFlagged: gsExamPending,
     gsFormulaWrong,
     gsPending,
     gsHasActivity,
@@ -3169,10 +3193,10 @@ function renderSprintBar() {
       </a>`);
   }
 
-  const gsHref = todos.gsExamFlagged > 0 ? './gaoshu/past-exams.html?mode=review' : './gaoshu/formulas.html#quiz';
+  const gsHref = todos.gsExamPending > 0 ? './gaoshu/past-exams.html?mode=review' : './gaoshu/formulas.html#quiz';
   if (todos.gsPending > 0) {
     todoChips.push(`
-      <a class="sprint-chip has-due" data-sprint-todo="gaoshu" href="${gsHref}" title="高数真题重点 ${todos.gsExamFlagged} 题 · 公式自测错题 ${todos.gsFormulaWrong} 题">
+      <a class="sprint-chip has-due" data-sprint-todo="gaoshu" href="${gsHref}" title="高数真题待重刷 ${todos.gsExamPending} 题 · 公式自测错题 ${todos.gsFormulaWrong} 题">
         <span>高数待清</span><b class="sprint-num">${todos.gsPending}</b>
       </a>`);
   } else if (todos.gsHasActivity) {
@@ -3184,7 +3208,7 @@ function renderSprintBar() {
 
   if (todos.cPending > 0) {
     todoChips.push(`
-      <a class="sprint-chip has-due" data-sprint-todo="clang" href="./clang/past-exams.html" title="前往 C 语言历年真题清零标记/待重刷题">
+      <a class="sprint-chip has-due" data-sprint-todo="clang" href="./clang/past-exams.html?filter=review" title="前往 C 语言历年真题清零标记/待重刷题">
         <span>C真题待清</span><b class="sprint-num">${todos.cPending}</b>
       </a>`);
   } else if (todos.cHasLevelOrFlagged) {

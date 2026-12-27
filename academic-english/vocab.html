@@ -811,7 +811,17 @@
   const SHARED_THEME_KEY = 'studyhub_theme_v1';
   const VALID_THEMES = ['light', 'eye', 'dark'];
 
-  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const isPlainObject = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+  const toSafeInt = (v, fallback = 0, min = 0, max = 1e9) => {
+    const n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN);
+    if (!Number.isFinite(n)) return fallback;
+    const i = Math.trunc(n);
+    return Math.min(max, Math.max(min, i));
+  };
+  const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const isUnsafePropKey = k => k === '__proto__' || k === 'constructor' || k === 'prototype';
+
   const todayStr = (offsetDays = 0) => {
     const d = new Date();
     d.setDate(d.getDate() + offsetDays);
@@ -819,8 +829,7 @@
   };
   const addDays = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return d.getTime(); };
 
-  let progress = {};
-  let prefs = {
+  const DEFAULT_PREFS = {
     theme: 'light', accent: 'en-GB', speechRate: 1.0, sfx: true,
     autoSpeak: false, fcDir: 'en2zh',
     quizDir: 'en2zh', quizCount: 20, quizAutoNext: true, quizHardDistract: true,
@@ -830,29 +839,133 @@
     listenBilingual: true, listenRepeat: 1, listenShuffle: false,
     cramCapEnabled: true, cramCapDays: 3,
   };
-  let daily = {};
-  let examHistory = [];
 
+  function sanitizeProgressMap(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    for (const [k, entry] of Object.entries(raw)) {
+      if (isUnsafePropKey(k) || !isPlainObject(entry)) continue;
+      const clean = {};
+      for (const [ek, ev] of Object.entries(entry)) {
+        if (!isUnsafePropKey(ek)) clean[ek] = ev;
+      }
+      const rep = toSafeInt(entry.rep !== undefined ? entry.rep : entry.reps, 0, 0, 1e6);
+      const ivl = toSafeInt(entry.ivl !== undefined ? entry.ivl : entry.interval, 0, 0, 1e6);
+      clean.rep = rep;
+      clean.ivl = ivl;
+      if (Object.prototype.hasOwnProperty.call(clean, 'reps')) clean.reps = rep;
+      if (Object.prototype.hasOwnProperty.call(clean, 'interval')) clean.interval = ivl;
+      const easeN = typeof entry.ease === 'number' ? entry.ease : (typeof entry.ease === 'string' && entry.ease.trim() !== '' ? Number(entry.ease) : NaN);
+      clean.ease = Number.isFinite(easeN) && easeN >= 1.3 && easeN <= 5 ? +easeN.toFixed(2) : 2.5;
+      clean.due = toSafeInt(entry.due, 0, 0, 9e15);
+      clean.wrong = toSafeInt(entry.wrong, 0, 0, 1e9);
+      clean.star = Boolean(entry.star);
+      if (entry.s === 'known' || entry.s === 'fuzzy' || entry.s === 'hard') clean.s = entry.s;
+      else delete clean.s;
+      if (entry.last !== undefined) {
+        const lastTs = toSafeInt(entry.last, 0, 0, 9e15);
+        if (lastTs > 0) clean.last = lastTs;
+        else delete clean.last;
+      }
+      if (typeof entry.note === 'string' && entry.note.trim()) clean.note = entry.note;
+      else delete clean.note;
+      out[k] = clean;
+    }
+    return out;
+  }
+
+  function sanitizePrefs(raw, base) {
+    const fallback = Object.assign({}, DEFAULT_PREFS, isPlainObject(base) ? base : {});
+    const out = Object.assign({}, fallback);
+    if (isPlainObject(raw)) {
+      for (const [k, v] of Object.entries(raw)) {
+        if (!isUnsafePropKey(k)) out[k] = v;
+      }
+    }
+    out.theme = VALID_THEMES.includes(out.theme) ? out.theme : fallback.theme;
+    out.accent = out.accent === 'en-US' ? 'en-US' : 'en-GB';
+    const sr = typeof out.speechRate === 'number' ? out.speechRate : (typeof out.speechRate === 'string' && out.speechRate.trim() !== '' ? Number(out.speechRate) : NaN);
+    out.speechRate = Number.isFinite(sr) && sr >= 0.5 && sr <= 2.0 ? sr : fallback.speechRate;
+    out.sfx = typeof out.sfx === 'boolean' ? out.sfx : fallback.sfx;
+    out.autoSpeak = typeof out.autoSpeak === 'boolean' ? out.autoSpeak : fallback.autoSpeak;
+    out.fcDir = out.fcDir === 'zh2en' ? 'zh2en' : 'en2zh';
+    out.quizDir = ['en2zh', 'zh2en', 'def2en', 'audio2zh'].includes(out.quizDir) ? out.quizDir : fallback.quizDir;
+    out.quizCount = toSafeInt(out.quizCount, fallback.quizCount, 1, 500);
+    out.quizAutoNext = typeof out.quizAutoNext === 'boolean' ? out.quizAutoNext : fallback.quizAutoNext;
+    out.quizHardDistract = typeof out.quizHardDistract === 'boolean' ? out.quizHardDistract : fallback.quizHardDistract;
+    out.spellAutoAudio = typeof out.spellAutoAudio === 'boolean' ? out.spellAutoAudio : fallback.spellAutoAudio;
+    out.spellSingleOnly = typeof out.spellSingleOnly === 'boolean' ? out.spellSingleOnly : fallback.spellSingleOnly;
+    out.spellSkeleton = typeof out.spellSkeleton === 'boolean' ? out.spellSkeleton : fallback.spellSkeleton;
+    out.dailyGoal = toSafeInt(out.dailyGoal, fallback.dailyGoal, 1, 10000);
+    out.examDate = typeof out.examDate === 'string' && ISO_DATE_RE.test(out.examDate.trim()) ? out.examDate.trim() : '';
+    out.examLen = toSafeInt(out.examLen, fallback.examLen, 8, 500);
+    out.examMins = toSafeInt(out.examMins, fallback.examMins, 1, 240);
+    out.listenBilingual = typeof out.listenBilingual === 'boolean' ? out.listenBilingual : fallback.listenBilingual;
+    out.listenRepeat = toSafeInt(out.listenRepeat, fallback.listenRepeat, 1, 5);
+    out.listenShuffle = typeof out.listenShuffle === 'boolean' ? out.listenShuffle : fallback.listenShuffle;
+    if (typeof out.cramCapEnabled !== 'boolean') {
+      out.cramCapEnabled = typeof out.cramCap === 'boolean' ? out.cramCap : fallback.cramCapEnabled;
+    }
+    out.cramCapDays = Number(out.cramCapDays) === 4 ? 4 : 3;
+    return out;
+  }
+
+  function sanitizeDailyMap(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    for (const [k, v] of Object.entries(raw)) {
+      if (isUnsafePropKey(k) || !ISO_DATE_RE.test(k)) continue;
+      const cnt = toSafeInt(v, 0, 0, 1e6);
+      if (cnt > 0) out[k] = cnt;
+    }
+    return out;
+  }
+
+  function sanitizeExamHistory(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const item of raw) {
+      if (!isPlainObject(item)) continue;
+      const clean = {};
+      for (const [k, v] of Object.entries(item)) {
+        if (!isUnsafePropKey(k)) clean[k] = v;
+      }
+      clean.date = typeof item.date === 'string' ? item.date.slice(0, 32) : '';
+      clean.score = toSafeInt(item.score, 0, 0, 100);
+      clean.ok = toSafeInt(item.ok, 0, 0, 1e6);
+      clean.total = toSafeInt(item.total, 0, 0, 1e6);
+      clean.usedSec = toSafeInt(item.usedSec, 0, 0, 86400 * 7);
+      out.push(clean);
+      if (out.length >= 20) break;
+    }
+    return out;
+  }
+
+  const safeReadJson = (key, fallback) => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  };
+
+  let progress = sanitizeProgressMap(safeReadJson(STORAGE_KEY, {}));
+  let prefs = sanitizePrefs(safeReadJson(PREFS_KEY, {}), DEFAULT_PREFS);
+  let daily = sanitizeDailyMap(safeReadJson(DAILY_KEY, {}));
+  let examHistory = sanitizeExamHistory(safeReadJson(EXAMS_KEY, []));
   try {
-    progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
-    prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {});
-    daily = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}') || {};
-    examHistory = JSON.parse(localStorage.getItem(EXAMS_KEY) || '[]') || [];
     const sharedTheme = localStorage.getItem(SHARED_THEME_KEY);
     if (VALID_THEMES.includes(sharedTheme)) prefs.theme = sharedTheme;
   } catch {}
-  if (!VALID_THEMES.includes(prefs.theme)) prefs.theme = 'light';
-  if (typeof prefs.cramCapEnabled !== 'boolean') {
-    prefs.cramCapEnabled = typeof prefs.cramCap === 'boolean' ? prefs.cramCap : true;
-  }
-  prefs.cramCapDays = Number(prefs.cramCapDays) === 4 ? 4 : 3;
 
   const saveProgress = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {} updateBadges(); };
   const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} };
   const saveExams = () => { try { localStorage.setItem(EXAMS_KEY, JSON.stringify(examHistory.slice(0, 20))); } catch {} };
   const bumpDaily = () => {
     const t = todayStr();
-    daily[t] = (daily[t] || 0) + 1;
+    daily[t] = toSafeInt(daily[t], 0, 0, 1e6) + 1;
     try { localStorage.setItem(DAILY_KEY, JSON.stringify(daily)); } catch {}
     updateBadges();
   };
@@ -861,7 +974,7 @@
     let s = 0;
     for (let i = 0; i < 365; i++) {
       const k = todayStr(-i);
-      if (daily[k] > 0) s++;
+      if (toSafeInt(daily[k], 0, 0, 1e6) > 0) s++;
       else if (i === 0) continue;
       else break;
     }
@@ -1077,7 +1190,7 @@
     cur.ease = next.ease;
     if ('reps' in cur) cur.reps = next.rep;
     if ('interval' in cur) cur.interval = next.ivl;
-    cur.wrong = (Number(cur.wrong) || 0) + (q === 1 ? 1 : 0);
+    cur.wrong = toSafeInt(cur.wrong, 0, 0, 1e9) + (q === 1 ? 1 : 0);
     cur.s = next.s;
     cur.due = next.shortMs ? (now + next.shortMs) : addDays(next.ivl);
     cur.last = now;
@@ -1094,7 +1207,7 @@
     if (!force && cur.s === s) delete cur.s;
     else {
       cur.s = s; cur.last = Date.now();
-      if (s === 'hard') { cur.wrong = (cur.wrong || 0) + 1; cur.due = Date.now() + 10 * 60 * 1000; cur.rep = 0; cur.ivl = 0; }
+      if (s === 'hard') { cur.wrong = toSafeInt(cur.wrong, 0, 0, 1e9) + 1; cur.due = Date.now() + 10 * 60 * 1000; cur.rep = 0; cur.ivl = 0; }
       if (s === 'fuzzy') { cur.due = addDays(1); cur.ivl = 1; }
       if (s === 'known') {
         const d = prefs.cramCapEnabled ? getCramCapDays() : 4;
@@ -1172,8 +1285,8 @@
     const badge = document.getElementById('dueBadge');
     if (cnt > 0) { badge.style.display = 'inline-block'; badge.textContent = cnt; }
     else badge.style.display = 'none';
-    const todayCnt = daily[todayStr()] || 0;
-    const goal = prefs.dailyGoal || 50;
+    const todayCnt = toSafeInt(daily[todayStr()], 0, 0, 1e6);
+    const goal = toSafeInt(prefs.dailyGoal, 50, 1, 10000);
     document.getElementById('todayPill').textContent = (todayCnt >= goal ? '🔥 ' : '') + '今日 ' + todayCnt + ' / ' + goal;
   }
 
@@ -1234,7 +1347,7 @@
     });
     if (state.sort === 'alpha') return list.slice().sort((a, b) => a.w.toLowerCase().localeCompare(b.w.toLowerCase()));
     if (state.sort === 'priority') return list.slice().sort((a, b) => (b.awl - a.awl) || (LEVEL_WEIGHT[a.lv] - LEVEL_WEIGHT[b.lv]) || (a.id - b.id));
-    if (state.sort === 'wrong') return list.slice().sort((a, b) => ((progress[b.key]?.wrong || 0) - (progress[a.key]?.wrong || 0)) || (a.id - b.id));
+    if (state.sort === 'wrong') return list.slice().sort((a, b) => (toSafeInt(progress[b.key]?.wrong, 0) - toSafeInt(progress[a.key]?.wrong, 0)) || (a.id - b.id));
     if (state.sort === 'random') {
       if (!state.randomSeedOrder) { state.randomSeedOrder = new Map(); ALL_ITEMS.forEach(x => state.randomSeedOrder.set(x.key, Math.random())); }
       return list.slice().sort((a, b) => (state.randomSeedOrder.get(a.key) || 0) - (state.randomSeedOrder.get(b.key) || 0));
@@ -1910,7 +2023,8 @@
         html += '<tr><td colspan="4" style="background:var(--surface-warm);padding:5.5px 12px;border-left:3.5px solid var(--burgundy);">' +
           '<b>' + esc(it.pt) + '</b> <span style="font-size:11.5px;color:var(--text-2);margin-left:6px;">' + esc(pMeta ? pMeta.pagesDisplay : it.pg) + '</span></td></tr>';
       }
-      const pr = progress[it.key] || {};
+      const pr = isPlainObject(progress[it.key]) ? progress[it.key] : {};
+      const wrongCnt = toSafeInt(pr.wrong, 0, 0, 1e9);
       const hasRel = (it.fam && it.fam.length) || (it.sim && it.sim.length);
       const isExp = state.expandedKey === it.key;
       html += '<tr data-key="' + it.key + '">' +
@@ -1936,7 +2050,7 @@
         '<td><div class="status-btns">' +
           '<button class="st-btn s-known ' + (pr.s === 'known' ? 'on' : '') + '" data-st="known">会</button>' +
           '<button class="st-btn s-fuzzy ' + (pr.s === 'fuzzy' ? 'on' : '') + '" data-st="fuzzy">糊</button>' +
-          '<button class="st-btn s-hard ' + (pr.s === 'hard' ? 'on' : '') + '" data-st="hard">难' + (pr.wrong ? '·' + pr.wrong : '') + '</button>' +
+          '<button class="st-btn s-hard ' + (pr.s === 'hard' ? 'on' : '') + '" data-st="hard">难' + (wrongCnt > 0 ? '·' + wrongCnt : '') + '</button>' +
           '<button class="st-btn s-star ' + (pr.star ? 'on' : '') + '" data-star="1" title="收藏">★</button>' +
           '<button class="st-btn s-note ' + (pr.note ? 'on' : '') + '" data-note="1" title="个人笔记">✎</button>' +
           (hasRel ? '<button class="st-btn ' + (isExp ? 's-known on' : '') + '" data-exp="1" title="展开词族与形近防混">🔗</button>' : '') +
@@ -2513,7 +2627,7 @@
   }
 
   function fmtClock(sec) {
-    const s = Math.max(0, sec);
+    const s = toSafeInt(sec, 0, 0, 86400 * 7);
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
 
@@ -2541,14 +2655,19 @@
     const el = document.getElementById('view-exam');
     if (ex.phase === 'setup') {
       const pool = getFiltered(true);
-      const histHtml = examHistory.length
+      const histHtml = Array.isArray(examHistory) && examHistory.length
         ? '<div style="margin-top:16px;text-align:left;border-top:1px solid var(--border);padding-top:12px;">' +
           '<div style="font-size:12.5px;font-weight:700;color:var(--text-2);margin-bottom:6px;">历次模考成绩记录：</div>' +
-          examHistory.slice(0, 6).map(h =>
-            '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border);">' +
-            '<span>' + esc(h.date) + ' · ' + h.total + ' 题（用时 ' + fmtClock(h.usedSec) + '）</span>' +
-            '<b style="color:' + (h.score >= 80 ? 'var(--ok)' : h.score >= 60 ? 'var(--warn)' : 'var(--bad)') + ';">' + h.score + ' 分（对 ' + h.ok + '）</b></div>'
-          ).join('') + '</div>'
+          examHistory.slice(0, 6).map(h => {
+            const hDate = esc(h && h.date);
+            const hTotal = toSafeInt(h && h.total, 0, 0, 1e6);
+            const hScore = toSafeInt(h && h.score, 0, 0, 100);
+            const hOk = toSafeInt(h && h.ok, 0, 0, 1e6);
+            const hSec = toSafeInt(h && h.usedSec, 0, 0, 86400 * 7);
+            return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--border);">' +
+              '<span>' + hDate + ' · ' + hTotal + ' 题（用时 ' + fmtClock(hSec) + '）</span>' +
+              '<b style="color:' + (hScore >= 80 ? 'var(--ok)' : hScore >= 60 ? 'var(--warn)' : 'var(--bad)') + ';">' + hScore + ' 分（对 ' + hOk + '）</b></div>';
+          }).join('') + '</div>'
         : '';
 
       el.innerHTML = '<div class="study-stage"><div class="quiz-card" style="text-align:center;">' +
@@ -2714,15 +2833,19 @@
     const coreKnown = coreVocab.filter(x => (progress[x.key]||{}).s === 'known').length;
     const coreRemain = coreVocab.length - coreKnown;
     const notedCnt = vocab.filter(x => (progress[x.key]||{}).note).length;
-    const todayCnt = daily[todayStr()] || 0;
-    const streak = calcStreak();
+    const safeGoal = toSafeInt(prefs.dailyGoal, 50, 1, 10000);
+    const todayCnt = toSafeInt(daily[todayStr()], 0, 0, 1e6);
+    const streak = toSafeInt(calcStreak(), 0, 0, 3650);
     const pctCore = Math.round((coreKnown / coreVocab.length) * 100);
 
     // Exam countdown & daily recommendation
+    const validExamDate = typeof prefs.examDate === 'string' && ISO_DATE_RE.test(prefs.examDate.trim())
+      ? prefs.examDate.trim()
+      : '';
     let countdownHtml = '<span style="color:var(--text-2);font-size:12.5px;">设置期末考日期，自动计算每日核心词保底配额 →</span>';
-    if (prefs.examDate) {
-      const diffMs = new Date(prefs.examDate + 'T09:00:00').getTime() - Date.now();
-      const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+    if (validExamDate) {
+      const diffMs = new Date(validExamDate + 'T09:00:00').getTime() - Date.now();
+      const daysLeft = Number.isFinite(diffMs) ? Math.max(0, Math.ceil(diffMs / 86400000)) : 0;
       const perDay = daysLeft > 0 ? Math.ceil(coreRemain / daysLeft) : coreRemain;
       countdownHtml = daysLeft > 0
         ? '<span>距离期末考还有 <b style="font-size:18px;color:var(--burgundy);">' + daysLeft + '</b> 天 · 剩余未掌握大纲核心词 <b>' + coreRemain + '</b> 个 → 建议每日攻克 <b style="color:var(--ok);">' + perDay + ' 词</b></span>'
@@ -2732,12 +2855,13 @@
     // 7-day SVG activity bar chart
     const last7 = Array.from({ length: 7 }, (_, i) => {
       const ds = todayStr(-(6 - i));
-      return { ds: ds.slice(5), cnt: daily[ds] || 0 };
+      return { ds: ds.slice(5), cnt: toSafeInt(daily[ds], 0, 0, 1e6) };
     });
-    const max7 = Math.max(prefs.dailyGoal || 50, ...last7.map(x => x.cnt), 10);
+    const max7 = Math.max(safeGoal, ...last7.map(x => x.cnt), 10);
     const chartHtml = '<div class="chart-7">' + last7.map(d => {
-      const h = Math.max(4, Math.round((d.cnt / max7) * 76));
-      return '<div class="c7-col"><div class="c7-val">' + (d.cnt || '') + '</div><div class="c7-bar-wrap"><div class="c7-bar ' + (d.cnt >= (prefs.dailyGoal||50) ? 'hit' : '') + '" style="height:' + h + 'px"></div></div><div class="c7-lbl">' + d.ds + '</div></div>';
+      const cnt = toSafeInt(d.cnt, 0, 0, 1e6);
+      const h = Math.max(4, Math.round((cnt / max7) * 76));
+      return '<div class="c7-col"><div class="c7-val">' + (cnt > 0 ? cnt : '') + '</div><div class="c7-bar-wrap"><div class="c7-bar ' + (cnt >= safeGoal ? 'hit' : '') + '" style="height:' + h + 'px"></div></div><div class="c7-lbl">' + esc(d.ds) + '</div></div>';
     }).join('') + '</div>';
 
     const unitRows = DATA.stats.byUnit.map(u => {
@@ -2761,14 +2885,14 @@
     el.innerHTML =
       '<div class="section-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface-warm);border-left:4px solid var(--burgundy);">' +
         '<div>📅 ' + countdownHtml + '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px;"><label style="font-size:12px;color:var(--text-2);">考试日期：</label><input type="date" class="ctrl" id="examDateInp" value="' + esc(prefs.examDate || '') + '"></div>' +
+        '<div style="display:flex;align-items:center;gap:6px;"><label style="font-size:12px;color:var(--text-2);">考试日期：</label><input type="date" class="ctrl" id="examDateInp" value="' + esc(validExamDate) + '"></div>' +
       '</div>' +
 
       '<div class="dash-grid">' +
         '<div class="stat-card"><div class="big" style="color:var(--ok)">' + coreKnown + ' <span style="font-size:13.5px;color:var(--text-2)">/ ' + coreVocab.length + '</span></div><div class="lbl">大纲核心词掌握（' + pctCore + '%）</div></div>' +
         '<div class="stat-card"><div class="big" style="color:var(--awl-fg)">' + awlKnown + ' <span style="font-size:13.5px;color:var(--text-2)">/ ' + DATA.stats.awlCount + '</span></div><div class="lbl">AWL 学术核心词掌握</div></div>' +
         '<div class="stat-card"><div class="big" style="color:var(--bad)">' + due + '</div><div class="lbl">SM-2 到期复习（难词 ' + hard + '）</div></div>' +
-        '<div class="stat-card"><div class="big" style="color:var(--accent)">' + todayCnt + ' <span style="font-size:13.5px;color:var(--text-2)">/ ' + (prefs.dailyGoal || 50) + '</span></div><div class="lbl">今日词次 · 连续打卡 ' + streak + ' 天</div></div>' +
+        '<div class="stat-card"><div class="big" style="color:var(--accent)">' + todayCnt + ' <span style="font-size:13.5px;color:var(--text-2)">/ ' + safeGoal + '</span></div><div class="lbl">今日词次 · 连续打卡 ' + streak + ' 天</div></div>' +
       '</div>' +
 
       '<div class="section-card">' +
@@ -2796,7 +2920,7 @@
         renderCramCapControl('dash') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<label style="font-size:12.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:5px;">每日目标：<select class="ctrl" id="goalSel">' +
-            [30, 50, 80, 100, 150].map(g => '<option value="' + g + '" ' + ((prefs.dailyGoal||50)===g?'selected':'') + '>' + g + ' 词/天</option>').join('') +
+            [30, 50, 80, 100, 150].map(g => '<option value="' + g + '" ' + (safeGoal===g?'selected':'') + '>' + g + ' 词/天</option>').join('') +
           '</select></label>' +
           '<button class="btn" id="expBtn">导出进度与笔记 JSON</button>' +
           '<label class="btn" style="cursor:pointer;">导入 JSON<input type="file" id="impInput" accept=".json" style="display:none"></label>' +
@@ -2811,7 +2935,12 @@
         '</div>' +
       '</div>';
 
-    document.getElementById('examDateInp').onchange = e => { prefs.examDate = e.target.value; savePrefs(); renderDash(); };
+    document.getElementById('examDateInp').onchange = e => {
+      const v = String(e.target.value || '').trim();
+      prefs.examDate = ISO_DATE_RE.test(v) ? v : '';
+      savePrefs();
+      renderDash();
+    };
     bindCramCapButtons(el);
     document.getElementById('spTriage').onclick = () => applyQuickSprint({ tags: ['core'], statuses: ['unseen'], view: 'triage' });
     document.getElementById('spAwl').onclick = () => applyQuickSprint({ tags: ['awl'], statuses: ['unseen', 'hard', 'fuzzy'], view: 'flash' });
@@ -2821,7 +2950,7 @@
     document.getElementById('spHard').onclick = () => applyQuickSprint({ statuses: ['hard', 'fuzzy'], view: 'flash' });
     el.querySelectorAll('.u-jump').forEach(a => a.onclick = () => applyQuickSprint({ unit: a.dataset.u, view: 'flash' }));
     el.querySelectorAll('.speak-btn').forEach(b => b.onclick = () => speak(b.dataset.speak));
-    document.getElementById('goalSel').onchange = e => { prefs.dailyGoal = Number(e.target.value); savePrefs(); updateBadges(); renderDash(); };
+    document.getElementById('goalSel').onchange = e => { prefs.dailyGoal = toSafeInt(e.target.value, 50, 1, 10000); savePrefs(); updateBadges(); renderDash(); };
     document.getElementById('expBtn').onclick = () => {
       const blob = new Blob([JSON.stringify({ exportedAt: todayStr(), progress, daily, examHistory }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -2834,11 +2963,36 @@
       r.onload = () => {
         try {
           const obj = JSON.parse(r.result);
-          progress = obj.progress || obj;
-          if (obj.daily) { daily = obj.daily; try { localStorage.setItem(DAILY_KEY, JSON.stringify(daily)); } catch {} }
-          if (obj.examHistory) { examHistory = obj.examHistory; saveExams(); }
+          if (!isPlainObject(obj)) throw new Error('invalid');
+          const hasBundleKeys =
+            Object.prototype.hasOwnProperty.call(obj, 'progress') ||
+            Object.prototype.hasOwnProperty.call(obj, 'prefs') ||
+            Object.prototype.hasOwnProperty.call(obj, 'daily') ||
+            Object.prototype.hasOwnProperty.call(obj, 'examHistory');
+          if (hasBundleKeys) {
+            if (Object.prototype.hasOwnProperty.call(obj, 'progress')) {
+              if (!isPlainObject(obj.progress)) throw new Error('invalid');
+              progress = sanitizeProgressMap(obj.progress);
+            }
+            if (Object.prototype.hasOwnProperty.call(obj, 'prefs') && isPlainObject(obj.prefs)) {
+              prefs = sanitizePrefs(obj.prefs, prefs);
+              savePrefs();
+              applyTheme(); applyAccent(); applyRate(); applySfx();
+            }
+            if (Object.prototype.hasOwnProperty.call(obj, 'daily')) {
+              daily = isPlainObject(obj.daily) ? sanitizeDailyMap(obj.daily) : {};
+              try { localStorage.setItem(DAILY_KEY, JSON.stringify(daily)); } catch {}
+            }
+            if (Object.prototype.hasOwnProperty.call(obj, 'examHistory')) {
+              examHistory = Array.isArray(obj.examHistory) ? sanitizeExamHistory(obj.examHistory) : [];
+              saveExams();
+            }
+          } else {
+            progress = sanitizeProgressMap(obj);
+          }
           saveProgress(); renderDash(); showToast('导入成功');
         } catch { showToast('导入失败：JSON 无效'); }
+        e.target.value = '';
       };
       r.readAsText(f);
     };
