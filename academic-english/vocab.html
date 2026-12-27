@@ -13,8 +13,8 @@
     --border: #dfded7;
     --border-strong: #c8c6bd;
     --text: #151719;
-    --text-2: #606669;
-    --text-3: #83898d;
+    --text-2: #52585c;
+    --text-3: #5e6468;
     --primary: #171819;
     --primary-bg: #171819;
     --burgundy: #9e472a;
@@ -49,8 +49,8 @@
     --border: #c7d5c3;
     --border-strong: #aebfa9;
     --text: #1a2b1e;
-    --text-2: #526557;
-    --text-3: #6c8071;
+    --text-2: #415446;
+    --text-3: #4d6052;
     --primary: #1a2b1e;
     --primary-bg: #1a2b1e;
     --burgundy: #874326;
@@ -75,8 +75,8 @@
     --border: #403e38;
     --border-strong: #555249;
     --text: #f6f3eb;
-    --text-2: #bdb9af;
-    --text-3: #8f8b81;
+    --text-2: #c9c5bb;
+    --text-3: #aba79d;
     --primary: #f6f3eb;
     --primary-bg: #f6f3eb;
     --burgundy: #e09172;
@@ -116,15 +116,17 @@
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
   .home-back {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 800; letter-spacing: .04em;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; height: 36px; padding: 0 13px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
     color: var(--ink); text-decoration: none;
-    padding: 6px 12px 6px 10px; border: 0; border-radius: 0;
+    border: 0; border-radius: 0;
     background: var(--yellow);
-    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
     transition: filter .14s ease, transform .14s ease;
     white-space: nowrap; flex-shrink: 0; line-height: 1.25;
   }
+  .home-back svg { width: 15px; height: 15px; flex-shrink: 0; }
   .home-back:hover { filter: brightness(.93); color: var(--ink); }
   .home-back:active { transform: translateY(1px); }
 
@@ -147,7 +149,7 @@
   .nav-tab {
     border: 0; border-bottom: 2px solid transparent; background: transparent;
     color: var(--topbar-muted); font-size: 12.5px; font-weight: 600;
-    padding: 6px 10px; border-radius: 0; cursor: pointer; transition: color .14s, border-color .14s;
+    min-height: 36px; padding: 6px 11px; border-radius: 0; cursor: pointer; transition: color .14s, border-color .14s;
     display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
   .nav-tab:hover { color: var(--topbar-text); }
@@ -157,19 +159,19 @@
     background: var(--yellow); color: var(--ink); font-weight: 800; line-height: 1.45;
   }
 
-  .top-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .top-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 100%; }
   .topbar .icon-btn {
     border: 1px solid #34373c; background: #212327; color: #d5d3cc;
-    border-radius: 0; padding: 5px 8px; cursor: pointer; font-size: 11.5px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 4px; line-height: 1.25;
+    border-radius: 0; min-height: 36px; min-width: 36px; padding: 0 9px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; line-height: 1.25;
     transition: border-color .14s, color .14s, background .14s;
   }
   .topbar .icon-btn:hover { border-color: var(--yellow); color: var(--topbar-text); }
-  .topbar .icon-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .topbar .icon-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
   .icon-btn {
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
-    border-radius: 0; padding: 4px 8px; cursor: pointer; font-size: 12px; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 0; min-height: 36px; min-width: 36px; padding: 4px 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   }
   .icon-btn:hover { border-color: var(--text); color: var(--text); }
 
@@ -177,7 +179,7 @@
     display: inline-flex; align-items: center; gap: 2px;
   }
   .theme-btn {
-    width: 32px; height: 32px; border: 0; background: transparent; color: #c3c6c9;
+    width: 36px; height: 36px; border: 0; background: transparent; color: #c3c6c9;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     padding: 0; transition: background .14s, color .14s;
   }
@@ -189,7 +191,7 @@
   .topbar .sh-sync-chip {
     background: #212327 !important; color: #d5d3cc !important;
     border: 1px solid #34373c !important; border-radius: 0 !important;
-    font-size: 11.5px !important; padding: 4px 8px !important;
+    font-size: 11.5px !important; min-height: 36px !important; padding: 0 10px !important;
   }
   .topbar .sh-sync-chip:hover { border-color: var(--yellow) !important; color: #f3f1ea !important; }
 
@@ -267,23 +269,24 @@
   }
   .filter-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
   .filter-row + .filter-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-  .frow-lbl { font-size: 11px; font-weight: 700; color: var(--text-3); min-width: 32px; flex-shrink: 0; letter-spacing: .04em; }
+  .frow-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-2); min-width: 32px; flex-shrink: 0; letter-spacing: .04em; }
   .v-sep { width: 1px; height: 16px; background: var(--border-strong); margin: 0 3px; }
   .search-wrap { position: relative; flex: 1 1 220px; min-width: 170px; }
   .search-wrap input {
-    width: 100%; padding: 6px 28px 6px 10px; border: 1px solid var(--border-strong);
+    width: 100%; min-height: 36px; padding: 6px 38px 6px 10px; border: 1px solid var(--border-strong);
     border-radius: 0; background: var(--bg); color: var(--text); font-size: 13px;
   }
   .search-wrap input:focus { outline: none; border-color: var(--text); }
-  .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--text-3); cursor: pointer; font-size: 15px; display: none; }
+  .search-clear { position: absolute; right: 0; top: 50%; transform: translateY(-50%); min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; font-size: 16px; display: none; align-items: center; justify-content: center; }
   select.ctrl, input[type="date"].ctrl {
-    padding: 5.5px 8px; border: 1px solid var(--border-strong);
+    min-height: 36px; padding: 5.5px 8px; border: 1px solid var(--border-strong);
     border-radius: 0; background: var(--bg); color: var(--text); font-size: 12.5px; cursor: pointer;
   }
   .chip-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   .chip {
     border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
-    border-radius: 0; padding: 3px 9px; font-size: 11.8px; font-weight: 600; cursor: pointer; transition: all .12s;
+    border-radius: 0; min-height: 30px; padding: 3px 9px; font-size: 11.8px; font-weight: 600; cursor: pointer; transition: all .12s;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .chip:hover { border-color: var(--border-strong); color: var(--text); }
   .chip.active { background: var(--primary-bg); border-color: var(--primary-bg); color: var(--bg); }
@@ -291,10 +294,11 @@
   .chip.chip-st.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
   [data-theme="dark"] .chip.chip-st.active { color: var(--ink); }
   .chip.chip-core { border-color: var(--border-strong); }
-  .chip-count { opacity: .72; font-size: 10.5px; margin-left: 3px; font-weight: 400; font-family: var(--font-mono); }
+  .chip-count { opacity: .78; font-size: 10.5px; margin-left: 3px; font-weight: 400; font-family: var(--font-mono); }
   .mode-mini {
     border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2);
-    border-radius: 0; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: auto;
+    border-radius: 0; min-height: 30px; padding: 2px 9px; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .mode-mini.and-on { background: var(--warn-bg); color: var(--accent); border-color: var(--high-bd); }
   .filter-meta { margin-left: auto; font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); }
@@ -303,7 +307,8 @@
   .ms-wrap { position: relative; }
   .ms-btn {
     border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
-    border-radius: 0; padding: 5.5px 10px; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+    border-radius: 0; min-height: 36px; padding: 5.5px 10px; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center;
   }
   .ms-btn.has-sel { border-color: var(--text); background: var(--surface-2); color: var(--text); font-weight: 700; }
   .ms-pop {
@@ -345,8 +350,8 @@
   /* Buttons */
   .btn {
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-    border-radius: 0; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px; transition: border-color .12s, background .12s;
+    border-radius: 0; min-height: 36px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: border-color .12s, background .12s;
   }
   .btn:hover:not(:disabled) { border-color: var(--text); }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -356,9 +361,28 @@
   .btn-primary:hover:not(:disabled) { filter: brightness(.94); border-color: var(--yellow); }
   .toggle-btn {
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
-    border-radius: 0; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    border-radius: 0; min-height: 36px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   }
   .toggle-btn.active { background: var(--primary-bg); color: var(--bg); border-color: var(--primary-bg); }
+
+  /* Pre-finals Cram Interval Cap Bar */
+  .cram-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--yellow);
+    padding: 7px 11px; margin-bottom: 10px; font-size: 12px; color: var(--text-2);
+  }
+  .cram-bar-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text); }
+  .cram-bar-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-2); }
+  .cram-seg { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .cram-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2);
+    border-radius: 0; min-height: 36px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: var(--font-mono); transition: all .12s;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cram-btn:hover { border-color: var(--text); color: var(--text); }
+  .cram-btn.active { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 800; }
 
   /* Browse */
   .browse-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
@@ -420,7 +444,7 @@
   .triage-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
   .triage-btn {
     border: 1px solid var(--border-strong); background: var(--surface); border-radius: 0;
-    padding: 13px 10px; cursor: pointer; text-align: center; color: var(--text); transition: all .12s;
+    min-height: 54px; padding: 12px 10px; cursor: pointer; text-align: center; color: var(--text); transition: all .12s;
   }
   .triage-btn strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
   .triage-btn span { font-size: 11px; color: var(--text-2); }
@@ -428,16 +452,19 @@
   .triage-btn.tb-fuzzy:hover { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
   .triage-btn.tb-known:hover { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 
-  .rate-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-  .rate-btn { border: 1px solid var(--border-strong); background: var(--surface); border-radius: 0; padding: 10px 6px; cursor: pointer; text-align: center; color: var(--text); transition: all .12s; }
-  .rate-btn strong { display: block; font-size: 13.5px; }
-  .rate-btn span { font-size: 11px; color: var(--text-2); }
+  .rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .rate-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); border-radius: 0;
+    min-height: 54px; padding: 11px 8px; cursor: pointer; text-align: center; color: var(--text); transition: all .12s;
+    min-width: 0;
+  }
+  .rate-btn strong { display: block; font-size: 14px; margin-bottom: 2px; }
+  .rate-btn span { display: block; font-size: 11.5px; color: var(--text-2); font-family: var(--font-mono); }
   .rate-btn.r1:hover { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
   .rate-btn.r2:hover { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
-  .rate-btn.r3:hover { background: var(--awl-bg); border-color: var(--awl-bd); color: var(--awl-fg); }
-  .rate-btn.r4:hover { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .rate-btn.r3:hover { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
   .reveal-btn {
-    width: 100%; margin-top: 12px; padding: 13px;
+    width: 100%; min-height: 48px; margin-top: 12px; padding: 13px;
     background: var(--yellow); color: var(--ink); border: 0; border-radius: 0;
     font-size: 14.5px; font-weight: 800; cursor: pointer;
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
@@ -450,7 +477,7 @@
   .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .quiz-opt {
     border: 1px solid var(--border-strong); background: var(--surface); border-radius: 0;
-    padding: 12px 14px; text-align: left; cursor: pointer; font-size: 14px; color: var(--text);
+    min-height: 48px; padding: 12px 14px; text-align: left; cursor: pointer; font-size: 14px; color: var(--text);
     display: flex; align-items: flex-start; gap: 9px; transition: all .12s;
   }
   .quiz-opt:hover:not(:disabled) { border-color: var(--text); background: var(--surface-warm); }
@@ -513,29 +540,34 @@
 
   /* Floating Audio Dock */
   .audio-dock {
-    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
     width: min(920px, calc(100vw - 24px)); z-index: 55;
     background: var(--surface); border: 1px solid var(--border-strong); border-top: 3px solid var(--yellow); border-radius: 0;
     box-shadow: var(--shadow-lg); padding: 10px 14px;
-    display: none; align-items: center; gap: 12px; flex-wrap: wrap;
+    display: none; align-items: center; gap: 10px 12px; flex-wrap: wrap;
   }
   .audio-dock.open { display: flex; }
-  .ad-info { flex: 1 1 220px; min-width: 160px; }
-  .ad-word { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--text); }
+  .ad-info { flex: 1 1 200px; min-width: 0; }
+  .ad-word { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .ad-meta { font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .ad-ctrls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .ad-ctrls .btn, .ad-ctrls .toggle-btn, .ad-ctrls .icon-btn { min-height: 36px; min-width: 36px; padding: 0 10px; }
 
   /* Modals */
   .modal-mask { position: fixed; inset: 0; background: rgba(15,16,18,.58); display: none; place-items: center; z-index: 80; padding: 14px; }
   .modal-mask.open { display: grid; }
   .modal-box { background: var(--surface); border: 1px solid var(--border-strong); border-top: 3px solid var(--yellow); border-radius: 0; max-width: 520px; width: 100%; padding: 18px 20px; box-shadow: var(--shadow-lg); max-height: 85vh; overflow-y: auto; }
-  .modal-box h3 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .modal-box:focus { outline: none; }
+  .modal-box h3 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .kbd-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.8px; }
   .kbd-row:last-child { border-bottom: 0; }
   kbd { font-family: var(--font-mono); font-size: 11px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 0; padding: 1px 6px; }
   .cmd-list { margin-top: 8px; max-height: 360px; overflow-y: auto; border-top: 1px solid var(--border); }
-  .cmd-item { padding: 8px 6px; border-bottom: 1px solid var(--border); cursor: pointer; }
-  .cmd-item:hover { background: var(--surface-warm); }
+  .cmd-item {
+    display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--border);
+    background: transparent; color: inherit; padding: 9px 6px; cursor: pointer; min-height: 44px;
+  }
+  .cmd-item:hover, .cmd-item:focus-visible { background: var(--surface-warm); }
 
   .empty-state { text-align: center; padding: 44px 20px; color: var(--text-2); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 0; }
   .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--topbar-bg); color: var(--yellow); border: 1px solid var(--yellow); padding: 8px 16px; border-radius: 0; font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg); z-index: 99; display: none; max-width: calc(100vw - 24px); }
@@ -555,10 +587,13 @@
     .sprint-grid { grid-template-columns: repeat(2, 1fr); }
     .dash-2col { grid-template-columns: 1fr !important; }
     .quiz-options { grid-template-columns: 1fr; }
-    .rate-row { grid-template-columns: repeat(2, 1fr); }
+    .rate-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .triage-actions { grid-template-columns: 1fr; }
     .unit-prog-row { grid-template-columns: 58px 1fr 90px; }
     .unit-prog-row .u-pct { display: none; }
+    .chip, .chip.chip-u, .mode-mini { min-height: 36px; padding: 5px 10px; }
+    .st-btn, .speak-btn, .rel-chip { min-height: 36px; min-width: 36px; padding: 4px 8px; display: inline-flex; align-items: center; justify-content: center; }
+    .ex-dot { min-width: 36px; min-height: 36px; }
     .scene-ribbon .scene-bg { object-position: 68% 50%; }
     .scene-ribbon::before { background: linear-gradient(90deg, rgba(244,242,236,.96) 0%, rgba(244,242,236,.90) 68%, rgba(244,242,236,.52) 100%); }
     [data-theme="eye"] .scene-ribbon::before { background: linear-gradient(90deg, rgba(230,237,227,.96) 0%, rgba(230,237,227,.90) 68%, rgba(230,237,227,.52) 100%); }
@@ -568,15 +603,30 @@
     .scene-title { font-size: 15.5px; }
   }
   @media (max-width: 540px) {
-    .container { padding: 10px 10px 80px; }
+    .container { padding: 10px 10px 110px; }
+    .topbar-inner { padding: 7px 10px; gap: 6px; }
+    .home-back { min-height: 36px; height: 36px; padding: 0 10px; font-size: 12px; }
     .brand-sub { display: none; }
     .brand h1 { font-size: 13px; }
-    .topbar .icon-btn { padding: 4px 6px; font-size: 11px; }
+    .top-actions { gap: 3px; }
+    .topbar .icon-btn { min-height: 36px; min-width: 36px; padding: 0 7px; font-size: 11.5px; }
     .topbar .icon-btn .btn-lbl-sm { display: none; }
-    .theme-btn { width: 26px; height: 26px; }
+    .theme-btn { width: 36px; height: 36px; }
     .sprint-grid { grid-template-columns: 1fr; }
-    .flashcard, .quiz-card { padding: 16px 14px; }
-    .nav-tab { padding: 5px 8px; font-size: 12px; }
+    .flashcard, .quiz-card { padding: 16px 12px; }
+    .nav-tab { min-height: 38px; padding: 6px 10px; font-size: 12.5px; }
+    .rate-btn { padding: 10px 4px; }
+    .rate-btn strong { font-size: 13px; }
+    .rate-btn span { font-size: 10.5px; }
+    .audio-dock {
+      bottom: 10px; width: calc(100vw - 16px); padding: 8px 10px; gap: 6px;
+    }
+    .ad-info { flex: 1 1 100%; }
+    .ad-word { font-size: 15px; }
+    .ad-ctrls { width: 100%; gap: 4px; }
+    .ad-ctrls .btn, .ad-ctrls .toggle-btn, .ad-ctrls .icon-btn { min-height: 36px; min-width: 36px; padding: 0 8px; font-size: 12px; }
+    .cram-bar { padding: 8px 10px; }
+    .cram-btn { padding: 4px 8px; font-size: 11.5px; }
   }
   @media print {
     .topbar, .scene-ribbon, .filter-panel, .scope-bar, .browse-toolbar, .pager, .status-btns, .speak-btn, .audio-dock { display: none !important; }
@@ -589,7 +639,7 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="home-back" href="../index.html" title="返回复习资料总站">← 首页</a>
+    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>首页</a>
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"></div>
       <div>
@@ -642,29 +692,29 @@
 <main class="container">
   <div class="scope-bar" id="scopeBar" style="display:none">
     <div class="scope-tags" id="scopeTags"></div>
-    <button class="btn" id="toggleFilterBtn" style="padding:4px 10px;font-size:12px;">调整范围 ▾</button>
+    <button class="btn" id="toggleFilterBtn" type="button">调整范围 ▾</button>
   </div>
 
   <section class="filter-panel" id="filterPanel">
     <div class="filter-row">
       <div class="search-wrap">
         <input id="searchInput" type="search" placeholder="搜索英文、中文、英文释义、笔记或页码（按 / 可全局查词）">
-        <button class="search-clear" id="searchClear" title="清空">×</button>
+        <button class="search-clear" id="searchClear" type="button" title="清空" aria-label="清空搜索">×</button>
       </div>
       <div class="ms-wrap" id="passageMsWrap">
         <button class="ms-btn" id="passageMsBtn" type="button">具体篇章（可多选）▾</button>
         <div class="ms-pop" id="passageMsPop">
-          <div class="ms-pop-head"><span>勾选要复习的篇章</span><button class="btn" id="passageMsClear" style="padding:2px 7px;font-size:11px;">清空篇章</button></div>
+          <div class="ms-pop-head"><span>勾选要复习的篇章</span><button class="btn" id="passageMsClear" type="button">清空篇章</button></div>
           <div class="ms-pop-list" id="passageMsList"></div>
         </div>
       </div>
-      <label style="font-size:12px;color:var(--text-2);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+      <label style="font-size:12px;color:var(--text-2);display:inline-flex;align-items:center;gap:5px;min-height:36px;cursor:pointer;">
         <input type="checkbox" id="includeProper"> 含专名
       </label>
       <div class="filter-meta">
         <span>匹配 <b id="matchCount">0</b> 条</span>
-        <button class="btn" id="resetFilterBtn" style="padding:3px 9px;font-size:11.5px;">重置</button>
-        <button class="btn" id="collapseFilterBtn" style="padding:3px 9px;font-size:11.5px;display:none;">收起 ▴</button>
+        <button class="btn" id="resetFilterBtn" type="button">重置</button>
+        <button class="btn" id="collapseFilterBtn" type="button" style="display:none;">收起 ▴</button>
       </div>
     </div>
     <div class="filter-row">
@@ -691,55 +741,57 @@
 </main>
 
 <!-- Floating Audio Playlist Dock -->
-<div class="audio-dock" id="audioDock">
+<div class="audio-dock" id="audioDock" role="region" aria-label="音频连播控制器">
   <div class="ad-info">
-    <div style="display:flex;align-items:baseline;gap:8px;"><span class="ad-word" id="adWord">—</span><span style="font-size:11px;color:var(--text-3);" id="adCount">0 / 0</span></div>
+    <div style="display:flex;align-items:baseline;gap:8px;min-width:0;"><span class="ad-word" id="adWord">—</span><span style="font-size:11.5px;color:var(--text-3);flex-shrink:0;" id="adCount">0 / 0</span></div>
     <div class="ad-meta" id="adMeta">准备播放</div>
   </div>
   <div class="ad-ctrls">
-    <button class="btn" id="adPrevBtn" style="padding:5px 9px;">⏮</button>
-    <button class="btn btn-primary" id="adPlayBtn" style="padding:5px 12px;">⏸ 暂停</button>
-    <button class="btn" id="adNextBtn" style="padding:5px 9px;">⏭</button>
-    <button class="toggle-btn" id="adBiBtn" title="英文后自动朗读中文释义">英+中</button>
-    <button class="toggle-btn" id="adRepBtn" title="每个英文词朗读遍数">英×1</button>
-    <button class="toggle-btn" id="adShufBtn" title="随机连播">🔀</button>
-    <button class="icon-btn" id="adCloseBtn" title="关闭播放器">×</button>
+    <button class="btn" id="adPrevBtn" type="button" aria-label="上一词">⏮</button>
+    <button class="btn btn-primary" id="adPlayBtn" type="button">⏸ 暂停</button>
+    <button class="btn" id="adNextBtn" type="button" aria-label="下一词">⏭</button>
+    <button class="toggle-btn" id="adBiBtn" type="button" title="英文后自动朗读中文释义">英+中</button>
+    <button class="toggle-btn" id="adRepBtn" type="button" title="每个英文词朗读遍数">英×1</button>
+    <button class="toggle-btn" id="adShufBtn" type="button" title="随机连播" aria-label="随机连播">🔀</button>
+    <button class="icon-btn" id="adCloseBtn" type="button" title="关闭播放器" aria-label="关闭播放器">×</button>
   </div>
 </div>
 
 <!-- Global Quick Lookup Modal -->
-<div class="modal-mask" id="cmdModal">
-  <div class="modal-box">
-    <h3><span>闪电查词（904 词 + 61 专名）</span><button class="icon-btn" id="closeCmdBtn">×</button></h3>
-    <input id="cmdInput" type="search" placeholder="输入英文、中文、释义或个人笔记即时检索..." style="width:100%;padding:8px 11px;border:1.5px solid var(--border-strong);border-radius:0;background:var(--bg);color:var(--text);font-size:14px;">
+<div class="modal-mask" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle" aria-hidden="true">
+  <div class="modal-box" tabindex="-1">
+    <h3><span id="cmdModalTitle">闪电查词（904 词 + 61 专名）</span><button class="icon-btn" id="closeCmdBtn" type="button" aria-label="关闭闪电查词">×</button></h3>
+    <input id="cmdInput" type="search" placeholder="输入英文、中文、释义或个人笔记即时检索..." style="width:100%;min-height:40px;padding:8px 11px;border:1.5px solid var(--border-strong);border-radius:0;background:var(--bg);color:var(--text);font-size:14px;">
     <div class="cmd-list" id="cmdList"></div>
   </div>
 </div>
 
 <!-- Word Peek Modal -->
-<div class="modal-mask" id="peekModal"><div class="modal-box" id="peekBody"></div></div>
+<div class="modal-mask" id="peekModal" role="dialog" aria-modal="true" aria-labelledby="peekModalTitle" aria-hidden="true">
+  <div class="modal-box" id="peekBody" tabindex="-1"><h3 id="peekModalTitle" style="margin:0;">词条速查</h3></div>
+</div>
 
 <!-- Note Modal -->
-<div class="modal-mask" id="noteModal">
-  <div class="modal-box">
-    <h3><span id="noteModalTitle">个人助记笔记</span><button class="icon-btn" id="closeNoteBtn">×</button></h3>
+<div class="modal-mask" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" aria-hidden="true">
+  <div class="modal-box" tabindex="-1">
+    <h3><span id="noteModalTitle">个人助记笔记</span><button class="icon-btn" id="closeNoteBtn" type="button" aria-label="关闭助记笔记">×</button></h3>
     <p id="noteModalSub" style="margin:0 0 8px;font-size:12.5px;color:var(--text-2);"></p>
     <textarea id="noteTextarea" rows="3" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:0;background:var(--bg);color:var(--text);font-size:13px;" placeholder="例如：词根词缀拆分、易混词对比、考试例句..."></textarea>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
-      <button class="btn" id="clearNoteBtn">删除笔记</button>
-      <button class="btn btn-primary" id="saveNoteBtn">保存</button>
+      <button class="btn" id="clearNoteBtn" type="button">删除笔记</button>
+      <button class="btn btn-primary" id="saveNoteBtn" type="button">保存</button>
     </div>
   </div>
 </div>
 
 <!-- Shortcuts Help Modal -->
-<div class="modal-mask" id="helpModal">
-  <div class="modal-box">
-    <h3><span>快捷键速查</span><button class="icon-btn" id="closeHelpBtn">×</button></h3>
+<div class="modal-mask" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" aria-hidden="true">
+  <div class="modal-box" tabindex="-1">
+    <h3><span id="helpModalTitle">快捷键速查</span><button class="icon-btn" id="closeHelpBtn" type="button" aria-label="关闭快捷键速查">×</button></h3>
     <div class="kbd-row"><span>全局：闪电查词弹窗</span><span><kbd>Ctrl+K</kbd> / <kbd>/</kbd></span></div>
     <div class="kbd-row"><span>极速速筛：不认识 / 模糊 / 认识</span><span><kbd>← A</kbd> <kbd>↓ S</kbd> <kbd>→ D</kbd></span></div>
     <div class="kbd-row"><span>极速速筛：偷看释义 / 撤回</span><span><kbd>Space</kbd> / <kbd>Z</kbd></span></div>
-    <div class="kbd-row"><span>闪卡：翻面 / 1–4 评分 / 撤回</span><span><kbd>Space</kbd> / <kbd>1–4</kbd> / <kbd>Z</kbd></span></div>
+    <div class="kbd-row"><span>闪卡：翻面 / 1–3 三档评分 / 撤回</span><span><kbd>Space</kbd> / <kbd>1–3</kbd> / <kbd>Z</kbd></span></div>
     <div class="kbd-row"><span>闪卡 / 刷题 / 速筛：重读发音</span><kbd>R</kbd></div>
     <div class="kbd-row"><span>闪卡：收藏 / 取消收藏</span><kbd>S</kbd></div>
     <div class="kbd-row"><span>刷题 / 听写：选择作答 / 下一题</span><span><kbd>1–4</kbd> / <kbd>Enter</kbd></span></div>
@@ -776,6 +828,7 @@
     dailyGoal: 50, examDate: '',
     examLen: 30, examMins: 15,
     listenBilingual: true, listenRepeat: 1, listenShuffle: false,
+    cramCapEnabled: true, cramCapDays: 3,
   };
   let daily = {};
   let examHistory = [];
@@ -789,6 +842,10 @@
     if (VALID_THEMES.includes(sharedTheme)) prefs.theme = sharedTheme;
   } catch {}
   if (!VALID_THEMES.includes(prefs.theme)) prefs.theme = 'light';
+  if (typeof prefs.cramCapEnabled !== 'boolean') {
+    prefs.cramCapEnabled = typeof prefs.cramCap === 'boolean' ? prefs.cramCap : true;
+  }
+  prefs.cramCapDays = Number(prefs.cramCapDays) === 4 ? 4 : 3;
 
   const saveProgress = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {} updateBadges(); };
   const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} };
@@ -912,28 +969,122 @@
     showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2100);
   }
 
-  // SM-2
+  // SM-2 + Pre-finals Cram Interval Cap + 3-Tier Intuitive Rating
+  function getCramCapDays() {
+    return Number(prefs.cramCapDays) === 4 ? 4 : 3;
+  }
+
+  function setCramCapMode(mode) {
+    if (mode === 'off') {
+      prefs.cramCapEnabled = false;
+    } else {
+      prefs.cramCapEnabled = true;
+      prefs.cramCapDays = Number(mode) === 4 ? 4 : 3;
+    }
+    savePrefs();
+    showToast(prefs.cramCapEnabled ? ('考前冲刺封顶：间隔 ≤ ' + getCramCapDays() + ' 天') : '已关闭封顶（恢复原 SM-2 调度）');
+    if (state.view === 'flash') renderFlash();
+    else if (state.view === 'dash') renderDash();
+  }
+
+  function renderCramCapControl(idPrefix) {
+    const on = Boolean(prefs.cramCapEnabled);
+    const days = getCramCapDays();
+    const statusText = on ? ('已开启 · 间隔 ≤ ' + days + ' 天') : '已关闭 · 原 SM-2';
+    return '<div class="cram-bar" data-cram-bar="' + idPrefix + '">' +
+      '<div class="cram-bar-title"><span>⚡ 考前冲刺封顶</span><span class="cram-bar-meta" id="' + idPrefix + 'CramStatus">' + statusText + '</span></div>' +
+      '<div class="cram-seg" role="group" aria-label="考前冲刺间隔封顶设置">' +
+        '<button type="button" class="cram-btn ' + (on && days === 3 ? 'active' : '') + '" data-cram="3" aria-pressed="' + (on && days === 3 ? 'true' : 'false') + '">3 天封顶</button>' +
+        '<button type="button" class="cram-btn ' + (on && days === 4 ? 'active' : '') + '" data-cram="4" aria-pressed="' + (on && days === 4 ? 'true' : 'false') + '">4 天封顶</button>' +
+        '<button type="button" class="cram-btn ' + (!on ? 'active' : '') + '" data-cram="off" aria-pressed="' + (!on ? 'true' : 'false') + '">关闭 (原SM-2)</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function bindCramCapButtons(root) {
+    if (!root) return;
+    root.querySelectorAll('.cram-btn[data-cram]').forEach(btn => {
+      btn.onclick = () => setCramCapMode(btn.dataset.cram);
+    });
+  }
+
+  function computeSm2Next(cur, q) {
+    const rep0 = Number(cur && (cur.rep !== undefined ? cur.rep : cur.reps)) || 0;
+    const ivl0 = Number(cur && (cur.ivl !== undefined ? cur.ivl : cur.interval)) || 0;
+    const ease0 = Number(cur && cur.ease) || 2.5;
+    const cappedOn = Boolean(prefs.cramCapEnabled);
+    const capDays = getCramCapDays();
+
+    if (q === 1) {
+      return {
+        rep: 0,
+        ivl: 0,
+        rawIvl: 0,
+        ease: Math.max(1.3, +(ease0 - 0.2).toFixed(2)),
+        s: 'hard',
+        capped: false,
+        shortMs: 10 * 60 * 1000
+      };
+    }
+    if (q === 2) {
+      const rep = Math.max(1, rep0);
+      const ease = Math.max(1.3, +(ease0 - 0.15).toFixed(2));
+      const rawIvl = ivl0 <= 2 ? 1 : Math.max(1, Math.floor(ivl0 * 0.5));
+      const maxFuzzy = cappedOn ? Math.max(1, capDays - 1) : rawIvl;
+      const ivl = cappedOn ? Math.min(rawIvl, maxFuzzy) : rawIvl;
+      return {
+        rep,
+        ivl,
+        rawIvl,
+        ease,
+        s: 'fuzzy',
+        capped: cappedOn && rawIvl > ivl,
+        shortMs: 0
+      };
+    }
+    // q >= 3: 掌握（SM-2 正常推进 + 考前冲刺间隔封顶）
+    const rep = rep0 + 1;
+    let rawIvl;
+    if (rep === 1) rawIvl = 3;
+    else if (rep === 2) rawIvl = ivl0 > 3 ? Math.round(ivl0 * ease0) : 6;
+    else rawIvl = Math.max(1, Math.round(Math.max(1, ivl0) * ease0));
+    const ivl = cappedOn ? Math.min(rawIvl, capDays) : rawIvl;
+    const ease = +(ease0 + (q >= 4 ? 0.15 : 0)).toFixed(2);
+    return {
+      rep,
+      ivl,
+      rawIvl,
+      ease,
+      s: 'known',
+      capped: cappedOn && rawIvl > ivl,
+      shortMs: 0
+    };
+  }
+
   function previewInterval(cur, q) {
-    const rep = (cur && cur.rep) || 0, ivl = (cur && cur.ivl) || 0, ease = (cur && cur.ease) || 2.5;
-    if (q === 1) return '4 张后重来';
-    if (q === 2) return (ivl === 0 ? 1 : Math.max(1, Math.round(ivl * 1.2))) + ' 天后';
-    if (q === 3) return (rep === 0 ? 1 : rep === 1 ? 4 : Math.round(ivl * ease)) + ' 天后';
-    return (rep === 0 ? 4 : Math.round(Math.max(4, ivl) * ease * 1.3)) + ' 天后';
+    const res = computeSm2Next(cur, q);
+    if (q === 1) return '10 分钟 · 4 张后重来';
+    return res.ivl + ' 天后' + (res.capped ? ' · 封顶' : '');
   }
 
   function applyRating(itemKey, q) {
     const now = Date.now();
     const prev = progress[itemKey] ? JSON.parse(JSON.stringify(progress[itemKey])) : null;
     const cur = progress[itemKey] ? { ...progress[itemKey] } : { rep: 0, ivl: 0, ease: 2.5, due: 0, wrong: 0, star: false };
-    let { rep = 0, ivl = 0, ease = 2.5, wrong = 0 } = cur;
-    if (q === 1) { rep = 0; ivl = 0; wrong += 1; cur.s = 'hard'; cur.due = now + 10 * 60 * 1000; }
-    else if (q === 2) { rep = Math.max(1, rep); ivl = ivl === 0 ? 1 : Math.max(1, Math.round(ivl * 1.2)); ease = Math.max(1.3, +(ease - 0.15).toFixed(2)); cur.s = 'fuzzy'; cur.due = addDays(ivl); }
-    else if (q === 3) { rep += 1; ivl = rep === 1 ? 1 : rep === 2 ? 4 : Math.round(ivl * ease); cur.s = 'known'; cur.due = addDays(ivl); }
-    else { rep += 1; ivl = rep === 1 ? 4 : Math.round(Math.max(4, ivl) * ease * 1.3); ease = +(ease + 0.15).toFixed(2); cur.s = 'known'; cur.due = addDays(ivl); }
-    cur.rep = rep; cur.ivl = ivl; cur.ease = ease; cur.wrong = wrong; cur.last = now;
+    const next = computeSm2Next(cur, q);
+    cur.rep = next.rep;
+    cur.ivl = next.ivl;
+    cur.ease = next.ease;
+    if ('reps' in cur) cur.reps = next.rep;
+    if ('interval' in cur) cur.interval = next.ivl;
+    cur.wrong = (Number(cur.wrong) || 0) + (q === 1 ? 1 : 0);
+    cur.s = next.s;
+    cur.due = next.shortMs ? (now + next.shortMs) : addDays(next.ivl);
+    cur.last = now;
     progress[itemKey] = cur;
     saveProgress();
     bumpDaily();
+    recordVocabRecentStudy();
     return prev;
   }
 
@@ -943,14 +1094,56 @@
     if (!force && cur.s === s) delete cur.s;
     else {
       cur.s = s; cur.last = Date.now();
-      if (s === 'hard') { cur.wrong = (cur.wrong || 0) + 1; cur.due = Date.now() + 10 * 60 * 1000; }
-      if (s === 'fuzzy') cur.due = addDays(1);
-      if (s === 'known') { cur.due = addDays(4); cur.rep = Math.max(1, cur.rep || 0); cur.ivl = Math.max(4, cur.ivl || 0); }
+      if (s === 'hard') { cur.wrong = (cur.wrong || 0) + 1; cur.due = Date.now() + 10 * 60 * 1000; cur.rep = 0; cur.ivl = 0; }
+      if (s === 'fuzzy') { cur.due = addDays(1); cur.ivl = 1; }
+      if (s === 'known') {
+        const d = prefs.cramCapEnabled ? getCramCapDays() : 4;
+        cur.due = addDays(d);
+        cur.rep = Math.max(1, cur.rep || 0);
+        cur.ivl = prefs.cramCapEnabled ? d : Math.max(4, cur.ivl || 0);
+      }
       bumpDaily();
+      recordVocabRecentStudy();
     }
     progress[itemKey] = cur;
     saveProgress();
     return prev;
+  }
+
+  const VIEW_LABELS = {
+    browse: '词表精览',
+    triage: '极速速筛',
+    flash: '闪卡复习',
+    quiz: '选择题刷题',
+    spell: '听写拼写',
+    exam: '期末模考',
+    dash: '学习看板'
+  };
+
+  function recordVocabRecentStudy(extraLabel) {
+    if (!window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== 'function') return;
+    try {
+      const view = VIEWS.includes(state.view) ? state.view : 'browse';
+      const vocabTotal = DATA.entries.length || 904;
+      let known = 0;
+      for (const e of DATA.entries) {
+        if ((progress['e' + e.id] || {}).s === 'known') known++;
+      }
+      const pct = Math.min(100, Math.round((known / vocabTotal) * 100));
+      const unitTag = state.units.size
+        ? (' · ' + [...state.units].sort((a, b) => a - b).map(u => 'U' + u).join('/'))
+        : '';
+      const detail = extraLabel ? (' · ' + extraLabel) : '';
+      window.StudyHubSync.recordRecentStudy({
+        materialId: 'academic-english-vocab',
+        subjectId: 'academic-english',
+        title: '新时代大学生学术英语 · 高效复习工作台',
+        sectionRef: (VIEW_LABELS[view] || view) + unitTag + detail,
+        href: './academic-english/vocab.html#' + view,
+        pct,
+        ts: Date.now()
+      });
+    } catch {}
   }
 
   function toggleStar(itemKey) {
@@ -1085,7 +1278,7 @@
       b.onclick = e => {
         e.stopPropagation();
         const it = ENTRY_BY_ID.get(Number(b.dataset.peek));
-        if (it) openPeekModal(it);
+        if (it) openPeekModal(it, b);
       };
     });
   }
@@ -1188,47 +1381,110 @@
   document.getElementById('rateBtn').onclick = () => { prefs.speechRate = prefs.speechRate === 1.0 ? 0.8 : 1.0; savePrefs(); applyRate(); showToast('朗读语速：' + prefs.speechRate.toFixed(1) + 'x'); };
   document.getElementById('sfxBtn').onclick = () => { prefs.sfx = !prefs.sfx; savePrefs(); applySfx(); if (prefs.sfx) playSfx('tick'); showToast(prefs.sfx ? '已开启轻音效' : '已静音'); };
 
-  // Modals: Help, Note, Quick Search (Ctrl+K / '/'), Word Peek
+  // Modals: Help, Note, Quick Search (Ctrl+K / '/'), Word Peek — Full ARIA + Focus Trap & Return
   const helpModal = document.getElementById('helpModal');
   const noteModal = document.getElementById('noteModal');
   const cmdModal = document.getElementById('cmdModal');
   const peekModal = document.getElementById('peekModal');
+  const ALL_MODALS = [cmdModal, peekModal, noteModal, helpModal];
+  const modalTriggerMap = new WeakMap();
+  const modalStack = [];
 
-  document.getElementById('helpBtn').onclick = () => helpModal.classList.add('open');
-  document.getElementById('closeHelpBtn').onclick = () => helpModal.classList.remove('open');
-  helpModal.onclick = e => { if (e.target === helpModal) helpModal.classList.remove('open'); };
+  function getFocusable(container) {
+    if (!container) return [];
+    const sel = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(container.querySelectorAll(sel)).filter(el => {
+      if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return false;
+      return el.getClientRects().length > 0;
+    });
+  }
+
+  function getActiveModal() {
+    for (let i = modalStack.length - 1; i >= 0; i--) {
+      if (modalStack[i].classList.contains('open')) return modalStack[i];
+    }
+    return ALL_MODALS.find(m => m.classList.contains('open')) || null;
+  }
+
+  function openModal(modalEl, opts) {
+    if (!modalEl) return;
+    const options = opts || {};
+    const wasOpen = modalEl.classList.contains('open');
+    if (!wasOpen) {
+      const trigger = options.triggerEl || (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      if (trigger) modalTriggerMap.set(modalEl, trigger);
+      const idx = modalStack.indexOf(modalEl);
+      if (idx >= 0) modalStack.splice(idx, 1);
+      modalStack.push(modalEl);
+      modalEl.classList.add('open');
+      modalEl.setAttribute('aria-hidden', 'false');
+    } else if (options.triggerEl) {
+      modalTriggerMap.set(modalEl, options.triggerEl);
+    }
+    const preferred = options.initialFocusEl || null;
+    const focusables = getFocusable(modalEl);
+    const target = (preferred && modalEl.contains(preferred))
+      ? preferred
+      : (focusables[0] || modalEl.querySelector('.modal-box'));
+    if (target && typeof target.focus === 'function') {
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function closeModal(modalEl, opts) {
+    if (!modalEl) return;
+    const options = opts || {};
+    const trigger = modalTriggerMap.get(modalEl) || null;
+    modalEl.classList.remove('open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    const idx = modalStack.indexOf(modalEl);
+    if (idx >= 0) modalStack.splice(idx, 1);
+    if (options.restoreFocus !== false) {
+      const target = options.restoreEl || trigger;
+      if (target && target.isConnected && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+    }
+    return trigger;
+  }
+
+  document.getElementById('helpBtn').onclick = () => openModal(helpModal, { triggerEl: document.getElementById('helpBtn') });
+  document.getElementById('closeHelpBtn').onclick = () => closeModal(helpModal);
+  helpModal.onclick = e => { if (e.target === helpModal) closeModal(helpModal); };
 
   let activeNoteKey = null;
-  function openNoteModal(it) {
+  function openNoteModal(it, triggerEl) {
     activeNoteKey = it.key;
     document.getElementById('noteModalTitle').textContent = '📝 助记笔记 · ' + it.w;
     document.getElementById('noteModalSub').textContent = (it.pos ? it.pos + ' ' : '') + it.zh;
-    document.getElementById('noteTextarea').value = (progress[it.key] && progress[it.key].note) || '';
-    noteModal.classList.add('open');
-    document.getElementById('noteTextarea').focus();
+    const ta = document.getElementById('noteTextarea');
+    ta.value = (progress[it.key] && progress[it.key].note) || '';
+    openModal(noteModal, { triggerEl: triggerEl || document.activeElement, initialFocusEl: ta });
   }
-  document.getElementById('closeNoteBtn').onclick = () => noteModal.classList.remove('open');
-  noteModal.onclick = e => { if (e.target === noteModal) noteModal.classList.remove('open'); };
-  document.getElementById('saveNoteBtn').onclick = () => {
+  document.getElementById('closeNoteBtn').onclick = () => closeModal(noteModal);
+  noteModal.onclick = e => { if (e.target === noteModal) closeModal(noteModal); };
+  function finishNoteSave(val, msg) {
     if (!activeNoteKey) return;
-    setNote(activeNoteKey, document.getElementById('noteTextarea').value);
-    noteModal.classList.remove('open'); showToast('笔记已保存');
-    if (state.view === 'browse') renderBrowse();
-  };
-  document.getElementById('clearNoteBtn').onclick = () => {
-    if (!activeNoteKey) return;
-    setNote(activeNoteKey, '');
-    noteModal.classList.remove('open'); showToast('笔记已删除');
-    if (state.view === 'browse') renderBrowse();
-  };
+    const savedKey = activeNoteKey;
+    setNote(savedKey, val);
+    let restoreEl = null;
+    if (state.view === 'browse') {
+      renderBrowse();
+      restoreEl = document.querySelector('#view-browse tr[data-key="' + savedKey + '"] .st-btn[data-note]');
+    }
+    closeModal(noteModal, restoreEl ? { restoreEl } : {});
+    showToast(msg);
+  }
+  document.getElementById('saveNoteBtn').onclick = () => finishNoteSave(document.getElementById('noteTextarea').value, '笔记已保存');
+  document.getElementById('clearNoteBtn').onclick = () => finishNoteSave('', '笔记已删除');
 
-  function openPeekModal(it) {
+  function openPeekModal(it, triggerEl, refocusSel) {
     const pr = progress[it.key] || {};
     document.getElementById('peekBody').innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">' +
-        '<div><span style="font-family:Georgia,serif;font-size:24px;font-weight:700;">' + esc(it.w) + '</span> ' +
-        (it.ipa ? '<span class="ipa">' + esc(it.ipa) + '</span> ' : '') +
-        '<button class="speak-btn" id="peekSpeak">🔊</button></div>' +
+        '<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><h3 id="peekModalTitle" style="margin:0;font-family:Georgia,serif;font-size:24px;font-weight:700;">' + esc(it.w) + '</h3>' +
+        (it.ipa ? '<span class="ipa">' + esc(it.ipa) + '</span>' : '') +
+        '<button type="button" class="speak-btn" id="peekSpeak" aria-label="朗读 ' + esc(it.w) + '">🔊</button></div>' +
         '<span style="font-size:12px;color:var(--text-3);">U' + it.u + ' · ' + esc(it.pg) + '</span>' +
       '</div>' +
       '<div style="margin:6px 0 8px;">' + badgeHtml(it) + '</div>' +
@@ -1238,33 +1494,35 @@
       (it.err ? '<div class="err-tip" style="margin-bottom:6px;">注：' + esc(it.err) + '</div>' : '') +
       (pr.note ? '<div class="note-inline" style="margin-bottom:8px;">📝 ' + esc(pr.note) + '</div>' : '') +
       renderRelationChips(it) +
-      '<div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);align-items:center;">' +
+      '<div style="display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);align-items:center;flex-wrap:wrap;">' +
         '<span style="font-size:12px;color:var(--text-2);">标记：</span>' +
-        '<button class="st-btn s-known ' + (pr.s==='known'?'on':'') + '" data-pkst="known">会</button>' +
-        '<button class="st-btn s-fuzzy ' + (pr.s==='fuzzy'?'on':'') + '" data-pkst="fuzzy">糊</button>' +
-        '<button class="st-btn s-hard ' + (pr.s==='hard'?'on':'') + '" data-pkst="hard">难</button>' +
-        '<button class="st-btn s-star ' + (pr.star?'on':'') + '" id="pkStar">★</button>' +
-        '<button class="btn" id="pkClose" style="margin-left:auto;padding:4px 10px;">关闭</button>' +
+        '<button type="button" class="st-btn s-known ' + (pr.s==='known'?'on':'') + '" data-pkst="known">会</button>' +
+        '<button type="button" class="st-btn s-fuzzy ' + (pr.s==='fuzzy'?'on':'') + '" data-pkst="fuzzy">糊</button>' +
+        '<button type="button" class="st-btn s-hard ' + (pr.s==='hard'?'on':'') + '" data-pkst="hard">难</button>' +
+        '<button type="button" class="st-btn s-star ' + (pr.star?'on':'') + '" id="pkStar" aria-label="收藏词条">★</button>' +
+        '<button type="button" class="btn" id="pkClose" style="margin-left:auto;">关闭</button>' +
       '</div>';
-    peekModal.classList.add('open');
+    const initialEl = refocusSel ? document.querySelector('#peekBody ' + refocusSel) : document.getElementById('peekSpeak');
+    openModal(peekModal, { triggerEl: triggerEl || undefined, initialFocusEl: initialEl });
     document.getElementById('peekSpeak').onclick = () => speak(it.w);
-    document.getElementById('pkClose').onclick = () => peekModal.classList.remove('open');
+    document.getElementById('pkClose').onclick = () => closeModal(peekModal);
     document.getElementById('pkStar').onclick = e => { e.target.classList.toggle('on', toggleStar(it.key)); };
     document.getElementById('peekBody').querySelectorAll('[data-pkst]').forEach(b => b.onclick = () => {
-      setStatus(it.key, b.dataset.pkst); openPeekModal(it);
+      const st = b.dataset.pkst;
+      setStatus(it.key, st);
+      openPeekModal(it, null, '[data-pkst="' + st + '"]');
     });
     bindPeekButtons(document.getElementById('peekBody'));
   }
-  peekModal.onclick = e => { if (e.target === peekModal) peekModal.classList.remove('open'); };
+  peekModal.onclick = e => { if (e.target === peekModal) closeModal(peekModal); };
 
   // Global Quick Lookup (Ctrl+K or '/')
   const cmdInput = document.getElementById('cmdInput');
   const cmdList = document.getElementById('cmdList');
-  function openCmd() {
-    cmdModal.classList.add('open');
+  function openCmd(triggerEl) {
     cmdInput.value = '';
     renderCmdList('');
-    setTimeout(() => cmdInput.focus(), 20);
+    openModal(cmdModal, { triggerEl: triggerEl || document.activeElement, initialFocusEl: cmdInput });
   }
   function renderCmdList(q) {
     const s = q.trim().toLowerCase();
@@ -1273,22 +1531,22 @@
       : ALL_ITEMS.filter(it => progress[it.key]?.s === 'hard' || it.awl).slice(0, 14);
     cmdList.innerHTML = hits.length
       ? hits.map(it =>
-          '<div class="cmd-item" data-cid="' + it.id + '">' +
+          '<button type="button" class="cmd-item" data-cid="' + it.id + '">' +
             '<div><b style="font-family:Georgia,serif;font-size:14.5px;">' + esc(it.w) + '</b> ' +
             (it.ipa ? '<span class="ipa" style="font-size:11.5px;">' + esc(it.ipa) + '</span> ' : '') + badgeHtml(it) + '</div>' +
             '<div style="font-size:12.5px;color:var(--text-2);margin-top:2px;">' + (it.pos && it.pos !== 'Proper' ? '<span class="pos">' + esc(it.pos) + '</span>' : '') + esc(it.zh) + ' <span style="color:var(--text-3);font-size:11px;">· U' + it.u + ' ' + esc(it.pg) + '</span></div>' +
-          '</div>'
+          '</button>'
         ).join('')
       : '<div style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;">没有找到匹配词条</div>';
     cmdList.querySelectorAll('.cmd-item').forEach(row => row.onclick = () => {
-      cmdModal.classList.remove('open');
+      const origTrigger = closeModal(cmdModal, { restoreFocus: false });
       const it = ENTRY_BY_ID.get(Number(row.dataset.cid));
-      if (it) openPeekModal(it);
+      if (it) openPeekModal(it, origTrigger);
     });
   }
-  document.getElementById('cmdBtn').onclick = openCmd;
-  document.getElementById('closeCmdBtn').onclick = () => cmdModal.classList.remove('open');
-  cmdModal.onclick = e => { if (e.target === cmdModal) cmdModal.classList.remove('open'); };
+  document.getElementById('cmdBtn').onclick = () => openCmd(document.getElementById('cmdBtn'));
+  document.getElementById('closeCmdBtn').onclick = () => closeModal(cmdModal);
+  cmdModal.onclick = e => { if (e.target === cmdModal) closeModal(cmdModal); };
   cmdInput.oninput = () => renderCmdList(cmdInput.value);
 
   // ======================== AUDIO PLAYLIST (磨耳朵连播) ========================
@@ -1350,7 +1608,6 @@
   function renderAudioBar() {
     const dock = document.getElementById('audioDock');
     if (!player.active || !player.list.length) { dock.classList.remove('open'); return; }
-    dock.classList.add('open');
     const it = player.list[player.idx] || player.list[0];
     document.getElementById('adWord').textContent = it.w;
     document.getElementById('adMeta').textContent = (it.ipa ? it.ipa + ' · ' : '') + (it.pos ? it.pos + ' ' : '') + it.zh;
@@ -1359,6 +1616,12 @@
     document.getElementById('adBiBtn').classList.toggle('active', prefs.listenBilingual);
     document.getElementById('adRepBtn').textContent = '英×' + (prefs.listenRepeat || 1);
     document.getElementById('adShufBtn').classList.toggle('active', prefs.listenShuffle);
+    dock.classList.add('open');
+    // Notify feedback-widget.js AudioDock avoidance after final height is painted
+    requestAnimationFrame(() => {
+      dock.style.setProperty('--ad-h', dock.offsetHeight + 'px');
+      try { window.dispatchEvent(new Event('resize')); } catch {}
+    });
   }
   document.getElementById('listenLaunchBtn').onclick = () => { if (player.active) stopAudioPlayer(); else startAudioPlayer(); };
   document.getElementById('adPlayBtn').onclick = () => { if (player.playing) pauseAudioPlayer(); else resumeAudioPlayer(); };
@@ -1525,7 +1788,7 @@
   document.getElementById('collapseFilterBtn').onclick = () => { state.filterExpandedInFocus = false; updateScopeChrome(); };
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
-  searchInput.oninput = () => { state.search = searchInput.value; searchClear.style.display = state.search ? 'block' : 'none'; state.browsePage = 1; onFilterChange(); };
+  searchInput.oninput = () => { state.search = searchInput.value; searchClear.style.display = state.search ? 'inline-flex' : 'none'; state.browsePage = 1; onFilterChange(); };
   searchClear.onclick = () => { searchInput.value = ''; state.search = ''; searchClear.style.display = 'none'; onFilterChange(); };
   document.getElementById('includeProper').onchange = e => { state.includeProper = e.target.checked; state.browsePage = 1; onFilterChange(); };
   document.getElementById('resetFilterBtn').onclick = () => {
@@ -1566,6 +1829,7 @@
     if (v === 'spell') { if (sp.sig !== filterSignature() || !sp.items.length) initSpellSession(false); else renderSpell(); }
     if (v === 'exam') renderExam();
     if (v === 'dash') renderDash();
+    recordVocabRecentStudy();
   }
 
   function applyQuickSprint(opts) {
@@ -1709,7 +1973,7 @@
       trEl.querySelectorAll('.st-btn[data-st]').forEach(x => x.classList.toggle('on', x.dataset.st === pr.s));
     });
     el.querySelectorAll('.st-btn[data-star]').forEach(b => b.onclick = () => { b.classList.toggle('on', toggleStar(b.closest('tr').dataset.key)); });
-    el.querySelectorAll('.st-btn[data-note]').forEach(b => b.onclick = () => { const it = ENTRY_BY_KEY.get(b.closest('tr').dataset.key); if (it) openNoteModal(it); });
+    el.querySelectorAll('.st-btn[data-note]').forEach(b => b.onclick = () => { const it = ENTRY_BY_KEY.get(b.closest('tr').dataset.key); if (it) openNoteModal(it, b); });
     el.querySelectorAll('.st-btn[data-exp]').forEach(b => b.onclick = () => { const k = b.closest('tr').dataset.key; state.expandedKey = state.expandedKey === k ? null : k; renderBrowse(); });
     bindPeekButtons(el);
   }
@@ -1883,10 +2147,11 @@
           '<button class="toggle-btn" id="fcShuffleBtn">🔀 打乱</button>' +
         '</div>' +
       '</div>' +
+      renderCramCapControl('fc') +
       '<div class="progress-thin"><div style="width:' + pct + '%"></div></div>' +
       '<div class="flashcard" id="fcCard">' +
         '<div class="fc-top"><span class="fc-loc">' + esc(it.pt) + ' · ' + esc(it.pg) + '</span>' +
-          '<div style="display:flex;gap:5px;align-items:center;">' + badgeHtml(it) + '<button class="st-btn s-star ' + (pr.star ? 'on' : '') + '" id="fcStarBtn">★</button></div></div>' +
+          '<div style="display:flex;gap:5px;align-items:center;">' + badgeHtml(it) + '<button class="st-btn s-star ' + (pr.star ? 'on' : '') + '" id="fcStarBtn" aria-label="收藏词条">★</button></div></div>' +
         '<div class="fc-center">' +
           (prefs.fcDir === 'en2zh'
             ? '<div class="fc-word">' + esc(it.w) + '</div>' +
@@ -1910,20 +2175,20 @@
             : ''
           ) +
         '</div>' +
-        '<div class="fc-hint">' + (fc.revealed ? '1–4 评分 · R 朗读 · S 收藏 · Z 撤回 · 点击词族/形近词可预览' : '先在心里回忆释义，点击卡片或按 Space 翻面') + '</div>' +
+        '<div class="fc-hint">' + (fc.revealed ? '1–3 三档评分（1 不会 · 2 模糊 · 3 掌握）· R 朗读 · S 收藏 · Z 撤回' : '先在心里回忆释义，点击卡片或按 Space 翻面') + '</div>' +
       '</div>' +
       (fc.revealed
-        ? '<div class="rate-row">' +
-            '<button class="rate-btn r1" data-q="1"><strong>1 · 没记住</strong><span>' + previewInterval(pr, 1) + '</span></button>' +
-            '<button class="rate-btn r2" data-q="2"><strong>2 · 模糊</strong><span>' + previewInterval(pr, 2) + '</span></button>' +
-            '<button class="rate-btn r3" data-q="3"><strong>3 · 记住了</strong><span>' + previewInterval(pr, 3) + '</span></button>' +
-            '<button class="rate-btn r4" data-q="4"><strong>4 · 秒答</strong><span>' + previewInterval(pr, 4) + '</span></button>' +
+        ? '<div class="rate-row" role="group" aria-label="记忆掌握度三档评分">' +
+            '<button type="button" class="rate-btn r1" data-q="1"><strong>1 · 不会</strong><span>' + previewInterval(pr, 1) + '</span></button>' +
+            '<button type="button" class="rate-btn r2" data-q="2"><strong>2 · 模糊</strong><span>' + previewInterval(pr, 2) + '</span></button>' +
+            '<button type="button" class="rate-btn r3" data-q="3"><strong>3 · 掌握</strong><span>' + previewInterval(pr, 3) + '</span></button>' +
           '</div>'
-        : '<button class="reveal-btn" id="fcRevealBtn">显示答案（Space）</button>'
+        : '<button type="button" class="reveal-btn" id="fcRevealBtn">显示答案（Space）</button>'
       ) +
     '</div>';
 
     if (prefs.autoSpeak && !fc.revealed && prefs.fcDir === 'en2zh') speak(it.w);
+    bindCramCapButtons(el);
     document.getElementById('fcUndoBtn').onclick = flashUndo;
     document.getElementById('fcDirBtn').onclick = () => { prefs.fcDir = prefs.fcDir === 'en2zh' ? 'zh2en' : 'en2zh'; savePrefs(); fc.revealed = false; renderFlash(); };
     document.getElementById('fcAutoSpeak').onclick = () => { prefs.autoSpeak = !prefs.autoSpeak; savePrefs(); renderFlash(); };
@@ -2527,7 +2792,8 @@
 
       '<div class="section-card"><h3><span>🔁 12 组跨单元复现 / 一词多义对比（期末必看）</span></h3><div class="dup-grid">' + dupCards + '</div></div>' +
 
-      '<div class="section-card"><h3><span>💾 每日目标与学习数据管理</span></h3>' +
+      '<div class="section-card"><h3><span>💾 每日目标、考前封顶与学习数据管理</span></h3>' +
+        renderCramCapControl('dash') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<label style="font-size:12.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:5px;">每日目标：<select class="ctrl" id="goalSel">' +
             [30, 50, 80, 100, 150].map(g => '<option value="' + g + '" ' + ((prefs.dailyGoal||50)===g?'selected':'') + '>' + g + ' 词/天</option>').join('') +
@@ -2546,6 +2812,7 @@
       '</div>';
 
     document.getElementById('examDateInp').onchange = e => { prefs.examDate = e.target.value; savePrefs(); renderDash(); };
+    bindCramCapButtons(el);
     document.getElementById('spTriage').onclick = () => applyQuickSprint({ tags: ['core'], statuses: ['unseen'], view: 'triage' });
     document.getElementById('spAwl').onclick = () => applyQuickSprint({ tags: ['awl'], statuses: ['unseen', 'hard', 'fuzzy'], view: 'flash' });
     document.getElementById('spAudio').onclick = () => { prefs.quizDir = 'audio2zh'; savePrefs(); applyQuickSprint({ kinds: ['Listening', 'Viewing'], view: 'quiz' }); };
@@ -2613,16 +2880,51 @@
 
   // Global Keyboard Shortcuts
   window.addEventListener('keydown', e => {
+    const activeModal = getActiveModal();
+    if (activeModal) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal(activeModal);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable(activeModal);
+        if (!focusables.length) {
+          e.preventDefault();
+          const box = activeModal.querySelector('.modal-box');
+          if (box) box.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !activeModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !activeModal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
+      if (!((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) return;
+    }
+
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); return; }
     if (e.key === 'Escape') {
-      helpModal.classList.remove('open'); noteModal.classList.remove('open');
-      cmdModal.classList.remove('open'); peekModal.classList.remove('open');
+      if (passagePop.classList.contains('open')) {
+        passagePop.classList.remove('open');
+        document.getElementById('passageMsBtn').focus();
+      }
       return;
     }
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.key === '/') { e.preventDefault(); openCmd(); return; }
-    if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); helpModal.classList.toggle('open'); return; }
+    if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); openModal(helpModal); return; }
 
     if (state.view === 'triage' && tr.queue.length && tr.idx < tr.queue.length) {
       const it = tr.queue[tr.idx];
@@ -2635,7 +2937,7 @@
     } else if (state.view === 'flash' && fc.queue.length && fc.idx < fc.queue.length) {
       const it = fc.queue[fc.idx];
       if (e.code === 'Space') { e.preventDefault(); fc.revealed = !fc.revealed; playSfx('tick'); renderFlash(); if (fc.revealed && prefs.autoSpeak && prefs.fcDir === 'zh2en') speak(it.w); }
-      else if (fc.revealed && ['1','2','3','4'].includes(e.key)) { e.preventDefault(); flashRate(Number(e.key)); }
+      else if (fc.revealed && ['1','2','3'].includes(e.key)) { e.preventDefault(); flashRate(Number(e.key)); }
       else if (e.key.toLowerCase() === 'r') { e.preventDefault(); speak(it.w); }
       else if (e.key.toLowerCase() === 's') { e.preventDefault(); const st = toggleStar(it.key); renderFlash(); showToast(st ? '已收藏 ★' : '已取消收藏'); }
       else if (e.key.toLowerCase() === 'z') { e.preventDefault(); flashUndo(); }
@@ -2665,6 +2967,7 @@
   const initHash = (location.hash || '').replace(/^#/, '');
   if (VIEWS.includes(initHash)) switchView(initHash);
   else renderBrowse();
+  window.addEventListener('load', () => recordVocabRecentStudy(), { once: true });
 })();
 </script>
 <script src="../shared/cloud-sync.js"></script>
