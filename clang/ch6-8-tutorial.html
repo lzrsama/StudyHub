@@ -129,7 +129,8 @@
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
   }
-  body.drawer-open { overflow: hidden; }
+  body.drawer-open,
+  body.modal-open { overflow: hidden; }
   a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--text); }
   [data-theme="dark"] a { color: var(--signal); }
@@ -289,7 +290,7 @@
   .layout {
     max-width: 1280px; margin: 0 auto;
     display: grid; grid-template-columns: 278px minmax(0, 1fr);
-    gap: 26px; padding: 22px clamp(16px, 3vw, 32px) 72px; align-items: start;
+    gap: 26px; padding: 22px clamp(16px, 3vw, 32px) 92px; align-items: start;
   }
   .mobile-toc-bar { display: none; }
   .sidebar-mobile-head { display: none; }
@@ -617,19 +618,63 @@
   .io-box b { display: block; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-bottom: 2px; }
 
   /* Quizzes */
-  .q-card { margin: 12px 0; border: 1px solid var(--border); padding: 14px 16px; background: var(--bg); }
+  .q-slot-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px;
+    padding: 10px 13px; margin: 10px 0 12px;
+    background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--signal);
+    font-size: 13px; color: var(--text-soft);
+  }
+  .q-slot-stats { font-variant-numeric: tabular-nums; }
+  .q-slot-stats strong { color: var(--text); font-family: var(--mono); }
+  .q-slot-stats .ok-num { color: var(--ok); }
+  .q-slot-stats .wrong-num { color: var(--danger); }
+  .q-slot-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .q-slot-actions .ctrl-btn { font-family: var(--sans); font-size: 12px; padding: 5px 10px; min-height: 32px; }
+
+  .q-card {
+    margin: 12px 0; border: 1px solid var(--border); padding: 14px 16px; background: var(--bg);
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
   .q-card.is-right { border-color: var(--ok); background: var(--ok-bg); }
   .q-card.is-wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .q-card.is-redoing { border-color: var(--warn); border-left: 3px solid var(--signal); }
+  .q-card.q-card-flash {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px var(--signal);
+  }
+  .q-card-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px dashed var(--border);
+  }
+  .q-card-meta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .q-id-code {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+    padding: 2px 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+  }
+  .q-status-tag {
+    font-size: 11.5px; font-weight: 700; padding: 2px 7px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+  }
+  .q-status-tag.st-right { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .q-status-tag.st-wrong { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+  .q-status-tag.st-redo { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .q-redo-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    padding: 4px 10px; min-height: 30px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: background .14s ease, color .14s ease, border-color .14s ease;
+  }
+  .q-redo-btn:hover { background: var(--signal); color: var(--ink); border-color: var(--ink); }
+
   .q-stem { font-weight: 700; color: var(--text); margin-bottom: 9px; font-size: 0.95em; }
   .q-stem pre {
     margin: 8px 0 0; padding: 10px 12px; background: var(--code-bg); color: var(--code-text);
-    border-left: 3px solid var(--signal); font-family: var(--mono); font-size: 13px; font-weight: 400; overflow-x: auto;
+    border-left: 3px solid var(--signal); font-family: var(--mono); font-size: 13px; font-weight: 400; overflow-x: auto; max-width: 100%;
   }
   .q-opts { display: grid; gap: 6px; }
   .q-opt {
     display: flex; align-items: flex-start; gap: 8px; text-align: left;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    padding: 8px 12px; font-size: 0.91em; cursor: pointer; line-height: 1.45;
+    padding: 9px 12px; min-height: 38px; font-size: 0.91em; cursor: pointer; line-height: 1.45;
   }
   .q-opt:hover:not(:disabled) { border-color: var(--text); background: var(--surface-2); }
   .q-opt:disabled { cursor: default; }
@@ -642,8 +687,162 @@
   .q-card.answered .q-exp { display: block; }
   .q-bar {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    padding: 12px 15px; background: var(--bg); border: 1px solid var(--border); margin: 14px 0; font-size: 14px;
+    padding: 12px 15px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--signal);
+    margin: 14px 0; font-size: 14px;
   }
+
+  /* Sidebar & Mobile Wrong-Review Entry */
+  .wrong-entry-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 9px 10px; margin-bottom: 10px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border-strong); border-left: 3px solid var(--ok);
+    cursor: pointer; transition: background .15s ease, border-color .15s ease;
+  }
+  .wrong-entry-btn:hover { background: var(--surface-2); border-color: var(--text); }
+  .wrong-entry-btn.has-wrong { border-left-color: var(--danger); }
+  .wrong-entry-main { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+  .wrong-entry-title { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .wrong-entry-sub {
+    font-size: 11px; color: var(--muted); line-height: 1.3;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .wrong-count-pill {
+    flex: none; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    font-variant-numeric: tabular-nums; padding: 2px 7px; border: 1px solid var(--border);
+  }
+  .wrong-count-pill.is-zero { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .wrong-count-pill.has-wrong { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+  .mobile-wrong-btn {
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+    min-height: 32px; padding: 4px 9px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .mobile-wrong-btn.has-wrong {
+    background: var(--signal); color: var(--ink); border-color: var(--ink); font-weight: 800;
+  }
+  .mobile-wrong-btn .mw-num {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    padding: 0 4px; background: rgba(23, 24, 25, 0.12); font-weight: 800;
+  }
+  [data-theme="dark"] .mobile-wrong-btn:not(.has-wrong) .mw-num { background: var(--surface-2); }
+  .mw-label-short { display: none; }
+
+  /* Wrong-Question Review Modal (Endfield Industrial Dialog) */
+  .wm-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(12, 13, 16, 0.68);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 12px;
+  }
+  .wm-backdrop[hidden] { display: none !important; }
+  .wm-dialog {
+    width: min(720px, 100%); max-height: min(88vh, 780px);
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); border-top: 3px solid var(--signal);
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+  }
+  .wm-dialog:focus { outline: none; }
+  .wm-head {
+    background: #17181a; color: #ffffff; border-bottom: 1px solid #2b2d31;
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .wm-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+  .wm-title { margin: 0; font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 0.2px; }
+  .wm-head-badge {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+    padding: 2px 8px; background: var(--signal); color: var(--ink);
+  }
+  .wm-head-badge.is-zero {
+    background: #20382e; color: #9de4b9; border: 1px solid #365744;
+  }
+  .wm-close-btn {
+    width: 34px; height: 34px; flex: none;
+    border: 1px solid #3a3d45; background: #24262b; color: #e2e5ea;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: background .14s ease, color .14s ease, border-color .14s ease;
+  }
+  .wm-close-btn:hover { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+  .wm-close-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+  .wm-subbar {
+    padding: 9px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12.5px; color: var(--text-soft); flex-shrink: 0;
+  }
+  .wm-scopes { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .wm-scope-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-soft);
+    padding: 4px 9px; min-height: 30px; font-size: 12px; font-weight: 700; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .wm-scope-btn:hover { border-color: var(--text); color: var(--text); }
+  .wm-scope-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .wm-session-stat { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wm-session-stat strong { color: var(--text); }
+
+  .wm-body { padding: 16px; overflow-y: auto; flex: 1; min-height: 0; }
+  .wm-meta-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .wm-meta-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .wm-jump-btn {
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+    padding: 5px 10px; min-height: 32px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .wm-jump-btn:hover { border-color: var(--text); background: var(--surface-2); }
+
+  .wm-stem { font-weight: 700; font-size: 0.98em; color: var(--text); margin-bottom: 12px; line-height: 1.55; }
+  .wm-stem pre {
+    margin: 9px 0 0; padding: 10px 12px; background: var(--code-bg); color: var(--code-text);
+    border-left: 3px solid var(--signal); font-family: var(--mono); font-size: 13px; font-weight: 400;
+    overflow-x: auto; max-width: 100%;
+  }
+  .wm-opts { display: grid; gap: 7px; }
+  .wm-spoiler-tip {
+    margin-top: 10px; font-size: 12px; color: var(--muted);
+    padding: 7px 10px; background: var(--bg); border: 1px dashed var(--border-strong);
+  }
+  .wm-feedback {
+    margin-top: 12px; padding: 11px 13px; border: 1px solid var(--border); border-left-width: 3px;
+    font-size: 0.9em; line-height: 1.55;
+  }
+  .wm-feedback.is-right { background: var(--ok-bg); border-color: var(--ok-border); border-left-color: var(--ok); color: var(--text); }
+  .wm-feedback.is-wrong { background: var(--danger-bg); border-color: var(--danger-border); border-left-color: var(--danger); color: var(--text); }
+  .wm-feedback-hd { font-weight: 800; margin-bottom: 4px; }
+  .wm-feedback.is-right .wm-feedback-hd { color: var(--ok); }
+  .wm-feedback.is-wrong .wm-feedback-hd { color: var(--danger); }
+  .wm-cleared-note {
+    margin-top: 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--ok-border);
+    color: var(--ok); font-weight: 800; font-size: 0.92em;
+  }
+
+  .wm-empty {
+    text-align: center; padding: 26px 14px;
+    background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--ok);
+  }
+  .wm-empty-kicker {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 800;
+    letter-spacing: 1.2px; padding: 3px 9px; margin-bottom: 10px;
+    background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+  }
+  .wm-empty h3 { margin: 0 0 8px; font-size: 1.2em; font-weight: 850; color: var(--text); }
+  .wm-empty p { margin: 0 auto 14px; max-width: 460px; font-size: 0.92em; color: var(--text-soft); }
+  .wm-empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+
+  .wm-foot {
+    padding: 11px 16px; background: var(--bg); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    flex-shrink: 0;
+  }
+  .wm-foot-left, .wm-foot-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .wm-foot .ctrl-btn { font-family: var(--sans); min-height: 36px; padding: 6px 13px; font-size: 13px; }
+  .wm-foot .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
   /* Notes */
   .note-area {
@@ -683,11 +882,11 @@
     .topbar { padding: 8px 16px; gap: 8px; }
   }
   @media (max-width: 960px) {
-    .layout { display: block; padding: 14px 14px 56px; }
+    .layout { display: block; padding: 14px 14px calc(80px + env(safe-area-inset-bottom, 0px)); }
     .mobile-toc-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--surface); border: 1px solid var(--border);
-      padding: 8px 12px; margin-bottom: 14px;
+      padding: 8px 10px; margin-bottom: 14px;
     }
     .mobile-toc-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -746,13 +945,26 @@
     .scene-meta { font-size: 11.5px; }
     .top-right { width: 100%; justify-content: space-between; }
   }
+  @media (max-width: 420px) {
+    .mw-label-full { display: none; }
+    .mw-label-short { display: inline; }
+    .mobile-wrong-btn { padding: 4px 7px; font-size: 11.5px; gap: 4px; }
+    .wm-backdrop { padding: 8px; }
+    .wm-head { padding: 10px 12px; }
+    .wm-subbar, .wm-body, .wm-foot { padding: 10px 12px; }
+  }
   @media (max-width: 374px) {
     .prog-bar { display: none; }
     .brand { font-size: 14px; }
     .home-back { padding: 0 9px; font-size: 12px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
   @media print {
-    .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .lesson-foot, .copy-btn, .ctrl-row, .tabs { display: none !important; }
+    .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .lesson-foot, .copy-btn, .ctrl-row, .tabs,
+    .wm-backdrop, .wrong-entry-btn, .mobile-wrong-btn, .q-redo-btn, .q-slot-actions { display: none !important; }
     .layout { display: block; padding: 0; max-width: none; }
     .lesson { display: block !important; border: none; padding: 0; page-break-after: always; }
     body { background: #fff; color: #000; font-size: 11.5pt; }
@@ -822,6 +1034,14 @@
       <input type="search" id="searchInput" placeholder="搜索知识点，如 static、链表...">
       <div class="search-results" id="searchResults"></div>
     </div>
+
+    <button type="button" class="wrong-entry-btn" id="openWrongModalSideBtn" aria-haspopup="dialog" aria-controls="wrongModal">
+      <span class="wrong-entry-main">
+        <span class="wrong-entry-title">错题重刷</span>
+        <span class="wrong-entry-sub" id="sideWrongSub">全部已清零 · 点击查看</span>
+      </span>
+      <span class="wrong-count-pill is-zero" id="sideWrongCount">0 题</span>
+    </button>
 
     <div class="nav-group">开篇</div>
     <button class="nav-btn active" data-target="intro" type="button">
@@ -916,6 +1136,10 @@
         <span>目录</span>
       </button>
       <span class="mobile-toc-current" id="mobileLessonCurrent">导读、路线与避坑总表</span>
+      <button type="button" class="mobile-wrong-btn" id="openWrongModalMobileBtn" aria-haspopup="dialog" aria-controls="wrongModal" title="打开错题重刷">
+        <span class="mw-label-full">错题重刷</span><span class="mw-label-short">错题</span>
+        <span class="mw-num" id="mobileWrongCount">0</span>
+      </button>
       <span class="mobile-toc-count" id="mobileProgCount">0/9</span>
     </div>
 
@@ -3468,8 +3692,9 @@ void free_list(Node *head) {
   </div>
 
   <div class="q-bar">
-    <div>已答 <strong id="fqDone">0</strong> / 18 题 ｜ 答对 <strong id="fqRight" style="color:var(--ok);">0</strong> 题 ｜ 正确率 <strong id="fqRate">—</strong></div>
+    <div>已答 <strong id="fqDone">0</strong> / 18 题 ｜ 答对 <strong id="fqRight" style="color:var(--ok);">0</strong> 题 ｜ 错题 <strong id="fqWrongCnt" style="color:var(--danger);">0</strong> 题 ｜ 正确率 <strong id="fqRate">—</strong></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="ctrl-btn primary" id="fqReviewWrongBtn" type="button" style="font-family:var(--sans);" aria-haspopup="dialog" aria-controls="wrongModal">错题重刷（<span id="fqWrongBtnNum">0</span> 题）</button>
       <button class="ctrl-btn" id="fqWrongBtn" type="button" style="font-family:var(--sans);">只看错题</button>
       <button class="ctrl-btn" id="fqResetBtn" type="button" style="font-family:var(--sans);">重做总测</button>
     </div>
@@ -3486,41 +3711,152 @@ void free_list(Node *head) {
   </main>
 </div>
 
+<div class="wm-backdrop" id="wrongModalBackdrop" hidden>
+  <div class="wm-dialog" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wmTitle" tabindex="-1">
+    <div class="wm-head">
+      <div class="wm-head-left">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h2 class="wm-title" id="wmTitle">错题重刷</h2>
+        <span class="wm-head-badge is-zero" id="wmHeadBadge">0 题待清</span>
+      </div>
+      <button type="button" class="wm-close-btn" id="wmCloseBtn" aria-label="关闭错题重刷">
+        <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+    <div class="wm-subbar" id="wmSubbar"></div>
+    <div class="wm-body" id="wmBody"></div>
+    <div class="wm-foot" id="wmFoot"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
 
   const STORE_KEY = "neu_c_ch6_8_tutorial_v1";
+  const QUIZ_META_KEY = "neu_c_ch6_8_quiz_meta_v1";
   const LESSON_IDS = ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8", "l9"];
+  const VALID_TARGETS = new Set(["intro", ...LESSON_IDS, "final"]);
+  const VALID_THEMES = new Set(["light", "eye", "dark"]);
+  const VALID_FS = new Set(["sm", "md", "lg"]);
+  const VALID_EX_IDS = new Set([
+    "l1-1", "l1-2", "l2-1", "l2-2", "l3-1", "l3-2",
+    "l4-1", "l4-2", "l5-1", "l5-2", "l6-1", "l6-2",
+    "l7-1", "l7-2", "l8-1"
+  ]);
+  const VALID_CHK_IDS = new Set(["c1", "c2", "c3", "c4", "c5", "c6"]);
+  const QUIZ_ID_RE = /^(?:l[1-9]q[1-3]|f(?:[1-9]|1[0-8]))$/;
+
+  function isPlainObj(v) {
+    return Boolean(v) && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function sanitizeBoolMap(raw, allowedSet) {
+    const out = {};
+    if (!isPlainObj(raw)) return out;
+    allowedSet.forEach(k => {
+      if (hasOwn(raw, k) && raw[k] === true) out[k] = true;
+    });
+    return out;
+  }
+
+  function sanitizeNotesMap(raw) {
+    const out = {};
+    if (!isPlainObj(raw)) return out;
+    LESSON_IDS.forEach(k => {
+      if (hasOwn(raw, k) && typeof raw[k] === "string" && raw[k].length > 0) {
+        out[k] = raw[k].slice(0, 20000);
+      }
+    });
+    return out;
+  }
+
+  function sanitizeRawQuizMap(raw) {
+    const out = {};
+    if (!isPlainObj(raw)) return out;
+    Object.keys(raw).forEach(k => {
+      if (!QUIZ_ID_RE.test(k)) return;
+      const v = raw[k];
+      if (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 10) {
+        out[k] = v;
+      }
+    });
+    return out;
+  }
 
   function loadState() {
+    const fallback = { theme: "light", fs: "md", active: "intro", done: {}, ex: {}, quiz: {}, notes: {}, chk: {} };
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const s = JSON.parse(raw);
+        if (!isPlainObj(s)) return fallback;
+        const theme = (typeof s.theme === "string" && VALID_THEMES.has(s.theme)) ? s.theme : "light";
+        const fs = (typeof s.fs === "string" && VALID_FS.has(s.fs)) ? s.fs : "md";
+        const active = (typeof s.active === "string" && VALID_TARGETS.has(s.active)) ? s.active : "intro";
         return {
-          theme: s.theme || "light",
-          fs: s.fs || "md",
-          active: s.active || "intro",
-          done: s.done || {},
-          ex: s.ex || {},
-          quiz: s.quiz || {},
-          notes: s.notes || {},
-          chk: s.chk || {}
+          theme,
+          fs,
+          active,
+          done: sanitizeBoolMap(s.done, new Set(LESSON_IDS)),
+          ex: sanitizeBoolMap(s.ex, VALID_EX_IDS),
+          quiz: sanitizeRawQuizMap(s.quiz),
+          notes: sanitizeNotesMap(s.notes),
+          chk: sanitizeBoolMap(s.chk, VALID_CHK_IDS)
         };
       }
     } catch (e) {}
-    return { theme: "light", fs: "md", active: "intro", done: {}, ex: {}, quiz: {}, notes: {}, chk: {} };
+    return fallback;
   }
 
   const state = loadState();
-  try { const _st = localStorage.getItem("studyhub_theme_v1"); if (_st === "light" || _st === "eye" || _st === "dark") state.theme = _st; } catch (e) {}
+  try {
+    const _st = localStorage.getItem("studyhub_theme_v1");
+    if (typeof _st === "string" && VALID_THEMES.has(_st)) state.theme = _st;
+  } catch (e) {}
   function saveState() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  const esc = escHtml;
+
+  function calcCoursePct() {
+    let cnt = 0;
+    LESSON_IDS.forEach(id => { if (state.done[id]) cnt++; });
+    return Math.round((cnt / LESSON_IDS.length) * 100);
+  }
+
+  function recordRecent(targetId, sectionLabel) {
+    if (!window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== "function") return;
+    const hashTarget = (targetId === "wrong" || VALID_TARGETS.has(targetId))
+      ? targetId
+      : (VALID_TARGETS.has(state.active) ? state.active : "intro");
+    const art = document.getElementById(hashTarget === "wrong" ? state.active : hashTarget);
+    const defaultTitle = (art && art.dataset && art.dataset.title) ? art.dataset.title : hashTarget;
+    const cleanRef = String(sectionLabel || defaultTitle).replace(/\s+/g, " ").trim().slice(0, 120);
+    try {
+      window.StudyHubSync.recordRecentStudy({
+        materialId: "clang-ch6-8-tutorial",
+        subjectId: "clang",
+        title: "C语言第 6–8 章系统学习教程",
+        sectionRef: cleanRef,
+        href: "./clang/ch6-8-tutorial.html#" + hashTarget,
+        pct: calcCoursePct(),
+        ts: Date.now()
+      });
+    } catch (e) {}
   }
 
   // ---------- Theme & Font Size ----------
@@ -3662,18 +3998,22 @@ void free_list(Node *head) {
   document.getElementById("menuBtn")?.addEventListener("click", openMobileMenu);
   document.getElementById("menuCloseBtn")?.addEventListener("click", closeMobileMenu);
   sidebarBackdrop?.addEventListener("click", closeMobileMenu);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMobileMenu(); });
 
   function goTo(targetId, anchorId, skipScroll) {
+    if (!VALID_TARGETS.has(targetId)) return;
     const art = document.getElementById(targetId);
     if (!art) return;
+    const changed = state.active !== targetId;
     state.active = targetId;
-    saveState();
+    if (changed || !skipScroll) saveState();
     document.querySelectorAll(".lesson").forEach(a => a.classList.toggle("active", a.id === targetId));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
     const mCur = document.getElementById("mobileLessonCurrent");
     if (mCur) mCur.textContent = art.dataset.title || targetId;
     closeMobileMenu();
+    if (!skipScroll) {
+      recordRecent(targetId, art.dataset.title || targetId);
+    }
     if (skipScroll) return;
     if (anchorId) {
       const el = document.getElementById(anchorId);
@@ -4521,7 +4861,187 @@ printf("%d, %d\\n", *pa, *pb);`,
     ]
   };
 
+  // ---------- Quiz Index, Local Wrong-Record Meta & Reconciliation ----------
+  const LETTERS = ["A", "B", "C", "D"];
+  const QUIZ_GROUPS = [...LESSON_IDS, "final"];
+  const ALL_QUIZZES = [];
+  const QUIZ_BY_ID = Object.create(null);
+
+  QUIZ_GROUPS.forEach(group => {
+    const art = document.getElementById(group);
+    const chapterTitle = (art && art.dataset && art.dataset.title) ? art.dataset.title : (group === "final" ? "综合自测（18 题）" : group);
+    const shortChapter = group === "final" ? "综合自测" : ("第 " + group.slice(1) + " 课");
+    const list = QUIZZES[group] || [];
+    list.forEach((q, idx) => {
+      const item = {
+        id: q.id,
+        q,
+        group,
+        indexInGroup: idx,
+        chapterTitle,
+        shortChapter,
+        displayLabel: group === "final" ? ("综合自测 · 第 " + (idx + 1) + " 题") : (shortChapter + " · 小测 " + (idx + 1))
+      };
+      ALL_QUIZZES.push(item);
+      QUIZ_BY_ID[q.id] = item;
+    });
+  });
+
+  function isValidOptIdx(v, q) {
+    return typeof v === "number" && Number.isInteger(v) && v >= 0 && v < q.opts.length;
+  }
+
+  function sanitizeQuizMeta(raw) {
+    const clean = { v: 1, wrong: Object.create(null) };
+    if (!isPlainObj(raw) || !isPlainObj(raw.wrong)) return clean;
+    Object.keys(raw.wrong).forEach(qid => {
+      if (!hasOwn(QUIZ_BY_ID, qid)) return;
+      const item = QUIZ_BY_ID[qid];
+      const rec = raw.wrong[qid];
+      if (!isPlainObj(rec)) return;
+      const rawCnt = Number(rec.count);
+      const count = (Number.isFinite(rawCnt) && rawCnt >= 1) ? Math.min(999, Math.floor(rawCnt)) : 1;
+      const rawTs = Number(rec.lastWrongAt);
+      const lastWrongAt = (Number.isFinite(rawTs) && rawTs > 0) ? Math.floor(rawTs) : 0;
+      const lastPicked = isValidOptIdx(rec.lastPicked, item.q) ? rec.lastPicked : null;
+      clean.wrong[qid] = { count, lastWrongAt, lastPicked };
+    });
+    return clean;
+  }
+
+  function loadQuizMeta() {
+    try {
+      const raw = localStorage.getItem(QUIZ_META_KEY);
+      if (raw) return sanitizeQuizMeta(JSON.parse(raw));
+    } catch (e) {}
+    return { v: 1, wrong: Object.create(null) };
+  }
+
+  const quizMeta = loadQuizMeta();
+
+  function saveQuizMeta() {
+    try {
+      const plainWrong = {};
+      Object.keys(quizMeta.wrong).forEach(qid => {
+        if (!hasOwn(QUIZ_BY_ID, qid)) return;
+        const rec = quizMeta.wrong[qid];
+        if (!isPlainObj(rec)) return;
+        plainWrong[qid] = {
+          count: Math.max(1, Math.min(999, Math.floor(Number(rec.count) || 1))),
+          lastWrongAt: Math.max(0, Math.floor(Number(rec.lastWrongAt) || 0)),
+          lastPicked: isValidOptIdx(rec.lastPicked, QUIZ_BY_ID[qid].q) ? rec.lastPicked : null
+        };
+      });
+      localStorage.setItem(QUIZ_META_KEY, JSON.stringify({ v: 1, wrong: plainWrong }));
+    } catch (e) {}
+  }
+
+  // Strictly validate state.quiz against QUIZ_BY_ID & reconcile wrong set (100% compatible with cloud-sync.js)
+  (function reconcileQuizState() {
+    let metaChanged = false;
+    const cleanQuiz = {};
+    Object.keys(state.quiz || {}).forEach(qid => {
+      if (!hasOwn(QUIZ_BY_ID, qid)) return;
+      const item = QUIZ_BY_ID[qid];
+      const v = state.quiz[qid];
+      if (isValidOptIdx(v, item.q)) cleanQuiz[qid] = v;
+    });
+    state.quiz = cleanQuiz;
+
+    ALL_QUIZZES.forEach(item => {
+      const qid = item.id;
+      const picked = state.quiz[qid];
+      if (picked !== undefined) {
+        if (picked !== item.q.ans) {
+          if (!quizMeta.wrong[qid]) {
+            quizMeta.wrong[qid] = { count: 1, lastWrongAt: 0, lastPicked: picked };
+            metaChanged = true;
+          }
+        } else if (quizMeta.wrong[qid]) {
+          delete quizMeta.wrong[qid];
+          metaChanged = true;
+        }
+      }
+    });
+    if (metaChanged) saveQuizMeta();
+  })();
+
+  function isQuestionWrong(qid) {
+    const item = QUIZ_BY_ID[qid];
+    if (!item) return false;
+    const picked = state.quiz[qid];
+    if (picked !== undefined) return picked !== item.q.ans;
+    return Boolean(quizMeta.wrong[qid]);
+  }
+
+  function getWrongIds(scope) {
+    const mode = scope || "all";
+    return ALL_QUIZZES.filter(item => {
+      if (mode === "lesson" && item.group === "final") return false;
+      if (mode === "final" && item.group !== "final") return false;
+      return isQuestionWrong(item.id);
+    }).map(item => item.id);
+  }
+
+  function recordQuizAnswer(qid, oi) {
+    const item = QUIZ_BY_ID[qid];
+    if (!item || !isValidOptIdx(oi, item.q)) return false;
+    const isRight = oi === item.q.ans;
+    state.quiz[qid] = oi;
+    if (isRight) {
+      delete quizMeta.wrong[qid];
+    } else {
+      const prev = quizMeta.wrong[qid];
+      const nextCnt = Math.min(999, ((prev && Number(prev.count)) || 0) + 1);
+      quizMeta.wrong[qid] = { count: nextCnt, lastWrongAt: Date.now(), lastPicked: oi };
+    }
+    saveState();
+    saveQuizMeta();
+    return isRight;
+  }
+
+  function redoSingleQuestion(qid) {
+    if (!hasOwn(QUIZ_BY_ID, qid)) return;
+    // Clear current inline selection & explanation; keep wrong record intact until answered correctly
+    delete state.quiz[qid];
+    saveState();
+  }
+
   let onlyWrong = false;
+
+  function updateWrongBadges() {
+    const allWrong = getWrongIds("all").length;
+    const finalWrong = getWrongIds("final").length;
+
+    const sideBtn = document.getElementById("openWrongModalSideBtn");
+    const sideCount = document.getElementById("sideWrongCount");
+    const sideSub = document.getElementById("sideWrongSub");
+    if (sideBtn && sideCount && sideSub) {
+      sideBtn.classList.toggle("has-wrong", allWrong > 0);
+      sideCount.classList.toggle("has-wrong", allWrong > 0);
+      sideCount.classList.toggle("is-zero", allWrong === 0);
+      sideCount.textContent = allWrong + " 题";
+      sideSub.textContent = allWrong > 0 ? "防剧透逐题消错 · 点击重刷" : "全部已清零 · 点击查看";
+    }
+
+    const mobileBtn = document.getElementById("openWrongModalMobileBtn");
+    const mobileCount = document.getElementById("mobileWrongCount");
+    if (mobileBtn && mobileCount) {
+      mobileBtn.classList.toggle("has-wrong", allWrong > 0);
+      mobileCount.textContent = String(allWrong);
+    }
+
+    const fqWrongCnt = document.getElementById("fqWrongCnt");
+    const fqWrongBtnNum = document.getElementById("fqWrongBtnNum");
+    if (fqWrongCnt) fqWrongCnt.textContent = String(finalWrong);
+    if (fqWrongBtnNum) fqWrongBtnNum.textContent = String(allWrong);
+
+    document.querySelectorAll(".q-slot-wrong-btn").forEach(btn => {
+      btn.textContent = allWrong > 0 ? ("错题重刷（" + allWrong + " 题）") : "错题重刷（已清零）";
+      btn.classList.toggle("primary", allWrong > 0);
+    });
+  }
+
   function updateFinalBar() {
     const list = QUIZZES.final;
     let done = 0, right = 0;
@@ -4531,51 +5051,139 @@ printf("%d, %d\\n", *pa, *pb);`,
         if (state.quiz[q.id] === q.ans) right++;
       }
     });
-    document.getElementById("fqDone").textContent = done;
-    document.getElementById("fqRight").textContent = right;
-    document.getElementById("fqRate").textContent = done ? Math.round(right / done * 100) + "%" : "—";
-    document.getElementById("finalScoreTag").textContent = right + "/18";
+    const fqDoneEl = document.getElementById("fqDone");
+    const fqRightEl = document.getElementById("fqRight");
+    const fqRateEl = document.getElementById("fqRate");
+    const finalScoreTag = document.getElementById("finalScoreTag");
+    if (fqDoneEl) fqDoneEl.textContent = String(done);
+    if (fqRightEl) fqRightEl.textContent = String(right);
+    if (fqRateEl) fqRateEl.textContent = done ? Math.round(right / done * 100) + "%" : "—";
+    if (finalScoreTag) finalScoreTag.textContent = right + "/18";
+    updateWrongBadges();
   }
 
-  function renderQuizGroup(slot) {
+  function renderQuizGroup(slot, focusQid) {
+    if (!slot) return;
     const group = slot.dataset.group;
     const list = QUIZZES[group] || [];
-    const letters = ["A", "B", "C", "D"];
-    slot.innerHTML = list.map((q, qi) => {
+    let groupDone = 0, groupRight = 0, groupWrong = 0;
+    list.forEach(q => {
+      const p = state.quiz[q.id];
+      if (p !== undefined) {
+        groupDone++;
+        if (p === q.ans) groupRight++;
+        else groupWrong++;
+      } else if (quizMeta.wrong[q.id]) {
+        groupWrong++;
+      }
+    });
+    const allWrongCnt = getWrongIds("all").length;
+
+    let barHtml = "";
+    if (group !== "final") {
+      barHtml = '<div class="q-slot-bar">' +
+        '<div class="q-slot-stats">本课随堂测：已答 <strong>' + groupDone + '</strong> / ' + list.length +
+        ' ｜ 答对 <strong class="ok-num">' + groupRight + '</strong>' +
+        ' ｜ 错题 <strong class="wrong-num">' + groupWrong + '</strong></div>' +
+        '<div class="q-slot-actions">' +
+          '<button type="button" class="ctrl-btn q-slot-wrong-btn ' + (allWrongCnt > 0 ? "primary" : "") + '" data-open-wrong="all" aria-haspopup="dialog" aria-controls="wrongModal">' +
+            (allWrongCnt > 0 ? ("错题重刷（" + allWrongCnt + " 题）") : "错题重刷（已清零）") +
+          '</button>' +
+          (groupDone > 0 ? '<button type="button" class="ctrl-btn q-slot-redo-group" data-redo-group="' + escHtml(group) + '">重做本课 ' + list.length + ' 题</button>' : '') +
+        '</div>' +
+      '</div>';
+    }
+
+    const cardsHtml = list.map((q, qi) => {
       const picked = state.quiz[q.id];
       const answered = picked !== undefined;
       const isRight = answered && picked === q.ans;
-      if (group === "final" && onlyWrong && (!answered || isRight)) return "";
-      const cardCls = answered ? ("answered " + (isRight ? "is-right" : "is-wrong")) : "";
+      const inWrong = isQuestionWrong(q.id);
+      if (group === "final" && onlyWrong && !inWrong) return "";
+      const cardCls = answered
+        ? ("answered " + (isRight ? "is-right" : "is-wrong"))
+        : (inWrong ? "is-redoing" : "");
+      const statusCls = answered ? (isRight ? "st-right" : "st-wrong") : (inWrong ? "st-redo" : "");
+      const statusTxt = answered
+        ? (isRight ? "✓ 已答对" : "✗ 错题 · 已收错题集")
+        : (inWrong ? "↻ 错题重做中（答对后移出）" : "待作答");
       const prefix = group === "final" ? "" : ("小测 " + (qi + 1) + "：");
-      return '<div class="q-card ' + cardCls + '" data-qid="' + q.id + '">' +
-        '<div class="q-stem">' + esc(prefix + q.stem) + (q.code ? '<pre>' + esc(q.code) + '</pre>' : '') + '</div>' +
+      return '<div class="q-card ' + cardCls + '" id="qcard-' + escHtml(q.id) + '" data-qid="' + escHtml(q.id) + '" data-group="' + escHtml(group) + '">' +
+        '<div class="q-card-head">' +
+          '<div class="q-card-meta">' +
+            '<span class="q-id-code">' + escHtml(q.id) + '</span>' +
+            '<span class="q-status-tag ' + statusCls + '">' + escHtml(statusTxt) + '</span>' +
+          '</div>' +
+          (answered ? '<button type="button" class="q-redo-btn" data-redo="' + escHtml(q.id) + '">重做本题</button>' : '') +
+        '</div>' +
+        '<div class="q-stem">' + escHtml(prefix + q.stem) + (q.code ? '<pre>' + escHtml(q.code) + '</pre>' : '') + '</div>' +
         '<div class="q-opts">' + q.opts.map((opt, oi) => {
           let cls = "";
           if (answered) {
             if (oi === q.ans) cls = "correct";
             else if (oi === picked) cls = "wrong";
           }
-          return '<button type="button" class="q-opt ' + cls + '" data-oi="' + oi + '" ' + (answered ? "disabled" : "") + '><strong>' + letters[oi] + '.</strong><span>' + esc(opt) + '</span></button>';
+          return '<button type="button" class="q-opt ' + cls + '" data-oi="' + oi + '" ' + (answered ? "disabled" : "") + '><strong>' + LETTERS[oi] + '.</strong><span>' + escHtml(opt) + '</span></button>';
         }).join("") + '</div>' +
-        '<div class="q-exp"><strong>' + (isRight ? "✓ 回答正确：" : "✗ 正确答案 " + letters[q.ans] + "：") + '</strong>' + esc(q.exp) + '</div>' +
+        '<div class="q-exp"><strong>' + (isRight ? "✓ 回答正确：" : "✗ 正确答案 " + LETTERS[q.ans] + "：") + '</strong>' + escHtml(q.exp) + '</div>' +
         '</div>';
-    }).join("") || '<p style="color:var(--muted);text-align:center;padding:20px;">目前没有错题！</p>';
+    }).join("");
+
+    slot.innerHTML = barHtml + (cardsHtml || '<p style="color:var(--muted);text-align:center;padding:20px;">目前没有错题！</p>');
 
     slot.querySelectorAll(".q-opt").forEach(btn => {
       btn.addEventListener("click", () => {
         const card = btn.closest(".q-card");
-        const qid = card.dataset.qid;
-        if (state.quiz[qid] !== undefined) return;
-        state.quiz[qid] = Number(btn.dataset.oi);
-        saveState();
+        const qid = card && card.dataset.qid;
+        if (!qid || !hasOwn(QUIZ_BY_ID, qid) || state.quiz[qid] !== undefined) return;
+        const oi = Number(btn.dataset.oi);
+        recordQuizAnswer(qid, oi);
         renderQuizGroup(slot);
         if (group === "final") updateFinalBar();
+        else updateWrongBadges();
+        const item = QUIZ_BY_ID[qid];
+        recordRecent(item.group, item.chapterTitle + (group === "final" ? "" : " · 随堂自测"));
       });
     });
+
+    slot.querySelectorAll(".q-redo-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.redo;
+        if (!qid || !hasOwn(QUIZ_BY_ID, qid)) return;
+        redoSingleQuestion(qid);
+        renderQuizGroup(slot, qid);
+        if (group === "final") updateFinalBar();
+        else updateWrongBadges();
+      });
+    });
+
+    slot.querySelectorAll(".q-slot-redo-group").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const grp = btn.dataset.redoGroup;
+        (QUIZZES[grp] || []).forEach(q => { delete state.quiz[q.id]; });
+        saveState();
+        renderQuizGroup(slot);
+        updateWrongBadges();
+      });
+    });
+
+    slot.querySelectorAll("[data-open-wrong]").forEach(btn => {
+      btn.addEventListener("click", () => openWrongModal(btn.dataset.openWrong || "all", btn));
+    });
+
+    if (focusQid) {
+      const targetCard = slot.querySelector('.q-card[data-qid="' + focusQid + '"]');
+      const firstOpt = targetCard && targetCard.querySelector(".q-opt:not([disabled])");
+      if (firstOpt) firstOpt.focus();
+    }
   }
 
-  document.querySelectorAll(".quiz-slot").forEach(renderQuizGroup);
+  function renderSlotByGroup(group) {
+    const slot = document.querySelector('.quiz-slot[data-group="' + group + '"]');
+    if (slot) renderQuizGroup(slot);
+  }
+
+  document.querySelectorAll(".quiz-slot").forEach(slot => renderQuizGroup(slot));
   updateFinalBar();
 
   const finalSlot = document.querySelector('.quiz-slot[data-group="final"]');
@@ -4587,13 +5195,426 @@ printf("%d, %d\\n", *pa, *pb);`,
     renderQuizGroup(finalSlot);
   });
   document.getElementById("fqResetBtn").addEventListener("click", () => {
-    QUIZZES.final.forEach(q => { delete state.quiz[q.id]; });
+    QUIZZES.final.forEach(q => {
+      delete state.quiz[q.id];
+      delete quizMeta.wrong[q.id];
+    });
     onlyWrong = false;
     fqWrongBtn.classList.remove("primary");
     fqWrongBtn.textContent = "只看错题";
     saveState();
+    saveQuizMeta();
     renderQuizGroup(finalSlot);
     updateFinalBar();
+  });
+
+  // ---------- Wrong-Question Review Modal (Anti-Spoiler Practice Loop) ----------
+  const wmBackdrop = document.getElementById("wrongModalBackdrop");
+  const wmDialog = document.getElementById("wrongModal");
+  const wmHeadBadge = document.getElementById("wmHeadBadge");
+  const wmSubbar = document.getElementById("wmSubbar");
+  const wmBody = document.getElementById("wmBody");
+  const wmFoot = document.getElementById("wmFoot");
+  const wmCloseBtn = document.getElementById("wmCloseBtn");
+
+  const wm = {
+    open: false,
+    scope: "all",
+    queue: [],
+    index: 0,
+    answered: false,
+    picked: null,
+    lastResult: null,
+    sessionCleared: 0,
+    sessionTried: 0,
+    showClearedSummary: false,
+    triggerEl: null
+  };
+
+  function getFocusableInModal() {
+    if (!wmDialog) return [];
+    return Array.from(wmDialog.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null);
+  }
+
+  function closeWrongModal(skipFocusRestore) {
+    if (!wm.open) return;
+    wm.open = false;
+    if (wmBackdrop) wmBackdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (!skipFocusRestore) {
+      let target = wm.triggerEl;
+      if (target && target.id === "openWrongModalSideBtn" && window.innerWidth <= 960) {
+        target = document.getElementById("openWrongModalMobileBtn") || document.getElementById("menuBtn");
+      }
+      if (target && document.contains(target) && typeof target.focus === "function") {
+        target.focus();
+      }
+    }
+    wm.triggerEl = null;
+  }
+
+  function jumpToQuestion(qid) {
+    const item = QUIZ_BY_ID[qid];
+    if (!item) return;
+    closeWrongModal(true);
+    if (item.group === "final" && onlyWrong && !isQuestionWrong(qid)) {
+      onlyWrong = false;
+      fqWrongBtn.classList.remove("primary");
+      fqWrongBtn.textContent = "只看错题";
+      renderQuizGroup(finalSlot);
+    }
+    goTo(item.group, null, true);
+    recordRecent(item.group, item.chapterTitle + (item.group === "final" ? "" : " · 随堂自测"));
+    requestAnimationFrame(() => {
+      const card = document.getElementById("qcard-" + qid);
+      if (!card) return;
+      const topbarH = document.querySelector(".topbar")?.offsetHeight || 64;
+      const y = Math.max(0, card.getBoundingClientRect().top + window.scrollY - topbarH - 16);
+      window.scrollTo({ top: y, behavior: "smooth" });
+      card.classList.remove("q-card-flash");
+      void card.offsetWidth;
+      card.classList.add("q-card-flash");
+      card.setAttribute("tabindex", "-1");
+      card.focus({ preventScroll: true });
+      setTimeout(() => { card.classList.remove("q-card-flash"); }, 1800);
+    });
+  }
+
+  function switchWmScope(nextScope) {
+    const valid = (nextScope === "lesson" || nextScope === "final") ? nextScope : "all";
+    wm.scope = valid;
+    wm.queue = getWrongIds(valid);
+    wm.index = 0;
+    wm.answered = false;
+    wm.picked = null;
+    wm.lastResult = null;
+    wm.showClearedSummary = false;
+    renderWrongModal();
+  }
+
+  function renderWrongModal() {
+    if (!wm.open || !wmBody || !wmFoot || !wmSubbar) return;
+    const allWrongCnt = getWrongIds("all").length;
+    const lessonWrongCnt = getWrongIds("lesson").length;
+    const finalWrongCnt = getWrongIds("final").length;
+    const scopeRemaining = getWrongIds(wm.scope).length;
+
+    if (wmHeadBadge) {
+      wmHeadBadge.classList.toggle("is-zero", allWrongCnt === 0);
+      wmHeadBadge.textContent = allWrongCnt > 0 ? (allWrongCnt + " 题待清") : "全部已清零";
+    }
+
+    wmSubbar.innerHTML =
+      '<div class="wm-scopes" role="group" aria-label="错题筛选范围">' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "all" ? "active" : "") + '" data-wm-scope="all">全部错题 (' + allWrongCnt + ')</button>' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "lesson" ? "active" : "") + '" data-wm-scope="lesson">随堂自测 (' + lessonWrongCnt + ')</button>' +
+        '<button type="button" class="wm-scope-btn ' + (wm.scope === "final" ? "active" : "") + '" data-wm-scope="final">综合自测 (' + finalWrongCnt + ')</button>' +
+      '</div>' +
+      '<div class="wm-session-stat">本轮已清 <strong>' + wm.sessionCleared + '</strong> 题 ｜ 全站剩余 <strong>' + allWrongCnt + '</strong> 题</div>';
+
+    wmSubbar.querySelectorAll("[data-wm-scope]").forEach(btn => {
+      btn.addEventListener("click", () => switchWmScope(btn.dataset.wmScope));
+    });
+
+    const hasActiveCard = !wm.showClearedSummary && wm.queue.length > 0 && wm.index >= 0 && wm.index < wm.queue.length;
+    if (!hasActiveCard) {
+      const answeredTotal = Object.keys(state.quiz).length;
+      let rightTotal = 0;
+      ALL_QUIZZES.forEach(it => { if (state.quiz[it.id] === it.q.ans) rightTotal++; });
+      const justCleared = wm.sessionCleared > 0 && scopeRemaining === 0;
+      const scopeLabel = wm.scope === "lesson" ? "各课随堂自测" : (wm.scope === "final" ? "综合自测" : "全教程 45 道选择题");
+      wmBody.innerHTML =
+        '<div class="wm-empty ' + (justCleared ? "is-cleared" : "") + '" data-wm-state="cleared">' +
+          '<div class="wm-empty-kicker">' + (justCleared ? "ALL CLEARED · 错题已清零" : "ZERO ERRORS · 全部已清零") + '</div>' +
+          '<h3>' + (justCleared ? ("太棒了！" + escHtml(scopeLabel) + "错题已全部清零") : ("当前「" + escHtml(scopeLabel) + "」没有待重刷错题")) + '</h3>' +
+          '<p>' + (justCleared
+            ? ("本轮共攻克 <strong>" + wm.sessionCleared + "</strong> 道错题，当前全站已答 <strong>" + answeredTotal + " / 45</strong> 题、答对 <strong>" + rightTotal + "</strong> 题，剩余错题 <strong>" + allWrongCnt + "</strong> 题。")
+            : ("当前全站已作答 <strong>" + answeredTotal + " / 45</strong> 题，答对 <strong>" + rightTotal + "</strong> 题，待清错题 <strong>" + allWrongCnt + "</strong> 题。做错的题目会自动收入此处供防剧透重刷。")) +
+          '</p>' +
+          '<div class="wm-empty-actions">' +
+            (allWrongCnt > 0 && wm.scope !== "all"
+              ? '<button type="button" class="ctrl-btn primary" data-wm-act="to-all">查看全部剩余错题（' + allWrongCnt + ' 题）</button>'
+              : '<button type="button" class="ctrl-btn" data-wm-act="go-final">前往综合自测（18 题）</button>') +
+            '<button type="button" class="ctrl-btn primary" data-wm-act="close">完成并返回学习</button>' +
+          '</div>' +
+        '</div>';
+      wmFoot.innerHTML =
+        '<div class="wm-foot-left"><span style="font-size:12.5px;color:var(--muted);">按 Esc 可随时关闭弹窗</span></div>' +
+        '<div class="wm-foot-right"><button type="button" class="ctrl-btn" data-wm-act="close">关闭</button></div>';
+
+      wmBody.querySelectorAll("[data-wm-act]").forEach(bindWmAction);
+      wmFoot.querySelectorAll("[data-wm-act]").forEach(bindWmAction);
+      return;
+    }
+
+    const qid = wm.queue[wm.index];
+    const item = QUIZ_BY_ID[qid];
+    const q = item.q;
+    const wrongInfo = quizMeta.wrong[qid];
+    const wrongTimes = (wrongInfo && wrongInfo.count) ? wrongInfo.count : (wm.lastResult === "right" ? 0 : 1);
+
+    let feedbackHtml = "";
+    if (wm.answered) {
+      const isRight = wm.lastResult === "right";
+      feedbackHtml =
+        '<div class="wm-feedback ' + (isRight ? "is-right" : "is-wrong") + '">' +
+          '<div class="wm-feedback-hd">' +
+            (isRight
+              ? "✓ 回答正确！该题已自动移出错题集。"
+              : ("✗ 回答错误（正确答案 " + LETTERS[q.ans] + "），该题已保留在错题集中。")) +
+          '</div>' +
+          '<div><strong>解析：</strong>' + escHtml(q.exp) + '</div>' +
+          (isRight && scopeRemaining === 0
+            ? '<div class="wm-cleared-note" data-wm-cleared-banner="1">✓ 当前范围错题已全部清零！点击下方「完成复盘」查看清零状态。</div>'
+            : '') +
+        '</div>';
+    } else {
+      feedbackHtml = '<div class="wm-spoiler-tip">防剧透模式已开启：答案、解析与历史错误选项均已隐藏，请独立作答。</div>';
+    }
+
+    wmBody.innerHTML =
+      '<div class="wm-meta-row">' +
+        '<div class="wm-meta-tags">' +
+          '<span class="badge b-core">第 ' + (wm.index + 1) + ' / ' + wm.queue.length + ' 题</span>' +
+          '<span class="badge b-muted">' + escHtml(item.displayLabel) + '</span>' +
+          '<span class="q-id-code">' + escHtml(qid) + '</span>' +
+          (wrongTimes > 0 ? '<span class="badge b-danger">曾错 ' + wrongTimes + ' 次</span>' : '<span class="badge b-ok">已移出错题集</span>') +
+        '</div>' +
+        '<button type="button" class="wm-jump-btn" id="wmJumpBtn" data-jump-qid="' + escHtml(qid) + '">跳转到原题章节 ↗</button>' +
+      '</div>' +
+      '<div class="wm-stem">' + escHtml(q.stem) + (q.code ? '<pre>' + escHtml(q.code) + '</pre>' : '') + '</div>' +
+      '<div class="wm-opts">' + q.opts.map((opt, oi) => {
+        let cls = "";
+        if (wm.answered) {
+          if (oi === q.ans) cls = "correct";
+          else if (oi === wm.picked) cls = "wrong";
+        }
+        return '<button type="button" class="q-opt ' + cls + '" data-wm-oi="' + oi + '" ' + (wm.answered ? "disabled" : "") + '><strong>' + LETTERS[oi] + '.</strong><span>' + escHtml(opt) + '</span></button>';
+      }).join("") + '</div>' +
+      feedbackHtml;
+
+    const isLastInQueue = wm.index >= wm.queue.length - 1;
+    let nextBtnHtml = "";
+    if (wm.answered && scopeRemaining === 0) {
+      nextBtnHtml = '<button type="button" class="ctrl-btn primary" data-wm-act="finish">完成复盘（已清零）</button>';
+    } else if (!isLastInQueue) {
+      nextBtnHtml = '<button type="button" class="ctrl-btn ' + (wm.answered ? "primary" : "") + '" data-wm-act="next">下一题 →</button>';
+    } else if (scopeRemaining > 0) {
+      nextBtnHtml = '<button type="button" class="ctrl-btn primary" data-wm-act="next-round">再来一轮剩余错题（' + scopeRemaining + ' 题）</button>';
+    } else {
+      nextBtnHtml = '<button type="button" class="ctrl-btn primary" data-wm-act="finish">完成复盘</button>';
+    }
+
+    wmFoot.innerHTML =
+      '<div class="wm-foot-left">' +
+        '<button type="button" class="ctrl-btn" data-wm-act="prev" ' + (wm.index <= 0 ? "disabled" : "") + '>← 上一题</button>' +
+        (wm.answered && wm.lastResult === "wrong"
+          ? '<button type="button" class="ctrl-btn" data-wm-act="retry">立即再试本题</button>'
+          : '') +
+      '</div>' +
+      '<div class="wm-foot-right">' +
+        nextBtnHtml +
+      '</div>';
+
+    const jumpBtn = wmBody.querySelector("#wmJumpBtn");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => jumpToQuestion(jumpBtn.dataset.jumpQid));
+    }
+
+    wmBody.querySelectorAll("[data-wm-oi]").forEach(btn => {
+      btn.addEventListener("click", () => handleWmPick(Number(btn.dataset.wmOi)));
+    });
+    wmFoot.querySelectorAll("[data-wm-act]").forEach(bindWmAction);
+  }
+
+  function bindWmAction(btn) {
+    btn.addEventListener("click", () => {
+      const act = btn.dataset.wmAct;
+      if (act === "close") {
+        closeWrongModal();
+      } else if (act === "to-all") {
+        switchWmScope("all");
+      } else if (act === "go-final") {
+        closeWrongModal(true);
+        goTo("final");
+      } else if (act === "prev") {
+        if (wm.index > 0) {
+          wm.index--;
+          wm.answered = false;
+          wm.picked = null;
+          wm.lastResult = null;
+          renderWrongModal();
+        }
+      } else if (act === "next") {
+        if (wm.index < wm.queue.length - 1) {
+          wm.index++;
+          wm.answered = false;
+          wm.picked = null;
+          wm.lastResult = null;
+          renderWrongModal();
+        }
+      } else if (act === "retry") {
+        wm.answered = false;
+        wm.picked = null;
+        wm.lastResult = null;
+        renderWrongModal();
+      } else if (act === "next-round") {
+        wm.queue = getWrongIds(wm.scope);
+        wm.index = 0;
+        wm.answered = false;
+        wm.picked = null;
+        wm.lastResult = null;
+        wm.showClearedSummary = wm.queue.length === 0;
+        renderWrongModal();
+      } else if (act === "finish") {
+        wm.showClearedSummary = true;
+        renderWrongModal();
+      }
+    });
+  }
+
+  function handleWmPick(oi) {
+    if (!wm.open || wm.answered) return;
+    const qid = wm.queue[wm.index];
+    const item = QUIZ_BY_ID[qid];
+    if (!item || !isValidOptIdx(oi, item.q)) return;
+
+    const isRight = recordQuizAnswer(qid, oi);
+    wm.answered = true;
+    wm.picked = oi;
+    wm.lastResult = isRight ? "right" : "wrong";
+    wm.sessionTried++;
+    if (isRight) wm.sessionCleared++;
+
+    renderSlotByGroup(item.group);
+    if (item.group === "final") updateFinalBar();
+    else updateWrongBadges();
+    recordRecent(item.group, item.chapterTitle + " · 错题重刷");
+    renderWrongModal();
+  }
+
+  function openWrongModal(scope, triggerEl) {
+    wm.triggerEl = triggerEl || document.activeElement;
+    let initScope = (scope === "lesson" || scope === "final") ? scope : "all";
+    if (initScope !== "all" && getWrongIds(initScope).length === 0 && getWrongIds("all").length > 0) {
+      initScope = "all";
+    }
+    wm.scope = initScope;
+    wm.queue = getWrongIds(initScope);
+    wm.index = 0;
+    wm.answered = false;
+    wm.picked = null;
+    wm.lastResult = null;
+    wm.sessionCleared = 0;
+    wm.sessionTried = 0;
+    wm.showClearedSummary = false;
+    wm.open = true;
+
+    closeMobileMenu();
+    if (wmBackdrop) wmBackdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    renderWrongModal();
+
+    const allWrongCnt = getWrongIds("all").length;
+    recordRecent(allWrongCnt > 0 ? "wrong" : state.active, allWrongCnt > 0 ? ("错题重刷（" + allWrongCnt + " 题）") : "错题重刷（全部已清零）");
+
+    requestAnimationFrame(() => {
+      const firstBtn = wmBody && wmBody.querySelector(".q-opt:not([disabled])");
+      if (firstBtn) firstBtn.focus();
+      else if (wmCloseBtn) wmCloseBtn.focus();
+      else if (wmDialog) wmDialog.focus();
+    });
+  }
+
+  document.getElementById("openWrongModalSideBtn")?.addEventListener("click", function () {
+    openWrongModal("all", this);
+  });
+  document.getElementById("openWrongModalMobileBtn")?.addEventListener("click", function () {
+    openWrongModal("all", this);
+  });
+  document.getElementById("fqReviewWrongBtn")?.addEventListener("click", function () {
+    openWrongModal("final", this);
+  });
+  wmCloseBtn?.addEventListener("click", () => closeWrongModal());
+  wmBackdrop?.addEventListener("click", e => {
+    if (e.target === wmBackdrop) closeWrongModal();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (wm.open) {
+        e.preventDefault();
+        closeWrongModal();
+        return;
+      }
+      closeMobileMenu();
+      return;
+    }
+    if (wm.open && e.key === "Tab") {
+      const focusables = getFocusableInModal();
+      if (!focusables.length) {
+        e.preventDefault();
+        if (wmDialog) wmDialog.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !wmDialog.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !wmDialog.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
+
+  // ---------- Safe Hash Routing & Initial Recent-Study Hook ----------
+  function applyHashRoute(isInitial) {
+    const rawHash = String(location.hash || "").replace(/^#/, "").trim();
+    if (!rawHash) return false;
+    if (rawHash === "wrong") {
+      openWrongModal("all", document.getElementById("openWrongModalSideBtn"));
+      return true;
+    }
+    const parts = rawHash.split("&");
+    let mainPart = "";
+    let secPart = "";
+    try { mainPart = decodeURIComponent(parts[0] || ""); } catch (e) { mainPart = parts[0] || ""; }
+    for (let i = 1; i < parts.length; i++) {
+      if (parts[i].startsWith("sec=")) {
+        try { secPart = decodeURIComponent(parts[i].slice(4)); } catch (e) { secPart = parts[i].slice(4); }
+      }
+    }
+    if (VALID_TARGETS.has(mainPart)) {
+      const safeAnchor = (secPart && /^[a-z0-9_-]+$/i.test(secPart) && document.getElementById(secPart)) ? secPart : null;
+      goTo(mainPart, safeAnchor, isInitial && !safeAnchor);
+      return true;
+    }
+    const secMatch = mainPart.match(/^(intro|l[1-9]|final)-s\d+$/);
+    if (secMatch && document.getElementById(mainPart)) {
+      goTo(secMatch[1], mainPart, false);
+      return true;
+    }
+    return false;
+  }
+
+  window.addEventListener("hashchange", () => applyHashRoute(false));
+  applyHashRoute(true);
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      if (!wm.open) {
+        const curArt = document.getElementById(state.active);
+        recordRecent(state.active, (curArt && curArt.dataset.title) || state.active);
+      }
+    }, 30);
   });
 
   // ---------- Local C99 IDE for all 15 coding exercises ----------
