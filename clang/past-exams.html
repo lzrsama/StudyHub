@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317181a' d='M0 0h48v48H0z'/%3E%3Cpath transform='translate(2 6)' fill='%23ffdb00' d='M0 33 18 2h9L9 33zm14 0L30 5l14 25H34l-4-8-6.5 11z'/%3E%3C/svg%3E" />
 <title>C语言期末历年真题汇编 · 105题精排精解 · StudyHub</title>
 <style>
 /* ==========================================================================
@@ -155,6 +156,41 @@
     transition: background .15s ease;
   }
   .home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+  .sh-crumb {
+    display: inline-flex; align-items: center; gap: 0;
+    min-width: 0; max-width: 100%; flex-shrink: 0; flex-wrap: wrap; row-gap: 6px;
+  }
+  .sh-crumb .home-back { order: 1; }
+  .sh-crumb-sep {
+    order: 2; padding: 0 7px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: #8f959d; user-select: none; flex-shrink: 0;
+  }
+  .sh-crumb-sub {
+    order: 3; display: inline-flex; align-items: center;
+    min-height: 36px; height: 36px; padding: 0 11px;
+    background: #232529; border: 1px solid #383b42;
+    color: #f3f1ea; text-decoration: none;
+    font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .sh-crumb-sub:hover, .sh-crumb-sub:focus-visible {
+    background: #2f3238; border-color: var(--signal); color: var(--signal);
+  }
+  .sh-crumb > .sh-sync-chip { order: 10; margin-left: 10px; }
+
+  .scene-ribbon .scene-bg-pic { display: contents; }
+
+  @keyframes shDeeplinkPulse {
+    0% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 6px rgba(255, 219, 0, 0.34); background-color: rgba(255, 219, 0, 0.14); }
+    45% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 10px rgba(255, 219, 0, 0.12); background-color: rgba(255, 219, 0, 0.06); }
+    100% { box-shadow: 0 0 0 1px rgba(255, 219, 0, 0), 0 0 0 12px rgba(255, 219, 0, 0); }
+  }
+  .sh-deeplink-hit {
+    position: relative; outline: 2px solid var(--signal); outline-offset: -2px;
+    animation: shDeeplinkPulse 2s ease-out forwards;
+  }
 
   .topbar .sh-sync-chip {
     height: 34px; padding: 0 10px; border-radius: 0 !important;
@@ -835,6 +871,9 @@
     .prog-bar { display: none; }
     .brand { font-size: 14px; }
     .home-back { padding: 0 9px; font-size: 12px; }
+    .sh-crumb-sep { padding: 0 5px; }
+    .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
+    .sh-crumb > .sh-sync-chip { margin-left: 6px; }
     .eval-label { display: none; }
     .stage-tools-badge { display: none; }
     .tool-btn { font-size: 11.4px; padding: 4px 7px; }
@@ -1179,7 +1218,11 @@
 </svg>
 
 <header class="topbar">
-  <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+  <nav class="sh-crumb" aria-label="页面路径">
+    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+    <span class="sh-crumb-sep" aria-hidden="true">/</span>
+    <a class="sh-crumb-sub" href="../index.html#subject/clang" title="返回 C 语言学科资料列表">C 语言</a>
+  </nav>
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span>C语言真题汇编</span>
@@ -1206,7 +1249,10 @@
 </header>
 
 <section class="scene-ribbon" aria-label="题库头图">
-  <img class="scene-bg" src="../shared/scenes/ember-city.webp" alt="" width="2172" height="724" decoding="async" />
+  <picture class="scene-bg-pic">
+    <source media="(max-width: 768px)" srcset="../shared/scenes/ember-city-m.webp" type="image/webp" />
+    <img class="scene-bg" src="../shared/scenes/ember-city.webp" alt="" width="2172" height="724" decoding="async" />
+  </picture>
   <div class="scene-ribbon-inner">
     <div>
       <div class="scene-kicker">C LANGUAGE EXAMS · 02</div>
@@ -1603,6 +1649,76 @@ function getActiveFilterLabels() {
   return tags;
 }
 
+let initialDeepLinkId = '';
+
+function resolveQuestionIdFromRaw(raw) {
+  let clean = String(raw || '').replace(/^#/, '').trim();
+  if (!clean) return '';
+  try { clean = decodeURIComponent(clean).trim(); } catch (e) {}
+  if (clean.includes('=')) {
+    try {
+      const p = new URLSearchParams(clean);
+      const qv = String(p.get('q') || '').trim();
+      if (qv) clean = qv;
+    } catch (e) {}
+  }
+  if (!/^[A-Za-z0-9_-]{1,24}$/.test(clean)) return '';
+  if (QUESTION_INDEX.has(clean)) return clean;
+  const upper = clean.toUpperCase();
+  if (QUESTION_INDEX.has(upper)) return upper;
+  return '';
+}
+
+function highlightDeepLinkStage() {
+  const stage = document.getElementById('problemStage');
+  if (!stage) return;
+  const card = stage.querySelector('.paper-card') || stage;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+  const y = Math.max(0, card.getBoundingClientRect().top + window.scrollY - topbarH - 18);
+  window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  document.querySelectorAll('.sh-deeplink-hit').forEach(node => node.classList.remove('sh-deeplink-hit'));
+  card.classList.remove('sh-deeplink-hit');
+  void card.offsetWidth;
+  card.classList.add('sh-deeplink-hit');
+  clearTimeout(card._shDlTimer);
+  card._shDlTimer = setTimeout(() => card.classList.remove('sh-deeplink-hit'), 2100);
+  const activeItem = document.querySelector('#problemList .pitem.active');
+  if (activeItem && typeof activeItem.scrollIntoView === 'function') {
+    try { activeItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+}
+
+function navigateToDeepLinkQuestion(qid, opts) {
+  const o = opts && typeof opts === 'object' ? opts : {};
+  if (!qid || !QUESTION_INDEX.has(qid)) return false;
+  if (state.mode !== 'practice') switchMode('practice');
+  state.activeId = qid;
+  const currentList = getFilteredList();
+  if (hasActiveFilters() && !currentList.some(q => q.id === qid)) {
+    state.search = '';
+    state.vol = 'all';
+    state.slot = 'all';
+    state.topic = 'all';
+    state.onlyReview = false;
+    state.onlyCore = false;
+    state.onlyUndone = false;
+    state.onlyErrata = false;
+    syncFilterControlsUI();
+  }
+  const finalList = getFilteredList();
+  updateFilterMeta(finalList);
+  renderSidebar(finalList);
+  renderStage(finalList);
+  saveState();
+  const qObj = QUESTIONS.find(x => x.id === qid);
+  if (qObj) recordStudyProgress(qObj);
+  if (!o.skipHighlight) {
+    requestAnimationFrame(() => highlightDeepLinkStage());
+  }
+  return true;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
@@ -1624,16 +1740,19 @@ function loadState() {
     if (sharedTheme === 'light' || sharedTheme === 'eye' || sharedTheme === 'dark') state.theme = sharedTheme;
   } catch (e) {}
 
-  // Optional deep link support (#E05 / ?filter=review|flagged|hard)
+  // Optional deep link support (#E05 / #B35 / #q=B35 / ?q=B35 / ?filter=review|flagged|hard)
   try {
-    const hashId = decodeURIComponent(String(window.location.hash || '').replace(/^#/, '')).trim();
-    if (hashId && QUESTION_INDEX.has(hashId)) {
-      state.activeId = hashId;
-    }
     const params = new URLSearchParams(window.location.search || '');
-    const flt = String(params.get('filter') || '').toLowerCase();
+    const flt = String(params.get('filter') || '').trim().toLowerCase();
     if (flt === 'review' || flt === 'flagged' || flt === 'hard') {
       state.onlyReview = true;
+    }
+    const qFromHash = resolveQuestionIdFromRaw(window.location.hash || '');
+    const qFromSearch = resolveQuestionIdFromRaw(params.get('q') || '');
+    const targetId = qFromHash || qFromSearch;
+    if (targetId) {
+      state.activeId = targetId;
+      initialDeepLinkId = targetId;
     }
   } catch (e) {}
 }
@@ -2649,7 +2768,11 @@ function init() {
   document.body.setAttribute('data-sh-quiz-active', '1');
   syncFilterControlsUI();
   updateProgress();
-  applyFilterChange();
+  if (initialDeepLinkId) {
+    navigateToDeepLinkQuestion(initialDeepLinkId);
+  } else {
+    applyFilterChange();
+  }
   updateOverviewPrintControls();
 
   // Top mode tabs
@@ -2720,18 +2843,24 @@ function init() {
   });
   document.getElementById('btnSidebarReset')?.addEventListener('click', resetAllFilters);
 
-  // Hash navigation support
+  // Hash navigation support (#E01 / #B35 / #q=B35 / #filter=review)
   window.addEventListener('hashchange', () => {
     try {
-      const hashId = decodeURIComponent(String(window.location.hash || '').replace(/^#/, '')).trim();
-      if (hashId && QUESTION_INDEX.has(hashId) && hashId !== state.activeId) {
-        switchMode('practice');
-        if (hasActiveFilters() && !getFilteredList().some(q => q.id === hashId)) {
-          state.activeId = hashId;
-          resetAllFilters();
-          recordStudyProgress(QUESTIONS.find(x => x.id === hashId));
-        } else {
-          goQuestion(hashId);
+      const rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) return;
+      const hashId = resolveQuestionIdFromRaw(rawHash);
+      if (hashId) {
+        navigateToDeepLinkQuestion(hashId);
+        return;
+      }
+      if (rawHash.includes('=')) {
+        const hp = new URLSearchParams(rawHash);
+        const hflt = String(hp.get('filter') || '').trim().toLowerCase();
+        if (hflt === 'review' || hflt === 'flagged' || hflt === 'hard') {
+          switchMode('practice');
+          state.onlyReview = true;
+          syncFilterControlsUI();
+          applyFilterChange();
         }
       }
     } catch (e) {}

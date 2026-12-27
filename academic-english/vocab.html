@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317181a' d='M0 0h48v48H0z'/%3E%3Cpath transform='translate(2 6)' fill='%23ffdb00' d='M0 33 18 2h9L9 33zm14 0L30 5l14 25H34l-4-8-6.5 11z'/%3E%3C/svg%3E" />
 <title>新时代大学生学术英语 · 高效复习工作台</title>
 <style>
   :root {
@@ -129,6 +130,51 @@
   .home-back svg { width: 15px; height: 15px; flex-shrink: 0; }
   .home-back:hover { filter: brightness(.93); color: var(--ink); }
   .home-back:active { transform: translateY(1px); }
+
+  .sh-crumb {
+    display: inline-flex; align-items: center; gap: 0;
+    min-width: 0; max-width: 100%; flex-shrink: 0; flex-wrap: wrap; row-gap: 6px;
+  }
+  .sh-crumb .home-back { order: 1; }
+  .sh-crumb-sep {
+    order: 2; padding: 0 7px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: #8f959d; user-select: none; flex-shrink: 0;
+  }
+  .sh-crumb-sub {
+    order: 3; display: inline-flex; align-items: center;
+    min-height: 36px; height: 36px; padding: 0 11px;
+    background: #212327; border: 1px solid #34373c;
+    color: #f3f1ea; text-decoration: none;
+    font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    transition: background .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .sh-crumb-sub:hover, .sh-crumb-sub:focus-visible {
+    background: #2d3036; border-color: var(--yellow); color: var(--yellow);
+  }
+  .sh-crumb > .sh-sync-chip { order: 10; margin-left: 8px; }
+
+  .scene-ribbon .scene-bg-pic { display: contents; }
+
+  @keyframes shDeeplinkPulse {
+    0% { box-shadow: inset 0 0 0 2px var(--yellow), 0 0 0 4px rgba(255, 219, 0, 0.34); background-color: rgba(255, 219, 0, 0.18); }
+    45% { box-shadow: inset 0 0 0 2px var(--yellow), 0 0 0 8px rgba(255, 219, 0, 0.14); background-color: rgba(255, 219, 0, 0.10); }
+    100% { box-shadow: inset 0 0 0 1px rgba(255, 219, 0, 0), 0 0 0 10px rgba(255, 219, 0, 0); }
+  }
+  .sh-deeplink-hit {
+    position: relative; outline: 2px solid var(--yellow); outline-offset: -2px;
+    animation: shDeeplinkPulse 2s ease-out forwards;
+  }
+  .vtable tr.sh-deeplink-hit > td {
+    background-color: rgba(255, 219, 0, 0.18);
+    box-shadow: inset 0 2px 0 var(--yellow), inset 0 -2px 0 var(--yellow);
+  }
+  [data-theme="dark"] .vtable tr.sh-deeplink-hit > td {
+    background-color: rgba(255, 219, 0, 0.14);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sh-deeplink-hit { animation: none; }
+  }
 
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .brand-mark {
@@ -606,6 +652,9 @@
     .container { padding: 10px 10px 110px; }
     .topbar-inner { padding: 7px 10px; gap: 6px; }
     .home-back { min-height: 36px; height: 36px; padding: 0 10px; font-size: 12px; }
+    .sh-crumb-sep { padding: 0 5px; }
+    .sh-crumb-sub { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; }
+    .sh-crumb > .sh-sync-chip { margin-left: 6px; }
     .brand-sub { display: none; }
     .brand h1 { font-size: 13px; }
     .top-actions { gap: 3px; }
@@ -639,7 +688,11 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>首页</a>
+    <nav class="sh-crumb" aria-label="页面路径">
+      <a class="home-back" href="../index.html" title="返回复习资料总站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>首页</a>
+      <span class="sh-crumb-sep" aria-hidden="true">/</span>
+      <a class="sh-crumb-sub" href="../index.html#subject/academic-english" title="返回学术英语学科资料列表">学术英语</a>
+    </nav>
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"></div>
       <div>
@@ -678,7 +731,10 @@
 </header>
 
 <section class="scene-ribbon" aria-label="学术英语词库概览">
-  <img class="scene-bg" src="../shared/scenes/rain-garden.webp" alt="" width="2172" height="724" decoding="async" />
+  <picture class="scene-bg-pic">
+    <source media="(max-width: 768px)" srcset="../shared/scenes/rain-garden-m.webp" type="image/webp" />
+    <img class="scene-bg" src="../shared/scenes/rain-garden.webp" alt="" width="2172" height="724" decoding="async" />
+  </picture>
   <div class="scene-ribbon-inner">
     <div class="scene-ribbon-body">
       <div class="scene-eyebrow">ACADEMIC ENGLISH · 904 LEXICON</div>
@@ -3113,14 +3169,110 @@
     }
   });
 
+  // Unified hash deep-links (#browse, #triage, #flash, #quiz, #spell, #exam, #dash, #word=<word>, #unit=<1-8>)
+  function safeDecodeHash(s) {
+    try { return decodeURIComponent(String(s || '')).trim(); } catch (_) { return String(s || '').trim(); }
+  }
+
+  function findWordEntryByDeepLink(rawWord) {
+    const clean = String(rawWord || '').trim();
+    if (!clean || clean.length > 120 || /[\x00-\x1f]/.test(clean)) return null;
+    const low = clean.toLowerCase();
+    const norm = low.replace(/\s+/g, ' ');
+    let hit = ALL_ITEMS.find(it => it.w.trim().toLowerCase() === low);
+    if (!hit) hit = ALL_ITEMS.find(it => it.key.toLowerCase() === low);
+    if (!hit) hit = ALL_ITEMS.find(it => it.w.trim().replace(/\s+/g, ' ').toLowerCase() === norm);
+    return hit || null;
+  }
+
+  function scrollAndHighlightVocabRow(rowEl) {
+    if (!rowEl || !(rowEl instanceof Element)) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+    const y = Math.max(0, rowEl.getBoundingClientRect().top + window.scrollY - topbarH - 22);
+    window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    document.querySelectorAll('.sh-deeplink-hit').forEach(node => node.classList.remove('sh-deeplink-hit'));
+    rowEl.classList.remove('sh-deeplink-hit');
+    void rowEl.offsetWidth;
+    rowEl.classList.add('sh-deeplink-hit');
+    clearTimeout(rowEl._shDlTimer);
+    rowEl._shDlTimer = setTimeout(() => rowEl.classList.remove('sh-deeplink-hit'), 2100);
+  }
+
+  function applyHashRoute(isInitial) {
+    const rawHash = String(location.hash || '').replace(/^#/, '').trim();
+    if (!rawHash) {
+      if (isInitial) renderBrowse();
+      return;
+    }
+
+    const parts = rawHash.split('&').map(safeDecodeHash).filter(Boolean);
+    const params = Object.create(null);
+    for (const p of parts) {
+      const eq = p.indexOf('=');
+      if (eq > 0) params[p.slice(0, eq).toLowerCase()] = p.slice(eq + 1);
+    }
+
+    if (params.word) {
+      const found = findWordEntryByDeepLink(params.word);
+      if (found) {
+        ALL_MODALS.forEach(m => { if (m && m.classList.contains('open')) closeModal(m, { restoreFocus: false }); });
+        state.search = ''; searchInput.value = ''; searchClear.style.display = 'none';
+        state.units.clear(); state.kinds.clear(); state.passages.clear(); state.statuses.clear(); state.tags.clear();
+        state.tagLogic = 'or';
+        if (found.isProper && !state.includeProper) {
+          state.includeProper = true;
+          const ipEl = document.getElementById('includeProper');
+          if (ipEl) ipEl.checked = true;
+        }
+        renderUnitChips(); renderKindChips(); renderTagChips(); renderStatusChips(); renderPassagePopover();
+        const items = getFiltered();
+        const idx = items.findIndex(x => x.key === found.key);
+        if (idx >= 0) {
+          const pageSize = state.browsePageSize === 'all' ? Math.max(1, items.length) : Number(state.browsePageSize);
+          state.browsePage = Math.floor(idx / Math.max(1, pageSize)) + 1;
+        } else {
+          state.browsePage = 1;
+        }
+        switchView('browse');
+        requestAnimationFrame(() => {
+          const rows = document.querySelectorAll('#view-browse tr[data-key]');
+          let targetRow = null;
+          for (const r of rows) {
+            if (r.dataset.key === found.key) { targetRow = r; break; }
+          }
+          if (targetRow) scrollAndHighlightVocabRow(targetRow);
+        });
+        return;
+      }
+    }
+
+    if (params.unit && /^[1-8]$/.test(params.unit)) {
+      state.search = ''; searchInput.value = ''; searchClear.style.display = 'none';
+      state.units = new Set([params.unit]);
+      state.kinds.clear(); state.passages.clear(); state.statuses.clear(); state.tags.clear();
+      state.browsePage = 1;
+      renderUnitChips(); renderKindChips(); renderTagChips(); renderStatusChips(); renderPassagePopover();
+      switchView('browse');
+      return;
+    }
+
+    const lowSingle = safeDecodeHash(rawHash).toLowerCase();
+    if (VIEWS.includes(lowSingle)) {
+      switchView(lowSingle);
+      return;
+    }
+
+    if (isInitial) renderBrowse();
+  }
+
   // Boot
   applyTheme(); applyAccent(); applyRate(); applySfx();
   renderUnitChips(); renderKindChips(); renderTagChips(); renderStatusChips(); renderPassagePopover();
   updateBadges();
   document.getElementById('matchCount').textContent = getFiltered().length;
-  const initHash = (location.hash || '').replace(/^#/, '');
-  if (VIEWS.includes(initHash)) switchView(initHash);
-  else renderBrowse();
+  applyHashRoute(true);
+  window.addEventListener('hashchange', () => applyHashRoute(false));
   window.addEventListener('load', () => recordVocabRecentStudy(), { once: true });
 })();
 </script>

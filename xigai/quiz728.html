@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317181a' d='M0 0h48v48H0z'/%3E%3Cpath transform='translate(2 6)' fill='%23ffdb00' d='M0 33 18 2h9L9 33zm14 0L30 5l14 25H34l-4-8-6.5 11z'/%3E%3C/svg%3E" />
 <title>习概 728 题智能刷题系统 · StudyHub</title>
 <style>
 /* ==========================================================================
@@ -152,12 +153,12 @@ button, a, input { touch-action: manipulation; }
 }
 .topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
 .topbar-inner {
-  max-width: 1200px; margin: 0 auto;
+  max-width: 1360px; margin: 0 auto;
   padding: 0 clamp(16px, 3vw, 28px);
   min-height: 64px;
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
-.topbar-left { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.topbar-left { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 
 .home-back {
   display: inline-flex; align-items: center; gap: 6px;
@@ -169,6 +170,91 @@ button, a, input { touch-action: manipulation; }
   transition: background .15s ease;
 }
 .home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+.sh-crumb {
+  display: inline-flex; align-items: center; gap: 0;
+  min-width: 0; max-width: 100%; flex-shrink: 0; flex-wrap: wrap; row-gap: 6px;
+}
+.sh-crumb .home-back { order: 1; }
+.sh-crumb-sep {
+  order: 2; padding: 0 7px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: #8f959d; user-select: none; flex-shrink: 0;
+}
+.sh-crumb-sub {
+  order: 3; display: inline-flex; align-items: center;
+  min-height: 36px; height: 36px; padding: 0 11px;
+  background: #232529; border: 1px solid #383b42;
+  color: #f3f1ea; text-decoration: none;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.sh-crumb-sub:hover, .sh-crumb-sub:focus-visible {
+  background: #2f3238; border-color: var(--signal); color: var(--signal);
+}
+.sh-crumb-full { display: inline; }
+.sh-crumb-short { display: none; }
+.sh-crumb > .sh-sync-chip { order: 10; margin-left: 8px; }
+
+.scene-ribbon .scene-bg-pic { display: contents; }
+
+@keyframes shDeeplinkPulse {
+  0% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 6px rgba(255, 219, 0, 0.34); background-color: rgba(255, 219, 0, 0.14); }
+  45% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 10px rgba(255, 219, 0, 0.12); background-color: rgba(255, 219, 0, 0.06); }
+  100% { box-shadow: 0 0 0 1px rgba(255, 219, 0, 0), 0 0 0 12px rgba(255, 219, 0, 0); }
+}
+.sh-deeplink-hit {
+  position: relative; outline: 2px solid var(--signal); outline-offset: -2px;
+  animation: shDeeplinkPulse 2s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-deeplink-hit { animation: none; box-shadow: 0 0 0 2px var(--signal); }
+}
+
+.sh-dl-host { margin-bottom: 18px; }
+.sh-dl-host[hidden] { display: none; }
+.sh-dl-card {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--signal); padding: 18px 20px;
+}
+.sh-dl-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.sh-dl-tags { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.sh-dl-kicker {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  background: var(--signal); color: var(--ink); padding: 2px 7px; letter-spacing: 0.4px;
+}
+.sh-dl-id {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--border); padding: 2px 7px;
+}
+.sh-dl-stem { font-size: 16px; font-weight: 700; line-height: 1.65; color: var(--text); margin-bottom: 12px; }
+.sh-dl-opts { display: grid; gap: 8px; margin-bottom: 14px; }
+.sh-dl-opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 12px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text-body); font-size: 14px; line-height: 1.55;
+}
+.sh-dl-opt-key {
+  font-family: var(--font-mono); font-weight: 800; font-size: 12.5px;
+  min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); flex-shrink: 0;
+}
+.sh-dl-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sh-dl-ans {
+  margin-top: 12px; padding: 12px 14px;
+  background: var(--surface-2); border-left: 3px solid var(--signal);
+  font-size: 13.5px; line-height: 1.65; color: var(--text-body);
+}
+.sh-dl-ans[hidden] { display: none; }
+.sh-dl-ans strong { color: var(--text); }
+@media (max-width: 1320px) {
+  .sh-crumb-full { display: none; }
+  .sh-crumb-short { display: inline; }
+}
 
 .topbar .sh-sync-chip {
   height: 34px; padding: 0 10px; border-radius: 0 !important;
@@ -781,8 +867,12 @@ table.hat-tbl th { background: var(--bg); font-weight: 800; }
   .nav-tabs { gap: 2px; height: 36px; }
   .nav-tab { padding: 0 7px; font-size: 12.2px; }
   .brand { font-size: 14px; }
-  .home-back { padding: 0 9px; font-size: 12px; height: 32px; }
-  .topbar .sh-sync-chip { height: 32px; padding: 0 8px; }
+  .home-back { padding: 0 9px; font-size: 12px; height: 36px; }
+  .sh-crumb-sep { padding: 0 5px; }
+  .sh-crumb-sub { padding: 0 8px; font-size: 12px; min-height: 36px; height: 36px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+  .topbar .sh-sync-chip { height: 34px; padding: 0 8px; }
+  .sh-dl-card { padding: 14px 12px; }
   .container { padding: 16px 10px 64px; }
   body[data-sh-quiz-active="1"] .container { padding-bottom: 16px; }
 }
@@ -803,7 +893,11 @@ table.hat-tbl th { background: var(--bg); font-weight: 800; }
 <header class="topbar">
   <div class="topbar-inner">
     <div class="topbar-left">
-      <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+      <nav class="sh-crumb" aria-label="页面路径">
+        <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+        <span class="sh-crumb-sep" aria-hidden="true">/</span>
+        <a class="sh-crumb-sub" href="../index.html#subject/xigai" title="返回习近平新时代中国特色社会主义思想概论学科资料列表"><span class="sh-crumb-full">习近平新时代中国特色社会主义思想概论</span><span class="sh-crumb-short">习概</span></a>
+      </nav>
       <div class="brand" onclick="switchView('home')">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>习概刷题系统</span>
@@ -834,7 +928,10 @@ table.hat-tbl th { background: var(--bg); font-weight: 800; }
 </header>
 
 <section class="scene-ribbon" aria-label="题库头图">
-  <img class="scene-bg" src="../shared/scenes/golden-steppe.webp" alt="" width="2172" height="724" decoding="async" />
+  <picture class="scene-bg-pic">
+    <source media="(max-width: 768px)" srcset="../shared/scenes/golden-steppe-m.webp" type="image/webp" />
+    <img class="scene-bg" src="../shared/scenes/golden-steppe.webp" alt="" width="2172" height="724" decoding="async" />
+  </picture>
   <div class="scene-ribbon-inner">
     <div>
       <div class="scene-kicker">POLITICAL THEORY · 728</div>
@@ -846,6 +943,7 @@ table.hat-tbl th { background: var(--bg); font-weight: 800; }
 </section>
 
 <main class="container">
+  <section id="shDeeplinkHost" class="sh-dl-host" hidden aria-label="深链直达单题预览"></section>
   <!-- HOME VIEW -->
   <section id="view-home" class="view active">
     <div class="stats-grid" id="statsGrid"></div>
@@ -2834,12 +2932,176 @@ function importProgress(ev) {
   ev.target.value = '';
 }
 
+/* ==================== UNIFIED DEEP-LINK ROUTING ==================== */
+const Q_MAP_LOWER = new Map(QUESTIONS.map(q => [String(q.id).toLowerCase(), q]));
+let deepLinkPreviewQid = '';
+let deepLinkAnswerRevealed = false;
+
+function safeDecodeHashToken(s) {
+  try { return decodeURIComponent(String(s || '')).trim(); } catch (_) { return String(s || '').trim(); }
+}
+
+function scrollAndHighlightDeepLink(el) {
+  if (!el || !(el instanceof Element)) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - topbarH - 16);
+  window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  document.querySelectorAll('.sh-deeplink-hit').forEach(node => node.classList.remove('sh-deeplink-hit'));
+  el.classList.remove('sh-deeplink-hit');
+  void el.offsetWidth;
+  el.classList.add('sh-deeplink-hit');
+  clearTimeout(el._shDlTimer);
+  el._shDlTimer = setTimeout(() => el.classList.remove('sh-deeplink-hit'), 2100);
+}
+
+function closeDeepLinkPreview() {
+  deepLinkPreviewQid = '';
+  deepLinkAnswerRevealed = false;
+  const host = document.getElementById('shDeeplinkHost');
+  if (host) {
+    host.hidden = true;
+    host.innerHTML = '';
+  }
+}
+
+function toggleDeepLinkAnswer() {
+  deepLinkAnswerRevealed = !deepLinkAnswerRevealed;
+  renderDeepLinkPreview(false);
+}
+
+function practiceDeepLinkQuestion() {
+  const q = deepLinkPreviewQid && Object.prototype.hasOwnProperty.call(Q_MAP, deepLinkPreviewQid)
+    ? Q_MAP[deepLinkPreviewQid] : null;
+  if (!q) return;
+  closeDeepLinkPreview();
+  startQuiz([q], `深链直达单题 · ${q.id}`, { forceTestMode: true });
+}
+
+function practiceDeepLinkChapter() {
+  const q = deepLinkPreviewQid && Object.prototype.hasOwnProperty.call(Q_MAP, deepLinkPreviewQid)
+    ? Q_MAP[deepLinkPreviewQid] : null;
+  if (!q) return;
+  const chNum = q.chNum;
+  closeDeepLinkPreview();
+  startChapterAll(chNum);
+}
+
+function renderDeepLinkPreview(withHighlight) {
+  const host = document.getElementById('shDeeplinkHost');
+  if (!host) return;
+  const q = deepLinkPreviewQid && Object.prototype.hasOwnProperty.call(Q_MAP, deepLinkPreviewQid)
+    ? Q_MAP[deepLinkPreviewQid] : null;
+  if (!q) {
+    closeDeepLinkPreview();
+    return;
+  }
+  const tm = TYPE_META[q.type] || { name: '题目' };
+  const trapTag = q.isPartialMulti
+    ? '<span class="q-trap-badge">非全选排雷题</span>'
+    : (q.isFalseJudge ? `<span class="q-trap-badge">易错判断</span>` : '');
+  const optsHtml = (q.options && q.options.length)
+    ? `<div class="sh-dl-opts">${q.options.map(o => `<div class="sh-dl-opt"><span class="sh-dl-opt-key">${esc(o.key)}</span><span>${esc(o.text)}</span></div>`).join('')}</div>`
+    : (q.type === 'judge'
+      ? '<div class="sh-dl-opts"><div class="sh-dl-opt"><span class="sh-dl-opt-key">✓</span><span>正确</span></div><div class="sh-dl-opt"><span class="sh-dl-opt-key">✗</span><span>错误</span></div></div>'
+      : '<div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">填空默写题 · 先自行口述/默写，再点击下方按钮核对答案</div>');
+  const ansText = q.type === 'judge' ? (q.answerBool ? '正确' : '错误') : String(q.answer || '');
+
+  host.hidden = false;
+  host.innerHTML = `
+    <article class="sh-dl-card" data-dl-qid="${esc(q.id)}">
+      <div class="sh-dl-head">
+        <div class="sh-dl-tags">
+          <span class="sh-dl-kicker">深链直达</span>
+          <span class="sh-dl-id">${esc(q.id)}</span>
+          <span class="q-ch-badge">${esc(q.chLabel)} · ${esc(q.chTitle)}</span>
+          <span class="q-ch-badge">${esc(tm.name)}</span>
+          ${trapTag}
+        </div>
+        <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:12px" onclick="closeDeepLinkPreview()">关闭预览</button>
+      </div>
+      <div class="sh-dl-stem">${esc(q.stem)}</div>
+      ${optsHtml}
+      <div class="sh-dl-actions">
+        <button type="button" class="btn-primary" onclick="toggleDeepLinkAnswer()">${deepLinkAnswerRevealed ? '隐藏答案与解析' : '查看答案与解析（防剧透）'}</button>
+        <button type="button" class="btn-secondary" onclick="practiceDeepLinkQuestion()">进入本题自测</button>
+        <button type="button" class="btn-secondary" onclick="practiceDeepLinkChapter()">刷本章全部题</button>
+      </div>
+      <div class="sh-dl-ans"${deepLinkAnswerRevealed ? '' : ' hidden'}>
+        <div><strong>标准答案：</strong>${esc(ansText)}</div>
+        ${q.explain ? `<div style="margin-top:6px"><strong>排雷解析：</strong>${esc(q.explain)}</div>` : ''}
+        ${q.note ? `<div style="margin-top:6px;color:var(--text-muted)">${esc(q.note)}</div>` : ''}
+      </div>
+    </article>
+  `;
+  if (withHighlight) {
+    requestAnimationFrame(() => {
+      const card = host.querySelector('.sh-dl-card');
+      if (card) scrollAndHighlightDeepLink(card);
+    });
+  }
+}
+
+function applyHashRoute(isInitial) {
+  const rawHash = String(location.hash || '').replace(/^#/, '').trim();
+  if (!rawHash) return;
+  const parts = rawHash.split('&').map(safeDecodeHashToken).filter(Boolean);
+  const params = Object.create(null);
+  for (const p of parts) {
+    const eq = p.indexOf('=');
+    if (eq > 0) params[p.slice(0, eq).toLowerCase()] = p.slice(eq + 1);
+  }
+
+  if (params.q) {
+    const cand = params.q.trim();
+    if (/^[a-zA-Z0-9_-]{1,64}$/.test(cand)) {
+      const hit = Object.prototype.hasOwnProperty.call(Q_MAP, cand)
+        ? Q_MAP[cand]
+        : (Q_MAP_LOWER.get(cand.toLowerCase()) || null);
+      if (hit) {
+        deepLinkPreviewQid = hit.id;
+        deepLinkAnswerRevealed = false;
+        renderDeepLinkPreview(true);
+        return;
+      }
+    }
+    closeDeepLinkPreview();
+    return;
+  }
+
+  const viewParam = String(params.view || (!rawHash.includes('=') ? safeDecodeHashToken(rawHash) : '')).toLowerCase();
+  if (viewParam === 'mistakes') {
+    closeDeepLinkPreview();
+    switchView('mistakes');
+    return;
+  }
+  if (viewParam === 'exam') {
+    closeDeepLinkPreview();
+    openMockExamSetup();
+    return;
+  }
+  if (viewParam === 'yati' || viewParam === 'hats' || viewParam === 'home' || viewParam === 'quiz') {
+    closeDeepLinkPreview();
+    switchView(viewParam);
+    return;
+  }
+  if (params.ch && /^\d{1,2}$/.test(params.ch)) {
+    const chNum = Number(params.ch);
+    if (Number.isInteger(chNum) && chNum >= 0 && chNum <= 17 && QUESTIONS.some(q => q.chNum === chNum)) {
+      closeDeepLinkPreview();
+      startChapterAll(chNum);
+    }
+  }
+}
+
 // Init
 document.getElementById('navTabs')?.addEventListener('scroll', updateNavTabsOverflow, { passive: true });
 window.addEventListener('resize', updateNavTabsOverflow);
+window.addEventListener('hashchange', () => applyHashRoute(false));
 applyTheme();
 updateNavBadge();
 renderHome();
+applyHashRoute(true);
 setTimeout(() => { updateNavTabsOverflow(); syncRecentStudy(); }, 0);
 </script>
 <script src="../shared/cloud-sync.js"></script>

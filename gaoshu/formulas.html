@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317181a' d='M0 0h48v48H0z'/%3E%3Cpath transform='translate(2 6)' fill='%23ffdb00' d='M0 33 18 2h9L9 33zm14 0L30 5l14 25H34l-4-8-6.5 11z'/%3E%3C/svg%3E" />
 <title>高数公式手账 · 第1–5章精要速记 · StudyHub</title>
 <style>
 /* ==========================================================================
@@ -169,6 +170,44 @@ sub { bottom: -0.22em; }
   transition: background .15s ease;
 }
 .home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+.sh-crumb {
+  display: inline-flex; align-items: center; gap: 0;
+  min-width: 0; max-width: 100%; flex-shrink: 0; flex-wrap: wrap; row-gap: 6px;
+}
+.sh-crumb .home-back { order: 1; }
+.sh-crumb-sep {
+  order: 2; padding: 0 7px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: #8f959d; user-select: none; flex-shrink: 0;
+}
+.sh-crumb-sub {
+  order: 3; display: inline-flex; align-items: center;
+  min-height: 36px; height: 36px; padding: 0 11px;
+  background: #232529; border: 1px solid #383b42;
+  color: #f3f1ea; text-decoration: none;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.sh-crumb-sub:hover, .sh-crumb-sub:focus-visible {
+  background: #2f3238; border-color: var(--signal); color: var(--signal);
+}
+.sh-crumb > .sh-sync-chip { order: 10; margin-left: 10px; }
+
+.scene-ribbon .scene-bg-pic { display: contents; }
+
+@keyframes shDeeplinkPulse {
+  0% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 6px rgba(255, 219, 0, 0.34); background-color: rgba(255, 219, 0, 0.16); }
+  45% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 10px rgba(255, 219, 0, 0.14); background-color: rgba(255, 219, 0, 0.08); }
+  100% { box-shadow: 0 0 0 1px rgba(255, 219, 0, 0), 0 0 0 12px rgba(255, 219, 0, 0); }
+}
+.sh-deeplink-hit {
+  position: relative; outline: 2px solid var(--signal); outline-offset: -2px;
+  animation: shDeeplinkPulse 2s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-deeplink-hit { animation: none; box-shadow: 0 0 0 2px var(--signal); }
+}
 
 /* Harmonize cloud-sync.js chip on dark topbar */
 .topbar .sh-sync-chip {
@@ -1030,6 +1069,9 @@ kbd {
   .progress-bar-mini { display: none; }
   .brand { font-size: 14px; }
   .home-back { padding: 0 9px; font-size: 12px; }
+  .sh-crumb-sep { padding: 0 5px; }
+  .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
   .submode-btn { padding: 6px 10px; font-size: 12.2px; }
   .quiz-scope-btn { padding: 5px 8px; font-size: 11.8px; }
   .btn { padding: 6px 11px; font-size: 12.4px; }
@@ -1064,7 +1106,11 @@ kbd {
 
 <header class="topbar">
   <div class="topbar-left">
-    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+    <nav class="sh-crumb" aria-label="页面路径">
+      <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+      <span class="sh-crumb-sep" aria-hidden="true">/</span>
+      <a class="sh-crumb-sub" href="../index.html#subject/gaoshu" title="返回高等数学学科资料列表">高等数学</a>
+    </nav>
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>高数公式手账</span>
@@ -1091,7 +1137,10 @@ kbd {
 </header>
 
 <section class="scene-ribbon" aria-label="课程头图">
-  <img class="scene-bg" src="../shared/scenes/glacier-array.webp" alt="" width="2172" height="724" decoding="async" />
+  <picture class="scene-bg-pic">
+    <source media="(max-width: 768px)" srcset="../shared/scenes/glacier-array-m.webp" type="image/webp" />
+    <img class="scene-bg" src="../shared/scenes/glacier-array.webp" alt="" width="2172" height="724" decoding="async" />
+  </picture>
   <div class="scene-ribbon-inner">
     <div>
       <div class="scene-kicker">CALCULUS ARCHIVE · 01</div>
@@ -4189,6 +4238,10 @@ function buildFormulaCard(item) {
   const isDone = state.mastered.has(item.id);
   const card = document.createElement('div');
   card.className = 'formula-card' + (isDone ? ' mastered' : '');
+  card.dataset.formulaId = item.id;
+  if (/^[a-zA-Z0-9_-]{1,80}$/.test(item.id)) {
+    card.id = 'formula-' + item.id;
+  }
 
   const head = document.createElement('div');
   head.className = 'formula-head';
@@ -5709,7 +5762,8 @@ function renderGuide() {
 /* ==========================================================================
    7. 模式切换与全局事件绑定
    ========================================================================== */
-function switchMode(mode) {
+function switchMode(mode, opts) {
+  const o = opts && typeof opts === 'object' ? opts : {};
   state.mode = mode;
   document.querySelectorAll('.mode-tab').forEach(b => {
     b.classList.toggle('active', b.dataset.mode === mode);
@@ -5720,22 +5774,22 @@ function switchMode(mode) {
 
   if (mode === 'study') {
     renderStudy();
-    if (state.activeModuleId) syncFormulaUrlHash('#mod=' + encodeURIComponent(state.activeModuleId));
+    if (!o.skipHashSync && state.activeModuleId) syncFormulaUrlHash('#mod=' + encodeURIComponent(state.activeModuleId));
   } else if (mode === 'drill') {
     if (state.drillSubmode === 'quiz') {
-      syncFormulaUrlHash(getQuizHash());
+      if (!o.skipHashSync) syncFormulaUrlHash(getQuizHash());
       startQuizSession();
     } else {
-      syncFormulaUrlHash('#flash');
+      if (!o.skipHashSync) syncFormulaUrlHash('#flash');
       buildDrillDeck(false);
     }
     renderDrill();
   } else if (mode === 'guide') {
-    syncFormulaUrlHash('#guide');
+    if (!o.skipHashSync) syncFormulaUrlHash('#guide');
     renderGuide();
   }
   reportRecentStudy();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!o.skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function init() {
@@ -5839,24 +5893,97 @@ function init() {
   state.activeModuleId = hasValidSaved ? savedModId : defaultModId;
   updateTopProgress();
 
-  // Optional hash deep-links (#quiz, #quiz-wrong, #quiz-ch1..5, #flash, #mask, #guide, #dark, #eye, #mod=ch1-equivalents)
+  function scrollAndHighlightDeepLink(el) {
+    if (!el || !(el instanceof Element)) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+    const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - topbarH - 18);
+    window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    document.querySelectorAll('.sh-deeplink-hit').forEach(node => node.classList.remove('sh-deeplink-hit'));
+    el.classList.remove('sh-deeplink-hit');
+    void el.offsetWidth;
+    el.classList.add('sh-deeplink-hit');
+    clearTimeout(el._shDlTimer);
+    el._shDlTimer = setTimeout(() => el.classList.remove('sh-deeplink-hit'), 2100);
+  }
+
+  function safeDecodeHashPart(raw) {
+    try { return decodeURIComponent(String(raw || '')).trim(); } catch (_) { return String(raw || '').trim(); }
+  }
+
+  // Optional hash deep-links (#f=<formulaId>, #mod=<modId>, #mod=<modId>&item=<formulaId>, #quiz, #quiz-wrong, #quiz-ch1..5, #flash, #mask, #guide, #dark, #eye)
   function applyHashRoute(rawHash, isHashChange) {
-    const nh = (rawHash || '').toLowerCase();
-    const modsNow = getAllModules(getMergedChapters());
-    const nm = nh.match(/mod=([a-z0-9-]+)/);
-    if (nm && modsNow.some(x => x.module.id === nm[1])) {
-      state.scope = 'all';
-      state.activeModuleId = nm[1];
-      if (isHashChange) saveLastModule(nm[1]);
+    const cleanRaw = String(rawHash || '').replace(/^#/, '').trim();
+    const parts = cleanRaw ? cleanRaw.split('&').map(safeDecodeHashPart).filter(Boolean) : [];
+    const lowerParts = parts.map(p => p.toLowerCase());
+    const params = Object.create(null);
+    for (const p of parts) {
+      const eq = p.indexOf('=');
+      if (eq > 0) {
+        params[p.slice(0, eq).toLowerCase()] = p.slice(eq + 1);
+      }
     }
-    if (nh.includes('dark')) applyTheme('dark', false);
-    else if (nh.includes('eye')) applyTheme('eye', false);
-    if (nh.includes('mask')) state.recallMask = true;
-    if (nh.includes('quiz')) {
-      if (nh.includes('quiz-wrong') || nh.includes('wrong')) {
+
+    if (lowerParts.includes('dark')) applyTheme('dark', false);
+    else if (lowerParts.includes('eye')) applyTheme('eye', false);
+    if (lowerParts.includes('mask')) state.recallMask = true;
+
+    const rawFormulaId = params.f || params.item || '';
+    if (rawFormulaId && /^[a-zA-Z0-9_-]{1,80}$/.test(rawFormulaId)) {
+      const allItemsNow = getAllItems(getMergedChapters());
+      const targetLower = rawFormulaId.toLowerCase();
+      const found = allItemsNow.find(x => x.item.id === rawFormulaId)
+        || allItemsNow.find(x => x.item.id.toLowerCase() === targetLower);
+      if (found) {
+        state.scope = 'all';
+        if (state.tier !== 'all' && state.tier !== found.item.tier) {
+          state.tier = 'all';
+          document.querySelectorAll('#tier-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.tier === 'all'));
+        }
+        if (state.onlyUnmastered && state.mastered.has(found.item.id)) {
+          state.onlyUnmastered = false;
+        }
+        if (state.search.trim() && !itemMatchesFilter(found.item)) {
+          state.search = '';
+          const sInp = document.getElementById('search-input');
+          if (sInp) sInp.value = '';
+        }
+        state.activeModuleId = found.module.id;
+        lsSet(LAST_MODULE_KEY, found.module.id);
+        closeMobileDrawer();
+        if (state.mode !== 'study') switchMode('study', { skipHashSync: true, skipScroll: true });
+        else { renderStudy(); reportRecentStudy(); }
+        requestAnimationFrame(() => {
+          const cards = document.querySelectorAll('#study-sheet .formula-card');
+          let targetCard = null;
+          for (const c of cards) {
+            if (c.dataset.formulaId === found.item.id) { targetCard = c; break; }
+          }
+          if (targetCard) scrollAndHighlightDeepLink(targetCard);
+        });
+        return;
+      }
+    }
+
+    const modsNow = getAllModules(getMergedChapters());
+    const rawMod = params.mod || '';
+    let matchedMod = false;
+    if (rawMod && /^[a-z0-9-]{1,64}$/i.test(rawMod)) {
+      const modObj = modsNow.find(x => x.module.id.toLowerCase() === rawMod.toLowerCase());
+      if (modObj) {
+        state.scope = 'all';
+        state.activeModuleId = modObj.module.id;
+        matchedMod = true;
+        if (isHashChange) lsSet(LAST_MODULE_KEY, modObj.module.id);
+      }
+    }
+
+    const quizToken = lowerParts.find(t => t === 'quiz' || t.startsWith('quiz-'));
+    if (quizToken) {
+      if (quizToken === 'quiz-wrong' || lowerParts.includes('wrong')) {
         state.quizScope = 'wrong';
       } else {
-        const chMatch = nh.match(/quiz-(ch[1-5])/);
+        const chMatch = quizToken.match(/^quiz-(ch[1-5])$/);
         if (chMatch) {
           state.quizScope = chMatch[1];
           state.quizLastChapter = chMatch[1];
@@ -5865,15 +5992,21 @@ function init() {
         }
       }
       state.drillSubmode = 'quiz';
-      switchMode('drill');
-    } else if (nh.includes('flash')) {
+      switchMode('drill', { skipHashSync: true });
+    } else if (lowerParts.includes('flash')) {
       state.drillSubmode = 'flash';
-      switchMode('drill');
-    } else if (nh.includes('guide')) {
-      switchMode('guide');
+      switchMode('drill', { skipHashSync: true });
+    } else if (lowerParts.includes('guide')) {
+      switchMode('guide', { skipHashSync: true });
     } else {
-      if (isHashChange && state.mode !== 'study') switchMode('study');
+      if (isHashChange && state.mode !== 'study') switchMode('study', { skipHashSync: true, skipScroll: matchedMod });
       else renderStudy();
+      if (matchedMod) {
+        requestAnimationFrame(() => {
+          const sheet = document.getElementById('study-sheet');
+          if (sheet) scrollAndHighlightDeepLink(sheet);
+        });
+      }
     }
   }
 

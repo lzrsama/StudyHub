@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2317181a' d='M0 0h48v48H0z'/%3E%3Cpath transform='translate(2 6)' fill='%23ffdb00' d='M0 33 18 2h9L9 33zm14 0L30 5l14 25H34l-4-8-6.5 11z'/%3E%3C/svg%3E" />
 <title>高等数学历届真题刷题库（2003—2026）· StudyHub</title>
 <style>
 /* ===== Offline KaTeX 0.19.1 (WOFF2 Inlined) ===== */
@@ -159,6 +160,44 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   transition: background .15s ease;
 }
 .home-back:hover { background: var(--signal-hover); color: var(--ink); }
+
+.sh-crumb {
+  display: inline-flex; align-items: center; gap: 0;
+  min-width: 0; max-width: 100%; flex-shrink: 0; flex-wrap: wrap; row-gap: 6px;
+}
+.sh-crumb .home-back { order: 1; }
+.sh-crumb-sep {
+  order: 2; padding: 0 7px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: #8f959d; user-select: none; flex-shrink: 0;
+}
+.sh-crumb-sub {
+  order: 3; display: inline-flex; align-items: center;
+  min-height: 36px; height: 36px; padding: 0 11px;
+  background: #232529; border: 1px solid #383b42;
+  color: #f3f1ea; text-decoration: none;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.sh-crumb-sub:hover, .sh-crumb-sub:focus-visible {
+  background: #2f3238; border-color: var(--signal); color: var(--signal);
+}
+.sh-crumb > .sh-sync-chip { order: 10; margin-left: 10px; }
+
+.scene-ribbon .scene-bg-pic { display: contents; }
+
+@keyframes shDeeplinkPulse {
+  0% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 6px rgba(255, 219, 0, 0.34); background-color: rgba(255, 219, 0, 0.16); }
+  45% { box-shadow: 0 0 0 2px var(--signal), 0 0 0 10px rgba(255, 219, 0, 0.14); background-color: rgba(255, 219, 0, 0.08); }
+  100% { box-shadow: 0 0 0 1px rgba(255, 219, 0, 0), 0 0 0 12px rgba(255, 219, 0, 0); }
+}
+.sh-deeplink-hit {
+  position: relative; outline: 2px solid var(--signal); outline-offset: -2px;
+  animation: shDeeplinkPulse 2s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-deeplink-hit { animation: none; box-shadow: 0 0 0 2px var(--signal); }
+}
 
 .topbar .sh-sync-chip {
   height: 34px; padding: 0 10px; border-radius: 0 !important;
@@ -804,6 +843,9 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .progress-bar-mini { display: none; }
   .brand { font-size: 14px; }
   .home-back { padding: 0 9px; font-size: 12px; }
+  .sh-crumb-sep { padding: 0 5px; }
+  .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
   .nav-tab { padding: 0 8px; font-size: 12.5px; }
   .paper-card { padding: 16px 12px; }
   .q-rate-btn { padding: 4px 8px; font-size: 11.8px; }
@@ -1015,7 +1057,11 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
 <header class="topbar">
   <div class="topbar-left">
-    <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+    <nav class="sh-crumb" aria-label="页面路径">
+      <a class="home-back" href="../index.html" title="返回复习资料总站"><svg class="ic" aria-hidden="true"><use href="#ic-back"/></svg>首页</a>
+      <span class="sh-crumb-sep" aria-hidden="true">/</span>
+      <a class="sh-crumb-sub" href="../index.html#subject/gaoshu" title="返回高等数学学科资料列表">高等数学</a>
+    </nav>
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>高数真题库</span>
@@ -1041,7 +1087,10 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 </header>
 
 <section class="scene-ribbon" aria-label="题库头图">
-  <img class="scene-bg" src="../shared/scenes/rift-rail.webp" alt="" width="2172" height="724" decoding="async" />
+  <picture class="scene-bg-pic">
+    <source media="(max-width: 768px)" srcset="../shared/scenes/rift-rail-m.webp" type="image/webp" />
+    <img class="scene-bg" src="../shared/scenes/rift-rail.webp" alt="" width="2172" height="724" decoding="async" />
+  </picture>
   <div class="scene-ribbon-inner">
     <div>
       <div class="scene-kicker">CALCULUS EXAMS · 03</div>
@@ -1310,15 +1359,18 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     });
   }
 
-  // ----- App State & URL Params (also aids reproducible visual preview) -----
+  // ----- App State & URL Params (strict whitelist validation for deep links) -----
+  const EXAM_BY_ID = new Map(EXAMS.map((e) => [e.id, e]));
   const urlParams = new URLSearchParams(window.location.search);
-  const rawMode = urlParams.get('mode') || 'practice';
+  const rawMode = String(urlParams.get('mode') || '').trim().toLowerCase();
   const validMode = rawMode === 'review' || rawMode === 'overview' ? rawMode : 'practice';
-  const urlTargetQ = urlParams.get('q') || '';
-  const urlTargetRec = urlTargetQ ? QUESTION_BY_ID.get(urlTargetQ) : null;
+  const rawUrlExam = String(urlParams.get('exam') || '').trim();
+  const validUrlExam = rawUrlExam && EXAM_BY_ID.has(rawUrlExam) ? rawUrlExam : '';
+  const rawUrlQ = String(urlParams.get('q') || '').trim();
+  const urlTargetRec = rawUrlQ ? QUESTION_BY_ID.get(rawUrlQ) : null;
   let progress = loadProgress();
   let state = {
-    mode: validMode,
+    mode: urlTargetRec && !rawMode ? 'practice' : validMode,
     semFilter: 'all',
     onlyWithAns: false,
     onlyTodoInPaper: false,
@@ -1326,11 +1378,12 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     searchQuery: '',
     reviewTab: 'pending',
     selectedExamId:
-      urlParams.get('exam') ||
-      (urlTargetRec ? urlTargetRec.exam.id : null) ||
+      (urlTargetRec ? urlTargetRec.exam.id : '') ||
+      validUrlExam ||
       (EXAMS.find((e) => e.id === '2024-2025上B')?.id || EXAMS[0].id),
     openFirstDrawer: urlParams.get('open') === '1',
-    focusQid: urlTargetRec ? urlTargetQ : '',
+    focusQid: urlTargetRec ? urlTargetRec.q.id : '',
+    focusExamHighlight: Boolean(!urlTargetRec && validUrlExam),
     drill: {
       active: false,
       order: 'seq',
@@ -2185,9 +2238,32 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       if (targetIdx >= 0) {
         const targetCard = allCards[targetIdx];
         setFocusedQuestion(targetIdx, { scroll: false, focus: false });
-        targetCard.classList.add('is-highlight');
-        targetCard.scrollIntoView({ block: 'center', behavior: 'auto' });
-        setTimeout(() => targetCard.classList.remove('is-highlight'), 1800);
+        requestAnimationFrame(() => {
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const topbarH = document.querySelector('.topbar')?.offsetHeight || 64;
+          const y = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - topbarH - 18);
+          window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+          document.querySelectorAll('.sh-deeplink-hit').forEach((n) => n.classList.remove('sh-deeplink-hit', 'is-highlight'));
+          targetCard.classList.remove('is-highlight', 'sh-deeplink-hit');
+          void targetCard.offsetWidth;
+          targetCard.classList.add('is-highlight', 'sh-deeplink-hit');
+          clearTimeout(targetCard._shDlTimer);
+          targetCard._shDlTimer = setTimeout(() => {
+            targetCard.classList.remove('is-highlight', 'sh-deeplink-hit');
+          }, 2100);
+        });
+      }
+    } else if (state.focusExamHighlight) {
+      state.focusExamHighlight = false;
+      const paperCard = container.querySelector('.paper-card');
+      if (paperCard) {
+        requestAnimationFrame(() => {
+          paperCard.classList.remove('sh-deeplink-hit');
+          void paperCard.offsetWidth;
+          paperCard.classList.add('sh-deeplink-hit');
+          clearTimeout(paperCard._shDlTimer);
+          paperCard._shDlTimer = setTimeout(() => paperCard.classList.remove('sh-deeplink-hit'), 2100);
+        });
       }
     }
 
@@ -2918,10 +2994,55 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     }
   });
 
+  function applyHashRoute(isInitial) {
+    const rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+    if (!rawHash) return;
+    let params = null;
+    try { params = new URLSearchParams(rawHash); } catch (_) { return; }
+    const rawModeH = String(params.get('mode') || '').trim().toLowerCase();
+    const rawExamH = String(params.get('exam') || '').trim();
+    const rawQH = String(params.get('q') || '').trim();
+    const rec = rawQH ? QUESTION_BY_ID.get(rawQH) : null;
+    const validExamH = rawExamH && EXAM_BY_ID.has(rawExamH) ? rawExamH : '';
+
+    if (rec || validExamH) {
+      state.mode = 'practice';
+      state.drill.active = false;
+      state.semFilter = 'all';
+      state.onlyWithAns = false;
+      state.onlyTodoInPaper = false;
+      state.searchQuery = '';
+      document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p.dataset.sem === 'all'));
+      const onlyAnsEl = document.getElementById('onlyWithAns');
+      if (onlyAnsEl) onlyAnsEl.checked = false;
+      if (searchInput) searchInput.value = '';
+      if (searchClear) searchClear.classList.remove('visible');
+      state.selectedExamId = rec ? rec.exam.id : validExamH;
+      state.focusQid = rec ? rec.q.id : '';
+      state.focusExamHighlight = Boolean(!rec && validExamH);
+      syncTopTabs();
+      renderSidebar();
+      renderMain();
+      syncRecentStudy(rec ? rec.q.id : undefined);
+      return;
+    }
+
+    if (rawModeH === 'review' || rawModeH === 'practice' || rawModeH === 'overview' || rawHash.toLowerCase() === 'review') {
+      state.mode = rawHash.toLowerCase() === 'review' ? 'review' : rawModeH;
+      state.drill.active = false;
+      syncTopTabs();
+      renderSidebar();
+      renderMain();
+      if (!isInitial) syncRecentStudy();
+    }
+  }
+
   syncTopTabs();
   updateGlobalProgress();
   renderSidebar();
   renderMain();
+  applyHashRoute(true);
+  window.addEventListener('hashchange', () => applyHashRoute(false));
   window.addEventListener('load', () => syncRecentStudy());
 })();
 </script>
