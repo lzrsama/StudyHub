@@ -18,9 +18,11 @@
   --surface-hover: #e8e6de;
   --text: #151719;
   --text-body: #34373a;
-  --muted: #606669;
+  --muted: #595f63;
   --border: #dfded7;
   --border-strong: #c9c8c1;
+  --focus-ring: #151719;
+  --focus-halo: rgba(255, 219, 0, 0.45);
 
   --signal: #ffdb00;
   --signal-hover: #f4c800;
@@ -56,9 +58,11 @@
   --surface-hover: #d2dfcd;
   --text: #1a2b1e;
   --text-body: #304335;
-  --muted: #526557;
+  --muted: #4a5d4f;
   --border: #c7d5c3;
   --border-strong: #b3c5ae;
+  --focus-ring: #1a2b1e;
+  --focus-halo: rgba(245, 212, 88, 0.48);
   --signal: #f5d458;
   --signal-hover: #e8c440;
   --ink: #171819;
@@ -90,6 +94,8 @@
   --muted: #bdb9af;
   --border: #403e38;
   --border-strong: #666259;
+  --focus-ring: #ffdb00;
+  --focus-halo: rgba(255, 219, 0, 0.28);
   --signal: #ffdb00;
   --signal-hover: #f4c800;
   --ink: #171819;
@@ -124,8 +130,41 @@ body {
 body.drawer-open { overflow: hidden; }
 button, input, select { font-family: inherit; border-radius: 0; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-halo);
+}
+main#main-content { scroll-margin-top: 88px; }
+main#main-content:focus { outline: none; box-shadow: none; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 ::selection { background: var(--signal); color: var(--ink); }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 200;
+  padding: 9px 16px;
+  background: var(--signal); color: var(--ink);
+  border: 2px solid #17181a;
+  font-size: 13px; font-weight: 800; text-decoration: none;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transform: translateY(-160%);
+  transition: transform .14s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
 
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ic {
@@ -161,7 +200,10 @@ sub { bottom: -0.22em; }
   padding: 0 clamp(16px, 3vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+.topbar :focus-visible,
+.wr-head :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; box-shadow: none; }
+.topbar .home-back:focus-visible,
+.topbar .wrong-review-btn.has-wrong:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: none; }
 .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; height: 64px; }
 
 .home-back {
@@ -210,6 +252,12 @@ sub { bottom: -0.22em; }
   animation: shDeeplinkPulse 2s ease-out forwards;
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .sh-deeplink-hit { animation: none; box-shadow: 0 0 0 2px var(--signal); }
 }
 
@@ -891,6 +939,56 @@ kbd {
   .mini-opts { grid-template-columns: 1fr; }
   .lab-readout { grid-template-columns: 1fr; }
 }
+@media (max-width: 768px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 5px;
+    row-gap: 3px;
+    min-height: 0;
+    padding: 5px 10px 0;
+  }
+  .topbar-left, .topbar-right { display: contents; }
+  .brand { display: none; }
+  .sh-crumb {
+    grid-column: 1 / 2; grid-row: 1;
+    flex-wrap: nowrap; min-width: 0; overflow: hidden; row-gap: 0;
+  }
+  .home-back { height: 30px; padding: 0 8px; font-size: 12px; gap: 4px; }
+  .home-back .ic { width: 13px; height: 13px; }
+  .sh-crumb-sep { padding: 0 4px; font-size: 11px; }
+  .sh-crumb-sub { min-height: 30px; height: 30px; padding: 0 8px; font-size: 12px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+  .topbar .sh-sync-chip {
+    height: 28px; padding: 0 7px !important; font-size: 11px !important; gap: 4px !important;
+    min-width: 0; max-width: 108px; overflow: hidden;
+  }
+  .topbar .sh-sync-chip span:not(.sh-sync-dot) {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .theme-switcher { grid-column: 2 / 4; grid-row: 1; justify-self: end; gap: 1px; }
+  .theme-btn { width: 30px; height: 30px; }
+  .theme-btn .ic { width: 16px; height: 16px; }
+  .mode-tabs {
+    grid-column: 1; grid-row: 2;
+    height: 34px; margin-left: 0; gap: 2px;
+    overflow-x: auto; scrollbar-width: none; min-width: 0;
+  }
+  .mode-tabs::-webkit-scrollbar { display: none; }
+  .mode-tab { padding: 0 8px; font-size: 12.5px; min-height: 34px; }
+  .progress-pill {
+    grid-column: 2; grid-row: 2; justify-self: end;
+    height: 26px; padding: 0 7px; gap: 4px; font-size: 11.5px;
+  }
+  .progress-bar-mini { display: none; }
+  .wrong-review-btn {
+    grid-column: 3; grid-row: 2; justify-self: end;
+    height: 26px; padding: 0 8px; gap: 4px; font-size: 11.5px;
+  }
+  .wrong-review-btn .wr-label-full { display: none; }
+  .wrong-review-btn .wr-label-short { display: inline; }
+}
 @media (max-width: 600px) {
   .scene-ribbon .scene-bg { object-position: 67% 50%; }
   .scene-ribbon::before {
@@ -902,16 +1000,15 @@ kbd {
   [data-theme="dark"] .scene-ribbon::before {
     background: linear-gradient(90deg, rgba(26, 25, 23, 0.96) 0%, rgba(26, 25, 23, 0.86) 66%, rgba(26, 25, 23, 0.50) 100%);
   }
-  .scene-ribbon-inner { min-height: 60px; padding: 10px 14px; }
+  .scene-ribbon-inner { min-height: 58px; padding: 9px 14px; }
   .scene-kicker, .scene-tag { display: none; }
   .scene-title { font-size: 16px; }
   .scene-meta { font-size: 11.5px; }
-  .topbar-right { width: 100%; justify-content: space-between; gap: 8px; }
   .app-shell { padding: 14px 12px 88px; }
   body[data-sh-quiz-active="1"] .app-shell { padding-bottom: 24px; }
   .paper-card { padding: 18px 15px; }
   .paper-title { font-size: 19px; }
-  .mode-tab { padding: 0 10px; font-size: 13px; }
+  .mode-tab { padding: 0 7px; font-size: 12.2px; }
   .lesson-footer { flex-direction: column; align-items: stretch; }
   .lesson-footer .btn { justify-content: center; min-height: 40px; }
   .wr-backdrop { padding: 8px; }
@@ -919,18 +1016,22 @@ kbd {
   .wr-foot { flex-direction: column; align-items: stretch; }
   .wr-foot .btn { justify-content: center; }
 }
+@media (max-width: 420px) {
+  .progress-pill > span:first-child { display: none; }
+}
 @media (max-width: 374px) {
-  .progress-bar-mini { display: none; }
-  .brand { font-size: 14px; }
-  .home-back { padding: 0 9px; font-size: 12px; }
-  .sh-crumb-sep { padding: 0 5px; }
-  .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
-  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
-  .progress-pill { padding: 0 7px; gap: 5px; font-size: 11.5px; }
-  .wrong-review-btn { padding: 0 8px; gap: 4px; font-size: 11.5px; }
-  .wrong-review-btn .wr-label-full { display: none; }
-  .wrong-review-btn .wr-label-short { display: inline; }
-  .theme-btn { width: 30px; height: 30px; }
+  .topbar { padding: 4px 8px 0; column-gap: 4px; row-gap: 2px; }
+  .home-back { height: 28px; padding: 0 6px; font-size: 11.5px; gap: 3px; }
+  .sh-crumb-sep { padding: 0 3px; }
+  .sh-crumb-sub { min-height: 28px; height: 28px; padding: 0 6px; font-size: 11.5px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 4px; }
+  .topbar .sh-sync-chip { height: 26px; padding: 0 5px !important; font-size: 10.5px !important; max-width: 78px; }
+  .mode-tabs { height: 32px; gap: 0; }
+  .mode-tab { padding: 0 5px; font-size: 11.5px; min-height: 32px; }
+  .progress-pill { height: 24px; padding: 0 5px; gap: 3px; font-size: 11px; }
+  .wrong-review-btn { height: 24px; padding: 0 6px; gap: 3px; font-size: 11px; }
+  .theme-btn { width: 28px; height: 28px; }
+  .theme-btn .ic { width: 15px; height: 15px; }
 }
 @media print {
   .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .lesson-footer, .wr-backdrop { display: none !important; }
@@ -941,6 +1042,7 @@ kbd {
 
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳过导航直达正文</a>
 
 <svg class="symbols" aria-hidden="true">
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -974,25 +1076,25 @@ kbd {
       <span class="brand-sub">5.4–5.6</span>
     </div>
     <nav class="mode-tabs" aria-label="课程模块">
-      <button class="mode-tab active" data-mode="course">系统精讲</button>
-      <button class="mode-tab" data-mode="labs">互动实验室</button>
-      <button class="mode-tab" data-mode="quiz">过关自测</button>
+      <button type="button" class="mode-tab active" data-mode="course" aria-current="page">系统精讲</button>
+      <button type="button" class="mode-tab" data-mode="labs">互动实验室</button>
+      <button type="button" class="mode-tab" data-mode="quiz">过关自测</button>
     </nav>
   </div>
   <div class="topbar-right">
-    <div class="progress-pill" title="已学完的课时进度">
+    <div class="progress-pill" title="已学完的课时进度" aria-label="已学完的课时进度">
       <span>课时</span>
       <strong id="top-progress-text">0 / 9</strong>
-      <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
+      <span class="progress-bar-mini" aria-hidden="true"><span id="top-progress-bar" style="width:0%"></span></span>
     </div>
-    <button type="button" class="wrong-review-btn" id="btn-open-wrong-review" title="集中重刷随堂检查点与过关自测错题" aria-haspopup="dialog" aria-controls="wrong-review-dialog">
+    <button type="button" class="wrong-review-btn" id="btn-open-wrong-review" title="集中重刷随堂检查点与过关自测错题" aria-haspopup="dialog" aria-controls="wrong-review-dialog" aria-expanded="false">
       <span class="wr-label-full">错题重刷</span><span class="wr-label-short">错题</span>
       <span class="wr-count" id="top-wrong-count">(0)</span>
     </button>
     <div class="theme-switcher" role="group" aria-label="配色主题">
-      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
-      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
-      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -1012,11 +1114,11 @@ kbd {
   </div>
 </section>
 
-<main class="app-shell">
+<main id="main-content" class="app-shell" tabindex="-1">
   <!-- Mode 1: Guided 9-Lesson Course -->
   <section id="view-course" class="course-layout">
     <div class="mobile-toc-bar">
-      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开课程目录">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开课程目录" aria-expanded="false" aria-controls="course-sidebar">
         <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
         <span>目录</span>
       </button>
@@ -1024,10 +1126,10 @@ kbd {
       <span class="mobile-toc-count" id="mobile-toc-count">0/9</span>
     </div>
 
-    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
     <aside class="sidebar" id="course-sidebar" aria-label="课程目录">
       <div class="sidebar-mobile-head">
-        <span class="sidebar-mobile-title">课程目录（共 9 课）</span>
+        <span class="sidebar-mobile-title" id="sidebar-mobile-title">课程目录（共 9 课）</span>
         <button type="button" class="sidebar-close-btn" id="mobile-toc-close" aria-label="关闭目录">
           <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
         </button>
@@ -2578,19 +2680,86 @@ function sanitizeMiniCheckMap(raw) {
   return out;
 }
 
-function openMobileDrawer() {
-  const sb = document.getElementById('course-sidebar');
-  const bd = document.getElementById('sidebar-backdrop');
-  if (sb) sb.classList.add('open');
-  if (bd) bd.classList.add('open');
-  document.body.classList.add('drawer-open');
+let drawerTriggerEl = null;
+
+function isDrawerOpen() {
+  return Boolean(document.getElementById('course-sidebar')?.classList.contains('open'));
 }
-function closeMobileDrawer() {
+
+function trapDrawerTab(e) {
+  if (!isDrawerOpen() || e.key !== 'Tab') return;
+  const sb = document.getElementById('course-sidebar');
+  if (!sb) return;
+  const focusables = Array.from(sb.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.offsetParent !== null);
+  if (!focusables.length) {
+    e.preventDefault();
+    sb.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (!sb.contains(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
+  if (e.shiftKey) {
+    if (document.activeElement === first || document.activeElement === sb) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function openMobileDrawer(triggerEl) {
   const sb = document.getElementById('course-sidebar');
   const bd = document.getElementById('sidebar-backdrop');
-  if (sb) sb.classList.remove('open');
+  const openBtn = document.getElementById('mobile-toc-open');
+  drawerTriggerEl = triggerEl instanceof Element ? triggerEl : (document.activeElement instanceof Element ? document.activeElement : openBtn);
+  if (sb) {
+    sb.classList.add('open');
+    sb.setAttribute('role', 'dialog');
+    sb.setAttribute('aria-modal', 'true');
+    sb.setAttribute('aria-labelledby', 'sidebar-mobile-title');
+    sb.setAttribute('tabindex', '-1');
+  }
+  if (bd) bd.classList.add('open');
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('drawer-open');
+  const closeBtn = document.getElementById('mobile-toc-close');
+  if (closeBtn && closeBtn.offsetParent !== null) closeBtn.focus();
+  else sb?.focus();
+}
+function closeMobileDrawer(opts) {
+  const cfg = opts && typeof opts === 'object' ? opts : {};
+  const wasOpen = isDrawerOpen();
+  const sb = document.getElementById('course-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const openBtn = document.getElementById('mobile-toc-open');
+  if (sb) {
+    sb.classList.remove('open');
+    sb.removeAttribute('role');
+    sb.removeAttribute('aria-modal');
+    sb.removeAttribute('aria-labelledby');
+    sb.removeAttribute('tabindex');
+  }
   if (bd) bd.classList.remove('open');
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('drawer-open');
+  if (wasOpen && cfg.restoreFocus !== false) {
+    const target = drawerTriggerEl || openBtn;
+    drawerTriggerEl = null;
+    if (target && typeof target.focus === 'function' && document.contains(target)) {
+      target.focus();
+    }
+  } else if (!wasOpen || cfg.restoreFocus === false) {
+    drawerTriggerEl = null;
+  }
 }
 function scrollToLessonContent() {
   const target = document.getElementById('lesson-sheet');
@@ -2720,7 +2889,11 @@ function applyTheme(t, persist = true) {
   if (t !== 'eye' && t !== 'dark') t = 'light';
   if (t === 'light') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', t);
-  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.themeSet === t));
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    const isAct = b.dataset.themeSet === t;
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-pressed', String(isAct));
+  });
   if (persist) {
     lsSet(STORE.theme, t);
     lsSet('studyhub_theme_v1', t);
@@ -2759,7 +2932,7 @@ function renderSidebarTools() {
   wrLaunch.className = 'btn sidebar-tool-btn' + (wrongCnt > 0 ? ' primary' : '');
   wrLaunch.innerHTML = `<span>错题重刷</span><strong style="font-family:var(--font-mono);">${wrongCnt} 题</strong>`;
   wrLaunch.addEventListener('click', () => {
-    closeMobileDrawer();
+    closeMobileDrawer({ restoreFocus: false });
     openWrongReview({ triggerEl: wrLaunch });
   });
   box.appendChild(wrLaunch);
@@ -2773,11 +2946,14 @@ function renderSidebarTools() {
     resetBtn.addEventListener('click', () => {
       state.resetConfirmOpen = true;
       renderSidebarTools();
+      document.getElementById('btn-reset-local-cancel')?.focus();
     });
     box.appendChild(resetBtn);
   } else {
     const confirmBox = document.createElement('div');
     confirmBox.className = 'reset-local-confirm';
+    confirmBox.setAttribute('role', 'region');
+    confirmBox.setAttribute('aria-label', '确认重置本页本地进度');
     confirmBox.innerHTML = '<div>将清空本页本机课时完成、随堂作答与错题缓存（已安全保护云端存档不被覆写）。确认继续？</div>';
     const actions = document.createElement('div');
     actions.className = 'reset-local-actions';
@@ -2795,6 +2971,7 @@ function renderSidebarTools() {
     noBtn.addEventListener('click', () => {
       state.resetConfirmOpen = false;
       renderSidebarTools();
+      document.getElementById('btn-reset-local-trigger')?.focus();
     });
     actions.append(yesBtn, noBtn);
     confirmBox.appendChild(actions);
@@ -2815,6 +2992,7 @@ function renderSyllabus() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lesson-nav-btn' + (active ? ' active' : '') + (done ? ' done' : '');
+      if (active) btn.setAttribute('aria-current', 'page');
       btn.dataset.lessonId = les.id;
       const iconId = done ? 'ic-check' : (active ? 'ic-dot' : 'ic-circle');
       btn.innerHTML = `<span class="lesson-status-dot">${ic(iconId)}</span><span>${les.num} · ${formatProse(les.title)}</span>`;
@@ -2823,7 +3001,7 @@ function renderSyllabus() {
         syncUrlHash(les.id);
         renderCourse();
         recordSeriesRecentStudy({ mode: 'course', lessonId: les.id });
-        closeMobileDrawer();
+        closeMobileDrawer({ restoreFocus: false });
         scrollToLessonContent();
       });
       g.appendChild(btn);
@@ -3021,6 +3199,7 @@ function renderLessonSheet() {
     </div>
   `;
   const labBtn = document.createElement('button');
+  labBtn.type = 'button';
   labBtn.className = 'btn';
   labBtn.innerHTML = `${ic('ic-lab')}<span>打开配套可视化实验</span>`;
   labBtn.addEventListener('click', () => {
@@ -3030,13 +3209,13 @@ function renderLessonSheet() {
   meta.appendChild(labBtn);
   sheet.appendChild(meta);
 
-  const h1 = document.createElement('h1');
-  h1.className = 'paper-title';
-  h1.innerHTML = formatProse(lesson.title);
+  const h2 = document.createElement('h2');
+  h2.className = 'paper-title';
+  h2.innerHTML = formatProse(lesson.title);
   const sub = document.createElement('p');
   sub.className = 'lesson-subtitle';
   sub.innerHTML = formatProse(lesson.subtitle);
-  sheet.append(h1, sub);
+  sheet.append(h2, sub);
 
   // Intuition Box
   const intu = document.createElement('div');
@@ -3309,6 +3488,8 @@ function renderLabs() {
 
   const tabs = document.createElement('div');
   tabs.className = 'lab-tabs';
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', '可视化实验切换');
   const defs = [
     { id: 'lab-radius', label: '01 · 幂级数收敛域与爆炸边界' },
     { id: 'lab-taylor', label: '02 · 泰勒多项式逐阶逼近' },
@@ -3316,7 +3497,10 @@ function renderLabs() {
   ];
   for (const d of defs) {
     const b = document.createElement('button');
-    b.className = 'lab-tab' + (state.activeLab === d.id ? ' active' : '');
+    b.type = 'button';
+    const isAct = state.activeLab === d.id;
+    b.className = 'lab-tab' + (isAct ? ' active' : '');
+    b.setAttribute('aria-pressed', String(isAct));
     b.textContent = d.label;
     b.addEventListener('click', () => {
       state.activeLab = d.id;
@@ -3349,7 +3533,10 @@ function buildRadiusLab(card) {
   preRow.className = 'preset-row';
   for (const [k, v] of Object.entries(RADIUS_PRESETS)) {
     const b = document.createElement('button');
-    b.className = 'preset-btn' + (k === state.labRadiusPreset ? ' active' : '');
+    b.type = 'button';
+    const isAct = k === state.labRadiusPreset;
+    b.className = 'preset-btn' + (isAct ? ' active' : '');
+    b.setAttribute('aria-pressed', String(isAct));
     b.innerHTML = formatProse(v.name);
     b.addEventListener('click', () => { state.labRadiusPreset = k; renderLabs(); });
     preRow.appendChild(b);
@@ -3365,7 +3552,7 @@ function buildRadiusLab(card) {
 
   const cbox = document.createElement('div');
   cbox.className = 'canvas-box';
-  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="330"></canvas>';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="330" role="img" aria-label="幂级数收敛域与部分和演变图"></canvas>';
   card.appendChild(cbox);
 
   const ro = document.createElement('div');
@@ -3523,7 +3710,10 @@ function buildTaylorLab(card) {
   preRow.className = 'preset-row';
   for (const [k, v] of Object.entries(TAYLOR_PRESETS)) {
     const b = document.createElement('button');
-    b.className = 'preset-btn' + (k === state.labTaylorPreset ? ' active' : '');
+    b.type = 'button';
+    const isAct = k === state.labTaylorPreset;
+    b.className = 'preset-btn' + (isAct ? ' active' : '');
+    b.setAttribute('aria-pressed', String(isAct));
     b.innerHTML = formatProse(v.name);
     b.addEventListener('click', () => { state.labTaylorPreset = k; renderLabs(); });
     preRow.appendChild(b);
@@ -3532,18 +3722,21 @@ function buildTaylorLab(card) {
   right.style.display = 'flex'; right.style.gap = '10px'; right.style.alignItems = 'center';
   right.innerHTML = `<label class="slider-group">展开项数 N <input id="lt-n" type="range" min="1" max="14" step="1" value="${state.labTaylorN}" /><span class="slider-val" id="lt-n-val">${state.labTaylorN}</span></label>`;
   const playBtn = document.createElement('button');
+  playBtn.type = 'button';
   playBtn.className = 'btn';
+  playBtn.setAttribute('aria-pressed', 'false');
   playBtn.textContent = '▶ 逐阶演变';
   playBtn.addEventListener('click', () => {
-    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶演变'; return; }
+    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶演变'; playBtn.setAttribute('aria-pressed', 'false'); return; }
     state.labTaylorN = 1;
     playBtn.textContent = '■ 暂停';
+    playBtn.setAttribute('aria-pressed', 'true');
     state.animTimer = setInterval(() => {
       document.getElementById('lt-n').value = state.labTaylorN;
       document.getElementById('lt-n-val').textContent = state.labTaylorN;
       drawTaylorCanvas();
       state.labTaylorN++;
-      if (state.labTaylorN > 14) { state.labTaylorN = 14; stopAnim(); playBtn.textContent = '▶ 逐阶演变'; }
+      if (state.labTaylorN > 14) { state.labTaylorN = 14; stopAnim(); playBtn.textContent = '▶ 逐阶演变'; playBtn.setAttribute('aria-pressed', 'false'); }
     }, 450);
   });
   right.appendChild(playBtn);
@@ -3552,7 +3745,7 @@ function buildTaylorLab(card) {
 
   const cbox = document.createElement('div');
   cbox.className = 'canvas-box';
-  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360"></canvas>';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360" role="img" aria-label="麦克劳林多项式逐阶逼近曲线图"></canvas>';
   card.appendChild(cbox);
 
   const ins = document.createElement('div');
@@ -3645,7 +3838,10 @@ function buildFourierLab(card) {
   preRow.className = 'preset-row';
   for (const [k, v] of Object.entries(FOURIER_PRESETS)) {
     const b = document.createElement('button');
-    b.className = 'preset-btn' + (k === state.labFourierPreset ? ' active' : '');
+    b.type = 'button';
+    const isAct = k === state.labFourierPreset;
+    b.className = 'preset-btn' + (isAct ? ' active' : '');
+    b.setAttribute('aria-pressed', String(isAct));
     b.innerHTML = formatProse(v.name);
     b.addEventListener('click', () => { state.labFourierPreset = k; renderLabs(); });
     preRow.appendChild(b);
@@ -3654,18 +3850,21 @@ function buildFourierLab(card) {
   right.style.display = 'flex'; right.style.gap = '10px'; right.style.alignItems = 'center'; right.style.flexWrap = 'wrap';
   right.innerHTML = `<label class="slider-group">谐波数 N <input id="lf-n" type="range" min="1" max="25" step="1" value="${state.labFourierN}" /><span class="slider-val" id="lf-n-val">${state.labFourierN}</span></label>`;
   const playBtn = document.createElement('button');
+  playBtn.type = 'button';
   playBtn.className = 'btn';
+  playBtn.setAttribute('aria-pressed', 'false');
   playBtn.textContent = '▶ 逐阶叠加';
   playBtn.addEventListener('click', () => {
-    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; return; }
+    if (state.animTimer) { stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; playBtn.setAttribute('aria-pressed', 'false'); return; }
     state.labFourierN = 1;
     playBtn.textContent = '■ 暂停';
+    playBtn.setAttribute('aria-pressed', 'true');
     state.animTimer = setInterval(() => {
       document.getElementById('lf-n').value = state.labFourierN;
       document.getElementById('lf-n-val').textContent = state.labFourierN;
       drawFourierCanvas();
       state.labFourierN++;
-      if (state.labFourierN > 25) { state.labFourierN = 25; stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; }
+      if (state.labFourierN > 25) { state.labFourierN = 25; stopAnim(); playBtn.textContent = '▶ 逐阶叠加'; playBtn.setAttribute('aria-pressed', 'false'); }
     }, 260);
   });
   right.appendChild(playBtn);
@@ -3674,7 +3873,7 @@ function buildFourierLab(card) {
 
   const cbox = document.createElement('div');
   cbox.className = 'canvas-box';
-  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360"></canvas>';
+  cbox.innerHTML = '<canvas id="lab-canvas" width="820" height="360" role="img" aria-label="傅里叶谐波合成波形图"></canvas>';
   card.appendChild(cbox);
 
   const ins = document.createElement('div');
@@ -3818,7 +4017,12 @@ function jumpToLesson(lessonId, highlightMiniCheck = false) {
   if (state.mode !== 'course') {
     stopAnim();
     state.mode = 'course';
-    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === 'course'));
+    document.querySelectorAll('.mode-tab').forEach(b => {
+      const isAct = b.dataset.mode === 'course';
+      b.classList.toggle('active', isAct);
+      if (isAct) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
     document.getElementById('view-course').style.display = '';
     document.getElementById('view-labs').style.display = 'none';
     const quizEl = document.getElementById('view-quiz');
@@ -4080,7 +4284,9 @@ function openWrongReview(opts) {
 
   const backdrop = document.getElementById('wrong-review-backdrop');
   const dialog = document.getElementById('wrong-review-dialog');
+  const openBtn = document.getElementById('btn-open-wrong-review');
   if (backdrop) backdrop.hidden = false;
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
   document.body.classList.add('modal-open');
   renderWrongReview();
   if (dialog) dialog.focus();
@@ -4091,7 +4297,9 @@ function closeWrongReview(opts) {
   if (!state.wrOpen) return;
   state.wrOpen = false;
   const backdrop = document.getElementById('wrong-review-backdrop');
+  const openBtn = document.getElementById('btn-open-wrong-review');
   if (backdrop) backdrop.hidden = true;
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('modal-open');
 
   // Keep underlying views synced with any cleared wrong items
@@ -4143,7 +4351,7 @@ function renderWrongReview() {
   for (const sc of scopes) {
     const tb = document.createElement('button');
     tb.type = 'button';
-    tb.role = 'tab';
+    tb.setAttribute('role', 'tab');
     tb.className = 'wr-scope-tab' + (state.wrScope === sc.id ? ' active' : '');
     tb.setAttribute('aria-selected', state.wrScope === sc.id ? 'true' : 'false');
     tb.textContent = sc.label;
@@ -4389,6 +4597,12 @@ function renderWrongReview() {
   }
 
   foot.append(jumpBtn, footRight);
+
+  const wrDialog = document.getElementById('wrong-review-dialog');
+  if (state.wrOpen && wrDialog && !wrDialog.contains(document.activeElement)) {
+    const nextFocus = document.getElementById('wr-next-btn') || wrDialog;
+    nextFocus.focus();
+  }
 }
 
 /* ==========================================================================
@@ -4398,7 +4612,12 @@ function switchMode(m, skipRecent = false, opts) {
   const o = opts && typeof opts === 'object' ? opts : {};
   stopAnim();
   state.mode = m;
-  document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.querySelectorAll('.mode-tab').forEach(b => {
+    const isAct = b.dataset.mode === m;
+    b.classList.toggle('active', isAct);
+    if (isAct) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   document.getElementById('view-course').style.display = m === 'course' ? '' : 'none';
   document.getElementById('view-labs').style.display = m === 'labs' ? '' : 'none';
   const quizEl = document.getElementById('view-quiz');
@@ -4434,6 +4653,11 @@ function trapModalTab(e) {
   }
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
+  if (!dialog.contains(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
   if (e.shiftKey) {
     if (document.activeElement === first || document.activeElement === dialog) {
       e.preventDefault();
@@ -4449,14 +4673,14 @@ function init() {
   loadState();
   updateTopProgress();
 
-  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => { closeMobileDrawer(); switchMode(b.dataset.mode); }));
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => { closeMobileDrawer({ restoreFocus: false }); switchMode(b.dataset.mode); }));
   document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet, true)));
-  document.getElementById('mobile-toc-open')?.addEventListener('click', openMobileDrawer);
-  document.getElementById('mobile-toc-close')?.addEventListener('click', closeMobileDrawer);
-  document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileDrawer);
+  document.getElementById('mobile-toc-open')?.addEventListener('click', (e) => openMobileDrawer(e.currentTarget));
+  document.getElementById('mobile-toc-close')?.addEventListener('click', () => closeMobileDrawer({ restoreFocus: true }));
+  document.getElementById('sidebar-backdrop')?.addEventListener('click', () => closeMobileDrawer({ restoreFocus: true }));
 
   document.getElementById('btn-open-wrong-review')?.addEventListener('click', (e) => {
-    closeMobileDrawer();
+    closeMobileDrawer({ restoreFocus: false });
     openWrongReview({ triggerEl: e.currentTarget });
   });
   document.getElementById('wr-close-btn')?.addEventListener('click', () => closeWrongReview());
@@ -4474,7 +4698,15 @@ function init() {
       trapModalTab(e);
       return;
     }
-    if (e.key === 'Escape') closeMobileDrawer();
+    if (isDrawerOpen()) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMobileDrawer({ restoreFocus: true });
+        return;
+      }
+      trapDrawerTab(e);
+      return;
+    }
   });
 
   document.addEventListener('keydown', e => {

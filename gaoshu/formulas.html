@@ -18,9 +18,11 @@
   --surface-hover: #e8e6de;
   --text: #151719;
   --text-body: #34373a;
-  --muted: #606669;
+  --muted: #595f63;
   --border: #dfded7;
   --border-strong: #c9c8c1;
+  --focus-ring: #151719;
+  --focus-halo: rgba(255, 219, 0, 0.45);
 
   --signal: #ffdb00;
   --signal-hover: #f4c800;
@@ -53,9 +55,11 @@
   --surface-hover: #d2dfcd;
   --text: #1a2b1e;
   --text-body: #304335;
-  --muted: #526557;
+  --muted: #4a5d4f;
   --border: #c7d5c3;
   --border-strong: #b3c5ae;
+  --focus-ring: #1a2b1e;
+  --focus-halo: rgba(245, 212, 88, 0.48);
   --signal: #f5d458;
   --signal-hover: #e8c440;
   --ink: #171819;
@@ -85,6 +89,8 @@
   --muted: #bdb9af;
   --border: #403e38;
   --border-strong: #666259;
+  --focus-ring: #ffdb00;
+  --focus-halo: rgba(255, 219, 0, 0.28);
   --signal: #ffdb00;
   --signal-hover: #f4c800;
   --ink: #171819;
@@ -118,8 +124,41 @@ body {
 body.drawer-open { overflow: hidden; }
 button, input, select, textarea { font-family: inherit; border-radius: 0; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-halo);
+}
+main#main-content { scroll-margin-top: 88px; }
+main#main-content:focus { outline: none; box-shadow: none; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 ::selection { background: var(--signal); color: var(--ink); }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 200;
+  padding: 9px 16px;
+  background: var(--signal); color: var(--ink);
+  border: 2px solid #17181a;
+  font-size: 13px; font-weight: 800; text-decoration: none;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transform: translateY(-160%);
+  transition: transform .14s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
 
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ic {
@@ -157,7 +196,8 @@ sub { bottom: -0.22em; }
   padding: 0 clamp(16px, 3vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.topbar :focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+.topbar :focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; box-shadow: none; }
+.topbar .home-back:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: none; }
 .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; height: 64px; }
 
 .home-back {
@@ -206,6 +246,12 @@ sub { bottom: -0.22em; }
   animation: shDeeplinkPulse 2s ease-out forwards;
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .sh-deeplink-hit { animation: none; box-shadow: 0 0 0 2px var(--signal); }
 }
 
@@ -512,6 +558,8 @@ sub { bottom: -0.22em; }
   background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 700;
 }
 .btn.quiet { background: transparent; border-color: var(--border); }
+.btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #ffffff; font-weight: 700; }
+[data-theme="dark"] .btn.danger-solid { color: var(--ink); }
 .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
 /* Flush Horizontal Formula Sections (Airy Rhythm, Zero Box-in-Box!) */
@@ -908,6 +956,8 @@ kbd {
 .quiz-option.correct .quiz-opt-key { background: var(--ok); border-color: var(--ok); color: #ffffff; }
 .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); }
 .quiz-option.wrong .quiz-opt-key { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+[data-theme="dark"] .quiz-option.correct .quiz-opt-key,
+[data-theme="dark"] .quiz-option.wrong .quiz-opt-key { color: var(--ink); }
 .quiz-feedback {
   margin-top: 16px; padding: 14px 16px;
   border: 1px solid var(--border); background: var(--bg); font-size: 13.8px; line-height: 1.7;
@@ -1034,6 +1084,50 @@ kbd {
   .paper-card, .quiz-card, .flashcard { padding: 20px 18px; }
   .form-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 768px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 3px;
+    min-height: 0;
+    padding: 5px 10px 0;
+  }
+  .topbar-left, .topbar-right { display: contents; }
+  .brand { display: none; }
+  .sh-crumb {
+    grid-column: 1; grid-row: 1;
+    flex-wrap: nowrap; min-width: 0; overflow: hidden; row-gap: 0;
+  }
+  .home-back { height: 30px; padding: 0 8px; font-size: 12px; gap: 4px; }
+  .home-back .ic { width: 13px; height: 13px; }
+  .sh-crumb-sep { padding: 0 4px; font-size: 11px; }
+  .sh-crumb-sub { min-height: 30px; height: 30px; padding: 0 8px; font-size: 12px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+  .topbar .sh-sync-chip {
+    height: 28px; padding: 0 7px !important; font-size: 11px !important; gap: 4px !important;
+    min-width: 0; max-width: 112px; overflow: hidden;
+  }
+  .topbar .sh-sync-chip span:not(.sh-sync-dot) {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .theme-switcher { grid-column: 2; grid-row: 1; justify-self: end; gap: 1px; }
+  .theme-btn { width: 30px; height: 30px; }
+  .theme-btn .ic { width: 16px; height: 16px; }
+  .mode-tabs {
+    grid-column: 1; grid-row: 2;
+    height: 34px; margin-left: 0; gap: 2px;
+    overflow-x: auto; scrollbar-width: none; min-width: 0;
+  }
+  .mode-tabs::-webkit-scrollbar { display: none; }
+  .mode-tab { padding: 0 9px; font-size: 12.5px; min-height: 34px; }
+  .progress-pill {
+    grid-column: 2; grid-row: 2; justify-self: end;
+    height: 26px; padding: 0 8px; gap: 5px; font-size: 11.5px;
+  }
+  .progress-bar-mini { display: none; }
+}
 @media (max-width: 600px) {
   .scene-ribbon .scene-bg { object-position: 67% 50%; }
   .scene-ribbon::before {
@@ -1045,19 +1139,18 @@ kbd {
   [data-theme="dark"] .scene-ribbon::before {
     background: linear-gradient(90deg, rgba(26, 25, 23, 0.96) 0%, rgba(26, 25, 23, 0.86) 66%, rgba(26, 25, 23, 0.50) 100%);
   }
-  .scene-ribbon-inner { min-height: 62px; padding: 10px 14px; }
+  .scene-ribbon-inner { min-height: 58px; padding: 9px 14px; }
   .scene-kicker { display: none; }
   .scene-title { font-size: 16px; }
   .scene-meta { font-size: 11.5px; }
   .scene-tag { display: none; }
-  .topbar-right { width: 100%; justify-content: space-between; }
   .app-shell { padding: 14px 12px 44px; }
   .paper-card { padding: 18px 15px; }
   .paper-title { font-size: 19px; }
   .formula-card { padding: 18px 0; }
   .math-stage { padding: 12px 14px; }
   .flashcard-math-box { padding: 14px 14px; }
-  .mode-tab { padding: 0 10px; font-size: 13px; }
+  .mode-tab { padding: 0 8px; font-size: 12.5px; }
   .sheet-toolbar { gap: 8px; }
   .select-clean { max-width: 100%; }
   .quiz-scope-bar { padding: 9px 10px; }
@@ -1066,12 +1159,18 @@ kbd {
   .flash-clear-card { padding: 24px 16px; }
 }
 @media (max-width: 374px) {
-  .progress-bar-mini { display: none; }
-  .brand { font-size: 14px; }
-  .home-back { padding: 0 9px; font-size: 12px; }
-  .sh-crumb-sep { padding: 0 5px; }
-  .sh-crumb-sub { padding: 0 8px; font-size: 12px; }
-  .sh-crumb > .sh-sync-chip { margin-left: 6px; }
+  .topbar { padding: 4px 8px 0; column-gap: 4px; row-gap: 2px; }
+  .home-back { height: 28px; padding: 0 6px; font-size: 11.5px; gap: 3px; }
+  .sh-crumb-sep { padding: 0 3px; }
+  .sh-crumb-sub { min-height: 28px; height: 28px; padding: 0 6px; font-size: 11.5px; }
+  .sh-crumb > .sh-sync-chip { margin-left: 4px; }
+  .topbar .sh-sync-chip { height: 26px; padding: 0 5px !important; font-size: 10.5px !important; max-width: 82px; }
+  .theme-btn { width: 28px; height: 28px; }
+  .theme-btn .ic { width: 15px; height: 15px; }
+  .mode-tabs { height: 32px; gap: 0; }
+  .mode-tab { padding: 0 6px; font-size: 12px; min-height: 32px; }
+  .progress-pill { height: 24px; padding: 0 6px; font-size: 11px; }
+  .progress-pill > span:first-child { display: none; }
   .submode-btn { padding: 6px 10px; font-size: 12.2px; }
   .quiz-scope-btn { padding: 5px 8px; font-size: 11.8px; }
   .btn { padding: 6px 11px; font-size: 12.4px; }
@@ -1084,6 +1183,7 @@ kbd {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳过导航直达正文</a>
 
 <svg class="symbols" aria-hidden="true">
   <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -1117,21 +1217,21 @@ kbd {
       <span class="brand-sub">CH 1–5</span>
     </div>
     <nav class="mode-tabs" aria-label="视图切换">
-      <button class="mode-tab active" data-mode="study">精读记背</button>
-      <button class="mode-tab" data-mode="drill">记背与考查</button>
-      <button class="mode-tab" data-mode="guide">考纲与更新</button>
+      <button type="button" class="mode-tab active" data-mode="study" aria-current="page">精读记背</button>
+      <button type="button" class="mode-tab" data-mode="drill">记背与考查</button>
+      <button type="button" class="mode-tab" data-mode="guide">考纲与更新</button>
     </nav>
   </div>
   <div class="topbar-right">
-    <div class="progress-pill" title="已掌握的公式数量">
+    <div class="progress-pill" title="已掌握的公式数量" aria-label="已背公式进度">
       <span>已背</span>
       <strong id="top-progress-text">0 / 0</strong>
-      <span class="progress-bar-mini"><span id="top-progress-bar" style="width:0%"></span></span>
+      <span class="progress-bar-mini" aria-hidden="true"><span id="top-progress-bar" style="width:0%"></span></span>
     </div>
     <div class="theme-switcher" role="group" aria-label="配色主题">
-      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
-      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
-      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+      <button class="theme-btn active" type="button" data-theme-set="light" title="米白主题" aria-label="米白主题" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-sun"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="eye" title="护眼主题" aria-label="护眼主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-eye"/></svg></button>
+      <button class="theme-btn" type="button" data-theme-set="dark" title="深褐主题" aria-label="深褐主题" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -1151,11 +1251,11 @@ kbd {
   </div>
 </section>
 
-<main class="app-shell">
+<main id="main-content" class="app-shell" tabindex="-1">
   <!-- Mode 1: Study & Recall -->
   <section id="view-study" class="study-layout">
     <div class="mobile-toc-bar">
-      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开章节目录">
+      <button type="button" class="mobile-toc-btn" id="mobile-toc-open" aria-label="打开章节目录" aria-expanded="false" aria-controls="study-sidebar">
         <svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg>
         <span>目录</span>
       </button>
@@ -1163,27 +1263,27 @@ kbd {
       <span class="mobile-toc-count" id="mobile-toc-count">0/0</span>
     </div>
 
-    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
     <aside class="sidebar" id="study-sidebar" aria-label="章节导航">
       <div class="sidebar-mobile-head">
-        <span class="sidebar-mobile-title">章节目录与筛选</span>
+        <span class="sidebar-mobile-title" id="sidebar-mobile-title">章节目录与筛选</span>
         <button type="button" class="sidebar-close-btn" id="mobile-toc-close" aria-label="关闭目录">
           <svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg>
         </button>
       </div>
-      <div class="sidebar-quick">
-        <button class="scope-chip active" id="scope-all">全部 1–5 章</button>
-        <button class="scope-chip" id="scope-ch4">积分重点 · 第4章</button>
+      <div class="sidebar-quick" role="group" aria-label="章节范围">
+        <button type="button" class="scope-chip active" id="scope-all" aria-pressed="true">全部 1–5 章</button>
+        <button type="button" class="scope-chip" id="scope-ch4" aria-pressed="false">积分重点 · 第4章</button>
       </div>
       <div class="search-box">
         <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
-        <input type="text" id="search-input" placeholder="搜索公式、题型或关键词…" autocomplete="off" />
+        <input type="text" id="search-input" aria-label="搜索公式、题型或关键词" placeholder="搜索公式、题型或关键词…" autocomplete="off" />
       </div>
-      <div class="filter-pills" id="tier-filters">
-        <button class="pill active" data-tier="all">全部</button>
-        <button class="pill" data-tier="must">必背</button>
-        <button class="pill" data-tier="apply">活用</button>
-        <button class="pill" data-tier="skim">了解</button>
+      <div class="filter-pills" id="tier-filters" role="group" aria-label="按重要程度筛选">
+        <button type="button" class="pill active" data-tier="all" aria-pressed="true">全部</button>
+        <button type="button" class="pill" data-tier="must" aria-pressed="false">必背</button>
+        <button type="button" class="pill" data-tier="apply" aria-pressed="false">活用</button>
+        <button type="button" class="pill" data-tier="skim" aria-pressed="false">了解</button>
       </div>
       <div id="sidebar-nav"></div>
     </aside>
@@ -1200,7 +1300,7 @@ kbd {
   <section id="view-guide" class="guide-wrap" style="display:none;"></section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ==========================================================================
@@ -4065,7 +4165,9 @@ function applyTheme(theme, persist = true) {
   if (theme === 'light') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', theme);
   document.querySelectorAll('.theme-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themeSet === theme);
+    const isAct = btn.dataset.themeSet === theme;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-pressed', String(isAct));
   });
   if (persist) {
     lsSet(STORAGE_KEYS.theme, theme);
@@ -4150,16 +4252,92 @@ function svgIcon(id) {
   return `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 }
 
-function openMobileDrawer() {
-  document.getElementById('study-sidebar')?.classList.add('open');
-  document.getElementById('sidebar-backdrop')?.classList.add('open');
-  document.body.classList.add('drawer-open');
+let drawerTriggerEl = null;
+
+function isDrawerOpen() {
+  return Boolean(document.getElementById('study-sidebar')?.classList.contains('open'));
 }
 
-function closeMobileDrawer() {
-  document.getElementById('study-sidebar')?.classList.remove('open');
-  document.getElementById('sidebar-backdrop')?.classList.remove('open');
+function getFocusableIn(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.offsetParent !== null);
+}
+
+function trapDrawerTab(e) {
+  if (!isDrawerOpen() || e.key !== 'Tab') return;
+  const sb = document.getElementById('study-sidebar');
+  if (!sb) return;
+  const focusables = getFocusableIn(sb);
+  if (!focusables.length) {
+    e.preventDefault();
+    sb.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (!sb.contains(document.activeElement)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
+  if (e.shiftKey) {
+    if (document.activeElement === first || document.activeElement === sb) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function openMobileDrawer(triggerEl) {
+  const sb = document.getElementById('study-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const openBtn = document.getElementById('mobile-toc-open');
+  drawerTriggerEl = triggerEl instanceof Element ? triggerEl : (document.activeElement instanceof Element ? document.activeElement : openBtn);
+  if (sb) {
+    sb.classList.add('open');
+    sb.setAttribute('role', 'dialog');
+    sb.setAttribute('aria-modal', 'true');
+    sb.setAttribute('aria-labelledby', 'sidebar-mobile-title');
+    sb.setAttribute('tabindex', '-1');
+  }
+  if (bd) bd.classList.add('open');
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('drawer-open');
+  const closeBtn = document.getElementById('mobile-toc-close');
+  if (closeBtn && closeBtn.offsetParent !== null) closeBtn.focus();
+  else sb?.focus();
+}
+
+function closeMobileDrawer(opts) {
+  const cfg = opts && typeof opts === 'object' ? opts : {};
+  const wasOpen = isDrawerOpen();
+  const sb = document.getElementById('study-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const openBtn = document.getElementById('mobile-toc-open');
+  if (sb) {
+    sb.classList.remove('open');
+    sb.removeAttribute('role');
+    sb.removeAttribute('aria-modal');
+    sb.removeAttribute('aria-labelledby');
+    sb.removeAttribute('tabindex');
+  }
+  if (bd) bd.classList.remove('open');
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('drawer-open');
+  if (wasOpen && cfg.restoreFocus !== false) {
+    const target = drawerTriggerEl || openBtn;
+    drawerTriggerEl = null;
+    if (target && typeof target.focus === 'function' && document.contains(target)) {
+      target.focus();
+    }
+  } else if (!wasOpen || cfg.restoreFocus === false) {
+    drawerTriggerEl = null;
+  }
 }
 
 function scrollToStudyTop() {
@@ -4176,8 +4354,16 @@ function renderSidebar() {
     ? chapters.filter(c => c.id === 'ch4')
     : chapters;
 
-  document.getElementById('scope-all').classList.toggle('active', state.scope === 'all');
-  document.getElementById('scope-ch4').classList.toggle('active', state.scope === 'ch4');
+  const scopeAllBtn = document.getElementById('scope-all');
+  const scopeCh4Btn = document.getElementById('scope-ch4');
+  if (scopeAllBtn) {
+    scopeAllBtn.classList.toggle('active', state.scope === 'all');
+    scopeAllBtn.setAttribute('aria-pressed', String(state.scope === 'all'));
+  }
+  if (scopeCh4Btn) {
+    scopeCh4Btn.classList.toggle('active', state.scope === 'ch4');
+    scopeCh4Btn.setAttribute('aria-pressed', String(state.scope === 'ch4'));
+  }
 
   const nav = document.getElementById('sidebar-nav');
   nav.innerHTML = '';
@@ -4207,13 +4393,16 @@ function renderSidebar() {
       const done = countable.filter(i => state.mastered.has(i.id)).length;
 
       const btn = document.createElement('button');
-      btn.className = 'nav-item' + (mod.id === state.activeModuleId ? ' active' : '');
+      btn.type = 'button';
+      const isModAct = mod.id === state.activeModuleId;
+      btn.className = 'nav-item' + (isModAct ? ' active' : '');
+      if (isModAct) btn.setAttribute('aria-current', 'true');
       btn.innerHTML = `<span class="nav-item-label">${mod.title}</span>` +
         `<span class="nav-item-count">${done}/${countable.length}</span>`;
       btn.addEventListener('click', () => {
         state.activeModuleId = mod.id;
         saveLastModule(mod.id);
-        closeMobileDrawer();
+        closeMobileDrawer({ restoreFocus: false });
         renderStudy();
         scrollToStudyTop();
       });
@@ -4255,7 +4444,9 @@ function buildFormulaCard(item) {
 
   if (item.id !== 'f5-todo-slot') {
     const mBtn = document.createElement('button');
+    mBtn.type = 'button';
     mBtn.className = 'mastery-btn' + (isDone ? ' done' : '');
+    mBtn.setAttribute('aria-pressed', String(isDone));
     mBtn.innerHTML = isDone
       ? svgIcon('ic-check') + '<span>已记住</span>'
       : svgIcon('ic-circle') + '<span>标记记住</span>';
@@ -4303,22 +4494,38 @@ function buildFormulaCard(item) {
     if (line.rhs) {
       const ansWrap = document.createElement('span');
       ansWrap.className = 'math-answer-wrap' + (state.recallMask ? ' masked' : '');
+      if (state.recallMask) {
+        ansWrap.setAttribute('role', 'button');
+        ansWrap.setAttribute('tabindex', '0');
+        ansWrap.setAttribute('aria-expanded', 'false');
+        ansWrap.setAttribute('aria-label', '点击揭晓公式结论');
+      }
       const inner = document.createElement('span');
       inner.className = 'math-answer-content';
       renderLatexInto(inner, line.rhs);
       ansWrap.appendChild(inner);
       ansWraps.push(ansWrap);
 
-      ansWrap.addEventListener('click', () => {
+      const toggleMaskReveal = () => {
         if (!state.recallMask) return;
         if (ansWrap.classList.contains('masked')) {
           ansWrap.classList.remove('masked');
           ansWrap.classList.add('revealed');
+          ansWrap.setAttribute('aria-expanded', 'true');
         } else {
           ansWrap.classList.remove('revealed');
           ansWrap.classList.add('masked');
+          ansWrap.setAttribute('aria-expanded', 'false');
         }
         syncTipMask();
+      };
+      ansWrap.addEventListener('click', toggleMaskReveal);
+      ansWrap.addEventListener('keydown', (e) => {
+        if (!state.recallMask) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleMaskReveal();
+        }
       });
       row.appendChild(ansWrap);
     }
@@ -4330,11 +4537,27 @@ function buildFormulaCard(item) {
     tipEl = document.createElement('div');
     const shouldMaskTip = state.recallMask && ansWraps.length > 0;
     tipEl.className = 'formula-tip' + (shouldMaskTip ? ' tip-masked' : '');
+    if (shouldMaskTip) {
+      tipEl.setAttribute('role', 'button');
+      tipEl.setAttribute('tabindex', '0');
+      tipEl.setAttribute('aria-expanded', 'false');
+      tipEl.setAttribute('aria-label', '点击查看运用提示');
+    }
     tipEl.innerHTML = `<span class="tip-lead">运用</span><span class="tip-body">${formatProse(item.tip)}</span>`;
-    tipEl.addEventListener('click', () => {
+    const revealTip = () => {
       if (!tipEl.classList.contains('tip-masked')) return;
       tipEl.classList.remove('tip-masked');
       tipEl.dataset.manualReveal = '1';
+      tipEl.setAttribute('aria-expanded', 'true');
+      tipEl.removeAttribute('role');
+      tipEl.removeAttribute('tabindex');
+    };
+    tipEl.addEventListener('click', revealTip);
+    tipEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        revealTip();
+      }
     });
     card.appendChild(tipEl);
   }
@@ -4381,7 +4604,7 @@ function renderStudySheet() {
       ${chapter.id === 'ch4' ? '<span class="exam-badge">高频核心章节</span>' : ''}
       ${chapter.id === 'ch5' ? '<span class="source-tag">已完整覆盖 5.1–5.6（含幂级数与傅里叶）</span>' : ''}
     </div>
-    <h1 class="paper-title">${formatProse(module.title)}</h1>
+    <h2 class="paper-title">${formatProse(module.title)}</h2>
     <p class="sheet-summary">${formatProse(module.summary)}</p>
   `;
 
@@ -4392,7 +4615,9 @@ function renderStudySheet() {
   leftBtns.className = 'toolbar-group';
 
   const maskBtn = document.createElement('button');
+  maskBtn.type = 'button';
   maskBtn.className = 'btn' + (state.recallMask ? ' active-soft' : '');
+  maskBtn.setAttribute('aria-pressed', String(state.recallMask));
   maskBtn.innerHTML = state.recallMask
     ? svgIcon('ic-eye') + '<span>退出遮盖默背</span>'
     : svgIcon('ic-eye-off') + '<span>遮盖默背模式</span>';
@@ -4403,7 +4628,9 @@ function renderStudySheet() {
   });
 
   const unmBtn = document.createElement('button');
+  unmBtn.type = 'button';
   unmBtn.className = 'btn' + (state.onlyUnmastered ? ' active-soft' : '');
+  unmBtn.setAttribute('aria-pressed', String(state.onlyUnmastered));
   unmBtn.innerHTML = (state.onlyUnmastered ? svgIcon('ic-check') : svgIcon('ic-filter')) + '<span>仅看未背</span>';
   unmBtn.addEventListener('click', () => {
     state.onlyUnmastered = !state.onlyUnmastered;
@@ -4415,6 +4642,7 @@ function renderStudySheet() {
   const rightBtns = document.createElement('div');
   rightBtns.className = 'toolbar-group';
   const drillSectionBtn = document.createElement('button');
+  drillSectionBtn.type = 'button';
   drillSectionBtn.className = 'btn';
   drillSectionBtn.innerHTML = svgIcon('ic-cards') + '<span>闪卡抽背</span>';
   drillSectionBtn.addEventListener('click', () => {
@@ -4425,6 +4653,7 @@ function renderStudySheet() {
     switchMode('drill');
   });
   const quizSectionBtn = document.createElement('button');
+  quizSectionBtn.type = 'button';
   quizSectionBtn.className = 'btn primary';
   quizSectionBtn.innerHTML = '<span>考查本章</span>' + svgIcon('ic-arrow');
   quizSectionBtn.addEventListener('click', () => {
@@ -4502,6 +4731,7 @@ function renderStudySheet() {
   footer.className = 'sheet-footer';
 
   const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
   prevBtn.className = 'btn';
   prevBtn.disabled = idx === 0;
   prevBtn.textContent = idx > 0 ? `← ${flat[idx - 1].module.title}` : '← 已是第一节';
@@ -4515,6 +4745,7 @@ function renderStudySheet() {
   });
 
   const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
   nextBtn.className = 'btn';
   nextBtn.disabled = idx >= flat.length - 1;
   nextBtn.textContent = idx < flat.length - 1 ? `${flat[idx + 1].module.title} →` : '已是最后一节 →';
@@ -4750,9 +4981,13 @@ function renderDrillSubmodeBar(wrap) {
 
   const sw = document.createElement('div');
   sw.className = 'submode-switch';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', '练习模式切换');
 
   const bFlash = document.createElement('button');
+  bFlash.type = 'button';
   bFlash.className = 'submode-btn' + (state.drillSubmode === 'flash' ? ' active' : '');
+  bFlash.setAttribute('aria-pressed', String(state.drillSubmode === 'flash'));
   bFlash.innerHTML = svgIcon('ic-cards') + '<span>闪卡记背</span>';
   bFlash.addEventListener('click', () => {
     if (state.drillSubmode === 'flash') return;
@@ -4765,7 +5000,9 @@ function renderDrillSubmodeBar(wrap) {
 
   const wrongCnt = state.wrongQuizIds.size;
   const bQuiz = document.createElement('button');
+  bQuiz.type = 'button';
   bQuiz.className = 'submode-btn' + (state.drillSubmode === 'quiz' ? ' active' : '');
+  bQuiz.setAttribute('aria-pressed', String(state.drillSubmode === 'quiz'));
   bQuiz.innerHTML = svgIcon('ic-quiz') + '<span>自测考查</span>' + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
   bQuiz.addEventListener('click', () => {
     if (state.drillSubmode === 'quiz') return;
@@ -4834,6 +5071,7 @@ function renderQuizView(wrap, topBar) {
   const btnAll = document.createElement('button');
   btnAll.type = 'button';
   btnAll.className = 'quiz-scope-btn' + (state.quizScope === 'all' ? ' active' : '');
+  btnAll.setAttribute('aria-pressed', String(state.quizScope === 'all'));
   btnAll.dataset.quizScope = 'all';
   btnAll.textContent = `全部 ${cntAll} 题`;
   btnAll.addEventListener('click', () => setQuizScope('all'));
@@ -4841,6 +5079,7 @@ function renderQuizView(wrap, topBar) {
   const btnWrong = document.createElement('button');
   btnWrong.type = 'button';
   btnWrong.className = 'quiz-scope-btn' + (state.quizScope === 'wrong' ? ' active' : '');
+  btnWrong.setAttribute('aria-pressed', String(state.quizScope === 'wrong'));
   btnWrong.dataset.quizScope = 'wrong';
   btnWrong.innerHTML = `<span>仅刷错题</span><span class="wrong-pill ${wrongCnt === 0 ? 'is-zero' : ''}">${wrongCnt} 题</span>`;
   btnWrong.addEventListener('click', () => setQuizScope('wrong'));
@@ -4848,6 +5087,7 @@ function renderQuizView(wrap, topBar) {
   const btnChapter = document.createElement('button');
   btnChapter.type = 'button';
   btnChapter.className = 'quiz-scope-btn' + (isChapterScope ? ' active' : '');
+  btnChapter.setAttribute('aria-pressed', String(isChapterScope));
   btnChapter.dataset.quizScope = 'chapter';
   btnChapter.textContent = isChapterScope
     ? `按章自测 · 第 ${state.quizScope.replace('ch', '')} 章`
@@ -4879,6 +5119,7 @@ function renderQuizView(wrap, topBar) {
       const p = document.createElement('button');
       p.type = 'button';
       p.className = 'quiz-ch-pill' + (state.quizScope === cid ? ' active' : '');
+      p.setAttribute('aria-pressed', String(state.quizScope === cid));
       p.dataset.quizChapter = cid;
       p.textContent = `${label} (${cntCh(cid)}题)`;
       p.addEventListener('click', () => setQuizScope(cid));
@@ -5246,6 +5487,7 @@ function renderDrill() {
   unmToggleBtn.type = 'button';
   unmToggleBtn.id = 'flash-unmastered-btn';
   unmToggleBtn.className = 'btn' + (isUnmOnly ? ' active-soft' : '');
+  unmToggleBtn.setAttribute('aria-pressed', String(isUnmOnly));
   unmToggleBtn.innerHTML = (isUnmOnly ? svgIcon('ic-check') : svgIcon('ic-filter')) + `<span>仅刷未掌握 (${unmCountInScope})</span>`;
   unmToggleBtn.addEventListener('click', () => {
     if (isUnmOnly) {
@@ -5594,7 +5836,7 @@ function renderGuide() {
           <div class="drawer-body">
             <form id="custom-formula-form" class="form-grid">
               <div class="form-field">
-                <label>所属章节</label>
+                <label for="cf-chapter">所属章节</label>
                 <select id="cf-chapter">
                   <option value="ch5">第 5 章 · 无穷级数</option>
                   <option value="ch4">第 4 章 · 积分及其应用</option>
@@ -5604,7 +5846,7 @@ function renderGuide() {
                 </select>
               </div>
               <div class="form-field">
-                <label>重要程度</label>
+                <label for="cf-tier">重要程度</label>
                 <select id="cf-tier">
                   <option value="must">必背</option>
                   <option value="apply">活用</option>
@@ -5612,19 +5854,19 @@ function renderGuide() {
                 </select>
               </div>
               <div class="form-field full">
-                <label>公式名称</label>
+                <label for="cf-name">公式名称</label>
                 <input id="cf-name" type="text" required placeholder="例如：莱布尼茨交错级数审敛法" />
               </div>
               <div class="form-field">
-                <label>左侧 / 题面（LaTeX）</label>
+                <label for="cf-lhs">左侧 / 题面（LaTeX）</label>
                 <input id="cf-lhs" type="text" required placeholder="例如：\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n" />
               </div>
               <div class="form-field">
-                <label>右侧 / 结论（LaTeX，默背时会被遮盖）</label>
+                <label for="cf-rhs">右侧 / 结论（LaTeX，默背时会被遮盖）</label>
                 <input id="cf-rhs" type="text" required placeholder="例如：u_n\\downarrow \\text{ 且 } \\lim u_n=0 \\implies \\text{收敛}" />
               </div>
               <div class="form-field full">
-                <label>一句话考场运用提示</label>
+                <label for="cf-tip">一句话考场运用提示</label>
                 <input id="cf-tip" type="text" placeholder="例如：条件收敛常见题型，先验加绝对值是否收敛，再看原级数。" />
               </div>
               <div class="form-field full">
@@ -5638,14 +5880,14 @@ function renderGuide() {
           <summary><span>◇ 进度备份 / 导出自定义公式代码 & 源码扩充模板</span><span class="chev">▾</span></summary>
           <div class="drawer-body">
             <div class="toolbar-group" style="margin-bottom:12px;">
-              <button class="btn" id="btn-export-json">◇ 复制当前进度与新增公式 JSON</button>
-              <button class="btn" id="btn-reset-progress">○ 重置本机已背进度</button>
+              <button type="button" class="btn" id="btn-export-json">◇ 复制当前进度与新增公式 JSON</button>
+              <button type="button" class="btn" id="btn-reset-progress">○ 重置本机已背进度</button>
             </div>
-            <div id="reset-progress-confirm" hidden style="margin:0 0 12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--danger);font-size:12.8px;line-height:1.6;">
+            <div id="reset-progress-confirm" hidden role="region" aria-label="确认重置本机进度" style="margin:0 0 12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--danger);font-size:12.8px;line-height:1.6;">
               <p id="reset-progress-desc" style="margin:0 0 10px;color:var(--text-body);"></p>
               <div class="toolbar-group">
                 <button class="btn" id="btn-reset-cancel" type="button">取消</button>
-                <button class="btn" id="btn-reset-confirm" type="button" style="background:var(--danger);color:#fff;border-color:var(--danger);">确认重置本机进度</button>
+                <button class="btn danger-solid" id="btn-reset-confirm" type="button">确认重置本机进度</button>
               </div>
             </div>
             <p style="margin:0 0 8px;">若需永久写入 HTML 源码，打开本文件找到顶部的 <code>BASE_CHAPTERS</code> 数组，在对应章节追加如下对象即可：</p>
@@ -5741,6 +5983,7 @@ function renderGuide() {
 
   document.getElementById('btn-reset-cancel')?.addEventListener('click', () => {
     if (resetConfirmBox) resetConfirmBox.hidden = true;
+    document.getElementById('btn-reset-progress')?.focus({ preventScroll: true });
   });
 
   document.getElementById('btn-reset-confirm')?.addEventListener('click', () => {
@@ -5766,7 +6009,10 @@ function switchMode(mode, opts) {
   const o = opts && typeof opts === 'object' ? opts : {};
   state.mode = mode;
   document.querySelectorAll('.mode-tab').forEach(b => {
-    b.classList.toggle('active', b.dataset.mode === mode);
+    const isAct = b.dataset.mode === mode;
+    b.classList.toggle('active', isAct);
+    if (isAct) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
   });
   document.getElementById('view-study').style.display = mode === 'study' ? '' : 'none';
   document.getElementById('view-drill').style.display = mode === 'drill' ? '' : 'none';
@@ -5803,9 +6049,9 @@ function init() {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
   });
 
-  document.getElementById('mobile-toc-open')?.addEventListener('click', openMobileDrawer);
-  document.getElementById('mobile-toc-close')?.addEventListener('click', closeMobileDrawer);
-  document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileDrawer);
+  document.getElementById('mobile-toc-open')?.addEventListener('click', (e) => openMobileDrawer(e.currentTarget));
+  document.getElementById('mobile-toc-close')?.addEventListener('click', () => closeMobileDrawer({ restoreFocus: true }));
+  document.getElementById('sidebar-backdrop')?.addEventListener('click', () => closeMobileDrawer({ restoreFocus: true }));
 
   document.getElementById('scope-all').addEventListener('click', () => {
     state.scope = 'all';
@@ -5831,15 +6077,31 @@ function init() {
   document.querySelectorAll('#tier-filters .pill').forEach(pill => {
     pill.addEventListener('click', () => {
       state.tier = pill.dataset.tier;
-      document.querySelectorAll('#tier-filters .pill').forEach(p => p.classList.toggle('active', p === pill));
+      document.querySelectorAll('#tier-filters .pill').forEach(p => {
+        const isAct = p === pill;
+        p.classList.toggle('active', isAct);
+        p.setAttribute('aria-pressed', String(isAct));
+      });
       renderStudy();
     });
   });
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && document.getElementById('study-sidebar')?.classList.contains('open')) {
-      closeMobileDrawer();
+    if (isDrawerOpen()) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMobileDrawer({ restoreFocus: true });
+        return;
+      }
+      trapDrawerTab(e);
+      return;
+    }
+    const resetConfirmEl = document.getElementById('reset-progress-confirm');
+    if (e.key === 'Escape' && resetConfirmEl && !resetConfirmEl.hidden) {
+      e.preventDefault();
+      resetConfirmEl.hidden = true;
+      document.getElementById('btn-reset-progress')?.focus({ preventScroll: true });
       return;
     }
     const ae = document.activeElement;
@@ -5938,7 +6200,11 @@ function init() {
         state.scope = 'all';
         if (state.tier !== 'all' && state.tier !== found.item.tier) {
           state.tier = 'all';
-          document.querySelectorAll('#tier-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.tier === 'all'));
+          document.querySelectorAll('#tier-filters .pill').forEach(p => {
+            const isAct = p.dataset.tier === 'all';
+            p.classList.toggle('active', isAct);
+            p.setAttribute('aria-pressed', String(isAct));
+          });
         }
         if (state.onlyUnmastered && state.mastered.has(found.item.id)) {
           state.onlyUnmastered = false;
