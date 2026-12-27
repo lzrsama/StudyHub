@@ -685,6 +685,73 @@ math mtext { font-family: var(--font-sans); font-size: 14px; color: var(--text-b
   display: flex; align-items: center; justify-content: center; gap: 12px;
   margin-top: 24px; flex-wrap: wrap;
 }
+.flash-status-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 12px;
+  padding: 10px 14px; margin-bottom: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--signal);
+  font-size: 12.5px; color: var(--text-body);
+}
+.flash-status-metrics {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.flash-status-metrics strong { color: var(--text); font-weight: 800; }
+.flash-status-sep { color: var(--muted); }
+.flash-retry-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  background: var(--warn-bg); color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+.flash-retry-pill.is-zero {
+  background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border);
+}
+.flash-requeue-notice {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; margin-bottom: 14px;
+  background: var(--warn-bg); color: var(--warn);
+  border: 1px solid var(--warn-border);
+  border-left: 3px solid var(--signal);
+  font-size: 12.8px; font-weight: 600; line-height: 1.5;
+}
+.flash-card-retry-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; margin-left: 6px;
+  font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+  background: var(--warn-bg); color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+.flash-clear-card {
+  text-align: center;
+  padding: 34px 26px;
+}
+.flash-clear-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; margin-bottom: 12px;
+  background: var(--ok-bg); color: var(--ok);
+  border: 1px solid var(--ok-border); border-left: 3px solid var(--ok);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+}
+.flash-clear-title {
+  margin: 0 0 8px; font-size: 21px; font-weight: 850; color: var(--text);
+}
+.flash-clear-stats {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+  margin: 16px 0 22px;
+}
+.flash-stat-chip {
+  padding: 6px 12px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text-body);
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.flash-stat-chip strong { color: var(--text); font-weight: 800; }
+.btn.warn-action {
+  border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn); font-weight: 700;
+}
+.btn.warn-action:hover { border-color: var(--warn); background: var(--surface-2); color: var(--text); }
 .kbd-hint { text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
 kbd {
   font-family: var(--font-mono); font-size: 11px; padding: 2px 6px;
@@ -710,6 +777,64 @@ kbd {
 .wrong-pill {
   font-family: var(--font-mono); font-size: 11px; font-weight: 700;
   padding: 1px 6px; background: var(--danger-bg); color: var(--danger);
+}
+.wrong-pill.is-zero {
+  background: var(--ok-bg); color: var(--ok);
+}
+.quiz-scope-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  padding: 10px 12px; margin-bottom: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--signal);
+}
+.quiz-scope-tabs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.quiz-scope-btn {
+  border: 1px solid var(--border-strong); background: var(--bg); color: var(--text-body);
+  padding: 6px 12px; font-size: 12.8px; font-weight: 700;
+  cursor: pointer; transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.quiz-scope-btn:hover { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+.quiz-scope-btn.active {
+  background: var(--signal); border-color: var(--signal); color: var(--ink);
+}
+.quiz-scope-btn.active .wrong-pill,
+.quiz-scope-btn.active .wrong-pill.is-zero {
+  background: var(--ink); color: var(--signal);
+}
+.quiz-chapter-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 14px; padding: 9px 12px;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.quiz-chapter-label {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--muted);
+  margin-right: 4px;
+}
+.quiz-ch-pill {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body);
+  padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all .14s ease;
+}
+.quiz-ch-pill:hover { border-color: var(--text); color: var(--text); }
+.quiz-ch-pill.active {
+  background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 700;
+}
+.quiz-wrong-banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 8px 12px; margin-bottom: 14px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  font-size: 12.5px; color: var(--text-body);
+}
+.quiz-wrong-banner strong { color: var(--danger); font-family: var(--font-mono); }
+.quiz-spoiler-tag {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  padding: 2px 7px; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 
 .quiz-card {
@@ -895,11 +1020,19 @@ kbd {
   .flashcard-math-box { padding: 14px 14px; }
   .mode-tab { padding: 0 10px; font-size: 13px; }
   .sheet-toolbar { gap: 8px; }
+  .select-clean { max-width: 100%; }
+  .quiz-scope-bar { padding: 9px 10px; }
+  .quiz-scope-btn { padding: 5px 10px; font-size: 12.2px; }
+  .flash-status-bar { padding: 9px 11px; font-size: 12px; }
+  .flash-clear-card { padding: 24px 16px; }
 }
 @media (max-width: 374px) {
   .progress-bar-mini { display: none; }
   .brand { font-size: 14px; }
   .home-back { padding: 0 9px; font-size: 12px; }
+  .submode-btn { padding: 6px 10px; font-size: 12.2px; }
+  .quiz-scope-btn { padding: 5px 8px; font-size: 11.8px; }
+  .btn { padding: 6px 11px; font-size: 12.4px; }
 }
 @media print {
   .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .sheet-toolbar, .sheet-footer, .mastery-btn { display: none !important; }
@@ -3664,6 +3797,8 @@ const STORAGE_KEYS = {
 };
 // Pure-local UI preference for resuming last study module (NOT in cloud SYNC_KEYS)
 const LAST_MODULE_KEY = 'gaoshu_formulas_last_mod_v1';
+const FLASH_RETRY_DELAY = 3;
+const QUIZ_ID_SET = new Set(QUIZ_BANK.map(q => q.id));
 
 const state = {
   mode: 'study',             // 'study' | 'drill' | 'guide'
@@ -3675,16 +3810,23 @@ const state = {
   onlyUnmastered: false,
   mastered: new Set(),
   customItems: [],           // 用户自行扩充的公式
-  wrongQuizIds: new Set(),   // 自测考查错题本（持久化）
+  wrongQuizIds: new Set(),   // 自测考查错题本（持久化纯 ID 字符串数组）
   // Drill & Quiz submode state
   drillSubmode: 'flash',     // 'flash' (闪卡记背) | 'quiz' (计分考查)
   drillScope: 'all',
   drillTier: 'must',
+  drillOnlyUnmastered: false,
   drillDeck: [],
   drillIndex: 0,
   drillRevealed: false,
+  drillCompleted: false,
+  drillInitialCount: 0,
+  drillRetryPendingIds: new Set(),
+  drillReinsertTotal: 0,
+  drillReinsertNotice: '',
   // Quiz session state
   quizScope: 'all',          // 'all' | 'wrong' | 'ch1'..'ch5'
+  quizLastChapter: 'ch4',
   quizCount: 10,             // 5 | 10 | 99
   quizQueue: [],
   quizIndex: 0,
@@ -3699,33 +3841,110 @@ function lsSet(key, val) {
   try { localStorage.setItem(key, val); } catch (_) {}
 }
 
+function sanitizeIdList(raw, allowedSet) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const val of raw) {
+    if (typeof val !== 'string') continue;
+    const id = val.trim();
+    if (!id || id.length > 80 || !/^[a-zA-Z0-9_-]+$/.test(id)) continue;
+    if (allowedSet && !allowedSet.has(id)) continue;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
+function sanitizeCustomText(val, maxLen) {
+  return String(val == null ? '' : val).replace(/[<>]/g, '').trim().slice(0, maxLen);
+}
+
+function sanitizeCustomItems(raw) {
+  if (!Array.isArray(raw)) return [];
+  const validChapters = new Set(BASE_CHAPTERS.map(c => c.id));
+  const validTiers = new Set(['must', 'apply', 'skim']);
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const id = typeof item.id === 'string' ? item.id.trim() : '';
+    if (!id || id.length > 80 || !/^[a-zA-Z0-9_-]+$/.test(id) || seen.has(id)) continue;
+    const name = sanitizeCustomText(item.name, 140);
+    if (!name) continue;
+    const rawLines = Array.isArray(item.lines) ? item.lines : [];
+    const lines = rawLines
+      .filter(l => l && typeof l === 'object')
+      .map(l => ({
+        lhs: sanitizeCustomText(l.lhs, 400),
+        sep: sanitizeCustomText(l.sep == null ? '=' : l.sep, 24),
+        rhs: sanitizeCustomText(l.rhs, 400)
+      }))
+      .filter(l => l.lhs || l.rhs);
+    if (!lines.length) continue;
+    const chapterId = validChapters.has(item.chapterId) ? item.chapterId : 'ch5';
+    const targetCh = BASE_CHAPTERS.find(c => c.id === chapterId) || BASE_CHAPTERS[BASE_CHAPTERS.length - 1];
+    const moduleId = targetCh.modules.some(m => m.id === item.moduleId) ? item.moduleId : targetCh.modules[0].id;
+    seen.add(id);
+    out.push({
+      id,
+      chapterId,
+      moduleId,
+      name,
+      tier: validTiers.has(item.tier) ? item.tier : 'must',
+      source: sanitizeCustomText(item.source || '自定义补充', 40) || '自定义补充',
+      lines,
+      tip: sanitizeCustomText(item.tip || '', 300)
+    });
+  }
+  return out;
+}
+
 function loadPersistence() {
   const savedTheme = lsGet('studyhub_theme_v1') || lsGet(STORAGE_KEYS.theme) || 'light';
   applyTheme(savedTheme, false);
   try {
-    const m = JSON.parse(lsGet(STORAGE_KEYS.mastered) || '[]');
-    if (Array.isArray(m)) state.mastered = new Set(m);
-  } catch (_) {}
-  try {
     const c = JSON.parse(lsGet(STORAGE_KEYS.custom) || '[]');
-    if (Array.isArray(c)) state.customItems = c;
-  } catch (_) {}
+    state.customItems = sanitizeCustomItems(c);
+  } catch (_) {
+    state.customItems = [];
+  }
+  try {
+    const m = JSON.parse(lsGet(STORAGE_KEYS.mastered) || '[]');
+    state.mastered = new Set(sanitizeIdList(m));
+  } catch (_) {
+    state.mastered = new Set();
+  }
   try {
     const w = JSON.parse(lsGet(STORAGE_KEYS.wrongQuiz) || '[]');
-    if (Array.isArray(w)) state.wrongQuizIds = new Set(w);
-  } catch (_) {}
+    state.wrongQuizIds = new Set(sanitizeIdList(w, QUIZ_ID_SET));
+  } catch (_) {
+    state.wrongQuizIds = new Set();
+  }
 }
 
 function saveWrongQuiz() {
-  lsSet(STORAGE_KEYS.wrongQuiz, JSON.stringify([...state.wrongQuizIds]));
+  const clean = sanitizeIdList([...state.wrongQuizIds], QUIZ_ID_SET);
+  state.wrongQuizIds = new Set(clean);
+  lsSet(STORAGE_KEYS.wrongQuiz, JSON.stringify(clean));
 }
 
 function saveMastered() {
-  lsSet(STORAGE_KEYS.mastered, JSON.stringify([...state.mastered]));
+  const clean = sanitizeIdList([...state.mastered]);
+  state.mastered = new Set(clean);
+  lsSet(STORAGE_KEYS.mastered, JSON.stringify(clean));
 }
 
 function saveCustomItems() {
+  state.customItems = sanitizeCustomItems(state.customItems);
   lsSet(STORAGE_KEYS.custom, JSON.stringify(state.customItems));
+}
+
+function getQuizHash() {
+  if (state.quizScope === 'wrong') return '#quiz-wrong';
+  if (/^ch[1-5]$/.test(state.quizScope)) return `#quiz-${state.quizScope}`;
+  return '#quiz';
 }
 
 function reportRecentStudy() {
@@ -3748,8 +3967,8 @@ function reportRecentStudy() {
       }
     } else if (state.mode === 'drill') {
       if (state.drillSubmode === 'quiz') {
-        sectionRef = '自测考查';
-        href = './gaoshu/formulas.html#quiz';
+        sectionRef = state.quizScope === 'wrong' ? '自测错题专刷' : '自测考查';
+        href = `./gaoshu/formulas.html${getQuizHash()}`;
       } else {
         sectionRef = '闪卡记背';
         href = './gaoshu/formulas.html#flash';
@@ -4149,6 +4368,7 @@ function renderStudySheet() {
     state.drillSubmode = 'flash';
     state.drillScope = chapter.id;
     state.drillTier = 'must';
+    state.drillOnlyUnmastered = false;
     switchMode('drill');
   });
   const quizSectionBtn = document.createElement('button');
@@ -4157,6 +4377,7 @@ function renderStudySheet() {
   quizSectionBtn.addEventListener('click', () => {
     state.drillSubmode = 'quiz';
     state.quizScope = chapter.id;
+    state.quizLastChapter = chapter.id;
     switchMode('drill');
   });
   rightBtns.append(drillSectionBtn, quizSectionBtn);
@@ -4275,7 +4496,7 @@ function shuffleArray(arr) {
   return copy;
 }
 
-function buildDrillDeck(shuffle = false) {
+function getFilteredFlashItems() {
   const chapters = getMergedChapters();
   let items = getAllItems(chapters).filter(x => x.item.lines.some(l => l.rhs));
   if (state.drillScope !== 'all') {
@@ -4288,9 +4509,150 @@ function buildDrillDeck(shuffle = false) {
   } else if (state.drillTier === 'unmastered') {
     items = items.filter(x => !state.mastered.has(x.item.id));
   }
+  if (state.drillOnlyUnmastered) {
+    items = items.filter(x => !state.mastered.has(x.item.id));
+  }
+  return items;
+}
+
+function countUnmasteredInFlashScope() {
+  const chapters = getMergedChapters();
+  let items = getAllItems(chapters).filter(x => x.item.lines.some(l => l.rhs));
+  if (state.drillScope !== 'all') {
+    items = items.filter(x => x.chapter.id === state.drillScope);
+  }
+  if (state.drillTier === 'must') {
+    items = items.filter(x => x.item.tier === 'must');
+  } else if (state.drillTier === 'core') {
+    items = items.filter(x => x.item.tier === 'must' || x.item.tier === 'apply');
+  }
+  return items.filter(x => !state.mastered.has(x.item.id)).length;
+}
+
+function buildDrillDeck(shuffle = false) {
+  const items = getFilteredFlashItems().map(x => ({
+    ...x,
+    _isRetry: false,
+    _retryRound: 0
+  }));
   state.drillDeck = shuffle ? shuffleArray(items) : items;
   state.drillIndex = 0;
   state.drillRevealed = false;
+  state.drillCompleted = false;
+  state.drillInitialCount = state.drillDeck.length;
+  state.drillRetryPendingIds = new Set();
+  state.drillReinsertTotal = 0;
+  state.drillReinsertNotice = '';
+}
+
+function countPendingRetriesInQueue() {
+  let cnt = 0;
+  for (let i = state.drillIndex; i < state.drillDeck.length; i++) {
+    if (state.drillDeck[i]._isRetry) cnt++;
+  }
+  return cnt;
+}
+
+function rateFlashcard(known) {
+  if (state.drillCompleted) return;
+  const entry = state.drillDeck[state.drillIndex];
+  if (!entry) return;
+  const itemId = entry.item.id;
+
+  if (!known) {
+    const wasMastered = state.mastered.delete(itemId);
+    saveMastered();
+    updateTopProgress();
+
+    state.drillRetryPendingIds.add(itemId);
+    state.drillReinsertTotal += 1;
+
+    const alreadyQueuedAhead = state.drillDeck
+      .slice(state.drillIndex + 1)
+      .some(e => e.item.id === itemId);
+
+    let gap = 0;
+    if (!alreadyQueuedAhead) {
+      const insertPos = Math.min(state.drillDeck.length, state.drillIndex + 1 + FLASH_RETRY_DELAY);
+      gap = insertPos - (state.drillIndex + 1);
+      state.drillDeck.splice(insertPos, 0, {
+        chapter: entry.chapter,
+        module: entry.module,
+        item: entry.item,
+        _isRetry: true,
+        _retryRound: (entry._retryRound || 0) + 1
+      });
+    } else {
+      const aheadIdx = state.drillDeck.findIndex((e, i) => i > state.drillIndex && e.item.id === itemId);
+      gap = aheadIdx >= 0 ? aheadIdx - (state.drillIndex + 1) : 0;
+    }
+
+    const removedTag = wasMastered ? '已移出已掌握，' : '';
+    if (gap >= FLASH_RETRY_DELAY) {
+      state.drillReinsertNotice = `${removedTag}「${entry.item.name}」已排入 ${FLASH_RETRY_DELAY} 张后重刷`;
+      showToast(`已排入 ${FLASH_RETRY_DELAY} 张后重刷`);
+    } else if (gap > 0) {
+      state.drillReinsertNotice = `${removedTag}「${entry.item.name}」已排入队列末尾（${gap} 张后重刷）`;
+      showToast(`已排入队列末尾（${gap} 张后重刷）`);
+    } else {
+      state.drillReinsertNotice = `${removedTag}「${entry.item.name}」已排入队列末尾，即将重刷`;
+      showToast('已排入队列末尾，即将重刷');
+    }
+
+    state.drillIndex += 1;
+    state.drillRevealed = false;
+    renderDrill();
+    return;
+  }
+
+  state.mastered.add(itemId);
+  saveMastered();
+  updateTopProgress();
+  state.drillRetryPendingIds.delete(itemId);
+  state.drillReinsertNotice = '';
+
+  for (let k = state.drillDeck.length - 1; k > state.drillIndex; k--) {
+    if (state.drillDeck[k]._isRetry && state.drillDeck[k].item.id === itemId) {
+      state.drillDeck.splice(k, 1);
+    }
+  }
+
+  if (state.drillIndex + 1 >= state.drillDeck.length) {
+    if (state.drillRetryPendingIds.size > 0) {
+      const chapters = getMergedChapters();
+      const allMap = new Map(getAllItems(chapters).map(x => [x.item.id, x]));
+      let appended = 0;
+      for (const pid of state.drillRetryPendingIds) {
+        const ref = allMap.get(pid);
+        if (ref) {
+          state.drillDeck.push({
+            chapter: ref.chapter,
+            module: ref.module,
+            item: ref.item,
+            _isRetry: true,
+            _retryRound: 1
+          });
+          appended++;
+        }
+      }
+      if (appended > 0) {
+        state.drillIndex += 1;
+        state.drillRevealed = false;
+        state.drillReinsertNotice = `还有 ${appended} 张待重刷卡片未攻克，已汇入队尾继续重刷`;
+        renderDrill();
+        return;
+      }
+    }
+    state.drillCompleted = true;
+    state.drillRevealed = false;
+    renderDrill();
+    showToast('本轮闪卡已全部清空！');
+    return;
+  }
+
+  state.drillIndex += 1;
+  state.drillRevealed = false;
+  renderDrill();
 }
 
 function startQuizSession() {
@@ -4300,7 +4662,8 @@ function startQuizSession() {
   } else if (state.quizScope !== 'all') {
     pool = pool.filter(q => q.chapterId === state.quizScope);
   }
-  const picked = shuffleArray(pool).slice(0, state.quizCount);
+  const shuffled = shuffleArray(pool);
+  const picked = state.quizScope === 'wrong' ? shuffled : shuffled.slice(0, state.quizCount);
   state.quizQueue = picked.map(q => {
     const tagged = q.opts.map((opt, idx) => ({ ...opt, isCorrect: idx === 0 }));
     const mixed = shuffleArray(tagged);
@@ -4315,6 +4678,19 @@ function startQuizSession() {
   state.quizHistory = [];
 }
 
+function setQuizScope(nextScope, syncHistory = true) {
+  state.quizScope = nextScope;
+  if (/^ch[1-5]$/.test(nextScope)) {
+    state.quizLastChapter = nextScope;
+  }
+  if (syncHistory) {
+    syncFormulaUrlHash(getQuizHash());
+  }
+  startQuizSession();
+  renderDrill();
+  reportRecentStudy();
+}
+
 function renderDrillSubmodeBar(wrap) {
   const bar = document.createElement('div');
   bar.className = 'submode-bar';
@@ -4326,6 +4702,7 @@ function renderDrillSubmodeBar(wrap) {
   bFlash.className = 'submode-btn' + (state.drillSubmode === 'flash' ? ' active' : '');
   bFlash.innerHTML = svgIcon('ic-cards') + '<span>闪卡记背</span>';
   bFlash.addEventListener('click', () => {
+    if (state.drillSubmode === 'flash') return;
     state.drillSubmode = 'flash';
     syncFormulaUrlHash('#flash');
     buildDrillDeck(false);
@@ -4338,8 +4715,9 @@ function renderDrillSubmodeBar(wrap) {
   bQuiz.className = 'submode-btn' + (state.drillSubmode === 'quiz' ? ' active' : '');
   bQuiz.innerHTML = svgIcon('ic-quiz') + '<span>自测考查</span>' + (wrongCnt > 0 ? ` <span class="wrong-pill">错题 ${wrongCnt}</span>` : '');
   bQuiz.addEventListener('click', () => {
+    if (state.drillSubmode === 'quiz') return;
     state.drillSubmode = 'quiz';
-    syncFormulaUrlHash('#quiz');
+    syncFormulaUrlHash(getQuizHash());
     startQuizSession();
     renderDrill();
     reportRecentStudy();
@@ -4355,85 +4733,194 @@ function renderQuizView(wrap, topBar) {
   const controls = document.createElement('div');
   controls.className = 'toolbar-group';
 
-  const scSel = document.createElement('select');
-  scSel.className = 'select-clean';
   const cntAll = QUIZ_BANK.length;
   const cntCh = (cid) => QUIZ_BANK.filter(q => q.chapterId === cid).length;
-  scSel.innerHTML = `
-    <option value="all">第 1–5 章综合考查 (${cntAll}题)</option>
-    <option value="wrong">错题本专刷 (${state.wrongQuizIds.size}题)</option>
-    <option value="ch1">第 1 章 · 极限与连续 (${cntCh('ch1')}题)</option>
-    <option value="ch2">第 2 章 · 导数与微分 (${cntCh('ch2')}题)</option>
-    <option value="ch3">第 3 章 · 中值与泰勒 (${cntCh('ch3')}题)</option>
-    <option value="ch4">第 4 章 · 积分核心 (${cntCh('ch4')}题)</option>
-    <option value="ch5">第 5 章 · 无穷级数 (${cntCh('ch5')}题)</option>
-  `;
-  scSel.value = state.quizScope;
-  scSel.addEventListener('change', () => {
-    state.quizScope = scSel.value;
-    startQuizSession();
-    renderDrill();
-  });
+  const wrongCnt = state.wrongQuizIds.size;
+  const isChapterScope = /^ch[1-5]$/.test(state.quizScope);
 
-  const cntSel = document.createElement('select');
-  cntSel.className = 'select-clean';
-  cntSel.innerHTML = `
-    <option value="5">速测 5 题</option>
-    <option value="10">标准 10 题</option>
-    <option value="99">全部刷完</option>
-  `;
-  cntSel.value = String(state.quizCount);
-  cntSel.addEventListener('change', () => {
-    state.quizCount = Number(cntSel.value);
-    startQuizSession();
-    renderDrill();
-  });
+  if (state.quizScope !== 'wrong') {
+    const cntSel = document.createElement('select');
+    cntSel.className = 'select-clean';
+    cntSel.id = 'quiz-count-select';
+    cntSel.setAttribute('aria-label', '单轮抽题数量');
+    cntSel.innerHTML = `
+      <option value="5">速测 5 题</option>
+      <option value="10">标准 10 题</option>
+      <option value="99">全部刷完</option>
+    `;
+    cntSel.value = String(state.quizCount);
+    cntSel.addEventListener('change', () => {
+      state.quizCount = Number(cntSel.value);
+      startQuizSession();
+      renderDrill();
+    });
+    controls.appendChild(cntSel);
+  }
 
   const restartBtn = document.createElement('button');
   restartBtn.className = 'btn';
+  restartBtn.id = 'quiz-restart-btn';
   restartBtn.innerHTML = svgIcon('ic-shuffle') + '<span>重新出题</span>';
   restartBtn.addEventListener('click', () => {
     startQuizSession();
     renderDrill();
   });
 
-  controls.append(scSel, cntSel, restartBtn);
+  controls.appendChild(restartBtn);
   topBar.appendChild(controls);
+
+  // Endfield scope switch bar: 全部 33 题 / 仅刷错题（N 题）/ 按章自测
+  const scopeBar = document.createElement('div');
+  scopeBar.className = 'quiz-scope-bar';
+  scopeBar.setAttribute('role', 'region');
+  scopeBar.setAttribute('aria-label', '自测范围切换');
+
+  const scopeTabs = document.createElement('div');
+  scopeTabs.className = 'quiz-scope-tabs';
+
+  const btnAll = document.createElement('button');
+  btnAll.type = 'button';
+  btnAll.className = 'quiz-scope-btn' + (state.quizScope === 'all' ? ' active' : '');
+  btnAll.dataset.quizScope = 'all';
+  btnAll.textContent = `全部 ${cntAll} 题`;
+  btnAll.addEventListener('click', () => setQuizScope('all'));
+
+  const btnWrong = document.createElement('button');
+  btnWrong.type = 'button';
+  btnWrong.className = 'quiz-scope-btn' + (state.quizScope === 'wrong' ? ' active' : '');
+  btnWrong.dataset.quizScope = 'wrong';
+  btnWrong.innerHTML = `<span>仅刷错题</span><span class="wrong-pill ${wrongCnt === 0 ? 'is-zero' : ''}">${wrongCnt} 题</span>`;
+  btnWrong.addEventListener('click', () => setQuizScope('wrong'));
+
+  const btnChapter = document.createElement('button');
+  btnChapter.type = 'button';
+  btnChapter.className = 'quiz-scope-btn' + (isChapterScope ? ' active' : '');
+  btnChapter.dataset.quizScope = 'chapter';
+  btnChapter.textContent = isChapterScope
+    ? `按章自测 · 第 ${state.quizScope.replace('ch', '')} 章`
+    : '按章自测';
+  btnChapter.addEventListener('click', () => {
+    const targetCh = isChapterScope ? state.quizScope : (state.quizLastChapter || 'ch4');
+    setQuizScope(targetCh);
+  });
+
+  scopeTabs.append(btnAll, btnWrong, btnChapter);
+  scopeBar.appendChild(scopeTabs);
+  wrap.appendChild(scopeBar);
+
+  if (isChapterScope) {
+    const chBar = document.createElement('div');
+    chBar.className = 'quiz-chapter-bar';
+    const chLbl = document.createElement('span');
+    chLbl.className = 'quiz-chapter-label';
+    chLbl.textContent = '选择章节：';
+    chBar.appendChild(chLbl);
+    const chNames = [
+      ['ch1', '第 1 章 · 极限'],
+      ['ch2', '第 2 章 · 导数'],
+      ['ch3', '第 3 章 · 中值泰勒'],
+      ['ch4', '第 4 章 · 积分核心'],
+      ['ch5', '第 5 章 · 无穷级数']
+    ];
+    for (const [cid, label] of chNames) {
+      const p = document.createElement('button');
+      p.type = 'button';
+      p.className = 'quiz-ch-pill' + (state.quizScope === cid ? ' active' : '');
+      p.dataset.quizChapter = cid;
+      p.textContent = `${label} (${cntCh(cid)}题)`;
+      p.addEventListener('click', () => setQuizScope(cid));
+      chBar.appendChild(p);
+    }
+    wrap.appendChild(chBar);
+  }
 
   if (state.quizQueue.length === 0) {
     const empty = document.createElement('div');
-    empty.className = 'quiz-card empty-state';
-    empty.innerHTML = state.quizScope === 'wrong'
-      ? '<p>太棒了，当前错题本为空！切换回「第 1–5 章综合考查」或任意章节测验一下吧。</p>'
-      : '<p>当前范围暂无题目，请切换其他章节。</p>';
+    empty.className = 'quiz-card flash-clear-card';
+    if (state.quizScope === 'wrong') {
+      empty.dataset.quizWrongCleared = 'true';
+      empty.innerHTML = `
+        <div class="flash-clear-badge">${svgIcon('ic-check')}<span>错题本已清零</span></div>
+        <h3 class="flash-clear-title">太棒了，当前没有待攻克的错题</h3>
+        <p class="sheet-summary" style="margin-bottom:20px;">33 道公式自测题中暂无未清错题。返回全部自测保持考场手感，或切回闪卡巩固高频公式。</p>
+        <div class="flashcard-actions" style="margin-top:0;">
+          <button type="button" class="btn primary" id="quiz-back-all-btn">返回全部自测</button>
+          <button type="button" class="btn" id="quiz-to-flash-btn">切到闪卡记背</button>
+        </div>
+      `;
+    } else {
+      empty.innerHTML = '<p style="color:var(--muted);">当前范围暂无题目，请切换其他章节。</p>';
+    }
     wrap.appendChild(empty);
+    document.getElementById('quiz-back-all-btn')?.addEventListener('click', () => setQuizScope('all'));
+    document.getElementById('quiz-to-flash-btn')?.addEventListener('click', () => {
+      state.drillSubmode = 'flash';
+      syncFormulaUrlHash('#flash');
+      buildDrillDeck(false);
+      renderDrill();
+      reportRecentStudy();
+    });
     return;
   }
 
-  // Finished: render score report
+  // Finished: render wrong-cleared celebration or score report
   if (state.quizIndex >= state.quizQueue.length) {
     const total = state.quizHistory.length;
     const right = state.quizHistory.filter(h => h.isRight).length;
     const pct = total ? Math.round((right / total) * 100) : 0;
     const wrongs = state.quizHistory.filter(h => !h.isRight);
 
+    if (state.quizScope === 'wrong' && state.wrongQuizIds.size === 0) {
+      const clearCard = document.createElement('div');
+      clearCard.className = 'quiz-card flash-clear-card';
+      clearCard.dataset.quizWrongCleared = 'true';
+      clearCard.innerHTML = `
+        <div class="flash-clear-badge">${svgIcon('ic-check')}<span>错题本已全部清零</span></div>
+        <h3 class="flash-clear-title">恭喜！本轮 ${total} 道错题已全部攻克</h3>
+        <div class="flash-clear-stats">
+          <span class="flash-stat-chip">本轮答对 <strong>${right} / ${total}</strong></span>
+          <span class="flash-stat-chip">错题本剩余 <strong>0</strong> 题</span>
+        </div>
+        <p class="sheet-summary" style="margin-bottom:20px;">所有错题均已从错题本移出，可以返回全部自测继续综合演练，或进入闪卡抽背巩固记忆。</p>
+        <div class="flashcard-actions" style="margin-top:0;">
+          <button type="button" class="btn primary" id="quiz-back-all-btn">返回全部自测</button>
+          <button type="button" class="btn" id="quiz-to-flash-btn">切到闪卡记背</button>
+        </div>
+      `;
+      wrap.appendChild(clearCard);
+      document.getElementById('quiz-back-all-btn').addEventListener('click', () => setQuizScope('all'));
+      document.getElementById('quiz-to-flash-btn').addEventListener('click', () => {
+        state.drillSubmode = 'flash';
+        syncFormulaUrlHash('#flash');
+        buildDrillDeck(false);
+        renderDrill();
+        reportRecentStudy();
+      });
+      return;
+    }
+
     const card = document.createElement('div');
     card.className = 'quiz-card';
     card.innerHTML = `
       <div style="text-align:center;">
-        <div class="exam-badge" style="margin-bottom:8px;">本轮考查完成</div>
+        <div class="exam-badge" style="margin-bottom:8px;">${state.quizScope === 'wrong' ? '错题专刷小结' : '本轮考查完成'}</div>
         <div class="quiz-summary-score">
           <strong>${pct}%</strong>
           <span style="color:var(--muted);font-size:15px;">答对 ${right} / ${total} 题</span>
         </div>
         <p class="sheet-summary" style="margin-bottom:18px;">
           ${pct === 100 ? '全对通关！这些公式和易错坑你已经稳稳拿捏了。'
-            : pct >= 80 ? '整体很稳！把下面答错的几处易错坑再过一遍就万无一失。'
-            : '错题已自动收进错题本，建议立刻点「专刷错题」把薄弱公式清零！'}
+            : state.quizScope === 'wrong'
+              ? `已移出 ${right} 道攻克错题，仍有 ${state.wrongQuizIds.size} 题保留在错题本，建议继续专刷直至清零。`
+              : pct >= 80 ? '整体很稳！把下面答错的几处易错坑再过一遍就万无一失。'
+              : '错题已自动收进错题本，建议立刻点「专刷错题」把薄弱公式清零！'}
         </p>
         <div class="flashcard-actions" style="margin-top:0;">
-          <button class="btn primary" id="quiz-again-btn">再测一轮</button>
-          ${state.wrongQuizIds.size > 0 ? `<button class="btn" id="quiz-wrong-btn">专刷错题本 (${state.wrongQuizIds.size})</button>` : ''}
+          ${state.quizScope === 'wrong'
+            ? `<button type="button" class="btn primary" id="quiz-wrong-btn">继续专刷剩余错题 (${state.wrongQuizIds.size})</button>
+               <button type="button" class="btn" id="quiz-back-all-btn">返回全部自测</button>`
+            : `<button type="button" class="btn primary" id="quiz-again-btn">再测一轮</button>
+               ${state.wrongQuizIds.size > 0 ? `<button type="button" class="btn" id="quiz-wrong-btn">专刷错题本 (${state.wrongQuizIds.size})</button>` : ''}`}
         </div>
       </div>
     `;
@@ -4445,7 +4932,7 @@ function renderQuizView(wrap, topBar) {
       ttl.style.fontWeight = '700';
       ttl.style.fontSize = '14px';
       ttl.style.marginTop = '8px';
-      ttl.textContent = `本轮错题速览（${wrongs.length} 题已自动加入错题本）：`;
+      ttl.textContent = `本轮错题速览（${wrongs.length} 题已保留在错题本）：`;
       rev.appendChild(ttl);
 
       for (const w of wrongs) {
@@ -4486,28 +4973,38 @@ function renderQuizView(wrap, topBar) {
     }
 
     wrap.appendChild(card);
-    document.getElementById('quiz-again-btn').addEventListener('click', () => {
+    document.getElementById('quiz-again-btn')?.addEventListener('click', () => {
       startQuizSession();
       renderDrill();
     });
-    const wb = document.getElementById('quiz-wrong-btn');
-    if (wb) {
-      wb.addEventListener('click', () => {
-        state.quizScope = 'wrong';
-        startQuizSession();
-        renderDrill();
-      });
-    }
+    document.getElementById('quiz-wrong-btn')?.addEventListener('click', () => {
+      setQuizScope('wrong');
+    });
+    document.getElementById('quiz-back-all-btn')?.addEventListener('click', () => {
+      setQuizScope('all');
+    });
     return;
   }
 
-  // Active quiz question
+  // Active quiz question (answers strictly hidden until answered)
   const q = state.quizQueue[state.quizIndex];
   const pct = Math.round(((state.quizIndex) / state.quizQueue.length) * 100);
   const keys = ['A', 'B', 'C', 'D'];
 
+  if (state.quizScope === 'wrong') {
+    const wBanner = document.createElement('div');
+    wBanner.className = 'quiz-wrong-banner';
+    wBanner.dataset.spoilerFree = state.quizAnswered === null ? 'true' : 'false';
+    wBanner.innerHTML = `
+      <span>错题专刷 · 待清错题 <strong>${state.wrongQuizIds.size}</strong> 题（重新答对立即移出）</span>
+      <span class="quiz-spoiler-tag">${state.quizAnswered === null ? '答案已隐藏防剧透' : '已揭晓解析'}</span>
+    `;
+    wrap.appendChild(wBanner);
+  }
+
   const card = document.createElement('div');
   card.className = 'quiz-card';
+  card.dataset.quizId = q.id;
 
   const prog = document.createElement('div');
   prog.className = 'quiz-progress-bar';
@@ -4539,6 +5036,7 @@ function renderQuizView(wrap, topBar) {
 
   q.shuffledOpts.forEach((opt, idx) => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'quiz-option';
     if (state.quizAnswered !== null) {
       btn.disabled = true;
@@ -4559,9 +5057,10 @@ function renderQuizView(wrap, topBar) {
       if (state.quizAnswered !== null) return;
       state.quizAnswered = idx;
       const isRight = idx === q.correctIdx;
-      state.quizHistory.push({ q, chosenIdx: idx, correctIdx: q.correctIdx, isRight });
+      const wasInWrong = state.wrongQuizIds.has(q.id);
+      state.quizHistory.push({ q, chosenIdx: idx, correctIdx: q.correctIdx, isRight, wasInWrong });
       if (isRight) {
-        if (state.wrongQuizIds.has(q.id)) {
+        if (wasInWrong) {
           state.wrongQuizIds.delete(q.id);
           saveWrongQuiz();
         }
@@ -4582,22 +5081,50 @@ function renderQuizView(wrap, topBar) {
 
   if (state.quizAnswered !== null) {
     const isRight = state.quizAnswered === q.correctIdx;
+    const lastHist = state.quizHistory[state.quizHistory.length - 1];
     const fb = document.createElement('div');
     fb.className = 'quiz-feedback ' + (isRight ? 'ok' : 'bad');
-    fb.innerHTML = `<strong>${isRight ? '回答正确' : `答错了，正确答案是 ${keys[q.correctIdx]}（已自动收录错题本）`}</strong><br>${formatProse(q.explain)}`;
+    let headline = '';
+    if (isRight) {
+      if (state.quizScope === 'wrong' && state.wrongQuizIds.size === 0) {
+        headline = '回答正确 · 已移出错题本，错题已全部清零！';
+      } else if (lastHist && lastHist.wasInWrong) {
+        headline = `回答正确 · 已移出错题本（剩余 ${state.wrongQuizIds.size} 题）`;
+      } else {
+        headline = '回答正确';
+      }
+    } else if (state.quizScope === 'wrong') {
+      headline = `答错了，正确答案是 ${keys[q.correctIdx]}（保留在错题本，待下轮继续攻克）`;
+    } else {
+      headline = `答错了，正确答案是 ${keys[q.correctIdx]}（已自动收录错题本）`;
+    }
+    fb.innerHTML = `<strong>${headline}</strong><br>${formatProse(q.explain)}`;
     card.appendChild(fb);
 
     const nextRow = document.createElement('div');
     nextRow.className = 'flashcard-actions';
     const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
     nextBtn.className = 'btn primary';
-    nextBtn.textContent = state.quizIndex + 1 < state.quizQueue.length ? '下一题 (Enter / Space) →' : '查看本轮成绩单 →';
+    nextBtn.id = 'quiz-next-btn';
+    const isLastQ = state.quizIndex + 1 >= state.quizQueue.length;
+    nextBtn.textContent = !isLastQ
+      ? '下一题 (Enter / Space) →'
+      : (state.quizScope === 'wrong' && state.wrongQuizIds.size === 0 ? '查看清零结果 (Enter / Space) →' : '查看本轮成绩单 →');
     nextBtn.addEventListener('click', () => {
       state.quizIndex++;
       state.quizAnswered = null;
       renderDrill();
     });
     nextRow.appendChild(nextBtn);
+    if (isLastQ && state.quizScope === 'wrong' && state.wrongQuizIds.size === 0) {
+      const backAllBtn = document.createElement('button');
+      backAllBtn.type = 'button';
+      backAllBtn.className = 'btn';
+      backAllBtn.textContent = '返回全部自测';
+      backAllBtn.addEventListener('click', () => setQuizScope('all'));
+      nextRow.appendChild(backAllBtn);
+    }
     card.appendChild(nextRow);
   }
 
@@ -4620,12 +5147,14 @@ function renderDrill() {
     return;
   }
 
-  // Submode 1: Flashcard active recall
+  // Submode 1: Flashcard active recall with delayed retry re-insertion loop
   const controls = document.createElement('div');
   controls.className = 'toolbar-group';
 
   const chSel = document.createElement('select');
   chSel.className = 'select-clean';
+  chSel.id = 'flash-scope-select';
+  chSel.setAttribute('aria-label', '闪卡章节范围');
   chSel.innerHTML = `
     <option value="all">全部第 1–5 章</option>
     <option value="ch1">第 1 章 · 极限与连续</option>
@@ -4643,6 +5172,8 @@ function renderDrill() {
 
   const tierSel = document.createElement('select');
   tierSel.className = 'select-clean';
+  tierSel.id = 'flash-tier-select';
+  tierSel.setAttribute('aria-label', '闪卡重要程度筛选');
   tierSel.innerHTML = `
     <option value="must">仅抽「必背」公式</option>
     <option value="core">抽「必背 + 活用」</option>
@@ -4656,7 +5187,26 @@ function renderDrill() {
     renderDrill();
   });
 
+  const unmCountInScope = countUnmasteredInFlashScope();
+  const isUnmOnly = state.drillOnlyUnmastered || state.drillTier === 'unmastered';
+  const unmToggleBtn = document.createElement('button');
+  unmToggleBtn.type = 'button';
+  unmToggleBtn.id = 'flash-unmastered-btn';
+  unmToggleBtn.className = 'btn' + (isUnmOnly ? ' active-soft' : '');
+  unmToggleBtn.innerHTML = (isUnmOnly ? svgIcon('ic-check') : svgIcon('ic-filter')) + `<span>仅刷未掌握 (${unmCountInScope})</span>`;
+  unmToggleBtn.addEventListener('click', () => {
+    if (isUnmOnly) {
+      state.drillOnlyUnmastered = false;
+      if (state.drillTier === 'unmastered') state.drillTier = 'must';
+    } else {
+      state.drillOnlyUnmastered = true;
+    }
+    buildDrillDeck(false);
+    renderDrill();
+  });
+
   const shufBtn = document.createElement('button');
+  shufBtn.type = 'button';
   shufBtn.className = 'btn';
   shufBtn.innerHTML = svgIcon('ic-shuffle') + '<span>打乱顺序</span>';
   shufBtn.addEventListener('click', () => {
@@ -4665,29 +5215,114 @@ function renderDrill() {
     showToast('已重新洗牌');
   });
 
-  controls.append(chSel, tierSel, shufBtn);
+  controls.append(chSel, tierSel, unmToggleBtn, shufBtn);
   topBar.appendChild(controls);
 
   if (state.drillDeck.length === 0) {
     const empty = document.createElement('div');
-    empty.className = 'paper-card empty-state';
-    empty.innerHTML = '<p>当前筛选下没有可抽背的卡片（也许都已经背完啦！）。</p>';
+    empty.className = 'paper-card flash-clear-card';
+    if (isUnmOnly) {
+      empty.innerHTML = `
+        <div class="flash-clear-badge">${svgIcon('ic-check')}<span>当前范围已全部掌握</span></div>
+        <h3 class="flash-clear-title">本范围暂无未掌握卡片</h3>
+        <p class="sheet-summary" style="margin-bottom:20px;">你已经记住了当前筛选条件下的所有公式。可以关闭「仅刷未掌握」全量复习，或切换到其他章节。</p>
+        <div class="flashcard-actions" style="margin-top:0;">
+          <button type="button" class="btn primary" id="flash-show-all-btn">刷当前范围全部卡片</button>
+        </div>
+      `;
+    } else {
+      empty.innerHTML = '<p style="color:var(--muted);">当前筛选下没有可抽背的卡片。</p>';
+    }
     wrap.appendChild(empty);
+    document.getElementById('flash-show-all-btn')?.addEventListener('click', () => {
+      state.drillOnlyUnmastered = false;
+      if (state.drillTier === 'unmastered') state.drillTier = 'all';
+      buildDrillDeck(false);
+      renderDrill();
+    });
+    return;
+  }
+
+  // Round completed celebration view
+  if (state.drillCompleted) {
+    const clearCard = document.createElement('div');
+    clearCard.className = 'paper-card flash-clear-card';
+    clearCard.dataset.flashCleared = 'true';
+    const remUnm = countUnmasteredInFlashScope();
+    clearCard.innerHTML = `
+      <div class="flash-clear-badge">${svgIcon('ic-check')}<span>本轮闪卡已清空</span></div>
+      <h3 class="flash-clear-title">太棒了！本轮公式已全部攻克</h3>
+      <div class="flash-clear-stats">
+        <span class="flash-stat-chip">原始卡片 <strong>${state.drillInitialCount}</strong> 张</span>
+        <span class="flash-stat-chip">攻克重刷 <strong>${state.drillReinsertTotal}</strong> 次</span>
+        <span class="flash-stat-chip">本范围待掌握 <strong>${remUnm}</strong> 张</span>
+      </div>
+      <p class="sheet-summary" style="margin-bottom:20px;">所有重插卡片均已评为「已掌握」。可以一键重来巩固记忆，或仅刷仍未掌握的卡片。</p>
+      <div class="flashcard-actions" style="margin-top:0;">
+        <button type="button" class="btn primary" id="flash-restart-btn">再刷一轮</button>
+        <button type="button" class="btn" id="flash-shuffle-again-btn">${svgIcon('ic-shuffle')}<span>打乱重来</span></button>
+        <button type="button" class="btn" id="flash-only-unm-btn">仅刷未掌握卡片 (${remUnm})</button>
+      </div>
+    `;
+    wrap.appendChild(clearCard);
+    document.getElementById('flash-restart-btn').addEventListener('click', () => {
+      buildDrillDeck(false);
+      renderDrill();
+    });
+    document.getElementById('flash-shuffle-again-btn').addEventListener('click', () => {
+      buildDrillDeck(true);
+      renderDrill();
+    });
+    document.getElementById('flash-only-unm-btn').addEventListener('click', () => {
+      state.drillOnlyUnmastered = true;
+      buildDrillDeck(false);
+      renderDrill();
+    });
     return;
   }
 
   const entry = state.drillDeck[state.drillIndex];
   const { chapter, module, item } = entry;
   const isDone = state.mastered.has(item.id);
+  const remainingCount = Math.max(0, state.drillDeck.length - state.drillIndex);
+  const pendingRetryCount = countPendingRetriesInQueue();
+
+  // Flashcard queue status bar
+  const statusBar = document.createElement('div');
+  statusBar.className = 'flash-status-bar';
+  statusBar.dataset.flashRemaining = String(remainingCount);
+  statusBar.dataset.flashRetryPending = String(pendingRetryCount);
+  statusBar.dataset.flashQueueLength = String(state.drillDeck.length);
+  statusBar.innerHTML = `
+    <div class="flash-status-metrics">
+      <span>本轮剩余 <strong>${remainingCount}</strong> 张</span>
+      <span class="flash-status-sep">·</span>
+      <span class="flash-retry-pill ${pendingRetryCount === 0 ? 'is-zero' : ''}">待重刷 ${pendingRetryCount} 张</span>
+    </div>
+    <div class="flash-status-metrics">
+      <span>队列 <strong>${state.drillIndex + 1} / ${state.drillDeck.length}</strong></span>
+    </div>
+  `;
+  wrap.appendChild(statusBar);
+
+  if (state.drillReinsertNotice) {
+    const notice = document.createElement('div');
+    notice.className = 'flash-requeue-notice';
+    notice.setAttribute('role', 'status');
+    notice.textContent = `↺ ${state.drillReinsertNotice}`;
+    wrap.appendChild(notice);
+  }
 
   const card = document.createElement('div');
   card.className = 'flashcard';
+  card.dataset.formulaId = item.id;
+  card.dataset.isRetry = entry._isRetry ? 'true' : 'false';
 
   const top = document.createElement('div');
   top.className = 'flashcard-top';
   top.innerHTML = `
-    <span>${chapter.num} · ${module.title} ${tierBadgeHTML(item.tier)}</span>
-    <span style="font-family:var(--font-mono)">${state.drillIndex + 1} / ${state.drillDeck.length} ${isDone ? ' · ✓ 已掌握' : ''}</span>
+    <span>${chapter.num} · ${module.title} ${tierBadgeHTML(item.tier)}${entry._isRetry ? ` <span class="flash-card-retry-tag">↺ 重刷第 ${entry._retryRound} 次</span>` : ''}</span>
+    <span style="font-family:var(--font-mono)">${state.drillIndex + 1} / ${state.drillDeck.length}${isDone ? ' · ✓ 已掌握' : ''}</span>
   `;
   card.appendChild(top);
 
@@ -4751,7 +5386,9 @@ function renderDrill() {
 
   if (!state.drillRevealed) {
     const revBtn = document.createElement('button');
+    revBtn.type = 'button';
     revBtn.className = 'btn primary';
+    revBtn.id = 'flash-reveal-btn';
     revBtn.textContent = '揭晓公式 (Space)';
     revBtn.addEventListener('click', () => {
       state.drillRevealed = true;
@@ -4760,34 +5397,30 @@ function renderDrill() {
     actions.appendChild(revBtn);
   } else {
     const againBtn = document.createElement('button');
-    againBtn.className = 'btn';
-    againBtn.textContent = '还要再背 (1)';
-    againBtn.addEventListener('click', () => {
-      state.mastered.delete(item.id);
-      saveMastered();
-      updateTopProgress();
-      stepDrill(1);
-    });
+    againBtn.type = 'button';
+    againBtn.className = 'btn warn-action';
+    againBtn.id = 'flash-again-btn';
+    againBtn.textContent = '还不会 / 再看一次 (1)';
+    againBtn.addEventListener('click', () => rateFlashcard(false));
 
     const okBtn = document.createElement('button');
+    okBtn.type = 'button';
     okBtn.className = 'btn primary';
-    okBtn.innerHTML = svgIcon('ic-check') + '<span>已记住，下一张 (2)</span>';
-    okBtn.addEventListener('click', () => {
-      state.mastered.add(item.id);
-      saveMastered();
-      updateTopProgress();
-      stepDrill(1);
-    });
+    okBtn.id = 'flash-mastered-btn';
+    okBtn.innerHTML = svgIcon('ic-check') + '<span>已掌握，下一张 (2)</span>';
+    okBtn.addEventListener('click', () => rateFlashcard(true));
     actions.append(againBtn, okBtn);
   }
 
   const prevC = document.createElement('button');
+  prevC.type = 'button';
   prevC.className = 'btn quiet';
   prevC.textContent = '← 上一张';
   prevC.disabled = state.drillIndex === 0;
   prevC.addEventListener('click', () => stepDrill(-1));
 
   const nextC = document.createElement('button');
+  nextC.type = 'button';
   nextC.className = 'btn quiet';
   nextC.textContent = '下一张 →';
   nextC.disabled = state.drillIndex >= state.drillDeck.length - 1;
@@ -4806,18 +5439,20 @@ function renderDrill() {
 
   const hint = document.createElement('div');
   hint.className = 'kbd-hint';
-  hint.innerHTML = '快捷键：<kbd>Space</kbd> 揭晓答案 · <kbd>1</kbd> 还要再背 · <kbd>2</kbd> 已记住 · <kbd>←</kbd> <kbd>→</kbd> 切换卡片';
+  hint.innerHTML = '快捷键：<kbd>Space</kbd> 翻面 · <kbd>1</kbd> 还不会（3 张后重刷） · <kbd>2</kbd> 已掌握 · <kbd>←</kbd> <kbd>→</kbd> 切卡';
   wrap.appendChild(hint);
 }
 
 function stepDrill(delta) {
+  if (state.drillCompleted) return;
   const next = state.drillIndex + delta;
   if (next >= 0 && next < state.drillDeck.length) {
     state.drillIndex = next;
     state.drillRevealed = false;
+    state.drillReinsertNotice = '';
     renderDrill();
   } else if (next >= state.drillDeck.length) {
-    showToast('本轮闪卡已全部过完！');
+    showToast('已是本轮最后一张，请揭晓后完成自评');
   }
 }
 
@@ -4979,6 +5614,7 @@ function renderGuide() {
   document.getElementById('guide-start-ch4-quiz').addEventListener('click', () => {
     state.drillSubmode = 'quiz';
     state.quizScope = 'ch4';
+    state.quizLastChapter = 'ch4';
     state.quizCount = 99;
     switchMode('drill');
   });
@@ -4986,6 +5622,7 @@ function renderGuide() {
     state.drillSubmode = 'flash';
     state.drillScope = 'ch4';
     state.drillTier = 'must';
+    state.drillOnlyUnmastered = false;
     switchMode('drill');
   });
   document.getElementById('guide-jump-ch4').addEventListener('click', () => {
@@ -5086,7 +5723,7 @@ function switchMode(mode) {
     if (state.activeModuleId) syncFormulaUrlHash('#mod=' + encodeURIComponent(state.activeModuleId));
   } else if (mode === 'drill') {
     if (state.drillSubmode === 'quiz') {
-      syncFormulaUrlHash('#quiz');
+      syncFormulaUrlHash(getQuizHash());
       startQuizSession();
     } else {
       syncFormulaUrlHash('#flash');
@@ -5151,23 +5788,28 @@ function init() {
       closeMobileDrawer();
       return;
     }
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const ae = document.activeElement;
+    if (ae && (['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) || ae.isContentEditable)) return;
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (state.mode === 'drill' && state.drillSubmode === 'flash') {
+      if (state.drillCompleted || state.drillDeck.length === 0) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        if (!state.drillRevealed) { state.drillRevealed = true; renderDrill(); }
+        state.drillRevealed = !state.drillRevealed;
+        renderDrill();
       } else if (e.key === '1' && state.drillRevealed) {
-        const entry = state.drillDeck[state.drillIndex];
-        if (entry) { state.mastered.delete(entry.item.id); saveMastered(); updateTopProgress(); stepDrill(1); }
+        e.preventDefault();
+        rateFlashcard(false);
       } else if (e.key === '2' && state.drillRevealed) {
-        const entry = state.drillDeck[state.drillIndex];
-        if (entry) { state.mastered.add(entry.item.id); saveMastered(); updateTopProgress(); stepDrill(1); }
+        e.preventDefault();
+        rateFlashcard(true);
       } else if (e.key === 'ArrowLeft') {
         stepDrill(-1);
       } else if (e.key === 'ArrowRight') {
         stepDrill(1);
       }
     } else if (state.mode === 'drill' && state.drillSubmode === 'quiz') {
+      if (state.quizIndex >= state.quizQueue.length || state.quizQueue.length === 0) return;
       if (state.quizAnswered === null && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = Number(e.key) - 1;
         const btns = document.querySelectorAll('.quiz-option');
@@ -5197,7 +5839,7 @@ function init() {
   state.activeModuleId = hasValidSaved ? savedModId : defaultModId;
   updateTopProgress();
 
-  // Optional hash deep-links (#quiz, #flash, #mask, #guide, #dark, #eye, #mod=ch1-equivalents)
+  // Optional hash deep-links (#quiz, #quiz-wrong, #quiz-ch1..5, #flash, #mask, #guide, #dark, #eye, #mod=ch1-equivalents)
   function applyHashRoute(rawHash, isHashChange) {
     const nh = (rawHash || '').toLowerCase();
     const modsNow = getAllModules(getMergedChapters());
@@ -5211,6 +5853,17 @@ function init() {
     else if (nh.includes('eye')) applyTheme('eye', false);
     if (nh.includes('mask')) state.recallMask = true;
     if (nh.includes('quiz')) {
+      if (nh.includes('quiz-wrong') || nh.includes('wrong')) {
+        state.quizScope = 'wrong';
+      } else {
+        const chMatch = nh.match(/quiz-(ch[1-5])/);
+        if (chMatch) {
+          state.quizScope = chMatch[1];
+          state.quizLastChapter = chMatch[1];
+        } else {
+          state.quizScope = 'all';
+        }
+      }
       state.drillSubmode = 'quiz';
       switchMode('drill');
     } else if (nh.includes('flash')) {
