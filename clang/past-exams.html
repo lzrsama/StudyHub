@@ -33,6 +33,7 @@
     --warn-border: #e5d089;
     --danger: #a52d1e;
     --danger-bg: #f7e6e5;
+    --danger-border: #dfb3ad;
     --ok: #195b43;
     --ok-bg: #e1efe9;
     --ok-border: #b9d6ca;
@@ -65,6 +66,7 @@
     --warn-border: #d8c894;
     --danger: #a52d1e;
     --danger-bg: #f5e2e0;
+    --danger-border: #d9afa9;
     --ok: #195b43;
     --ok-bg: #d9ebd8;
     --ok-border: #a8cdb0;
@@ -94,6 +96,7 @@
     --warn-border: rgba(245, 212, 88, 0.30);
     --danger: #ffb0a4;
     --danger-bg: #442521;
+    --danger-border: #7a3c35;
     --ok: #9de4b9;
     --ok-bg: #20382e;
     --ok-border: #365744;
@@ -274,7 +277,7 @@
   .app {
     max-width: 1260px; margin: 0 auto;
     display: grid; grid-template-columns: 288px minmax(0, 1fr);
-    gap: 28px; padding: 22px clamp(16px, 3vw, 32px) 68px; align-items: start;
+    gap: 28px; padding: 22px clamp(16px, 3vw, 32px) 88px; align-items: start;
   }
   .mobile-toc-bar { display: none; }
   .sidebar-mobile-head { display: none; }
@@ -291,12 +294,20 @@
     color: var(--muted); display: inline-flex; pointer-events: none;
   }
   .search-input {
-    width: 100%; height: 35px; padding: 0 11px 0 32px;
+    width: 100%; height: 35px; padding: 0 30px 0 32px;
     border: 1px solid var(--border); background: var(--bg); color: var(--text);
     font-size: 12.6px; outline: none; transition: border-color .16s ease, box-shadow .16s ease;
   }
   .search-input::placeholder { color: var(--muted); }
   .search-input:focus { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent-ring); }
+  .search-clear {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border: none; background: transparent;
+    color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .search-clear:hover { color: var(--text); background: var(--surface-2); }
+  .search-clear .ic { width: 13px; height: 13px; }
 
   .filter-strip {
     padding: 7px 8px; border-bottom: 1px solid var(--border);
@@ -315,26 +326,72 @@
     padding: 7px 10px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; gap: 6px; background: var(--bg);
   }
+  .slot-strip {
+    padding: 6px 8px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 4px; background: var(--surface);
+  }
+  .slot-label {
+    font-family: var(--font-mono); font-size: 10.8px; font-weight: 700;
+    color: var(--muted); padding-right: 3px; white-space: nowrap; flex-shrink: 0;
+  }
+  .stab {
+    flex: 1; min-width: 0;
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    padding: 3px 4px; font-size: 11.3px; font-weight: 600; cursor: pointer;
+    text-align: center; white-space: nowrap; transition: all .15s ease;
+  }
+  .stab:hover { border-color: var(--text); color: var(--text); }
+  .stab.active {
+    background: var(--signal); border-color: var(--ink); color: var(--ink); font-weight: 800;
+  }
   .topic-select {
-    flex: 1; min-width: 0; padding: 4px 7px;
+    flex: 1; min-width: 0; padding: 4.5px 7px;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     font-size: 11.8px; outline: none; cursor: pointer;
   }
+  .toggle-row {
+    padding: 7px 10px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px; background: var(--bg);
+  }
   .mini-toggle {
+    display: inline-flex; align-items: center; gap: 4px;
     border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    padding: 3.5px 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    padding: 3.5px 7px; font-size: 11.4px; font-weight: 600; cursor: pointer;
     white-space: nowrap; transition: all .15s ease;
   }
   .mini-toggle:hover { border-color: var(--text); color: var(--text); }
   .mini-toggle.active { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); font-weight: 700; }
+  .mini-toggle.core-toggle.active { background: var(--signal); border-color: var(--ink); color: var(--ink); font-weight: 800; }
+  .mini-toggle.review-toggle.active { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+  .tbadge {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    line-height: 1.35; padding: 0 4px; min-width: 16px; text-align: center;
+    background: var(--surface-2); color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .tbadge.has-items { background: var(--danger-bg); color: var(--danger); }
+  .mini-toggle.review-toggle.active .tbadge { background: var(--danger); color: #ffffff; }
+  [data-theme="dark"] .mini-toggle.review-toggle.active .tbadge { color: var(--ink); }
+
+  .filter-meta-bar {
+    padding: 5px 10px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); font-family: var(--font-mono); font-size: 11.2px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .filter-reset-link {
+    border: none; background: transparent; color: var(--text);
+    font-size: 11.2px; font-weight: 700; cursor: pointer; padding: 1px 4px;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .filter-reset-link:hover { background: var(--signal); color: var(--ink); text-decoration: none; }
 
   .plist { overflow-y: auto; padding: 6px; flex: 1; }
-  .plist-empty { padding: 28px 14px; text-align: center; color: var(--muted); font-size: 13px; }
+  .plist-empty { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 12.8px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .pitem {
     width: 100%; border: 1px solid transparent; border-left: 3px solid transparent;
     background: transparent; color: var(--text-body);
-    display: flex; align-items: center; gap: 7px;
-    padding: 6.5px 8px; cursor: pointer; font-size: 12.6px; text-align: left;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6.5px 7px; cursor: pointer; font-size: 12.5px; text-align: left;
     transition: background .14s ease, color .14s ease;
   }
   .pitem:hover { background: var(--surface-2); color: var(--text); }
@@ -348,7 +405,16 @@
   .pitem.done .pitem-chk { color: var(--ok); }
   .pitem-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); flex-shrink: 0; width: 28px; }
   .pitem.active .pitem-num { color: var(--text); font-weight: 700; }
-  .pitem-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pitem-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pitem-badges { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .pbadge {
+    font-size: 10px; font-weight: 700; line-height: 1.3; padding: 0 4px;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .pbadge-done { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .pbadge-fuzzy { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+  .pbadge-hard { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+  .pbadge-flag { background: var(--signal); border-color: var(--ink); color: var(--ink); }
   .pitem-dot { width: 6px; height: 6px; background: var(--warn); flex-shrink: 0; }
   .pitem-star { width: 6px; height: 6px; background: var(--signal); border: 1px solid var(--ink); flex-shrink: 0; }
 
@@ -361,8 +427,8 @@
   }
 
   .p-head {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
-    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
   }
   .p-title-box { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
   .p-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
@@ -375,16 +441,62 @@
   .tag { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 8px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .tag.core { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); border-left: 3px solid var(--signal); font-weight: 700; }
   .tag.errata { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-weight: 700; }
+  .tag.review { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); font-weight: 700; }
   .paper-title { margin: 0; font-size: 22.5px; font-weight: 850; line-height: 1.32; color: var(--text); }
 
-  .done-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 13px; font-size: 12.8px; font-weight: 600; cursor: pointer;
-    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
-    user-select: none; transition: all .15s ease; flex-shrink: 0;
+  /* 3-Level Self-Rating & Independent Mistake Bar */
+  .eval-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+    padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
   }
-  .done-btn:hover { border-color: var(--text); background: var(--surface-2); }
-  .done-btn.checked { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 700; }
+  .eval-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .eval-label {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.6px; color: var(--muted); white-space: nowrap;
+  }
+  .eval-group { display: inline-flex; align-items: stretch; gap: 4px; }
+  .eval-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 34px; padding: 5px 11px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body);
+    cursor: pointer; user-select: none; white-space: nowrap; transition: all .15s ease;
+  }
+  .eval-btn:hover { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+  .eval-btn.is-hard.active { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 800; }
+  .eval-btn.is-fuzzy.active { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); font-weight: 800; }
+  .eval-btn.is-done.active { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 800; }
+
+  .flag-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    user-select: none; white-space: nowrap; transition: all .15s ease; flex-shrink: 0;
+  }
+  .flag-btn:hover { border-color: var(--text); background: var(--surface-2); }
+  .flag-btn.flagged {
+    background: var(--signal); border-color: var(--ink); color: var(--ink); font-weight: 800;
+  }
+  .flag-btn .ic { width: 14px; height: 14px; }
+
+  /* Queue notice & Empty stage */
+  .queue-notice {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 9px 13px; margin-bottom: 16px;
+    background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 3px solid var(--ok);
+    color: var(--ok); font-size: 12.8px; font-weight: 600;
+  }
+  .empty-stage {
+    padding: 36px 24px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .empty-stage-code {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--muted); padding: 3px 9px; background: var(--surface-2); border-left: 3px solid var(--signal);
+  }
+  .empty-stage-title { margin: 0; font-size: 19px; font-weight: 850; color: var(--text); }
+  .empty-stage-desc { margin: 0; max-width: 440px; font-size: 13.6px; color: var(--muted); line-height: 1.7; }
+  .empty-stage-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 2px 0 4px; }
 
   .desc-body {
     white-space: pre-wrap; word-break: break-word;
@@ -467,7 +579,7 @@
   .btn.primary:hover:not(:disabled) { background: var(--signal-hover); border-color: var(--signal-hover); color: var(--ink); }
 
   /* Mode 2 & Mode 3 Container */
-  .doc-container { max-width: 920px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 72px; }
+  .doc-container { max-width: 920px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 92px; }
   .doc-hero {
     background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--text);
     padding: 24px 30px; margin-bottom: 22px;
@@ -543,7 +655,7 @@
     .mode-tabs { height: 38px; margin-left: 0; }
   }
   @media (max-width: 960px) {
-    .app { display: block; padding: 14px 14px 52px; }
+    .app { display: block; padding: 14px 14px 28px; }
     .mobile-toc-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--surface); border: 1px solid var(--border);
@@ -607,16 +719,21 @@
     .top-right { width: 100%; justify-content: space-between; }
     .mtab { padding: 0 10px; font-size: 13px; }
     .paper-title { font-size: 19px; }
+    .eval-bar { padding: 9px 10px; gap: 8px; }
+    .eval-btn { padding: 6px 9px; font-size: 12.2px; }
+    .flag-btn { padding: 6px 10px; font-size: 12.2px; }
+    .kbd-hint { font-size: 11.4px; }
   }
   @media (max-width: 374px) {
     .prog-bar { display: none; }
     .brand { font-size: 14px; }
     .home-back { padding: 0 9px; font-size: 12px; }
+    .eval-label { display: none; }
   }
 
   @media print {
     body { background: #fff !important; color: #111 !important; }
-    .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .card-nav, .doc-toolbar, .copy-btn, .jump-link { display: none !important; }
+    .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .card-nav, .doc-toolbar, .copy-btn, .jump-link, .eval-bar, .queue-notice { display: none !important; }
     .doc-container { max-width: 100%; padding: 0; }
     .all-card, .doc-hero, .paper-card { border-color: #ccc !important; break-inside: avoid; }
     .code-pre { background: #f6f6f6 !important; color: #111 !important; border: 1px solid #ddd; }
@@ -637,6 +754,8 @@
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></symbol>
   <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></symbol>
   <symbol id="ic-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4h13l-2.5 5L18 14H5"/></symbol>
+  <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7"/></symbol>
 </svg>
 
 <header class="topbar">
@@ -691,13 +810,21 @@
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
       <input type="text" id="searchInput" class="search-input" placeholder="搜索题号、关键词或函数名…" autocomplete="off">
+      <button type="button" id="btnClearSearch" class="search-clear hidden" title="清空搜索" aria-label="清空搜索"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
     </div>
-    <div class="filter-strip" id="volTabs">
-      <button class="ftab active" data-vol="all">全部</button>
-      <button class="ftab" data-vol="v1">近两年</button>
-      <button class="ftab" data-vol="v2">机考30</button>
-      <button class="ftab" data-vol="v3">往年34</button>
-      <button class="ftab" data-vol="v4">题库35</button>
+    <div class="filter-strip" id="volTabs" role="group" aria-label="按分卷筛选">
+      <button type="button" class="ftab active" data-vol="all">全部</button>
+      <button type="button" class="ftab" data-vol="v1">近两年</button>
+      <button type="button" class="ftab" data-vol="v2">机考30</button>
+      <button type="button" class="ftab" data-vol="v3">往年34</button>
+      <button type="button" class="ftab" data-vol="v4">题库35</button>
+    </div>
+    <div class="slot-strip" id="slotTabs" role="group" aria-label="按小题位筛选">
+      <span class="slot-label">题位</span>
+      <button type="button" class="stab active" data-slot="all">全部</button>
+      <button type="button" class="stab" data-slot="1">第1题</button>
+      <button type="button" class="stab" data-slot="2">第2题</button>
+      <button type="button" class="stab" data-slot="3">第3题</button>
     </div>
     <div class="subfilter-row">
       <select id="topicSelect" class="topic-select" aria-label="按知识点筛选">
@@ -709,8 +836,16 @@
         <option value="函数与指针">函数与指针</option>
         <option value="递归与结构体">递归与结构体</option>
       </select>
-      <button id="toggleUndone" class="mini-toggle" title="只看未掌握">未刷</button>
-      <button id="toggleErrata" class="mini-toggle" title="只看含原卷勘误的题目">勘误</button>
+    </div>
+    <div class="toggle-row" role="group" aria-label="快捷状态筛选">
+      <button type="button" id="toggleReview" class="mini-toggle review-toggle" aria-pressed="false" title="查看错题、不会与模糊待重刷题目">错题/重刷<span class="tbadge" id="reviewCountBadge">0</span></button>
+      <button type="button" id="toggleCore" class="mini-toggle core-toggle" aria-pressed="false" title="只看高频核心题">高频核心</button>
+      <button type="button" id="toggleUndone" class="mini-toggle" aria-pressed="false" title="只看未掌握">未刷</button>
+      <button type="button" id="toggleErrata" class="mini-toggle" aria-pressed="false" title="只看含原卷勘误的题目">勘误</button>
+    </div>
+    <div class="filter-meta-bar" id="filterMetaBar">
+      <span id="filterResultMeta">共 105 / 105 题</span>
+      <button type="button" id="btnSidebarReset" class="filter-reset-link hidden">清空筛选</button>
     </div>
     <div class="plist" id="problemList"></div>
   </aside>
@@ -871,30 +1006,135 @@ int gcd(int a, int b) {
 ];
 
 const STORE_KEY = 'c_final_past_exams_v1';
+const QUESTION_INDEX = new Map(QUESTIONS.map((q, i) => [q.id, i]));
 let state = {
   theme: 'light',
   mode: 'practice',
   activeId: QUESTIONS[0].id,
   vol: 'all',
+  slot: 'all',
   topic: 'all',
   search: '',
+  onlyReview: false,
+  onlyCore: false,
   onlyUndone: false,
   onlyErrata: false,
   ovVol: 'all',
   ovExpanded: false,
-  done: {}
+  done: {},
+  flagged: {},
+  level: {}
 };
+
+function sanitizeBoolMap(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+  for (const [k, v] of Object.entries(obj)) {
+    if (v) out[k] = true;
+  }
+  return out;
+}
+
+function sanitizeLevelMap(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+  for (const [k, raw] of Object.entries(obj)) {
+    const v = raw && typeof raw === 'object' ? raw.v : raw;
+    if (v === 'hard' || v === 'fuzzy' || v === 'done') {
+      const at = raw && typeof raw === 'object' && Number.isFinite(Number(raw.at)) ? Math.floor(Number(raw.at)) : 0;
+      out[k] = { v, at };
+    }
+  }
+  return out;
+}
+
+function getQuestionSlot(q) {
+  if (!q || !q.sub) return '';
+  const m = String(q.sub).match(/第\s*([123])\s*题/);
+  return m ? m[1] : '';
+}
+
+function getQuestionLevel(id) {
+  const entry = state.level && state.level[id];
+  const v = entry && typeof entry === 'object' ? entry.v : entry;
+  if (v === 'hard' || v === 'fuzzy' || v === 'done') return v;
+  if (state.done && state.done[id]) return 'done';
+  return null;
+}
+
+function isQuestionFlagged(id) {
+  return Boolean(state.flagged && state.flagged[id]);
+}
+
+function isQuestionReviewDue(id) {
+  if (isQuestionFlagged(id)) return true;
+  const lv = getQuestionLevel(id);
+  return lv === 'hard' || lv === 'fuzzy';
+}
+
+function getReviewCount() {
+  return QUESTIONS.reduce((acc, q) => acc + (isQuestionReviewDue(q.id) ? 1 : 0), 0);
+}
+
+function hasActiveFilters() {
+  return Boolean(
+    state.search.trim() ||
+    state.vol !== 'all' ||
+    state.slot !== 'all' ||
+    state.topic !== 'all' ||
+    state.onlyReview ||
+    state.onlyCore ||
+    state.onlyUndone ||
+    state.onlyErrata
+  );
+}
+
+function getActiveFilterLabels() {
+  const tags = [];
+  const volNames = { v1: '近两年', v2: '机考30', v3: '往年34', v4: '题库35' };
+  if (state.vol !== 'all') tags.push('分卷：' + (volNames[state.vol] || state.vol));
+  if (state.slot !== 'all') tags.push('小题位：第 ' + state.slot + ' 题');
+  if (state.topic !== 'all') tags.push('知识点：' + state.topic);
+  if (state.onlyReview) tags.push('错题/待重刷');
+  if (state.onlyCore) tags.push('高频核心');
+  if (state.onlyUndone) tags.push('仅未刷');
+  if (state.onlyErrata) tags.push('仅勘误');
+  if (state.search.trim()) tags.push('关键词：“' + state.search.trim() + '”');
+  return tags;
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      state = Object.assign(state, parsed);
-      if (!QUESTIONS.some(q => q.id === state.activeId)) state.activeId = QUESTIONS[0].id;
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.theme === 'light' || parsed.theme === 'eye' || parsed.theme === 'dark') {
+          state.theme = parsed.theme;
+        }
+        if (parsed.activeId && QUESTION_INDEX.has(parsed.activeId)) {
+          state.activeId = parsed.activeId;
+        }
+        state.done = sanitizeBoolMap(parsed.done);
+        state.flagged = sanitizeBoolMap(parsed.flagged);
+        state.level = sanitizeLevelMap(parsed.level);
+      }
     }
     const sharedTheme = localStorage.getItem('studyhub_theme_v1');
     if (sharedTheme === 'light' || sharedTheme === 'eye' || sharedTheme === 'dark') state.theme = sharedTheme;
+  } catch (e) {}
+
+  // Optional deep link support (#E05 / ?filter=review|flagged|hard)
+  try {
+    const hashId = decodeURIComponent(String(window.location.hash || '').replace(/^#/, '')).trim();
+    if (hashId && QUESTION_INDEX.has(hashId)) {
+      state.activeId = hashId;
+    }
+    const params = new URLSearchParams(window.location.search || '');
+    const flt = String(params.get('filter') || '').toLowerCase();
+    if (flt === 'review' || flt === 'flagged' || flt === 'hard') {
+      state.onlyReview = true;
+    }
   } catch (e) {}
 }
 
@@ -903,9 +1143,59 @@ function saveState() {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       theme: state.theme,
       activeId: state.activeId,
-      done: state.done
+      done: state.done,
+      flagged: state.flagged,
+      level: state.level
     }));
   } catch (e) {}
+}
+
+function recordStudyProgress(q) {
+  if (!q || !window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== 'function') return;
+  try {
+    const doneCnt = QUESTIONS.reduce((acc, item) => acc + (state.done[item.id] ? 1 : 0), 0);
+    window.StudyHubSync.recordRecentStudy({
+      materialId: 'clang-past-exams',
+      title: 'C语言期末历年真题汇编',
+      subjectId: 'clang',
+      sectionRef: q.id + ' · ' + q.title + ' · ' + q.sub,
+      href: './clang/past-exams.html#' + encodeURIComponent(q.id),
+      pct: Math.min(100, Math.round((doneCnt / QUESTIONS.length) * 100)),
+      ts: Date.now()
+    });
+  } catch (e) {}
+}
+
+function setQuestionLevel(id, nextLv) {
+  const curLv = getQuestionLevel(id);
+  const now = Date.now();
+  if (curLv === nextLv) {
+    // Toggle off current rating
+    delete state.level[id];
+    if (nextLv === 'done') delete state.done[id];
+    if (nextLv === 'hard') delete state.flagged[id];
+  } else if (nextLv === 'done') {
+    state.level[id] = { v: 'done', at: now };
+    state.done[id] = true;
+    delete state.flagged[id];
+  } else if (nextLv === 'hard') {
+    state.level[id] = { v: 'hard', at: now };
+    state.flagged[id] = true;
+    delete state.done[id];
+  } else if (nextLv === 'fuzzy') {
+    state.level[id] = { v: 'fuzzy', at: now };
+    delete state.done[id];
+  }
+  saveState();
+}
+
+function toggleQuestionFlag(id) {
+  if (state.flagged[id]) {
+    delete state.flagged[id];
+  } else {
+    state.flagged[id] = true;
+  }
+  saveState();
 }
 
 function escHtml(s) {
@@ -966,15 +1256,40 @@ function updateProgress() {
   const doneCnt = QUESTIONS.reduce((acc, q) => acc + (state.done[q.id] ? 1 : 0), 0);
   document.getElementById('progText').textContent = '已掌握 ' + doneCnt + ' / ' + total;
   document.getElementById('progFill').style.width = (doneCnt / total * 100).toFixed(1) + '%';
-  const mc = document.getElementById('mobileProbCount');
-  if (mc) mc.textContent = doneCnt + '/' + total;
+  updateReviewBadge();
+}
+
+function updateReviewBadge() {
+  const cnt = getReviewCount();
+  const badge = document.getElementById('reviewCountBadge');
+  if (badge) {
+    badge.textContent = String(cnt);
+    badge.classList.toggle('has-items', cnt > 0);
+  }
+}
+
+function updateFilterMeta(list) {
+  const metaEl = document.getElementById('filterResultMeta');
+  const resetBtn = document.getElementById('btnSidebarReset');
+  const clearSearchBtn = document.getElementById('btnClearSearch');
+  const active = hasActiveFilters();
+  if (metaEl) {
+    metaEl.textContent = active
+      ? ('筛选命中 ' + list.length + ' / ' + QUESTIONS.length + ' 题')
+      : ('共 ' + QUESTIONS.length + ' / ' + QUESTIONS.length + ' 题');
+  }
+  if (resetBtn) resetBtn.classList.toggle('hidden', !active);
+  if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.search);
 }
 
 function getFilteredList() {
   const kw = state.search.trim().toLowerCase();
   return QUESTIONS.filter(q => {
     if (state.vol !== 'all' && q.vol !== state.vol) return false;
+    if (state.slot !== 'all' && getQuestionSlot(q) !== state.slot) return false;
     if (state.topic !== 'all' && q.topic !== state.topic) return false;
+    if (state.onlyReview && !isQuestionReviewDue(q.id)) return false;
+    if (state.onlyCore && !q.core) return false;
     if (state.onlyUndone && state.done[q.id]) return false;
     if (state.onlyErrata && !q.errata) return false;
     if (kw) {
@@ -985,20 +1300,92 @@ function getFilteredList() {
   });
 }
 
-function renderSidebar() {
+function syncFilterControlsUI() {
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput && searchInput.value !== state.search) searchInput.value = state.search;
+  document.querySelectorAll('#volTabs .ftab').forEach(b => b.classList.toggle('active', b.dataset.vol === state.vol));
+  document.querySelectorAll('#slotTabs .stab').forEach(b => b.classList.toggle('active', b.dataset.slot === state.slot));
+  const topicSel = document.getElementById('topicSelect');
+  if (topicSel) topicSel.value = state.topic;
+  const setToggle = (id, on) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  };
+  setToggle('toggleReview', state.onlyReview);
+  setToggle('toggleCore', state.onlyCore);
+  setToggle('toggleUndone', state.onlyUndone);
+  setToggle('toggleErrata', state.onlyErrata);
+}
+
+function applyFilterChange() {
   const list = getFilteredList();
+  let switched = false;
+  if (list.length > 0 && !list.some(q => q.id === state.activeId)) {
+    state.activeId = list[0].id;
+    saveState();
+    switched = true;
+  }
+  updateFilterMeta(list);
+  renderSidebar(list);
+  renderStage(list);
+  if (switched) {
+    const q = QUESTIONS.find(x => x.id === state.activeId);
+    recordStudyProgress(q);
+  }
+}
+
+function resetAllFilters() {
+  state.search = '';
+  state.vol = 'all';
+  state.slot = 'all';
+  state.topic = 'all';
+  state.onlyReview = false;
+  state.onlyCore = false;
+  state.onlyUndone = false;
+  state.onlyErrata = false;
+  syncFilterControlsUI();
+  applyFilterChange();
+}
+
+function buildSidebarBadgesHtml(q) {
+  const lv = getQuestionLevel(q.id);
+  const flagged = isQuestionFlagged(q.id);
+  let html = '';
+  if (lv === 'done') {
+    html += '<span class="pbadge pbadge-done" title="已掌握">掌握</span>';
+  } else if (lv === 'fuzzy') {
+    html += '<span class="pbadge pbadge-fuzzy" title="模糊 · 待重刷">模糊</span>';
+  } else if (lv === 'hard') {
+    html += '<span class="pbadge pbadge-hard" title="不会 · 错题">不会</span>';
+  }
+  if (flagged && lv !== 'hard') {
+    html += '<span class="pbadge pbadge-flag" title="已标记错题">错题</span>';
+  }
+  return html ? '<span class="pitem-badges">' + html + '</span>' : '';
+}
+
+function renderSidebar(prefiltered) {
+  const list = Array.isArray(prefiltered) ? prefiltered : getFilteredList();
+  updateFilterMeta(list);
   const box = document.getElementById('problemList');
   if (!list.length) {
-    box.innerHTML = '<div class="plist-empty">当前筛选条件下暂无匹配题目</div>';
+    box.innerHTML = '<div class="plist-empty">' +
+      '<span>当前筛选条件下暂无匹配题目</span>' +
+      (hasActiveFilters() ? '<button type="button" class="btn" id="btnPlistClear" style="padding:5px 12px;font-size:12px;">清空筛选</button>' : '') +
+    '</div>';
+    document.getElementById('btnPlistClear')?.addEventListener('click', resetAllFilters);
     return;
   }
   box.innerHTML = list.map(q => {
     const isActive = q.id === state.activeId;
     const isDone = !!state.done[q.id];
-    return '<button class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '">' +
+    return '<button type="button" class="pitem' + (isActive ? ' active' : '') + (isDone ? ' done' : '') + '" data-id="' + q.id + '">' +
       '<span class="pitem-chk">' + (isDone ? ic('ic-check') : ic('ic-circle')) + '</span>' +
       '<span class="pitem-num">' + q.id + '</span>' +
       '<span class="pitem-name">' + escHtml(q.title) + '</span>' +
+      buildSidebarBadgesHtml(q) +
       (q.errata ? '<span class="pitem-dot" title="含原卷勘误"></span>' : '') +
       (q.core ? '<span class="pitem-star" title="高频重点"></span>' : '') +
     '</button>';
@@ -1008,8 +1395,11 @@ function renderSidebar() {
     btn.addEventListener('click', () => {
       state.activeId = btn.dataset.id;
       saveState();
-      renderSidebar();
-      renderStage();
+      const curList = getFilteredList();
+      renderSidebar(curList);
+      renderStage(curList);
+      const q = QUESTIONS.find(x => x.id === state.activeId);
+      recordStudyProgress(q);
       closeMobileDrawer();
       scrollToStage();
     });
@@ -1079,18 +1469,98 @@ const DEFAULT_INPUTS = {
 };
 let ideOpen = false;
 
-function renderStage() {
+function renderStage(prefiltered, opts) {
   const stage = document.getElementById('problemStage');
-  const q = QUESTIONS.find(x => x.id === state.activeId) || QUESTIONS[0];
-  const filtered = getFilteredList();
-  const idxInFiltered = filtered.findIndex(x => x.id === q.id);
-  const navList = idxInFiltered !== -1 ? filtered : QUESTIONS;
-  const curIdx = navList.findIndex(x => x.id === q.id);
-  const prevQ = curIdx > 0 ? navList[curIdx - 1] : null;
-  const nextQ = curIdx < navList.length - 1 ? navList[curIdx + 1] : null;
-  const isDone = !!state.done[q.id];
+  const filtered = Array.isArray(prefiltered) ? prefiltered : getFilteredList();
+  const keepCurrentId = opts && opts.keepCurrentId;
   const mCur = document.getElementById('mobileProbCurrent');
+  const mCnt = document.getElementById('mobileProbCount');
+  const doneCnt = QUESTIONS.reduce((acc, item) => acc + (state.done[item.id] ? 1 : 0), 0);
+
+  // Empty state when no questions match active filters (unless keeping current question right after rating it)
+  if (!filtered.length && !keepCurrentId) {
+    if (mCur) mCur.textContent = '暂无匹配题目';
+    if (mCnt) mCnt.textContent = '0/' + QUESTIONS.length;
+    const labels = getActiveFilterLabels();
+    let emptyTitle = '当前筛选条件下暂无匹配题目';
+    let emptyDesc = '可以尝试放宽分卷、小题位、知识点或关键词条件，或一键清空全部筛选返回 105 题总库。';
+    if (state.onlyReview && !state.search.trim() && state.vol === 'all' && state.slot === 'all' && state.topic === 'all' && !state.onlyCore && !state.onlyErrata && !state.onlyUndone) {
+      emptyTitle = '错题 / 待重刷队列已清空';
+      emptyDesc = '当前没有标记为「错题」「不会」或「模糊」的题目。刷题时点击上方自评按钮即可自动加入待重刷队列。';
+    } else if (state.onlyUndone && !state.search.trim() && state.vol === 'all' && state.slot === 'all' && state.topic === 'all' && !state.onlyCore && !state.onlyErrata && !state.onlyReview) {
+      emptyTitle = '当前范围内题目已全部掌握';
+      emptyDesc = '恭喜！当前筛选范围内已无未刷题目，可清空筛选复盘全部真题或切入「错题 / 重刷」巩固薄弱项。';
+    }
+    stage.innerHTML =
+      '<article class="paper-card">' +
+        '<div class="empty-stage">' +
+          '<span class="empty-stage-code">FILTER RESULT · 0 / ' + QUESTIONS.length + '</span>' +
+          '<h1 class="empty-stage-title">' + escHtml(emptyTitle) + '</h1>' +
+          '<p class="empty-stage-desc">' + escHtml(emptyDesc) + '</p>' +
+          (labels.length ? '<div class="empty-stage-tags">' + labels.map(t => '<span class="tag">' + escHtml(t) + '</span>').join('') + '</div>' : '') +
+          '<button type="button" class="btn primary" id="btnClearFilters">' + ic('ic-reset') + '<span>清空筛选</span></button>' +
+        '</div>' +
+      '</article>';
+    document.getElementById('btnClearFilters')?.addEventListener('click', resetAllFilters);
+    return;
+  }
+
+  let q = QUESTIONS.find(x => x.id === (keepCurrentId || state.activeId)) || filtered[0] || QUESTIONS[0];
+  let idxInFiltered = filtered.findIndex(x => x.id === q.id);
+
+  // If current question is not in filtered list and we are not intentionally keeping it right after rating, switch to filtered[0]
+  if (idxInFiltered === -1 && !keepCurrentId && filtered.length > 0) {
+    q = filtered[0];
+    state.activeId = q.id;
+    idxInFiltered = 0;
+  }
+
+  // Strictly compute prevQ / nextQ within the current filtered result set (never escape to unfiltered QUESTIONS)
+  let prevQ = null;
+  let nextQ = null;
+  if (idxInFiltered !== -1) {
+    prevQ = idxInFiltered > 0 ? filtered[idxInFiltered - 1] : null;
+    nextQ = idxInFiltered < filtered.length - 1 ? filtered[idxInFiltered + 1] : null;
+  } else if (filtered.length > 0) {
+    const qGlobalIdx = QUESTION_INDEX.has(q.id) ? QUESTION_INDEX.get(q.id) : -1;
+    for (let i = 0; i < filtered.length; i++) {
+      const gIdx = QUESTION_INDEX.get(filtered[i].id);
+      if (gIdx < qGlobalIdx) prevQ = filtered[i];
+      else if (gIdx > qGlobalIdx && !nextQ) nextQ = filtered[i];
+    }
+  }
+
+  const lv = getQuestionLevel(q.id);
+  const flagged = isQuestionFlagged(q.id);
+  const reviewDue = isQuestionReviewDue(q.id);
+  const slotNum = getQuestionSlot(q);
+  const activeFilter = hasActiveFilters();
+
   if (mCur) mCur.textContent = q.id + ' · ' + q.title;
+  if (mCnt) {
+    mCnt.textContent = activeFilter
+      ? (idxInFiltered !== -1 ? ((idxInFiltered + 1) + '/' + filtered.length) : ('余' + filtered.length))
+      : (doneCnt + '/' + QUESTIONS.length);
+  }
+
+  let navHintText = '';
+  if (idxInFiltered !== -1) {
+    navHintText = '第 ' + (idxInFiltered + 1) + ' / ' + filtered.length + ' 题' +
+      (activeFilter ? '（当前筛选）' : '') + ' · 支持 ← / → 切换';
+  } else if (filtered.length > 0) {
+    navHintText = '已移出当前筛选 · 筛选内剩余 ' + filtered.length + ' 题';
+  } else {
+    navHintText = '当前筛选队列已全部清零';
+  }
+
+  const queueNoticeHtml = (idxInFiltered === -1 && keepCurrentId)
+    ? '<div class="queue-notice">' +
+        '<span>' + (filtered.length > 0
+          ? ('本题状态已更新并移出当前筛选，队列还剩 ' + filtered.length + ' 题（点下方按钮可继续或再次点击上方自评撤销）')
+          : '当前筛选队列已全部清零！可点击清空筛选查看全部真题。') + '</span>' +
+        (filtered.length === 0 ? '<button type="button" class="btn" id="btnQueueClear" style="padding:4px 10px;font-size:12px;">清空筛选</button>' : '') +
+      '</div>'
+    : '';
 
   stage.innerHTML =
     '<article class="paper-card">' +
@@ -1101,15 +1571,29 @@ function renderStage() {
             '<span class="meta-dot">/</span>' +
             '<span>' + escHtml(q.sub) + '</span>' +
             '<span class="tag">' + escHtml(q.topic) + '</span>' +
+            (slotNum ? '<span class="tag">第 ' + slotNum + ' 题位</span>' : '') +
             (q.core ? '<span class="tag core">高频重点</span>' : '') +
             (q.errata ? '<span class="tag errata">原卷勘误</span>' : '') +
+            (reviewDue ? '<span class="tag review">待重刷</span>' : '') +
           '</div>' +
           '<h1 class="paper-title">' + escHtml(q.title) + '</h1>' +
         '</div>' +
-        '<button type="button" id="btnDoneToggle" class="done-btn' + (isDone ? ' checked' : '') + '">' +
-          (isDone ? ic('ic-check') + '<span>已掌握</span>' : ic('ic-circle') + '<span>标记掌握</span>') +
-        '</button>' +
+        '<div class="eval-bar" role="region" aria-label="自评与错题标记">' +
+          '<div class="eval-left">' +
+            '<span class="eval-label">自评掌握度</span>' +
+            '<div class="eval-group" role="group" aria-label="三级自评">' +
+              '<button type="button" class="eval-btn is-hard' + (lv === 'hard' ? ' active' : '') + '" data-level="hard" aria-pressed="' + (lv === 'hard' ? 'true' : 'false') + '">不会</button>' +
+              '<button type="button" class="eval-btn is-fuzzy' + (lv === 'fuzzy' ? ' active' : '') + '" data-level="fuzzy" aria-pressed="' + (lv === 'fuzzy' ? 'true' : 'false') + '">模糊</button>' +
+              '<button type="button" class="eval-btn is-done' + (lv === 'done' ? ' active' : '') + '" data-level="done" aria-pressed="' + (lv === 'done' ? 'true' : 'false') + '">' + ic('ic-check') + '<span>已掌握</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="btnFlagToggle" class="flag-btn' + (flagged ? ' flagged' : '') + '" aria-pressed="' + (flagged ? 'true' : 'false') + '">' +
+            ic('ic-flag') + '<span>' + (flagged ? '已标错题' : '标记错题') + '</span>' +
+          '</button>' +
+        '</div>' +
       '</div>' +
+
+      queueNoticeHtml +
 
       '<div class="desc-body">' + escHtml(q.desc) + '</div>' +
 
@@ -1140,19 +1624,32 @@ function renderStage() {
 
       '<div class="card-nav">' +
         '<button type="button" class="btn" id="btnPrev" ' + (prevQ ? '' : 'disabled') + '>← 上一题</button>' +
-        '<span class="kbd-hint">第 ' + (curIdx + 1) + ' / ' + navList.length + ' 题 · 支持 ← / → 切换</span>' +
+        '<span class="kbd-hint" id="stageNavHint">' + escHtml(navHintText) + '</span>' +
         '<button type="button" class="btn primary" id="btnNext" ' + (nextQ ? '' : 'disabled') + '>下一题 →</button>' +
       '</div>' +
     '</article>';
 
-  document.getElementById('btnDoneToggle').addEventListener('click', () => {
-    state.done[q.id] = !state.done[q.id];
-    if (!state.done[q.id]) delete state.done[q.id];
-    saveState();
-    updateProgress();
-    renderSidebar();
-    renderStage();
+  stage.querySelectorAll('.eval-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setQuestionLevel(q.id, btn.dataset.level);
+      updateProgress();
+      const nextList = getFilteredList();
+      renderSidebar(nextList);
+      renderStage(nextList, { keepCurrentId: q.id });
+      recordStudyProgress(q);
+    });
   });
+
+  document.getElementById('btnFlagToggle')?.addEventListener('click', () => {
+    toggleQuestionFlag(q.id);
+    updateProgress();
+    const nextList = getFilteredList();
+    renderSidebar(nextList);
+    renderStage(nextList, { keepCurrentId: q.id });
+    recordStudyProgress(q);
+  });
+
+  document.getElementById('btnQueueClear')?.addEventListener('click', resetAllFilters);
 
   if (prevQ) {
     document.getElementById('btnPrev').addEventListener('click', () => goQuestion(prevQ.id));
@@ -1188,10 +1685,14 @@ function renderStage() {
 }
 
 function goQuestion(id) {
+  if (!QUESTION_INDEX.has(id)) return;
   state.activeId = id;
   saveState();
-  renderSidebar();
-  renderStage();
+  const list = getFilteredList();
+  renderSidebar(list);
+  renderStage(list);
+  const q = QUESTIONS.find(x => x.id === id);
+  recordStudyProgress(q);
   scrollToStage();
 }
 
@@ -1212,7 +1713,9 @@ function renderOverview() {
               '<span class="p-idx">' + q.id + '</span>' +
               '<h3 class="all-card-title">' + escHtml(q.title) + '</h3>' +
               '<span class="tag">' + escHtml(q.topic) + '</span>' +
+              (q.core ? '<span class="tag core">高频重点</span>' : '') +
               (q.errata ? '<span class="tag errata">已勘误</span>' : '') +
+              buildSidebarBadgesHtml(q) +
             '</div>' +
             '<button type="button" class="jump-link" data-jump="' + q.id + '">单题精刷 →</button>' +
           '</div>' +
@@ -1233,8 +1736,16 @@ function renderOverview() {
 
   body.querySelectorAll('.jump-link').forEach(btn => {
     btn.addEventListener('click', () => {
+      const targetId = btn.dataset.jump;
       switchMode('practice');
-      goQuestion(btn.dataset.jump);
+      if (hasActiveFilters() && !getFilteredList().some(q => q.id === targetId)) {
+        state.activeId = targetId;
+        resetAllFilters();
+        recordStudyProgress(QUESTIONS.find(x => x.id === targetId));
+        scrollToStage();
+      } else {
+        goQuestion(targetId);
+      }
     });
   });
   bindCopyButtons(body);
@@ -1265,8 +1776,16 @@ function renderGuide() {
   ).join('');
   document.getElementById('errataTbody').querySelectorAll('.errata-id-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const targetId = btn.dataset.jump;
       switchMode('practice');
-      goQuestion(btn.dataset.jump);
+      if (hasActiveFilters() && !getFilteredList().some(q => q.id === targetId)) {
+        state.activeId = targetId;
+        resetAllFilters();
+        recordStudyProgress(QUESTIONS.find(x => x.id === targetId));
+        scrollToStage();
+      } else {
+        goQuestion(targetId);
+      }
     });
   });
 
@@ -1283,6 +1802,7 @@ function renderGuide() {
 
 function switchMode(mode) {
   state.mode = mode;
+  document.body.setAttribute('data-sh-quiz-active', mode === 'practice' ? '1' : '0');
   document.querySelectorAll('.mtab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
@@ -1297,9 +1817,10 @@ function switchMode(mode) {
 function init() {
   loadState();
   applyTheme(state.theme);
+  document.body.setAttribute('data-sh-quiz-active', '1');
+  syncFilterControlsUI();
   updateProgress();
-  renderSidebar();
-  renderStage();
+  applyFilterChange();
 
   // Top mode tabs
   document.querySelectorAll('.mtab').forEach(btn => {
@@ -1319,35 +1840,72 @@ function init() {
   document.querySelectorAll('#volTabs .ftab').forEach(btn => {
     btn.addEventListener('click', () => {
       state.vol = btn.dataset.vol;
-      document.querySelectorAll('#volTabs .ftab').forEach(b => b.classList.toggle('active', b === btn));
-      const list = getFilteredList();
-      if (list.length && !list.some(q => q.id === state.activeId)) state.activeId = list[0].id;
-      renderSidebar();
-      renderStage();
+      syncFilterControlsUI();
+      applyFilterChange();
     });
   });
 
-  // Topic select & mini toggles & search
+  // Slot filter tabs (第 1 / 2 / 3 小题位)
+  document.querySelectorAll('#slotTabs .stab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.slot = btn.dataset.slot;
+      syncFilterControlsUI();
+      applyFilterChange();
+    });
+  });
+
+  // Topic select & quick toggles & search
   document.getElementById('topicSelect').addEventListener('change', e => {
     state.topic = e.target.value;
-    const list = getFilteredList();
-    if (list.length && !list.some(q => q.id === state.activeId)) state.activeId = list[0].id;
-    renderSidebar();
-    renderStage();
+    applyFilterChange();
   });
-  document.getElementById('toggleUndone').addEventListener('click', e => {
+  document.getElementById('toggleReview').addEventListener('click', () => {
+    state.onlyReview = !state.onlyReview;
+    syncFilterControlsUI();
+    applyFilterChange();
+  });
+  document.getElementById('toggleCore').addEventListener('click', () => {
+    state.onlyCore = !state.onlyCore;
+    syncFilterControlsUI();
+    applyFilterChange();
+  });
+  document.getElementById('toggleUndone').addEventListener('click', () => {
     state.onlyUndone = !state.onlyUndone;
-    e.currentTarget.classList.toggle('active', state.onlyUndone);
-    renderSidebar();
+    syncFilterControlsUI();
+    applyFilterChange();
   });
-  document.getElementById('toggleErrata').addEventListener('click', e => {
+  document.getElementById('toggleErrata').addEventListener('click', () => {
     state.onlyErrata = !state.onlyErrata;
-    e.currentTarget.classList.toggle('active', state.onlyErrata);
-    renderSidebar();
+    syncFilterControlsUI();
+    applyFilterChange();
   });
   document.getElementById('searchInput').addEventListener('input', e => {
     state.search = e.target.value;
-    renderSidebar();
+    applyFilterChange();
+  });
+  document.getElementById('btnClearSearch')?.addEventListener('click', () => {
+    state.search = '';
+    syncFilterControlsUI();
+    applyFilterChange();
+    document.getElementById('searchInput')?.focus();
+  });
+  document.getElementById('btnSidebarReset')?.addEventListener('click', resetAllFilters);
+
+  // Hash navigation support
+  window.addEventListener('hashchange', () => {
+    try {
+      const hashId = decodeURIComponent(String(window.location.hash || '').replace(/^#/, '')).trim();
+      if (hashId && QUESTION_INDEX.has(hashId) && hashId !== state.activeId) {
+        switchMode('practice');
+        if (hasActiveFilters() && !getFilteredList().some(q => q.id === hashId)) {
+          state.activeId = hashId;
+          resetAllFilters();
+          recordStudyProgress(QUESTIONS.find(x => x.id === hashId));
+        } else {
+          goQuestion(hashId);
+        }
+      }
+    } catch (e) {}
   });
 
   // Overview controls
@@ -1370,10 +1928,12 @@ function init() {
     setTimeout(() => window.print(), 120);
   });
 
-  // Keyboard navigation in Practice mode
+  // Keyboard navigation in Practice mode (strictly inside filtered result set)
   document.addEventListener('keydown', e => {
     if (state.mode !== 'practice') return;
-    if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const ae = document.activeElement;
+    if (ae && (['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) || ae.isContentEditable)) return;
     if (e.key === 'ArrowLeft') {
       const btn = document.getElementById('btnPrev');
       if (btn && !btn.disabled) btn.click();
