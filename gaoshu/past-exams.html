@@ -34,6 +34,7 @@
   --warn-border: #e5d089;
   --danger: #a52d1e;
   --danger-bg: #f7e6e5;
+  --danger-border: #dfb8b2;
   --ok: #195b43;
   --ok-bg: #e1efe9;
   --ok-border: #b9d6ca;
@@ -66,6 +67,7 @@
   --warn-border: #d8c894;
   --danger: #a52d1e;
   --danger-bg: #f5e2e0;
+  --danger-border: #dab5b0;
   --ok: #195b43;
   --ok-bg: #d9ebd8;
   --ok-border: #a8cdb0;
@@ -95,6 +97,7 @@
   --warn-border: rgba(245, 212, 88, 0.30);
   --danger: #ffb0a4;
   --danger-bg: #442521;
+  --danger-border: #7a423a;
   --ok: #9de4b9;
   --ok-bg: #20382e;
   --ok-border: #365744;
@@ -199,6 +202,14 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   content: ''; position: absolute; left: 0; right: 0; bottom: 0;
   height: 3px; background: var(--signal);
 }
+.nav-tab-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px;
+  background: var(--signal); color: var(--ink);
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.nav-tab-badge[hidden] { display: none; }
 
 .topbar-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .progress-pill {
@@ -289,7 +300,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   display: grid; grid-template-columns: 274px minmax(0, 1fr);
   gap: 28px; align-items: start;
   max-width: 1320px; margin: 0 auto;
-  padding: 22px clamp(16px, 3vw, 32px) 64px;
+  padding: 22px clamp(16px, 3vw, 32px) 96px;
 }
 .mobile-toc-bar { display: none; }
 .sidebar-mobile-head { display: none; }
@@ -443,33 +454,68 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .q-item {
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
-  transition: background .14s ease;
+  transition: background .14s ease, border-color .14s ease;
 }
 .q-item:last-child { border-bottom: none; }
 .q-item.is-done { border-bottom-color: var(--ok-border); }
-.q-item.is-flag { padding-left: 14px; border-left: 3px solid var(--signal); }
+.q-item.is-flag,
+.q-item.is-hard { padding-left: 14px; border-left: 3px solid var(--danger); }
+.q-item.is-fuzzy { padding-left: 14px; border-left: 3px solid var(--signal); }
+.q-item.is-highlight {
+  background: var(--warn-bg);
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
 
 .q-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
 .q-badge {
   font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--text);
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .q-badge::before { content: ''; width: 3px; height: 12px; background: var(--signal); }
 .q-origin-tag {
   font-family: var(--font-sans); font-size: 11.5px; font-weight: 600;
   color: var(--muted); background: var(--surface-2); padding: 1px 7px; border: 1px solid var(--border);
 }
-.q-actions { display: inline-flex; align-items: center; gap: 6px; }
-.q-mini-btn {
-  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-  padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px; transition: all .14s ease;
+.q-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.q-rate-group {
+  display: inline-flex; align-items: stretch; flex-wrap: nowrap;
+  max-width: 100%;
 }
-.q-mini-btn:hover { border-color: var(--text); color: var(--text); }
-.q-mini-btn.done-on { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 700; }
-.q-mini-btn.flag-on { background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 700; }
+.q-rate-btn {
+  position: relative;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  min-height: 30px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+.q-rate-btn + .q-rate-btn { margin-left: -1px; }
+.q-rate-btn:hover { z-index: 1; border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
+.q-rate-btn:focus-visible { z-index: 2; }
+.q-rate-dot { width: 6px; height: 6px; flex-shrink: 0; background: var(--border-strong); }
+.q-rate-btn[data-rate="hard"] .q-rate-dot { background: var(--danger); opacity: 0.45; }
+.q-rate-btn[data-rate="fuzzy"] .q-rate-dot { background: var(--warn); opacity: 0.45; }
+.q-rate-btn[data-rate="done"] .q-rate-dot { background: var(--ok); opacity: 0.45; }
+.q-rate-btn.is-active { z-index: 1; font-weight: 700; }
+.q-rate-btn.is-active .q-rate-dot { opacity: 1; }
+.q-rate-btn[data-rate="hard"].is-active {
+  background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger);
+}
+.q-rate-btn[data-rate="fuzzy"].is-active {
+  background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn);
+}
+.q-rate-btn[data-rate="done"].is-active {
+  background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok);
+}
+.q-review-cleared-note {
+  margin-top: 8px; padding: 5px 10px;
+  background: var(--ok-bg); border: 1px solid var(--ok-border);
+  color: var(--ok); font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.q-review-cleared-note[hidden] { display: none; }
 
-.q-body { color: var(--text-body); font-size: 15px; line-height: 1.85; }
+.q-body { color: var(--text-body); font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; max-width: 100%; }
 .q-body p, .drawer-body p { margin: 0 0 10px; }
 .q-body p:last-child, .drawer-body p:last-child { margin-bottom: 0; }
 
@@ -533,6 +579,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .drawer-body {
   padding: 16px 18px; border-top: 1px solid var(--border);
   font-size: 14.5px; line-height: 1.85; color: var(--text-body); background: var(--surface);
+  overflow-wrap: anywhere; max-width: 100%;
 }
 .no-ans-hint { margin-top: 10px; font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
 
@@ -563,6 +610,73 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   padding: 10px 14px; margin-bottom: 18px; font-size: 13px; color: var(--text-body);
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
+.review-summary-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 16px;
+}
+.review-stat {
+  background: var(--bg); border: 1px solid var(--border); border-top: 2px solid var(--border-strong);
+  padding: 10px 13px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.review-stat.is-hard { border-top-color: var(--danger); }
+.review-stat.is-fuzzy { border-top-color: var(--signal); }
+.review-stat.is-pending { border-top-color: var(--text); }
+.review-stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+.review-stat-val {
+  font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.review-cleared-banner {
+  margin-bottom: 16px; padding: 12px 14px;
+  background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 4px solid var(--ok);
+  color: var(--ok); font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.review-cleared-banner[hidden] { display: none; }
+.empty-state.is-positive {
+  background: var(--ok-bg); border: 1px solid var(--ok-border); border-top: 3px solid var(--ok);
+  color: var(--text);
+}
+.empty-state.is-positive .empty-state-mark { color: var(--ok); font-weight: 800; }
+.empty-state-actions { margin-top: 14px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* ===== Mistake Drill Mode ===== */
+.drill-head {
+  background: var(--bg); border: 1px solid var(--border-strong); border-left: 3px solid var(--signal);
+  padding: 12px 14px; margin-bottom: 16px;
+}
+.drill-head-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.drill-meta {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--text); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.drill-track { width: 100%; height: 5px; background: var(--surface-2); overflow: hidden; }
+.drill-fill { height: 100%; background: var(--signal); transition: width .2s ease; }
+.drill-hint {
+  margin-top: 8px; font-size: 12px; color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.drill-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+}
+.drill-done-box {
+  background: var(--ok-bg); border: 1px solid var(--ok-border); border-top: 3px solid var(--ok);
+  padding: 32px 20px; text-align: center;
+}
+.drill-done-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+  letter-spacing: 1px; padding: 3px 10px; margin-bottom: 10px;
+  background: var(--ok); color: #ffffff;
+}
+[data-theme="dark"] .drill-done-badge { color: #171819; }
+.drill-done-title { margin: 0 0 6px; font-size: 20px; font-weight: 850; color: var(--text); }
+.drill-done-sub { margin: 0 0 18px; font-size: 13.5px; color: var(--text-body); }
+.drill-done-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .paper-footer-nav {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border);
@@ -576,7 +690,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .nav-tabs { height: 38px; margin-left: 0; }
 }
 @media (max-width: 960px) {
-  .shell { display: block; padding: 14px 14px 52px; }
+  .shell { display: block; padding: 14px 14px 96px; }
   .mobile-toc-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     background: var(--surface); border: 1px solid var(--border);
@@ -641,16 +755,24 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .topbar-right { width: 100%; justify-content: space-between; }
   .paper-title { font-size: 19px; }
   .nav-tab { padding: 0 10px; font-size: 13px; }
+  .q-rate-btn { min-height: 34px; padding: 5px 9px; font-size: 12px; }
+  .btn { padding: 6px 10px; font-size: 12.2px; }
+  .review-summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .review-stat { flex-direction: column; gap: 2px; padding: 8px 9px; }
+  .review-stat-val { font-size: 17px; }
 }
 @media (max-width: 374px) {
   .progress-bar-mini { display: none; }
   .brand { font-size: 14px; }
   .home-back { padding: 0 9px; font-size: 12px; }
+  .nav-tab { padding: 0 8px; font-size: 12.5px; }
+  .paper-card { padding: 16px 12px; }
+  .q-rate-btn { padding: 4px 8px; font-size: 11.8px; }
 }
 
 @media print {
   body { background: #FFFFFF !important; color: #000000 !important; }
-  .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .paper-toolbar, .q-actions, .paper-footer-nav { display: none !important; }
+  .topbar, .scene-ribbon, .sidebar, .mobile-toc-bar, .paper-toolbar, .q-actions, .q-rate-group, .q-review-cleared-note, .search-hit-banner, .review-summary-strip, .review-cleared-banner, .drill-head, .drill-foot, .paper-footer-nav { display: none !important; }
   .shell { display: block; max-width: none; padding: 0; }
   .sheet-col { max-width: none; }
   .paper-card { border: none; padding: 0; background: #FFFFFF !important; }
@@ -685,7 +807,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     </div>
     <nav class="nav-tabs" aria-label="视图切换">
       <button class="nav-tab" data-mode="practice" type="button">真题刷题</button>
-      <button class="nav-tab" data-mode="review" type="button">重点与错题</button>
+      <button class="nav-tab" data-mode="review" type="button">重点与错题<span class="nav-tab-badge" id="navReviewCount" hidden>0</span></button>
       <button class="nav-tab" data-mode="overview" type="button">总览与勘误</button>
     </nav>
   </div>
@@ -776,7 +898,12 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
   function renderTex(tex, displayMode) {
     try {
-      return window.katex.renderToString(tex.trim(), { displayMode: !!displayMode, throwOnError: false, strict: false });
+      return window.katex.renderToString(tex.trim(), {
+        displayMode: !!displayMode,
+        output: 'html',
+        throwOnError: false,
+        strict: false
+      });
     } catch (_) {
       return escHtml(tex);
     }
@@ -908,19 +1035,69 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     return html;
   }
 
+  // ----- Question Lookup Index (for lazy drawer rendering & deep links) -----
+  const QUESTION_BY_ID = new Map();
+  for (const e of EXAMS) {
+    for (const s of e.sections) {
+      const secShort = s.heading.split(/[（(]/)[0].trim();
+      for (const q of s.questions) {
+        QUESTION_BY_ID.set(q.id, {
+          q,
+          exam: e,
+          section: s,
+          origin: e.shortTitle + ' · ' + secShort
+        });
+      }
+    }
+  }
+
+  function ensureDrawerRendered(drawerEl) {
+    if (!drawerEl || drawerEl.dataset.rendered === '1') return false;
+    const qid = drawerEl.dataset.qid;
+    const rec = qid ? QUESTION_BY_ID.get(qid) : null;
+    const body = drawerEl.querySelector('.drawer-body');
+    if (body && rec && rec.q && rec.q.aMd) {
+      body.innerHTML = renderMarkdown(rec.q.aMd);
+    }
+    drawerEl.dataset.rendered = '1';
+    return true;
+  }
+
+  function ensureAllDrawersRendered(root) {
+    const scope = root || document.getElementById('mainContainer') || document;
+    scope.querySelectorAll('details.drawer').forEach((d) => {
+      ensureDrawerRendered(d);
+    });
+  }
+
   // ----- App State & URL Params (also aids reproducible visual preview) -----
   const urlParams = new URLSearchParams(window.location.search);
+  const rawMode = urlParams.get('mode') || 'practice';
+  const validMode = rawMode === 'review' || rawMode === 'overview' ? rawMode : 'practice';
+  const urlTargetQ = urlParams.get('q') || '';
+  const urlTargetRec = urlTargetQ ? QUESTION_BY_ID.get(urlTargetQ) : null;
   let progress = loadProgress();
   let state = {
-    mode: urlParams.get('mode') || 'practice',
+    mode: validMode,
     semFilter: 'all',
     onlyWithAns: false,
     onlyTodoInPaper: false,
     sortDesc: true,
     searchQuery: '',
-    reviewTab: 'flagged',
-    selectedExamId: urlParams.get('exam') || (EXAMS.find((e) => e.id === '2024-2025上B')?.id || EXAMS[0].id),
+    reviewTab: 'pending',
+    selectedExamId:
+      urlParams.get('exam') ||
+      (urlTargetRec ? urlTargetRec.exam.id : null) ||
+      (EXAMS.find((e) => e.id === '2024-2025上B')?.id || EXAMS[0].id),
     openFirstDrawer: urlParams.get('open') === '1',
+    focusQid: urlTargetRec ? urlTargetQ : '',
+    drill: {
+      active: false,
+      order: 'seq',
+      queue: [],
+      index: 0,
+      lastAction: null
+    }
   };
 
   function loadProgress() {
@@ -928,10 +1105,84 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       const raw = localStorage.getItem(STATE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
-        return { done: p.done || {}, flagged: p.flagged || {} };
+        if (p && typeof p === 'object' && !Array.isArray(p)) {
+          return Object.assign({}, p, {
+            done: p.done && typeof p.done === 'object' && !Array.isArray(p.done) ? p.done : {},
+            flagged: p.flagged && typeof p.flagged === 'object' && !Array.isArray(p.flagged) ? p.flagged : {},
+            level: p.level && typeof p.level === 'object' && !Array.isArray(p.level) ? p.level : {}
+          });
+        }
       }
     } catch (_) {}
-    return { done: {}, flagged: {} };
+    return { done: {}, flagged: {}, level: {} };
+  }
+
+  function getQuestionLevel(qid) {
+    const lvMap = progress && progress.level && typeof progress.level === 'object' ? progress.level : null;
+    if (lvMap && Object.prototype.hasOwnProperty.call(lvMap, qid)) {
+      const entry = lvMap[qid];
+      const v = entry && typeof entry === 'object' ? entry.v : entry;
+      if (v === 'hard' || v === 'fuzzy' || v === 'done') return v;
+    }
+    // Smooth fallback for legacy saves that only have done / flagged
+    if (progress && progress.flagged && progress.flagged[qid]) return 'hard';
+    if (progress && progress.done && progress.done[qid]) return 'done';
+    return '';
+  }
+
+  function isQuestionPending(qid) {
+    const lv = getQuestionLevel(qid);
+    return lv === 'hard' || lv === 'fuzzy' || !!(progress && progress.flagged && progress.flagged[qid]);
+  }
+
+  function getQuestionSnapshot(qid) {
+    return {
+      done: progress.done && Object.prototype.hasOwnProperty.call(progress.done, qid) ? progress.done[qid] : undefined,
+      flagged: progress.flagged && Object.prototype.hasOwnProperty.call(progress.flagged, qid) ? progress.flagged[qid] : undefined,
+      level: progress.level && Object.prototype.hasOwnProperty.call(progress.level, qid) ? progress.level[qid] : undefined
+    };
+  }
+
+  function restoreQuestionSnapshot(qid, snap) {
+    if (!snap) return;
+    if (snap.done === undefined) delete progress.done[qid];
+    else progress.done[qid] = snap.done;
+    if (snap.flagged === undefined) delete progress.flagged[qid];
+    else progress.flagged[qid] = snap.flagged;
+    if (snap.level === undefined) delete progress.level[qid];
+    else progress.level[qid] = snap.level;
+  }
+
+  function setQuestionLevel(qid, targetLevel) {
+    if (!progress.done || typeof progress.done !== 'object') progress.done = {};
+    if (!progress.flagged || typeof progress.flagged !== 'object') progress.flagged = {};
+    if (!progress.level || typeof progress.level !== 'object') progress.level = {};
+
+    const cur = getQuestionLevel(qid);
+    const next = cur === targetLevel ? '' : targetLevel;
+    const now = Date.now();
+
+    if (next === 'done') {
+      progress.level[qid] = { v: 'done', at: now };
+      progress.done[qid] = true;
+      delete progress.flagged[qid];
+    } else if (next === 'hard') {
+      progress.level[qid] = { v: 'hard', at: now };
+      progress.flagged[qid] = true;
+      delete progress.done[qid];
+    } else if (next === 'fuzzy') {
+      progress.level[qid] = { v: 'fuzzy', at: now };
+      delete progress.done[qid];
+      delete progress.flagged[qid];
+    } else {
+      delete progress.level[qid];
+      delete progress.done[qid];
+      delete progress.flagged[qid];
+    }
+
+    saveProgress();
+    syncRecentStudy(qid);
+    return next;
   }
 
   function saveProgress() {
@@ -963,8 +1214,70 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
   function getExamDoneCount(exam) {
     let c = 0;
-    for (const s of exam.sections) for (const q of s.questions) if (progress.done[q.id]) c++;
+    for (const s of exam.sections) for (const q of s.questions) if (getQuestionLevel(q.id) === 'done') c++;
     return c;
+  }
+
+  function getExamPendingCount(exam) {
+    let c = 0;
+    for (const s of exam.sections) for (const q of s.questions) if (isQuestionPending(q.id)) c++;
+    return c;
+  }
+
+  function getTotalDoneCount() {
+    let totalDone = 0;
+    for (const e of EXAMS) totalDone += getExamDoneCount(e);
+    return totalDone;
+  }
+
+  function getTotalPendingCount() {
+    let totalPending = 0;
+    for (const e of EXAMS) totalPending += getExamPendingCount(e);
+    return totalPending;
+  }
+
+  function syncRecentStudy(extraQid) {
+    try {
+      if (!window.StudyHubSync || typeof window.StudyHubSync.recordRecentStudy !== 'function') return;
+      const totalDone = getTotalDoneCount();
+      const pct = TOTAL_QUESTIONS ? Math.round((totalDone / TOTAL_QUESTIONS) * 100) : 0;
+      let href = './gaoshu/past-exams.html';
+      let sectionRef = '历届真题刷题库';
+      if (state.mode === 'practice') {
+        const exam = EXAMS.find((e) => e.id === state.selectedExamId) || EXAMS[0];
+        if (exam) {
+          href = './gaoshu/past-exams.html?exam=' + encodeURIComponent(exam.id);
+          sectionRef = exam.shortTitle || (exam.academicYear + '（' + exam.sem + '）');
+          if (extraQid) {
+            const rec = QUESTION_BY_ID.get(extraQid);
+            if (rec && rec.exam && rec.exam.id === exam.id) {
+              href += '&q=' + encodeURIComponent(extraQid);
+              const qLbl = rec.q.isBig ? '解答' : ('第 ' + rec.q.num.replace(/\.$/, '') + ' 题');
+              sectionRef = exam.shortTitle + ' · ' + qLbl;
+            }
+          }
+        }
+      } else if (state.mode === 'review') {
+        href = './gaoshu/past-exams.html?mode=review';
+        if (state.drill && state.drill.active) {
+          sectionRef = '错题专刷 · ' + (state.drill.order === 'random' ? '随机重刷' : '顺序重刷');
+        } else {
+          sectionRef = '重点与错题复盘';
+        }
+      } else {
+        href = './gaoshu/past-exams.html?mode=overview';
+        sectionRef = '2003—2026 真题总览';
+      }
+      window.StudyHubSync.recordRecentStudy({
+        materialId: 'gaoshu-past-exams',
+        subjectId: 'gaoshu',
+        title: '东北大学高数历届期末真题刷题库',
+        sectionRef,
+        href,
+        pct,
+        ts: Date.now()
+      });
+    } catch (_) {}
   }
 
   function ic(id) {
@@ -989,15 +1302,35 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   }
 
   function updateGlobalProgress() {
-    let totalDone = 0;
-    for (const e of EXAMS) totalDone += getExamDoneCount(e);
+    const totalDone = getTotalDoneCount();
+    const totalPending = getTotalPendingCount();
     const pct = TOTAL_QUESTIONS ? Math.round((totalDone / TOTAL_QUESTIONS) * 100) : 0;
     const txt = document.getElementById('globalProgressText');
     const fill = document.getElementById('globalProgressFill');
     const mc = document.getElementById('mobileExamCount');
+    const revBadge = document.getElementById('navReviewCount');
     if (txt) txt.innerHTML = '已掌握 <strong>' + totalDone + '</strong> / ' + TOTAL_QUESTIONS;
     if (fill) fill.style.width = pct + '%';
     if (mc) mc.textContent = totalDone + '/' + TOTAL_QUESTIONS;
+    if (revBadge) {
+      revBadge.textContent = String(totalPending);
+      revBadge.hidden = totalPending <= 0;
+    }
+  }
+
+  function updateSidebarExamCount(examId) {
+    const exam = EXAMS.find((e) => e.id === examId);
+    if (!exam) return;
+    const listEl = document.getElementById('examList');
+    if (!listEl) return;
+    const items = listEl.querySelectorAll('.exam-nav-item');
+    for (const item of items) {
+      if (item.dataset.examId === examId) {
+        const cntEl = item.querySelector('[data-exam-count]');
+        if (cntEl) cntEl.textContent = getExamDoneCount(exam) + '/' + exam.questionCount;
+        break;
+      }
+    }
   }
 
   function getFilteredExams() {
@@ -1047,7 +1380,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
               '<span class="exam-nav-title">' + e.academicYear + (e.variant ? ' · ' + e.variant : '') + '</span>' +
               '<span class="exam-nav-sub">' + e.courseName + '</span>' +
             '</span>' +
-            '<span class="exam-nav-meta">' + dot + '<span>' + done + '/' + e.questionCount + '</span></span>' +
+            '<span class="exam-nav-meta">' + dot + '<span data-exam-count="' + e.id + '">' + done + '/' + e.questionCount + '</span></span>' +
           '</button>'
         );
       }
@@ -1061,11 +1394,14 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       btn.addEventListener('click', () => {
         state.selectedExamId = btn.dataset.examId;
         state.mode = 'practice';
+        state.drill.active = false;
         state.onlyTodoInPaper = false;
         state.openFirstDrawer = false;
+        state.focusQid = '';
         syncTopTabs();
         renderSidebar();
         renderMain();
+        syncRecentStudy();
         closeMobileDrawer();
         scrollToMainSheet();
       });
@@ -1084,71 +1420,216 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     return '<span class="tag ok">含校注解析</span>';
   }
 
-  function renderQuestionCard(q, originLabel) {
-    const isDone = !!progress.done[q.id];
-    const isFlag = !!progress.flagged[q.id];
-    const cls = 'q-item' + (isDone ? ' is-done' : '') + (isFlag ? ' is-flag' : '');
+  function renderQuestionCard(q, originLabel, options) {
+    const opts = options || {};
+    const lv = getQuestionLevel(q.id);
+    const isDone = lv === 'done' || (!lv && !!progress.done[q.id]);
+    const isHard = lv === 'hard';
+    const isFuzzy = lv === 'fuzzy';
+    const isFlag = isHard || !!progress.flagged[q.id];
+    const cls = 'q-item' +
+      (isDone ? ' is-done' : '') +
+      (isHard ? ' is-hard' : '') +
+      (isFuzzy ? ' is-fuzzy' : '') +
+      (isFlag ? ' is-flag' : '');
     const badgeLabel = originLabel
       ? '<span class="q-badge">' + q.num + ' <span class="q-origin-tag">' + originLabel + '</span></span>'
       : '<span class="q-badge">' + (q.isBig ? '解答' : '第 ' + q.num.replace(/\.$/, '') + ' 题') + '</span>';
 
     const answerBlock = q.aMd
-      ? '<details class="drawer" data-qid="' + q.id + '">' +
+      ? '<details class="drawer" data-qid="' + q.id + '" data-rendered="0">' +
           '<summary>' +
             '<span class="drawer-summary-left"><span>查看参考解析与校注</span>' +
             (q.hasErrata ? '<span class="errata-pill">含校注</span>' : '') +
             '</span>' +
             '<span class="drawer-chevron">' + ic('ic-chev') + '</span>' +
           '</summary>' +
-          '<div class="drawer-body">' + renderMarkdown(q.aMd) + '</div>' +
+          '<div class="drawer-body"></div>' +
         '</details>'
       : '<div class="no-ans-hint">本卷暂无原卷参考答案</div>';
+
+    const reviewClearedHint = opts.inReviewList
+      ? '<div class="q-review-cleared-note"' + (isDone ? '' : ' hidden') + '>✓ 已标为已掌握（切换视图或刷新后移出待重刷队列，可再次点击撤销）</div>'
+      : '';
 
     return (
       '<article class="' + cls + '" data-qid="' + q.id + '">' +
         '<div class="q-header">' +
           badgeLabel +
           '<div class="q-actions">' +
-            '<button class="q-mini-btn' + (isDone ? ' done-on' : '') + '" data-act="done" data-qid="' + q.id + '" type="button">' +
-              (isDone ? ic('ic-check') + '<span>已掌握</span>' : ic('ic-circle') + '<span>待做</span>') +
-            '</button>' +
-            '<button class="q-mini-btn' + (isFlag ? ' flag-on' : '') + '" data-act="flag" data-qid="' + q.id + '" type="button">' +
-              ic('ic-flag') + '<span>' + (isFlag ? '已标记' : '重点') + '</span>' +
-            '</button>' +
+            '<div class="q-rate-group" role="group" aria-label="本题掌握度自评">' +
+              '<button class="q-rate-btn' + (isHard ? ' is-active' : '') + '" data-rate="hard" data-qid="' + q.id + '" type="button" aria-pressed="' + (isHard ? 'true' : 'false') + '" title="标为不会（同步加入待重刷与重点队列）">' +
+                '<span class="q-rate-dot" aria-hidden="true"></span><span>不会</span>' +
+              '</button>' +
+              '<button class="q-rate-btn' + (isFuzzy ? ' is-active' : '') + '" data-rate="fuzzy" data-qid="' + q.id + '" type="button" aria-pressed="' + (isFuzzy ? 'true' : 'false') + '" title="标为模糊（加入待重刷队列）">' +
+                '<span class="q-rate-dot" aria-hidden="true"></span><span>模糊</span>' +
+              '</button>' +
+              '<button class="q-rate-btn' + (isDone ? ' is-active' : '') + '" data-rate="done" data-qid="' + q.id + '" type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" title="标为已掌握（同步计入总进度并移出错题）">' +
+                '<span class="q-rate-dot" aria-hidden="true"></span><span>已掌握</span>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="q-body">' + renderMarkdown(q.qMd) + '</div>' +
         answerBlock +
+        reviewClearedHint +
       '</article>'
     );
   }
 
-  function bindQuestionActions(container) {
-    container.querySelectorAll('.q-mini-btn').forEach((btn) => {
+  function syncCardRatingUI(cardEl, qid) {
+    if (!cardEl) return;
+    const lv = getQuestionLevel(qid);
+    const isDone = lv === 'done' || (!lv && !!progress.done[qid]);
+    const isHard = lv === 'hard';
+    const isFuzzy = lv === 'fuzzy';
+    const isFlag = isHard || !!progress.flagged[qid];
+
+    cardEl.classList.toggle('is-done', isDone);
+    cardEl.classList.toggle('is-hard', isHard);
+    cardEl.classList.toggle('is-fuzzy', isFuzzy);
+    cardEl.classList.toggle('is-flag', isFlag);
+
+    cardEl.querySelectorAll('.q-rate-btn').forEach((b) => {
+      const rate = b.dataset.rate;
+      const active = (rate === 'hard' && isHard) || (rate === 'fuzzy' && isFuzzy) || (rate === 'done' && isDone);
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    const clearedNote = cardEl.querySelector('.q-review-cleared-note');
+    if (clearedNote) clearedNote.hidden = !isDone;
+  }
+
+  function updatePracticeHeaderCounters(exam) {
+    if (!exam) return;
+    const tag = document.getElementById('paperProgressTag');
+    if (!tag) return;
+    const doneCnt = getExamDoneCount(exam);
+    const pendingCnt = getExamPendingCount(exam);
+    tag.textContent = '本卷进度 ' + doneCnt + ' / ' + exam.questionCount + (pendingCnt > 0 ? ' · 待重刷 ' + pendingCnt : '');
+  }
+
+  function syncReviewToggleAllButton(container) {
+    const btn = document.getElementById('reviewToggleAllBtn');
+    if (!btn || !container) return;
+    const drawers = Array.from(container.querySelectorAll('details.drawer'));
+    if (!drawers.length) {
+      btn.disabled = true;
+      btn.textContent = '展开全部解析';
+      btn.dataset.expanded = '0';
+      return;
+    }
+    btn.disabled = false;
+    const allOpen = drawers.every((d) => d.open);
+    btn.dataset.expanded = allOpen ? '1' : '0';
+    btn.textContent = allOpen ? '收起全部解析' : '展开全部解析';
+    btn.classList.toggle('active-toggle', allOpen);
+  }
+
+  function getReviewBuckets() {
+    const qLower = state.searchQuery.trim().toLowerCase();
+    const pending = [];
+    const hard = [];
+    const fuzzy = [];
+    const errata = [];
+    let unfilteredPendingTotal = 0;
+
+    for (const e of EXAMS) {
+      if (state.semFilter !== 'all' && e.sem !== state.semFilter) continue;
+      if (state.onlyWithAns && !e.hasAnswers) continue;
+      const examMatch = !qLower || e.shortTitle.toLowerCase().includes(qLower) || e.academicYear.includes(qLower) || e.courseName.toLowerCase().includes(qLower);
+      for (const s of e.sections) {
+        const secShort = s.heading.split(/[（(]/)[0].trim();
+        const secMatch = examMatch || s.heading.toLowerCase().includes(qLower);
+        for (const q of s.questions) {
+          const lv = getQuestionLevel(q.id);
+          const isHard = lv === 'hard' || (!lv && !!progress.flagged[q.id]);
+          const isFuzzy = lv === 'fuzzy';
+          const isPending = isHard || isFuzzy;
+          if (isPending) unfilteredPendingTotal++;
+
+          const matched = secMatch || q.searchText.toLowerCase().includes(qLower);
+          if (!matched) continue;
+
+          const item = { q, exam: e, origin: e.shortTitle + ' · ' + secShort, level: lv };
+          if (isPending) pending.push(item);
+          if (isHard) hard.push(item);
+          if (isFuzzy) fuzzy.push(item);
+          if (q.hasErrata) errata.push(item);
+        }
+      }
+    }
+    return { pending, hard, fuzzy, errata, unfilteredPendingTotal };
+  }
+
+  function updateReviewCountersInPlace() {
+    const buckets = getReviewBuckets();
+    const tabPending = document.getElementById('tabPending');
+    const tabHard = document.getElementById('tabHard');
+    const tabFuzzy = document.getElementById('tabFuzzy');
+    const tabErrata = document.getElementById('tabErrata');
+    if (tabPending) tabPending.textContent = '待重刷（' + buckets.pending.length + '）';
+    if (tabHard) tabHard.textContent = '不会（' + buckets.hard.length + '）';
+    if (tabFuzzy) tabFuzzy.textContent = '模糊（' + buckets.fuzzy.length + '）';
+    if (tabErrata) tabErrata.textContent = '全库勘误（' + buckets.errata.length + '）';
+
+    const stP = document.getElementById('reviewStatPending');
+    const stH = document.getElementById('reviewStatHard');
+    const stF = document.getElementById('reviewStatFuzzy');
+    if (stP) stP.textContent = String(buckets.pending.length);
+    if (stH) stH.textContent = String(buckets.hard.length);
+    if (stF) stF.textContent = String(buckets.fuzzy.length);
+
+    const drillTargetList = state.reviewTab === 'hard'
+      ? buckets.hard
+      : (state.reviewTab === 'fuzzy' ? buckets.fuzzy : buckets.pending);
+    const seqBtn = document.getElementById('startSeqDrillBtn');
+    const randBtn = document.getElementById('startRandDrillBtn');
+    const drillDisabled = drillTargetList.length === 0;
+    if (seqBtn) seqBtn.disabled = drillDisabled;
+    if (randBtn) randBtn.disabled = drillDisabled;
+
+    const clearedBanner = document.getElementById('reviewClearedBanner');
+    if (clearedBanner) {
+      const showCleared = state.reviewTab !== 'errata' && drillTargetList.length === 0 && getTotalDoneCount() > 0;
+      clearedBanner.hidden = !showCleared;
+    }
+  }
+
+  function bindDrawers(container) {
+    container.querySelectorAll('details.drawer').forEach((d) => {
+      d.addEventListener('toggle', () => {
+        if (d.open) ensureDrawerRendered(d);
+        if (state.mode === 'review' && !state.drill.active) {
+          syncReviewToggleAllButton(container);
+        }
+      });
+    });
+  }
+
+  function bindQuestionActions(container, options) {
+    const opts = options || {};
+    bindDrawers(container);
+    container.querySelectorAll('.q-rate-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const qid = btn.dataset.qid;
-        const act = btn.dataset.act;
-        if (act === 'done') {
-          if (progress.done[qid]) delete progress.done[qid];
-          else progress.done[qid] = 1;
-        } else if (act === 'flag') {
-          if (progress.flagged[qid]) delete progress.flagged[qid];
-          else progress.flagged[qid] = 1;
-        }
-        saveProgress();
-        renderSidebar();
+        const rate = btn.dataset.rate;
+        const prevSnap = opts.onBeforeRate ? getQuestionSnapshot(qid) : null;
+        const nextLevel = setQuestionLevel(qid, rate);
+        const rec = QUESTION_BY_ID.get(qid);
+        if (rec && rec.exam) updateSidebarExamCount(rec.exam.id);
+
         const card = btn.closest('.q-item');
-        if (card) {
-          const isDone = !!progress.done[qid];
-          const isFlag = !!progress.flagged[qid];
-          card.classList.toggle('is-done', isDone);
-          card.classList.toggle('is-flag', isFlag);
-          const doneBtn = card.querySelector('[data-act="done"]');
-          const flagBtn = card.querySelector('[data-act="flag"]');
-          if (doneBtn) { doneBtn.classList.toggle('done-on', isDone); doneBtn.innerHTML = isDone ? ic('ic-check') + '<span>已掌握</span>' : ic('ic-circle') + '<span>待做</span>'; }
-          if (flagBtn) { flagBtn.classList.toggle('flag-on', isFlag); flagBtn.innerHTML = ic('ic-flag') + '<span>' + (isFlag ? '已标记' : '重点') + '</span>'; }
-          if (state.mode === 'review') renderMain();
+        if (card) syncCardRatingUI(card, qid);
+
+        if (state.mode === 'practice') {
+          const curExam = EXAMS.find((e) => e.id === state.selectedExamId);
+          updatePracticeHeaderCounters(curExam);
+        } else if (state.mode === 'review' && !state.drill.active) {
+          updateReviewCountersInPlace();
         }
+        if (opts.onAfterRate) opts.onAfterRate(qid, nextLevel, prevSnap);
       });
     });
   }
@@ -1165,13 +1646,14 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     const prevExam = idxInList > 0 ? filtered[idxInList - 1] : null;
     const nextExam = idxInList >= 0 && idxInList < filtered.length - 1 ? filtered[idxInList + 1] : null;
     const doneCnt = getExamDoneCount(exam);
+    const pendingCnt = getExamPendingCount(exam);
     const qLower = state.searchQuery.trim().toLowerCase();
 
     let visibleQuestions = 0;
     const secHtml = [];
     for (const s of exam.sections) {
       const qs = s.questions.filter((it) => {
-        if (state.onlyTodoInPaper && progress.done[it.id]) return false;
+        if (state.onlyTodoInPaper && getQuestionLevel(it.id) === 'done') return false;
         if (qLower && !exam.shortTitle.toLowerCase().includes(qLower) && !exam.academicYear.includes(qLower)) {
           return s.heading.toLowerCase().includes(qLower) || it.searchText.toLowerCase().includes(qLower);
         }
@@ -1201,7 +1683,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
             (exam.variant ? '<span class="tag">' + exam.variant + '</span>' : '') +
             ansKindTag(exam) +
           '</div>' +
-          '<span class="tag" style="font-family:var(--font-mono)">本卷进度 ' + doneCnt + ' / ' + exam.questionCount + '</span>' +
+          '<span class="tag" id="paperProgressTag" style="font-family:var(--font-mono)">本卷进度 ' + doneCnt + ' / ' + exam.questionCount + (pendingCnt > 0 ? ' · 待重刷 ' + pendingCnt : '') + '</span>' +
         '</div>' +
         '<h1 class="paper-title">' + exam.paperTitle + '</h1>' +
         '<p class="paper-subtitle">课程名称：' + exam.courseName + (exam.totalScore ? '　·　满分：' + exam.totalScore + ' 分' : '') + '　·　共 ' + exam.questionCount + ' 题</p>' +
@@ -1223,7 +1705,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
         noticeHtml +
         (secHtml.length
           ? secHtml.join('')
-          : '<div class="empty-state"><div class="empty-state-mark">✓</div>本卷所有题目均已标记掌握（取消「仅看未掌握」可查看全卷）。</div>') +
+          : '<div class="empty-state is-positive"><div class="empty-state-mark">✓</div>本卷所有题目均已标记掌握（取消「仅看未掌握」可查看全卷）。</div>') +
         '<div class="paper-footer-nav">' +
           '<button class="btn" id="prevExamFooter" type="button"' + (prevExam ? '' : ' disabled') + '>' +
             (prevExam ? '← ' + prevExam.shortTitle : '已是第一套') +
@@ -1237,28 +1719,50 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     bindQuestionActions(container);
     if (state.openFirstDrawer) {
       const firstD = container.querySelector('details.drawer');
-      if (firstD) firstD.open = true;
+      if (firstD) {
+        ensureDrawerRendered(firstD);
+        firstD.open = true;
+      }
+    }
+
+    if (state.focusQid) {
+      const targetQid = state.focusQid;
+      state.focusQid = '';
+      const targetCard = Array.from(container.querySelectorAll('.q-item')).find((el) => el.dataset.qid === targetQid);
+      if (targetCard) {
+        targetCard.classList.add('is-highlight');
+        targetCard.scrollIntoView({ block: 'center', behavior: 'auto' });
+        setTimeout(() => targetCard.classList.remove('is-highlight'), 1800);
+      }
     }
 
     const expandBtn = document.getElementById('expandAllBtn');
     const collapseBtn = document.getElementById('collapseAllBtn');
-    if (expandBtn) expandBtn.addEventListener('click', () => container.querySelectorAll('details.drawer').forEach((d) => { d.open = true; }));
-    if (collapseBtn) collapseBtn.addEventListener('click', () => container.querySelectorAll('details.drawer').forEach((d) => { d.open = false; }));
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        ensureAllDrawersRendered(container);
+        container.querySelectorAll('details.drawer').forEach((d) => { d.open = true; });
+      });
+    }
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => {
+        container.querySelectorAll('details.drawer').forEach((d) => { d.open = false; });
+      });
+    }
 
     document.getElementById('onlyTodoBtn').addEventListener('click', () => {
       state.onlyTodoInPaper = !state.onlyTodoInPaper;
       renderPracticeView();
     });
-    document.getElementById('printPaperBtn').addEventListener('click', () => window.print());
+    document.getElementById('printPaperBtn').addEventListener('click', () => {
+      ensureAllDrawersRendered(container);
+      window.print();
+    });
 
     const clearInline = document.getElementById('clearSearchInline');
     if (clearInline) {
       clearInline.addEventListener('click', () => {
-        state.searchQuery = '';
-        document.getElementById('searchInput').value = '';
-        document.getElementById('searchClear').classList.remove('visible');
-        renderSidebar();
-        renderPracticeView();
+        clearGlobalSearch();
       });
     }
 
@@ -1267,8 +1771,10 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       state.selectedExamId = target.id;
       state.onlyTodoInPaper = false;
       state.openFirstDrawer = false;
+      state.focusQid = '';
       renderSidebar();
       renderPracticeView();
+      syncRecentStudy();
       scrollToMainSheet();
     };
     document.getElementById('prevExamBtn').addEventListener('click', () => goTo(prevExam));
@@ -1277,37 +1783,273 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     document.getElementById('nextExamFooter').addEventListener('click', () => goTo(nextExam));
   }
 
-  function renderReviewView() {
-    const container = document.getElementById('mainContainer');
-    const flaggedItems = [];
-    const errataItems = [];
+  function shuffleIds(ids) {
+    const arr = ids.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
 
-    for (const e of EXAMS) {
-      if (state.semFilter !== 'all' && e.sem !== state.semFilter) continue;
-      for (const s of e.sections) {
-        const secShort = s.heading.split(/[（(]/)[0].trim();
-        for (const q of s.questions) {
-          if (progress.flagged[q.id]) flaggedItems.push({ q, origin: e.shortTitle + ' · ' + secShort });
-          if (q.hasErrata) errataItems.push({ q, origin: e.shortTitle + ' · ' + secShort });
-        }
-      }
+  function startDrillSession(order, qids) {
+    if (!qids || !qids.length) return;
+    const queue = order === 'random' ? shuffleIds(qids) : qids.slice();
+    state.drill = {
+      active: true,
+      order: order === 'random' ? 'random' : 'seq',
+      queue,
+      index: 0,
+      lastAction: null
+    };
+    renderDrillView();
+    syncRecentStudy();
+    scrollToMainSheet();
+  }
+
+  function renderDrillView() {
+    const container = document.getElementById('mainContainer');
+    const drill = state.drill;
+    const mCur = document.getElementById('mobileExamCurrent');
+    if (mCur) mCur.textContent = drill.order === 'random' ? '错题专刷 · 随机' : '错题专刷 · 顺序';
+
+    const total = drill.queue.length;
+    const remainingIds = drill.queue.filter((id) => getQuestionLevel(id) !== 'done');
+    const remaining = remainingIds.length;
+    const clearedCnt = total - remaining;
+    const pct = total ? Math.round((clearedCnt / total) * 100) : 100;
+
+    if (total === 0 || remaining === 0) {
+      const canUndo = !!(drill.lastAction && drill.lastAction.qid);
+      container.innerHTML =
+        '<div class="paper-card">' +
+          '<div class="paper-eyebrow">' +
+            '<div class="eyebrow-tags">' +
+              '<span class="tag accent">错题专刷</span>' +
+              '<span class="tag ok">' + (drill.order === 'random' ? '随机重刷' : '顺序重刷') + '</span>' +
+            '</div>' +
+            '<button class="btn" id="drillExitBtn" type="button">返回复盘列表</button>' +
+          '</div>' +
+          '<div class="drill-done-box" id="drillClearedState">' +
+            '<span class="drill-done-badge">QUEUE CLEARED · 100%</span>' +
+            '<h1 class="drill-done-title">本轮待重刷题目已全部清零</h1>' +
+            '<p class="drill-done-sub">本轮共攻克 <strong>' + total + '</strong> 道薄弱题，当前总进度已掌握 <strong>' + getTotalDoneCount() + '</strong> / ' + TOTAL_QUESTIONS + ' 题。</p>' +
+            '<div class="drill-done-actions">' +
+              (canUndo ? '<button class="btn" id="drillUndoLastBtn" type="button">撤销上一题标记</button>' : '') +
+              '<button class="btn" id="drillBackReviewBtn" type="button">返回复盘列表</button>' +
+              '<button class="btn primary" id="drillGoPracticeBtn" type="button">继续刷历届真题 →</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('drillExitBtn')?.addEventListener('click', () => {
+        state.drill.active = false;
+        renderReviewView();
+        syncRecentStudy();
+      });
+      document.getElementById('drillBackReviewBtn')?.addEventListener('click', () => {
+        state.drill.active = false;
+        renderReviewView();
+        syncRecentStudy();
+      });
+      document.getElementById('drillGoPracticeBtn')?.addEventListener('click', () => {
+        state.drill.active = false;
+        state.mode = 'practice';
+        syncTopTabs();
+        renderSidebar();
+        renderMain();
+        syncRecentStudy();
+      });
+      document.getElementById('drillUndoLastBtn')?.addEventListener('click', () => {
+        const act = state.drill.lastAction;
+        if (!act || !act.qid) return;
+        restoreQuestionSnapshot(act.qid, act.prevSnap);
+        saveProgress();
+        const rec = QUESTION_BY_ID.get(act.qid);
+        if (rec && rec.exam) updateSidebarExamCount(rec.exam.id);
+        state.drill.index = Math.max(0, state.drill.queue.indexOf(act.qid));
+        state.drill.lastAction = null;
+        renderDrillView();
+      });
+      return;
     }
 
-    const list = state.reviewTab === 'errata' ? errataItems : flaggedItems;
+    if (drill.index >= total) drill.index = total - 1;
+    if (drill.index < 0) drill.index = 0;
+    const curQid = drill.queue[drill.index];
+    const rec = QUESTION_BY_ID.get(curQid);
+    if (!rec) {
+      state.drill.active = false;
+      renderReviewView();
+      return;
+    }
+
+    const isLast = drill.index >= total - 1;
+    const isCurDone = getQuestionLevel(curQid) === 'done';
 
     container.innerHTML =
       '<div class="paper-card">' +
-        '<div class="paper-eyebrow"><span class="tag accent">复习整理</span></div>' +
-        '<h1 class="paper-title">重点标记与勘误复盘</h1>' +
-        '<p class="paper-subtitle">集中回顾标记的重点难题，或按卷查阅全库数学验算发现的原卷/答案勘误项。</p>' +
+        '<div class="paper-eyebrow">' +
+          '<div class="eyebrow-tags">' +
+            '<span class="tag accent">错题专刷</span>' +
+            '<span class="tag">' + (drill.order === 'random' ? '随机重刷' : '顺序重刷') + '</span>' +
+            '<span class="tag">默认藏解析 · 防剧透</span>' +
+          '</div>' +
+          '<button class="btn" id="drillExitBtn" type="button">退出重刷</button>' +
+        '</div>' +
+        '<div class="drill-head">' +
+          '<div class="drill-head-top">' +
+            '<div class="drill-meta" id="drillPosMeta">第 ' + (drill.index + 1) + ' / ' + total + ' 题</div>' +
+            '<div class="drill-meta" id="drillRemainMeta">已掌握 ' + clearedCnt + ' · 剩余待清 ' + remaining + '</div>' +
+          '</div>' +
+          '<div class="drill-track"><div class="drill-fill" id="drillProgressFill" style="width:' + pct + '%"></div></div>' +
+          '<div class="drill-hint">' +
+            '<span>纸笔盲算后点击展开核对解析，再点右上角「不会 / 模糊 / 已掌握」更新状态。</span>' +
+          '</div>' +
+        '</div>' +
+        '<div id="drillStage">' + renderQuestionCard(rec.q, rec.origin) + '</div>' +
+        '<div class="drill-foot">' +
+          '<button class="btn" id="drillPrevBtn" type="button"' + (drill.index > 0 ? '' : ' disabled') + '>← 上一题</button>' +
+          '<div class="toolbar-group">' +
+            (isLast
+              ? '<button class="btn primary" id="drillRestartRemainBtn" type="button">仅重刷剩余 ' + remaining + ' 题 →</button>'
+              : '<button class="btn' + (isCurDone ? ' primary' : '') + '" id="drillNextBtn" type="button">下一题 →</button>') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    bindQuestionActions(container, {
+      onBeforeRate: true,
+      onAfterRate: (qid, nextLevel, prevSnap) => {
+        state.drill.lastAction = { qid, prevSnap };
+        const remList = state.drill.queue.filter((id) => getQuestionLevel(id) !== 'done');
+        const remCnt = remList.length;
+        const doneInRound = state.drill.queue.length - remCnt;
+        const nextPct = state.drill.queue.length ? Math.round((doneInRound / state.drill.queue.length) * 100) : 100;
+
+        if (remCnt === 0) {
+          renderDrillView();
+          return;
+        }
+        const remMeta = document.getElementById('drillRemainMeta');
+        const fillEl = document.getElementById('drillProgressFill');
+        const restartBtn = document.getElementById('drillRestartRemainBtn');
+        const nextBtn = document.getElementById('drillNextBtn');
+        if (remMeta) remMeta.textContent = '已掌握 ' + doneInRound + ' · 剩余待清 ' + remCnt;
+        if (fillEl) fillEl.style.width = nextPct + '%';
+        if (restartBtn) restartBtn.textContent = '仅重刷剩余 ' + remCnt + ' 题 →';
+        if (nextBtn) nextBtn.classList.toggle('primary', nextLevel === 'done');
+      }
+    });
+
+    document.getElementById('drillExitBtn')?.addEventListener('click', () => {
+      state.drill.active = false;
+      renderReviewView();
+      syncRecentStudy();
+    });
+    document.getElementById('drillPrevBtn')?.addEventListener('click', () => {
+      if (state.drill.index > 0) {
+        state.drill.index -= 1;
+        renderDrillView();
+      }
+    });
+    document.getElementById('drillNextBtn')?.addEventListener('click', () => {
+      if (state.drill.index < state.drill.queue.length - 1) {
+        state.drill.index += 1;
+        renderDrillView();
+      }
+    });
+    document.getElementById('drillRestartRemainBtn')?.addEventListener('click', () => {
+      const remIds = state.drill.queue.filter((id) => getQuestionLevel(id) !== 'done');
+      startDrillSession(state.drill.order, remIds);
+    });
+  }
+
+  function renderReviewView() {
+    if (state.drill && state.drill.active) {
+      renderDrillView();
+      return;
+    }
+
+    const container = document.getElementById('mainContainer');
+    const mCur = document.getElementById('mobileExamCurrent');
+    if (mCur) mCur.textContent = '重点与错题复盘';
+
+    const buckets = getReviewBuckets();
+    if (!['pending', 'hard', 'fuzzy', 'errata'].includes(state.reviewTab)) {
+      state.reviewTab = 'pending';
+    }
+    const list = state.reviewTab === 'hard'
+      ? buckets.hard
+      : (state.reviewTab === 'fuzzy'
+          ? buckets.fuzzy
+          : (state.reviewTab === 'errata' ? buckets.errata : buckets.pending));
+
+    const qLower = state.searchQuery.trim().toLowerCase();
+    const semNote = state.semFilter !== 'all' ? ' · 范围：高数' + state.semFilter : '';
+    const searchBanner = qLower
+      ? '<div class="search-hit-banner"><span>当前筛选关键词「<strong>' + escHtml(qLower) + '</strong>」' + semNote + '：当前视图命中 <strong>' + list.length + '</strong> 题（待重刷总计 ' + buckets.unfilteredPendingTotal + ' 题）</span><button class="btn" id="clearReviewSearchBtn" type="button">清除检索</button></div>'
+      : '';
+
+    const hasDoneActivity = getTotalDoneCount() > 0;
+    let emptyHtml = '';
+    if (!list.length) {
+      if (qLower) {
+        emptyHtml =
+          '<div class="empty-state"><div class="empty-state-mark">NO MATCH</div>' +
+            '当前关键词「' + escHtml(qLower) + '」在此复盘分类下无匹配题目。' +
+            '<div class="empty-state-actions"><button class="btn" id="emptyClearSearchBtn" type="button">清除检索关键词</button></div>' +
+          '</div>';
+      } else if (state.reviewTab !== 'errata' && hasDoneActivity && buckets.pending.length === 0) {
+        emptyHtml =
+          '<div class="empty-state is-positive"><div class="empty-state-mark">✓ ALL CLEAR</div>' +
+            '当前待重刷与错题队列已全部清零！已累计掌握 <strong>' + getTotalDoneCount() + '</strong> / ' + TOTAL_QUESTIONS + ' 题。' +
+            '<div class="empty-state-actions"><button class="btn primary" id="emptyGoPracticeBtn" type="button">继续刷历届真题 →</button></div>' +
+          '</div>';
+      } else if (state.reviewTab === 'errata') {
+        emptyHtml = '<div class="empty-state"><div class="empty-state-mark">EMPTY</div>当前筛选下无勘误题。</div>';
+      } else {
+        emptyHtml =
+          '<div class="empty-state"><div class="empty-state-mark">QUEUE 0</div>' +
+            '暂无待重刷题目。在刷题页点击每题右上角「不会」或「模糊」，题目会自动归入此处便于考前集中重刷。' +
+            '<div class="empty-state-actions"><button class="btn primary" id="emptyGoPracticeBtn" type="button">前往刷题页 →</button></div>' +
+          '</div>';
+      }
+    }
+
+    container.innerHTML =
+      '<div class="paper-card">' +
+        '<div class="paper-eyebrow">' +
+          '<span class="tag accent">错题复盘与专刷</span>' +
+          (state.semFilter !== 'all' ? '<span class="tag">高数（' + state.semFilter + '）</span>' : '') +
+        '</div>' +
+        '<h1 class="paper-title">重点错题与待重刷队列</h1>' +
+        '<p class="paper-subtitle">按「不会 / 模糊」沉淀考前薄弱题，支持防剧透顺序/随机专刷、一键展开解析与全库勘误查阅。</p>' +
+        '<div class="review-summary-strip">' +
+          '<div class="review-stat is-pending"><span class="review-stat-lbl">待重刷总计</span><span class="review-stat-val" id="reviewStatPending">' + buckets.pending.length + '</span></div>' +
+          '<div class="review-stat is-hard"><span class="review-stat-lbl">不会（重点）</span><span class="review-stat-val" id="reviewStatHard">' + buckets.hard.length + '</span></div>' +
+          '<div class="review-stat is-fuzzy"><span class="review-stat-lbl">模糊（待巩固）</span><span class="review-stat-val" id="reviewStatFuzzy">' + buckets.fuzzy.length + '</span></div>' +
+        '</div>' +
         '<div class="paper-toolbar">' +
           '<div class="toolbar-group">' +
-            '<button class="btn' + (state.reviewTab === 'flagged' ? ' active-toggle' : '') + '" id="tabFlagged" type="button">重点标记（' + flaggedItems.length + '）</button>' +
-            '<button class="btn' + (state.reviewTab === 'errata' ? ' active-toggle' : '') + '" id="tabErrata" type="button">全库勘误题（' + errataItems.length + '）</button>' +
+            '<button class="btn' + (state.reviewTab === 'pending' ? ' active-toggle' : '') + '" id="tabPending" type="button">待重刷（' + buckets.pending.length + '）</button>' +
+            '<button class="btn' + (state.reviewTab === 'hard' ? ' active-toggle' : '') + '" id="tabHard" type="button">不会（' + buckets.hard.length + '）</button>' +
+            '<button class="btn' + (state.reviewTab === 'fuzzy' ? ' active-toggle' : '') + '" id="tabFuzzy" type="button">模糊（' + buckets.fuzzy.length + '）</button>' +
+            '<button class="btn' + (state.reviewTab === 'errata' ? ' active-toggle' : '') + '" id="tabErrata" type="button">全库勘误（' + buckets.errata.length + '）</button>' +
           '</div>' +
           '<div class="toolbar-group">' +
+            '<button class="btn primary" id="startSeqDrillBtn" type="button"' + ((state.reviewTab === 'hard' ? buckets.hard.length : (state.reviewTab === 'fuzzy' ? buckets.fuzzy.length : buckets.pending.length)) ? '' : ' disabled') + '>顺序重刷</button>' +
+            '<button class="btn" id="startRandDrillBtn" type="button"' + ((state.reviewTab === 'hard' ? buckets.hard.length : (state.reviewTab === 'fuzzy' ? buckets.fuzzy.length : buckets.pending.length)) ? '' : ' disabled') + '>随机重刷</button>' +
+            '<button class="btn" id="reviewToggleAllBtn" type="button" data-expanded="0"' + (list.length ? '' : ' disabled') + '>展开全部解析</button>' +
             '<button class="btn" id="resetProgressBtn" type="button">清空本地进度</button>' +
           '</div>' +
+        '</div>' +
+        searchBanner +
+        '<div class="review-cleared-banner" id="reviewClearedBanner" hidden>' +
+          '<span>✓ 当前列表所有待重刷题已标记为「已掌握」！</span>' +
+          '<button class="btn" id="refreshClearedQueueBtn" type="button">刷新队列</button>' +
         '</div>' +
         '<div id="resetConfirmBox" hidden style="margin:10px 0 14px;padding:12px 14px;background:var(--bg);border:1px solid var(--border-strong);border-left:4px solid var(--danger,#a52d1e);font-size:13px;line-height:1.6;">' +
           '<p id="resetConfirmDesc" style="margin:0 0 10px;color:var(--text-body);"></p>' +
@@ -1317,17 +2059,56 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
           '</div>' +
         '</div>' +
         (list.length
-          ? list.map((x) => renderQuestionCard(x.q, x.origin)).join('')
-          : '<div class="empty-state"><div class="empty-state-mark">EMPTY</div>' +
-            (state.reviewTab === 'flagged'
-              ? '暂未标记任何重点题。在刷题页点击题目右上角「重点」即可加入复盘清单。'
-              : '当前筛选下无勘误题。') +
-            '</div>') +
+          ? list.map((x) => renderQuestionCard(x.q, x.origin, { inReviewList: state.reviewTab !== 'errata' })).join('')
+          : emptyHtml) +
       '</div>';
 
     bindQuestionActions(container);
-    document.getElementById('tabFlagged').addEventListener('click', () => { state.reviewTab = 'flagged'; renderReviewView(); });
-    document.getElementById('tabErrata').addEventListener('click', () => { state.reviewTab = 'errata'; renderReviewView(); });
+    syncReviewToggleAllButton(container);
+
+    document.getElementById('tabPending')?.addEventListener('click', () => { state.reviewTab = 'pending'; renderReviewView(); });
+    document.getElementById('tabHard')?.addEventListener('click', () => { state.reviewTab = 'hard'; renderReviewView(); });
+    document.getElementById('tabFuzzy')?.addEventListener('click', () => { state.reviewTab = 'fuzzy'; renderReviewView(); });
+    document.getElementById('tabErrata')?.addEventListener('click', () => { state.reviewTab = 'errata'; renderReviewView(); });
+
+    document.getElementById('startSeqDrillBtn')?.addEventListener('click', () => {
+      const curBuckets = getReviewBuckets();
+      const curList = state.reviewTab === 'hard'
+        ? curBuckets.hard
+        : (state.reviewTab === 'fuzzy' ? curBuckets.fuzzy : curBuckets.pending);
+      startDrillSession('seq', curList.map((x) => x.q.id));
+    });
+    document.getElementById('startRandDrillBtn')?.addEventListener('click', () => {
+      const curBuckets = getReviewBuckets();
+      const curList = state.reviewTab === 'hard'
+        ? curBuckets.hard
+        : (state.reviewTab === 'fuzzy' ? curBuckets.fuzzy : curBuckets.pending);
+      startDrillSession('random', curList.map((x) => x.q.id));
+    });
+
+    document.getElementById('reviewToggleAllBtn')?.addEventListener('click', () => {
+      const btn = document.getElementById('reviewToggleAllBtn');
+      const isExpanded = btn && btn.dataset.expanded === '1';
+      if (isExpanded) {
+        container.querySelectorAll('details.drawer').forEach((d) => { d.open = false; });
+      } else {
+        ensureAllDrawersRendered(container);
+        container.querySelectorAll('details.drawer').forEach((d) => { d.open = true; });
+      }
+      syncReviewToggleAllButton(container);
+    });
+
+    document.getElementById('clearReviewSearchBtn')?.addEventListener('click', clearGlobalSearch);
+    document.getElementById('emptyClearSearchBtn')?.addEventListener('click', clearGlobalSearch);
+    document.getElementById('refreshClearedQueueBtn')?.addEventListener('click', () => renderReviewView());
+    document.getElementById('emptyGoPracticeBtn')?.addEventListener('click', () => {
+      state.mode = 'practice';
+      syncTopTabs();
+      renderSidebar();
+      renderMain();
+      syncRecentStudy();
+    });
+
     const resetBox = document.getElementById('resetConfirmBox');
     const resetDesc = document.getElementById('resetConfirmDesc');
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
@@ -1336,8 +2117,8 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
         ? window.StudyHubSync.getSession()
         : null;
       resetDesc.textContent = sess
-        ? `确认清空本页在本机浏览器保存的「已掌握」与「重点标记」吗？此操作仅清除本机缓存，不会删除云端账号（${sess.username}）的云端存档（刷新页面或下次同步时将自动从云端恢复）。`
-        : '确认清空本页在本机保存的所有「已掌握」与「重点标记」记录吗？当前未登录云同步，清空后无法恢复，建议先在首页「学习进度」导出 JSON 备份。';
+        ? `确认清空本页在本机浏览器保存的「不会 / 模糊 / 已掌握」自评记录吗？此操作仅清除本机缓存，不会删除云端账号（${sess.username}）的云端存档（刷新页面或下次同步时将自动从云端恢复）。`
+        : '确认清空本页在本机保存的所有「不会 / 模糊 / 已掌握」自评记录吗？当前未登录云同步，清空后无法恢复，建议先在首页「学习进度」导出 JSON 备份。';
       resetBox.hidden = false;
       document.getElementById('resetCancelBtn')?.focus({ preventScroll: true });
     });
@@ -1345,7 +2126,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       if (resetBox) resetBox.hidden = true;
     });
     document.getElementById('resetConfirmBtn')?.addEventListener('click', () => {
-      progress = { done: {}, flagged: {} };
+      progress = { done: {}, flagged: {}, level: {} };
       if (window.StudyHubSync && typeof window.StudyHubSync.clearLocalKeyOnly === 'function') {
         window.StudyHubSync.clearLocalKeyOnly(STATE_KEY);
       } else {
@@ -1357,12 +2138,27 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     });
   }
 
+  function clearGlobalSearch() {
+    state.searchQuery = '';
+    const inp = document.getElementById('searchInput');
+    const clr = document.getElementById('searchClear');
+    if (inp) inp.value = '';
+    if (clr) clr.classList.remove('visible');
+    renderSidebar();
+    if (state.mode === 'practice') renderPracticeView();
+    else if (state.mode === 'review') renderReviewView();
+  }
+
   function renderOverviewView() {
     const container = document.getElementById('mainContainer');
+    const mCur = document.getElementById('mobileExamCurrent');
+    if (mCur) mCur.textContent = '2003—2026 真题总览';
+
     const upper = EXAMS.filter((e) => e.sem === '上');
     const lower = EXAMS.filter((e) => e.sem === '下');
     const ansTotal = EXAMS.filter((e) => e.hasAnswers).length;
-    const totalDone = EXAMS.reduce((acc, e) => acc + getExamDoneCount(e), 0);
+    const totalDone = getTotalDoneCount();
+    const totalPending = getTotalPendingCount();
 
     const makeTable = (rows) =>
       '<div class="table-wrap"><table class="data-table">' +
@@ -1388,7 +2184,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
           '<div class="stat-box"><div class="stat-val">' + EXAMS.length + '</div><div class="stat-lbl">完整试卷（上 24 · 下 7）</div></div>' +
           '<div class="stat-box"><div class="stat-val">' + ansTotal + '</div><div class="stat-lbl">配套解析（上 ' + upper.filter((x) => x.hasAnswers).length + ' · 下 ' + lower.filter((x) => x.hasAnswers).length + '）</div></div>' +
           '<div class="stat-box"><div class="stat-val">' + TOTAL_QUESTIONS + '</div><div class="stat-lbl">精校真题总计</div></div>' +
-          '<div class="stat-box"><div class="stat-val">' + totalDone + '</div><div class="stat-lbl">当前已掌握题数</div></div>' +
+          '<div class="stat-box"><div class="stat-val">' + totalDone + '</div><div class="stat-lbl">已掌握题数' + (totalPending > 0 ? '（待重刷 ' + totalPending + '）' : '') + '</div></div>' +
         '</div>' +
         '<h2 class="sec-heading"><span>一、高等数学（上）真题目录（2003—2026，共 24 套）</span></h2>' +
         makeTable(upper) +
@@ -1400,9 +2196,11 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
       btn.addEventListener('click', () => {
         state.selectedExamId = btn.dataset.jumpExam;
         state.mode = 'practice';
+        state.drill.active = false;
         syncTopTabs();
         renderSidebar();
         renderMain();
+        syncRecentStudy();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -1421,9 +2219,11 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   document.querySelectorAll('.nav-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       state.mode = tab.dataset.mode;
+      if (state.mode !== 'review') state.drill.active = false;
       syncTopTabs();
       renderSidebar();
       renderMain();
+      syncRecentStudy();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
@@ -1431,6 +2231,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   document.querySelectorAll('.filter-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       state.semFilter = pill.dataset.sem;
+      if (state.drill.active) state.drill.active = false;
       document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p.dataset.sem === state.semFilter));
       renderSidebar();
       renderMain();
@@ -1439,6 +2240,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
 
   document.getElementById('onlyWithAns').addEventListener('change', (e) => {
     state.onlyWithAns = e.target.checked;
+    if (state.drill.active) state.drill.active = false;
     renderSidebar();
     renderMain();
   });
@@ -1458,17 +2260,26 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       state.searchQuery = val;
+      if (state.drill.active) state.drill.active = false;
       renderSidebar();
       if (state.mode === 'practice') renderPracticeView();
+      else if (state.mode === 'review') renderReviewView();
     }, 120);
   });
   searchClear.addEventListener('click', () => {
-    searchInput.value = '';
-    searchClear.classList.remove('visible');
-    state.searchQuery = '';
-    renderSidebar();
-    if (state.mode === 'practice') renderPracticeView();
+    if (state.drill.active) state.drill.active = false;
+    clearGlobalSearch();
   });
+
+  window.addEventListener('beforeprint', () => {
+    ensureAllDrawersRendered();
+  });
+  if (typeof window.matchMedia === 'function') {
+    const printMql = window.matchMedia('print');
+    const onPrintMedia = (e) => { if (e && e.matches) ensureAllDrawersRendered(); };
+    if (typeof printMql.addEventListener === 'function') printMql.addEventListener('change', onPrintMedia);
+    else if (typeof printMql.addListener === 'function') printMql.addListener(onPrintMedia);
+  }
 
   document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
   document.getElementById('mobileMenuClose')?.addEventListener('click', closeMobileDrawer);
@@ -1479,6 +2290,7 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; touch-acti
   updateGlobalProgress();
   renderSidebar();
   renderMain();
+  window.addEventListener('load', () => syncRecentStudy());
 })();
 </script>
 <script src="../shared/cloud-sync.js"></script>
