@@ -1387,6 +1387,147 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
   .sprint-chip { font-size:11px; padding:4px 7px; }
   .sprint-sub { font-size:10.5px; }
 }
+/* Cross-page Lazy Deep Search Panel (Endfield Industrial Minimalist) */
+.deep-search-panel {
+  margin-top:22px;
+}
+.deep-search-panel.is-primary {
+  margin-top:0;
+}
+.ds-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px;
+  padding:10px 0 12px; margin-bottom:14px;
+  border-bottom:1px solid var(--border-strong);
+}
+.ds-head-left {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0;
+}
+.ds-title {
+  font-size:17px; font-weight:850; line-height:1.3; color:var(--text);
+  display:inline-flex; align-items:center; gap:9px;
+}
+.ds-title::before {
+  content:''; width:4px; height:1em; background:var(--signal); flex:none;
+}
+.ds-count {
+  font:700 12px/1.2 var(--mono); color:var(--ink); background:var(--signal);
+  padding:3px 8px; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.ds-scope {
+  font:600 11.5px/1.2 var(--mono); color:var(--muted); letter-spacing:.6px;
+  white-space:nowrap;
+}
+.ds-loading {
+  display:flex; align-items:center; gap:10px;
+  padding:14px 16px; background:var(--surface);
+  border:1px solid var(--border-strong); border-left:4px solid var(--signal);
+  font-size:13px; font-weight:600; color:var(--text-body);
+}
+.ds-loading-dot {
+  width:8px; height:8px; background:var(--signal); flex:none;
+  border:1px solid var(--ink);
+  animation:pulse .75s ease infinite alternate;
+}
+.ds-groups {
+  display:flex; flex-direction:column; gap:18px;
+}
+.ds-group {
+  display:flex; flex-direction:column; gap:8px; min-width:0;
+}
+.ds-group-head {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;
+  padding:6px 10px; background:var(--surface-2); border:1px solid var(--border);
+  border-left:3px solid var(--signal); min-width:0;
+}
+.ds-subj-badge {
+  display:inline-flex; align-items:center; padding:2px 7px;
+  background:var(--ink); color:var(--signal);
+  font:700 11px/1.25 var(--sans); letter-spacing:.3px; white-space:nowrap; flex:none;
+}
+.ds-mat-name {
+  font-size:13.5px; font-weight:750; color:var(--text); min-width:0; overflow-wrap:anywhere;
+}
+.ds-group-cnt {
+  margin-left:auto; font:600 11.5px/1 var(--mono); color:var(--muted);
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.ds-list {
+  display:grid; grid-template-columns:1fr; gap:6px;
+}
+.ds-item {
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:11px 14px; min-height:52px; min-width:0;
+  background:var(--surface); border:1px solid var(--border);
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.ds-item::before {
+  content:''; position:absolute; inset:-1px auto -1px -1px; width:3px;
+  background:var(--signal); opacity:0; transition:opacity .15s;
+}
+.ds-item:hover, .ds-item:focus-visible {
+  border-color:var(--border-strong); background:var(--bg);
+}
+.ds-item:hover::before, .ds-item:focus-visible::before { opacity:1; }
+.ds-item-body {
+  min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:4px;
+}
+.ds-item-top {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 9px; min-width:0;
+}
+.ds-item-title {
+  font-size:14px; font-weight:750; line-height:1.4; color:var(--text);
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.ds-item-tag {
+  display:inline-flex; align-items:center; flex:none; max-width:100%;
+  padding:2px 7px; background:var(--bg); border:1px solid var(--border);
+  font:600 11px/1.3 var(--mono); color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.ds-item-sub {
+  font-size:12.5px; line-height:1.5; color:var(--text-body);
+  overflow-wrap:anywhere; word-break:break-word;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.ds-item-go {
+  flex:none; width:32px; height:32px; display:grid; place-items:center;
+  background:var(--bg); color:var(--text); transition:background .15s, color .15s;
+}
+.ds-item-go .ic { width:16px; height:16px; stroke-width:2; }
+.ds-item:is(:hover,:focus-visible) .ds-item-go {
+  background:var(--signal); color:var(--ink);
+}
+.ds-mark {
+  background:color-mix(in srgb, var(--signal) 56%, transparent);
+  color:var(--ink); padding:0 2px; font-weight:750;
+}
+[data-theme=dark] .ds-mark {
+  background:var(--signal); color:var(--ink);
+}
+.ds-more-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:2px;
+}
+.ds-more-btn {
+  min-height:36px; padding:0 13px; font-size:12.5px; font-weight:650;
+  color:var(--text); background:var(--surface); border:1px solid var(--border-strong);
+  transition:background .15s, border-color .15s;
+}
+.ds-more-btn:hover, .ds-more-btn:focus-visible {
+  background:var(--surface-hover); border-color:var(--text);
+}
+@media (max-width:640px) {
+  .deep-search-panel { margin-top:16px; }
+  .ds-title { font-size:15.5px; }
+  .ds-item { padding:10px 11px; gap:10px; }
+  .ds-item-title { font-size:13.5px; }
+  .ds-item-sub { font-size:12px; }
+  .ds-item-go { width:28px; height:28px; }
+}
+@media (max-width:374px) {
+  .ds-group-head { padding:6px 8px; gap:6px; }
+  .ds-item { padding:9px 10px; gap:8px; }
+  .ds-item-go { display:none; }
+}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none !important; animation:none !important; }
 }
@@ -1469,7 +1610,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       </div>
       <form class="search-wrap" id="search-wrap" role="search">
         <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="search-input" type="search" placeholder="搜索全站资料（学科、标题或考点关键词）" aria-label="搜索复习资料" autocomplete="off" aria-keyshortcuts="/" />
+        <input id="search-input" type="search" placeholder="搜索全站资料、公式、真题、单词与习概题目" aria-label="搜索复习资料" autocomplete="off" aria-keyshortcuts="/" />
         <kbd aria-hidden="true">/</kbd>
         <button id="search-clear" type="button" aria-label="清空搜索">×</button>
         <button class="search-go" type="submit" title="查看搜索结果" aria-label="查看搜索结果"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
@@ -1522,6 +1663,7 @@ dialog::backdrop { background:#0b0c0fab; backdrop-filter:blur(5px); }
       <div class="search-status-bar" id="search-status-bar" role="status" hidden></div>
     </section>
     <section class="card-grid" id="card-grid" aria-label="资料列表" tabindex="-1" hidden></section>
+    <section class="deep-search-panel" id="deep-search-panel" aria-label="跨资料全文直达结果" tabindex="-1" hidden></section>
     <details class="drawer" id="archive-drawer">
       <summary><span><svg class="ic"><use href="#i-history"/></svg>更新日志与学科规划</span><span class="drawer-hint" id="drawer-hint">展开查看 ▾</span></summary>
       <div class="drawer-body">
@@ -2288,6 +2430,12 @@ const MATERIALS = [
 
 // 最近更新日志（按时间倒序，第一条显示在主页摘要栏）
 const CHANGELOG = [
+  {
+    date: '2026-12-27',
+    version: 'v3.9',
+    subject: '考前冲刺',
+    summary: '上线考前冲刺 Batch C 升级（A4 打印与快捷键、错题闭环补齐、深链瘦身与跨页全文检索）：1）高数与 C 语言真题页新增 A4 双模式打印（无答案空白卷 / 含解析完整卷，修复 C 打印强展参考代码）与全键盘刷题流；2）补齐 3 份学习资料错题闭环：C 教程 45 题持久化重做与错题专刷、高数公式闪卡延迟重插与 33 题错题专刷、级数微课修复误自动完成并持久化 miniCheck 错题重刷；3）7 份在架资料页统一深链直达、二级学科面包屑、内联 SVG 图标与移动端 WebP 横幅瘦身；4）首页与学科页升级零 CDN 四分片懒加载跨资料全文检索（首屏零额外请求，支持直达公式、真题、单词与习概题目）。'
+  },
   {
     date: '2026-12-27',
     version: 'v3.8',
@@ -3357,11 +3505,463 @@ function getCardMatchHint(m, rawQuery) {
   return '';
 }
 
+/* ==========================================================================
+   4.8 零 CDN 四分片懒加载跨资料全文检索（首屏零请求 + 内存缓存 + 安全高亮）
+   ========================================================================== */
+const DEEP_SEARCH_SHARDS = {
+  gaoshu: { url: './shared/search-index/gaoshu.json', name: '高等数学' },
+  clang: { url: './shared/search-index/clang.json', name: 'C语言' },
+  'academic-english': { url: './shared/search-index/english.json', name: '学术英语' },
+  xigai: { url: './shared/search-index/xigai.json', name: '习概' }
+};
+const DEEP_SEARCH_SHARD_ORDER = ['gaoshu', 'clang', 'xigai', 'academic-english'];
+const DEEP_SEARCH_DEBOUNCE_MS = 150;
+const DEEP_SEARCH_INITIAL_LIMIT = 6;
+const DEEP_SEARCH_EXPAND_STEP = 20;
+
+const deepSearchCache = new Map();
+const deepSearchInFlight = new Map();
+let deepSearchTimer = null;
+let deepSearchReqId = 0;
+
+const deepSearchState = {
+  status: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
+  query: '',
+  scope: 'all',
+  tokens: [],
+  rawGroups: [],
+  groupLimits: new Map()
+};
+
+function isValidDeepQuery(raw) {
+  const q = String(raw || '').trim();
+  if (!q) return false;
+  if (q.length >= 2) return true;
+  return /[\u3400-\u9fff]/.test(q);
+}
+
+function inferMaterialTypeFromHref(href) {
+  const s = String(href || '');
+  if (s.startsWith('./gaoshu/formulas.html')) return 'formula';
+  if (s.startsWith('./gaoshu/series-course.html') || s.startsWith('./clang/ch6-8-tutorial.html')) return 'course';
+  if (s.startsWith('./academic-english/vocab.html')) return 'vocab';
+  if (s.startsWith('./gaoshu/past-exams.html') || s.startsWith('./clang/past-exams.html') || s.startsWith('./xigai/quiz728.html')) return 'quiz';
+  return '';
+}
+
+function loadSearchShard(subjectId) {
+  const cfg = DEEP_SEARCH_SHARDS[subjectId];
+  if (!cfg) return Promise.resolve(null);
+  if (deepSearchCache.has(subjectId)) {
+    return Promise.resolve(deepSearchCache.get(subjectId));
+  }
+  if (deepSearchInFlight.has(subjectId)) {
+    return deepSearchInFlight.get(subjectId);
+  }
+  if (typeof fetch !== 'function') {
+    return Promise.resolve(null);
+  }
+
+  const promise = Promise.resolve()
+    .then(() => fetch(cfg.url, { credentials: 'same-origin' }))
+    .then((res) => {
+      if (!res || !res.ok) throw new Error('HTTP_' + (res ? res.status : 0));
+      return res.json();
+    })
+    .then((data) => {
+      const rawItems = data && Array.isArray(data.items) ? data.items : [];
+      const normalized = [];
+      for (const raw of rawItems) {
+        if (!raw || typeof raw !== 'object') continue;
+        if (!isSafeLocalRelativeHref(raw.u)) continue;
+        const safeHref = sanitizeSafeLocalHref(raw.u, './index.html');
+        const t = String(raw.t || '').trim();
+        if (!t) continue;
+        const s = String(raw.s || '').trim();
+        const k = String(raw.k || '').trim();
+        const m = String(raw.m || cfg.name).trim();
+        const g = String(raw.g || '').trim();
+        normalized.push({
+          t, s, k, m, g,
+          u: safeHref,
+          subjectId,
+          subjectName: cfg.name,
+          type: inferMaterialTypeFromHref(safeHref),
+          _t: t.toLowerCase(),
+          _s: s.toLowerCase(),
+          _k: k.toLowerCase(),
+          _g: g.toLowerCase(),
+          _m: m.toLowerCase()
+        });
+      }
+      deepSearchCache.set(subjectId, normalized);
+      return normalized;
+    })
+    .catch(() => null)
+    .finally(() => {
+      deepSearchInFlight.delete(subjectId);
+    });
+
+  deepSearchInFlight.set(subjectId, promise);
+  return promise;
+}
+
+function scoreDeepItem(item, qLower, tokens) {
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (
+      !item._t.includes(tok) &&
+      !item._k.includes(tok) &&
+      !item._s.includes(tok) &&
+      !item._g.includes(tok) &&
+      !item._m.includes(tok)
+    ) {
+      return 0;
+    }
+  }
+
+  let score = 0;
+  if (item._t === qLower) {
+    score += 1000;
+  } else if (item._t.startsWith(qLower)) {
+    score += 520;
+  } else if (item._t.includes(qLower)) {
+    score += 280;
+    if (/^[a-z0-9-]+$/i.test(qLower)) {
+      const idx = item._t.indexOf(qLower);
+      const prevCh = idx > 0 ? item._t[idx - 1] : ' ';
+      const nextCh = idx + qLower.length < item._t.length ? item._t[idx + qLower.length] : ' ';
+      if (!/[a-z0-9]/i.test(prevCh) && !/[a-z0-9]/i.test(nextCh)) score += 70;
+    }
+  }
+  if (item._k.includes(qLower)) score += 130;
+  if (item._g.includes(qLower)) score += 95;
+  if (item._s.includes(qLower)) score += 70;
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (item._t === tok) score += 140;
+    else if (item._t.startsWith(tok)) score += 90;
+    else if (item._t.includes(tok)) score += 65;
+    if (item._k.includes(tok)) score += 35;
+    if (item._g.includes(tok)) score += 25;
+    if (item._s.includes(tok)) score += 18;
+  }
+
+  score += Math.max(0, 36 - Math.min(36, item.t.length)) * 0.4;
+  return score;
+}
+
+// Segment plain text FIRST, then escHtml EVERY slice before wrapping ONLY matches in <mark>
+function highlightSafeText(plainText, tokens) {
+  const text = String(plainText || '');
+  if (!text) return '';
+  const cleanTokens = Array.from(new Set(
+    (tokens || []).map(t => String(t || '').trim()).filter(Boolean)
+  )).sort((a, b) => b.length - a.length);
+  if (!cleanTokens.length) return escHtml(text);
+
+  const lower = text.toLowerCase();
+  const ranges = [];
+  for (const tok of cleanTokens) {
+    const tl = tok.toLowerCase();
+    if (!tl) continue;
+    let pos = 0;
+    while (pos < lower.length) {
+      const idx = lower.indexOf(tl, pos);
+      if (idx === -1) break;
+      ranges.push([idx, idx + tl.length]);
+      pos = idx + tl.length;
+    }
+  }
+  if (!ranges.length) return escHtml(text);
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = [];
+  for (const r of ranges) {
+    if (!merged.length || r[0] > merged[merged.length - 1][1]) {
+      merged.push([r[0], r[1]]);
+    } else if (r[1] > merged[merged.length - 1][1]) {
+      merged[merged.length - 1][1] = r[1];
+    }
+  }
+
+  let html = '';
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    if (start > cursor) html += escHtml(text.slice(cursor, start));
+    html += `<mark class="ds-mark">${escHtml(text.slice(start, end))}</mark>`;
+    cursor = end;
+  }
+  if (cursor < text.length) html += escHtml(text.slice(cursor));
+  return html;
+}
+
+function getFilteredDeepGroups() {
+  const activeQuery = uiState.query.trim();
+  if (
+    deepSearchState.status !== 'ready' ||
+    deepSearchState.query !== activeQuery ||
+    deepSearchState.scope !== uiState.subject
+  ) {
+    return { groups: [], totalHits: 0 };
+  }
+  const typeFilter = uiState.type;
+  const groups = [];
+  let totalHits = 0;
+  for (const grp of deepSearchState.rawGroups) {
+    const matched = typeFilter === 'all'
+      ? grp.items
+      : grp.items.filter(x => x.item.type === typeFilter);
+    if (!matched.length) continue;
+    totalHits += matched.length;
+    groups.push({ ...grp, items: matched });
+  }
+  return { groups, totalHits };
+}
+
+function isDeepSearchLoadingForCurrent() {
+  const q = uiState.query.trim();
+  if (!q || !isValidDeepQuery(q)) return false;
+  if (deepSearchTimer && deepSearchState.query === q && deepSearchState.scope === uiState.subject) return true;
+  return (
+    deepSearchState.status === 'loading' &&
+    deepSearchState.query === q &&
+    deepSearchState.scope === uiState.subject
+  );
+}
+
+function resetDeepSearch() {
+  if (deepSearchTimer) {
+    clearTimeout(deepSearchTimer);
+    deepSearchTimer = null;
+  }
+  deepSearchReqId++;
+  deepSearchState.status = 'idle';
+  deepSearchState.query = '';
+  deepSearchState.scope = uiState.subject;
+  deepSearchState.tokens = [];
+  deepSearchState.rawGroups = [];
+  deepSearchState.groupLimits = new Map();
+  const panel = document.getElementById('deep-search-panel');
+  if (panel) {
+    panel.hidden = true;
+    panel.classList.remove('is-primary');
+    panel.replaceChildren();
+  }
+}
+
+function renderDeepSearchPanel(cardListLen) {
+  const panel = document.getElementById('deep-search-panel');
+  if (!panel) return;
+
+  const q = uiState.query.trim();
+  if (!q || !isValidDeepQuery(q)) {
+    panel.hidden = true;
+    panel.classList.remove('is-primary');
+    panel.replaceChildren();
+    return;
+  }
+
+  const isPrimary = cardListLen === 0;
+  panel.classList.toggle('is-primary', isPrimary);
+
+  if (isDeepSearchLoadingForCurrent()) {
+    panel.innerHTML = `<div class="ds-loading" role="status"><span class="ds-loading-dot" aria-hidden="true"></span><span>正在检索资料全文…</span></div>`;
+    panel.hidden = false;
+    return;
+  }
+
+  const { groups, totalHits } = getFilteredDeepGroups();
+  if (!totalHits) {
+    panel.hidden = true;
+    panel.replaceChildren();
+    return;
+  }
+
+  const subjObj = subjectMap.get(uiState.subject);
+  const scopeText = subjObj ? `范围：${subjObj.name}` : '范围：全站 4 科';
+  const tokens = deepSearchState.tokens;
+
+  const groupsHtml = groups.map(grp => {
+    const limit = deepSearchState.groupLimits.get(grp.key) || DEEP_SEARCH_INITIAL_LIMIT;
+    const visible = grp.items.slice(0, limit);
+    const remain = grp.items.length - visible.length;
+    const canCollapse = grp.items.length > DEEP_SEARCH_INITIAL_LIMIT && visible.length > DEEP_SEARCH_INITIAL_LIMIT;
+
+    const itemsHtml = visible.map(({ item }) => {
+      const safeHref = sanitizeSafeLocalHref(item.u, './index.html');
+      const titleHtml = highlightSafeText(item.t, tokens);
+      const subHtml = item.s ? highlightSafeText(item.s, tokens) : '';
+      const tagHtml = item.g ? `<span class="ds-item-tag">${highlightSafeText(item.g, tokens)}</span>` : '';
+      return `
+        <a class="ds-item" href="${escHtml(safeHref)}">
+          <div class="ds-item-body">
+            <div class="ds-item-top">
+              <span class="ds-item-title">${titleHtml}</span>
+              ${tagHtml}
+            </div>
+            ${subHtml ? `<div class="ds-item-sub">${subHtml}</div>` : ''}
+          </div>
+          <span class="ds-item-go" aria-hidden="true">${icon('open')}</span>
+        </a>`;
+    }).join('');
+
+    let moreRowHtml = '';
+    if (remain > 0 || canCollapse) {
+      moreRowHtml = `<div class="ds-more-row">
+        ${remain > 0 ? `<button type="button" class="ds-more-btn" data-ds-more="${escHtml(grp.key)}">展开更多（剩余 ${remain} 条）</button>` : ''}
+        ${canCollapse ? `<button type="button" class="ds-more-btn" data-ds-collapse="${escHtml(grp.key)}">收起至前 ${DEEP_SEARCH_INITIAL_LIMIT} 条</button>` : ''}
+      </div>`;
+    }
+
+    return `
+      <div class="ds-group" data-ds-group="${escHtml(grp.key)}">
+        <div class="ds-group-head">
+          <span class="ds-subj-badge">${escHtml(grp.subjectName)}</span>
+          <span class="ds-mat-name">${escHtml(grp.materialName)}</span>
+          <span class="ds-group-cnt">命中 ${grp.items.length} 条</span>
+        </div>
+        <div class="ds-list">${itemsHtml}</div>
+        ${moreRowHtml}
+      </div>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="ds-head">
+      <div class="ds-head-left">
+        <h3 class="ds-title">跨资料直达命中</h3>
+        <span class="ds-count">共 ${totalHits} 条</span>
+      </div>
+      <span class="ds-scope">${escHtml(scopeText)}</span>
+    </div>
+    <div class="ds-groups">${groupsHtml}</div>`;
+  panel.hidden = false;
+}
+
+function runDeepSearchNow(q, scope, reqId) {
+  const targetSubjects = scope === 'all'
+    ? DEEP_SEARCH_SHARD_ORDER
+    : (DEEP_SEARCH_SHARDS[scope] ? [scope] : []);
+
+  if (!targetSubjects.length) {
+    resetDeepSearch();
+    renderCards();
+    return;
+  }
+
+  const allCached = targetSubjects.every(sid => deepSearchCache.has(sid));
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const qLower = q.toLowerCase();
+
+  const finalize = (shardResults) => {
+    if (reqId !== deepSearchReqId) return;
+    if (uiState.query.trim() !== q || uiState.subject !== scope) return;
+
+    const validLists = shardResults.filter(Array.isArray);
+    if (!validLists.length) {
+      // Network/file:// fallback: degrade silently to material-card filtering only
+      deepSearchState.status = 'error';
+      deepSearchState.query = q;
+      deepSearchState.scope = scope;
+      deepSearchState.tokens = tokens;
+      deepSearchState.rawGroups = [];
+      deepSearchState.groupLimits = new Map();
+      renderCards();
+      return;
+    }
+
+    const groupMap = new Map();
+    for (const list of validLists) {
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const score = scoreDeepItem(item, qLower, tokens);
+        if (score <= 0) continue;
+        const key = `${item.subjectId}::${item.m}`;
+        let grp = groupMap.get(key);
+        if (!grp) {
+          grp = {
+            key,
+            subjectId: item.subjectId,
+            subjectName: item.subjectName,
+            materialName: item.m,
+            topScore: score,
+            items: []
+          };
+          groupMap.set(key, grp);
+        } else if (score > grp.topScore) {
+          grp.topScore = score;
+        }
+        grp.items.push({ item, score });
+      }
+    }
+
+    const rawGroups = Array.from(groupMap.values());
+    for (const grp of rawGroups) {
+      grp.items.sort((a, b) => b.score - a.score || a.item.t.length - b.item.t.length);
+    }
+    rawGroups.sort((a, b) => b.topScore - a.topScore || b.items.length - a.items.length);
+
+    deepSearchState.status = 'ready';
+    deepSearchState.query = q;
+    deepSearchState.scope = scope;
+    deepSearchState.tokens = tokens;
+    deepSearchState.rawGroups = rawGroups;
+    deepSearchState.groupLimits = new Map();
+    renderCards();
+  };
+
+  if (allCached) {
+    finalize(targetSubjects.map(sid => deepSearchCache.get(sid)));
+    return;
+  }
+
+  deepSearchState.status = 'loading';
+  deepSearchState.query = q;
+  deepSearchState.scope = scope;
+  deepSearchState.tokens = tokens;
+  deepSearchState.rawGroups = [];
+  deepSearchState.groupLimits = new Map();
+  renderCards();
+
+  Promise.all(targetSubjects.map(sid => loadSearchShard(sid))).then(finalize);
+}
+
+function scheduleDeepSearch(immediate = false) {
+  if (deepSearchTimer) {
+    clearTimeout(deepSearchTimer);
+    deepSearchTimer = null;
+  }
+  const q = uiState.query.trim();
+  const scope = uiState.subject;
+  if (!isValidDeepQuery(q)) {
+    resetDeepSearch();
+    renderCards();
+    return;
+  }
+  const reqId = ++deepSearchReqId;
+  if (immediate) {
+    runDeepSearchNow(q, scope, reqId);
+    return;
+  }
+  deepSearchState.status = 'loading';
+  deepSearchState.query = q;
+  deepSearchState.scope = scope;
+  deepSearchState.tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  deepSearchState.rawGroups = [];
+  deepSearchState.groupLimits = new Map();
+  renderCards();
+  deepSearchTimer = setTimeout(() => {
+    deepSearchTimer = null;
+    runDeepSearchNow(q, scope, reqId);
+  }, DEEP_SEARCH_DEBOUNCE_MS);
+}
+
 function clearSearchOnly(focusInput = true) {
   const input = document.getElementById('search-input');
   uiState.query = '';
   if (input) input.value = '';
   document.getElementById('search-wrap')?.classList.remove('has-value');
+  resetDeepSearch();
   renderCards();
   if (focusInput && input) input.focus({ preventScroll: true });
 }
@@ -3377,11 +3977,16 @@ function searchAcrossAllSubjects() {
   const input = document.getElementById('search-input');
   if (input) {
     input.value = keepQuery;
-    input.placeholder = '搜索全站资料（学科、标题或考点关键词）';
+    input.placeholder = '搜索全站资料、公式、真题、单词与习概题目';
   }
   document.getElementById('search-wrap')?.classList.toggle('has-value', Boolean(keepQuery.trim()));
   renderTypeFilters();
   renderCards();
+  if (isValidDeepQuery(keepQuery)) {
+    scheduleDeepSearch(true);
+  } else {
+    resetDeepSearch();
+  }
 }
 
 function renderCards() {
@@ -3401,8 +4006,14 @@ function renderCards() {
   const scopeTotal = uiState.subject === 'all'
     ? MATERIALS.length
     : MATERIALS.filter(m => m.subject === uiState.subject).length;
+  const dsLoading = isDeepSearchLoadingForCurrent();
+  const dsFiltered = getFilteredDeepGroups();
+  const dsHits = dsFiltered.totalHits;
+
   meta.innerHTML = q
-    ? `命中 <b>${twoDigits(list.length)}</b> / ${twoDigits(scopeTotal)} 份资料`
+    ? (dsHits > 0
+      ? `资料 <b>${twoDigits(list.length)}</b> · 直达 <b>${dsHits}</b> 条`
+      : `命中 <b>${twoDigits(list.length)}</b> / ${twoDigits(scopeTotal)} 份资料`)
     : `共 <b>${twoDigits(list.length)}</b> 份资料`;
   if (document.getElementById('progress-modal').open) renderProgress();
   const picking = uiState.subject === 'all' && !q;
@@ -3412,6 +4023,7 @@ function renderCards() {
   if (picking) {
     if (statusBar) { statusBar.hidden = true; statusBar.innerHTML = ''; }
     grid.replaceChildren();
+    renderDeepSearchPanel(0);
     return;
   }
 
@@ -3420,9 +4032,14 @@ function renderCards() {
 
   if (statusBar) {
     if (q) {
-      const scopeLabel = subjName ? `当前在「${escHtml(subjName)}」内筛选` : '全站资料搜索';
+      const scopeLabel = subjName ? `当前在「${escHtml(subjName)}」内检索` : '全站资料检索';
+      const detailText = dsLoading
+        ? `资料卡 <b>${list.length}</b> 份 · 正在检索资料全文…`
+        : dsHits > 0
+          ? `资料卡 <b>${list.length}</b> 份 · 跨资料直达 <b>${dsHits}</b> 条`
+          : `命中 <b>${list.length}</b> / ${scopeTotal} 份资料`;
       statusBar.innerHTML = `
-        <span class="search-status-text">${scopeLabel}「<b>${escHtml(q)}</b>」：命中 <b>${list.length}</b> / ${scopeTotal} 份资料</span>
+        <span class="search-status-text">${scopeLabel}「<b>${escHtml(q)}</b>」：${detailText}</span>
         <span class="search-status-actions">
           <button type="button" class="btn" id="inline-clear-search-btn">清除搜索</button>
           ${subjName ? `<button type="button" class="btn" id="inline-search-all-btn">全站搜索该词</button>` : ''}
@@ -3438,13 +4055,19 @@ function renderCards() {
 
   grid.classList.toggle('single', list.length === 1);
   if (!list.length) {
+    if (q && (dsLoading || dsHits > 0)) {
+      grid.hidden = true;
+      grid.replaceChildren();
+      renderDeepSearchPanel(0);
+      return;
+    }
     const emptyTitle = q
-      ? (subjName ? `在「${escHtml(subjName)}」中未找到匹配「${escHtml(q)}」的资料` : `未找到匹配「${escHtml(q)}」的复习资料`)
+      ? (subjName ? `在「${escHtml(subjName)}」中未找到匹配「${escHtml(q)}」的内容` : `未找到匹配「${escHtml(q)}」的资料或题目`)
       : '当前筛选条件下暂无资料';
     const emptyDesc = q
       ? (subjName
-        ? '当前仅在所选学科的资料标题、标签与考点关键词中检索；你可以一键清除搜索，或切换至全站搜索。'
-        : '可一键清除当前搜索词，或更换更简短的学科/考点关键词。')
+        ? '已同步检索本学科资料卡片与全文索引；你可以一键清除搜索，或切换至全站搜索。'
+        : '已同步检索全站 4 科资料卡片与全文索引；可一键清除当前搜索词，或更换更简短的关键词。')
       : '试试切换回「全部类型」，或返回全部学科。';
     grid.innerHTML = `
       <div class="empty-state">
@@ -3468,6 +4091,7 @@ function renderCards() {
     });
     document.getElementById('empty-search-all-btn')?.addEventListener('click', searchAcrossAllSubjects);
     document.getElementById('reset-filters-btn')?.addEventListener('click', chooseSubject);
+    renderDeepSearchPanel(0);
     return;
   }
 
@@ -3506,6 +4130,7 @@ function renderCards() {
       </a>`;
   }).join('');
   if (focused) Array.from(grid.children).find(a => a.getAttribute('href') === focused)?.focus({preventScroll:true});
+  renderDeepSearchPanel(list.length);
 }
 
 // A subject is a navigable view, not an extra localStorage preference.
@@ -3517,9 +4142,10 @@ function showLibraryFromHash() {
   const input = document.getElementById('search-input');
   input.value = '';
   input.placeholder = target
-    ? `在${target.name}中筛选资料标题、标签或考点关键词`
-    : '搜索全站资料（学科、标题或考点关键词）';
+    ? `在${target.name}中搜索资料、知识点与具体题目`
+    : '搜索全站资料、公式、真题、单词与习概题目';
   document.getElementById('search-wrap').classList.remove('has-value');
+  resetDeepSearch();
   renderTypeFilters();
   renderCards();
 }
@@ -3587,6 +4213,24 @@ function bindLibrary() {
     drawer.querySelector('summary').focus({preventScroll:true});
     drawer.scrollIntoView({block:'start'});
   });
+  document.getElementById('deep-search-panel')?.addEventListener('click', event => {
+    const moreBtn = event.target.closest('[data-ds-more]');
+    if (moreBtn) {
+      const key = moreBtn.getAttribute('data-ds-more');
+      if (!key) return;
+      const cur = deepSearchState.groupLimits.get(key) || DEEP_SEARCH_INITIAL_LIMIT;
+      deepSearchState.groupLimits.set(key, cur + DEEP_SEARCH_EXPAND_STEP);
+      renderDeepSearchPanel(filterMaterials().length);
+      return;
+    }
+    const collapseBtn = event.target.closest('[data-ds-collapse]');
+    if (collapseBtn) {
+      const key = collapseBtn.getAttribute('data-ds-collapse');
+      if (!key) return;
+      deepSearchState.groupLimits.set(key, DEEP_SEARCH_INITIAL_LIMIT);
+      renderDeepSearchPanel(filterMaterials().length);
+    }
+  });
   document.getElementById('search-wrap').addEventListener('submit', event => {
     event.preventDefault();
     const input = document.getElementById('search-input');
@@ -3595,7 +4239,15 @@ function bindLibrary() {
       document.getElementById('search-wrap')?.classList.toggle('has-value', Boolean(uiState.query));
       renderCards();
     }
+    if (isValidDeepQuery(uiState.query)) {
+      scheduleDeepSearch(true);
+    } else {
+      resetDeepSearch();
+      renderCards();
+    }
+    const dsPanel = document.getElementById('deep-search-panel');
     if (!grid.hidden) grid.focus({preventScroll:true});
+    else if (dsPanel && !dsPanel.hidden) dsPanel.focus({preventScroll:true});
     document.getElementById('library').scrollIntoView({block:'start'});
   });
   function updateClock() {
@@ -3665,12 +4317,14 @@ function initSite() {
     uiState.query = searchInput.value;
     searchWrap.classList.toggle('has-value', Boolean(uiState.query));
     renderCards();
+    scheduleDeepSearch(false);
   });
 
   searchClear.addEventListener('click', () => {
     searchInput.value = '';
     uiState.query = '';
     searchWrap.classList.remove('has-value');
+    resetDeepSearch();
     searchInput.focus();
     renderCards();
   });
@@ -3692,6 +4346,7 @@ function initSite() {
       searchInput.value = '';
       uiState.query = '';
       searchWrap.classList.remove('has-value');
+      resetDeepSearch();
       searchInput.blur();
       renderCards();
     }
